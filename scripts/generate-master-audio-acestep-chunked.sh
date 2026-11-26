@@ -201,24 +201,32 @@ build_looped_track() {
 }
 
 
-# Preview first
+# Default: demo preview only. Set ACESTEP_FULL_MASTERS=1 after you approve quality.
+FULL_MASTERS="${ACESTEP_FULL_MASTERS:-0}"
+
 build_track "preview-20s.mp3" 20 55 42 \
   "gentle felt piano melody, warm night lullaby, peaceful Christian devotion, no drones no humming, instrumental"
 
-build_track "intro.mp3" 45 58 101 \
-  "gentle felt piano and harp opening melody, warm lullaby introduction, peaceful Christian night devotion, no drones no humming, 58 BPM, instrumental"
+if [[ "$FULL_MASTERS" != "1" && "$FULL_MASTERS" != "true" && "$FULL_MASTERS" != "yes" ]]; then
+  log "Demo-only mode (preview-20s). Set ACESTEP_FULL_MASTERS=1 after approval to build intro/prayer/lullabies."
+else
+  log "Full masters mode enabled"
 
-build_track "prayer.mp3" 60 55 202 \
-  "quiet solo felt piano melody, reverent prayer atmosphere, sparse and intimate, no drones no humming, 55 BPM, instrumental"
+  build_track "intro.mp3" 45 58 101 \
+    "gentle felt piano and harp opening melody, warm lullaby introduction, peaceful Christian night devotion, no drones no humming, 58 BPM, instrumental"
 
-build_looped_track "lullaby-1.mp3" 120 30 55 303 \
-  "Jesus Loves Me inspired lullaby, soft felt piano melody only, gentle childlike peace, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
+  build_track "prayer.mp3" 60 55 202 \
+    "quiet solo felt piano melody, reverent prayer atmosphere, sparse and intimate, no drones no humming, 55 BPM, instrumental"
 
-build_looped_track "lullaby-2.mp3" 120 30 55 404 \
-  "All Through the Night inspired lullaby, soft acoustic guitar melody with warm strings, tender night hush, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
+  build_looped_track "lullaby-1.mp3" 120 30 55 303 \
+    "Jesus Loves Me inspired lullaby, soft felt piano melody only, gentle childlike peace, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
 
-build_looped_track "lullaby-3.mp3" 120 30 55 505 \
-  "Be Still My Soul inspired lullaby, felt piano melody with soft airy pad accents, serene calm, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
+  build_looped_track "lullaby-2.mp3" 120 30 55 404 \
+    "All Through the Night inspired lullaby, soft acoustic guitar melody with warm strings, tender night hush, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
+
+  build_looped_track "lullaby-3.mp3" 120 30 55 505 \
+    "Be Still My Soul inspired lullaby, felt piano melody with soft airy pad accents, serene calm, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
+fi
 
 {
   echo "finished=$(date -Iseconds)"

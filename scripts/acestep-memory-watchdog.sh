@@ -26,7 +26,12 @@ chrome_mb() {
   ps -axo rss,comm 2>/dev/null | awk '/Google Chrome/ {s+=$1} END {printf "%.0f\n", s/1024}'
 }
 
-needed=(preview-20s.mp3 intro.mp3 prayer.mp3 lullaby-1.mp3 lullaby-2.mp3 lullaby-3.mp3)
+# Demo-first: only require preview unless ACESTEP_FULL_MASTERS=1
+if [[ "${ACESTEP_FULL_MASTERS:-0}" == "1" || "${ACESTEP_FULL_MASTERS:-0}" == "true" ]]; then
+  needed=(preview-20s.mp3 intro.mp3 prayer.mp3 lullaby-1.mp3 lullaby-2.mp3 lullaby-3.mp3)
+else
+  needed=(preview-20s.mp3)
+fi
 all_done() {
   local f
   for f in "${needed[@]}"; do
