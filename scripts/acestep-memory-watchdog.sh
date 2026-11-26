@@ -6,7 +6,7 @@ export PATH="$HOME/.local/bin:$PATH"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 STAGING="$ROOT/public/assets/master/acestep-staging"
 LOG="$STAGING/watchdog.log"
-BG="$ROOT/scripts/generate-master-audio-acestep-bg.sh"
+BG="$ROOT/scripts/generate-master-audio-acestep-chunked.sh"
 # Require roughly this much unused PhysMem (MB) before launching.
 MIN_FREE_MB="${ACESTEP_MIN_FREE_MB:-1200}"
 # Soft check: Chrome RSS should be under this (MB) when possible.
@@ -46,7 +46,7 @@ while true; do
     log "All staging masters present — done"
     exit 0
   fi
-  if pgrep -f 'generate-master-audio-acestep-bg.sh|generate_track.py' >/dev/null 2>&1; then
+  if pgrep -f 'generate-master-audio-acestep-chunked.sh|generate_track.py' >/dev/null 2>&1; then
     log "Generation already running — waiting"
     sleep 60
     continue

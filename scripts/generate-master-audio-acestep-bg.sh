@@ -34,6 +34,7 @@ export ACESTEP_CPU_DTYPE="${ACESTEP_CPU_DTYPE:-bfloat16}"
 export ACESTEP_INIT_LLM="${ACESTEP_INIT_LLM:-false}"
 export ACESTEP_QUANTIZATION="${ACESTEP_QUANTIZATION:-none}"
 export ACESTEP_DISK_OFFLOAD="${ACESTEP_DISK_OFFLOAD:-1}"
+export ACESTEP_GENERATION_TIMEOUT="${ACESTEP_GENERATION_TIMEOUT:-28800}"
 # Prefer workstation ACE-Step .env when present
 if [[ -f "$ACE/.env" ]]; then
   set -a
