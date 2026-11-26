@@ -7,6 +7,13 @@ export const FPS = 30;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
 
+/**
+ * Live masters under public/assets/master/ are currently short ACE Music demos.
+ * SafeAudio / LullabyAudio loop them for scene length until full masters land.
+ * Flip to false (and drop the README note) when full-length files replace demos.
+ */
+export const MASTER_AUDIO_DEMO_MODE = true;
+
 /** Sleep-mode lyric visibility and final blackout (within lullaby). */
 export const LULLABY_LYRICS_VISIBLE_SEC = 10 * 60;
 export const LULLABY_FINAL_DIM_SEC = 2 * 60;

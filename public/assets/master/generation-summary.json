@@ -1,37 +1,51 @@
 {
-  "preferredProvider": "fallback",
-  "usedProvider": "fallback",
-  "force": true,
-  "generatedAt": "2026-11-26T02:37:03.706Z",
+  "preferredProvider": "ace-music",
+  "usedProvider": "ace-music-demo",
+  "demoMode": true,
+  "note": "Short ACE Music demos promoted to live masters. Remotion loops them (intro/story beds, prayer, lullaby) until full-length masters replace these files. Prior soft-arpeggio fallbacks are in arpeggio-backup/.",
+  "force": false,
+  "generatedAt": "2026-11-26T14:12:32+01:00",
+  "sources": {
+    "intro": "acestep-staging/demo/intro-30s.mp3",
+    "prayer": "acestep-staging/demo/prayer-60s.mp3",
+    "lullaby-1": "acestep-staging/demo/lullaby-1-45s.mp3",
+    "lullaby-2": "acestep-staging/demo/lullaby-2-45s.mp3",
+    "lullaby-3": "acestep-staging/demo/lullaby-3-45s.mp3"
+  },
   "results": [
     {
       "file": "intro.mp3",
-      "provider": "fallback",
-      "bytes": 179941,
+      "provider": "ace-music-demo",
+      "bytes": 1117195,
+      "durationSec": 44.8,
       "skipped": false
     },
     {
       "file": "prayer.mp3",
-      "provider": "fallback",
-      "bytes": 239637,
+      "provider": "ace-music-demo",
+      "bytes": 1454669,
+      "durationSec": 60.24,
       "skipped": false
     },
     {
       "file": "lullaby-1.mp3",
-      "provider": "fallback",
-      "bytes": 478525,
+      "provider": "ace-music-demo",
+      "bytes": 1099893,
+      "durationSec": 44.64,
       "skipped": false
     },
     {
       "file": "lullaby-2.mp3",
-      "provider": "fallback",
-      "bytes": 478525,
+      "provider": "ace-music-demo",
+      "bytes": 1099517,
+      "durationSec": 44.8,
       "skipped": false
     },
     {
       "file": "lullaby-3.mp3",
-      "provider": "fallback",
-      "bytes": 478525,
+      "provider": "ace-music-demo",
+      "bytes": 1098388,
+      "durationSec": 44.8,
       "skipped": false
     }
   ]

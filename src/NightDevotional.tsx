@@ -84,6 +84,8 @@ const IntroScene: React.FC<{
         srcPath={MASTER.intro}
         available={musicAvailable}
         volume={musicVolume}
+        loop
+        durationInFrames={durationInFrames}
       />
       {verseAvailable && verseFile ? (
         <SafeAudio
@@ -256,6 +258,7 @@ const PrayerScene: React.FC<{ audioAvailable: boolean }> = ({
         srcPath={MASTER.prayer}
         available={audioAvailable}
         volume={0.8}
+        loop
       />
       <PrayerCard />
     </AbsoluteFill>
