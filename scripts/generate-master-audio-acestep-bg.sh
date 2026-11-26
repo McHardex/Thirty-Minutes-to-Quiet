@@ -32,6 +32,14 @@ export PYTORCH_ENABLE_MPS_FALLBACK=1
 # Keep checkpoint-native bf16 — float32 inflate OOMs on 8GB unified memory.
 export ACESTEP_CPU_DTYPE="${ACESTEP_CPU_DTYPE:-bfloat16}"
 export ACESTEP_INIT_LLM="${ACESTEP_INIT_LLM:-false}"
+export ACESTEP_QUANTIZATION="${ACESTEP_QUANTIZATION:-int8_weight_only}"
+# Prefer workstation ACE-Step .env when present
+if [[ -f "$ACE/.env" ]]; then
+  set -a
+  # shellcheck disable=SC1090
+  source "$ACE/.env"
+  set +a
+fi
 
 run_ace() {
   local caption="$1" bpm="$2" duration="$3" seed="$4" out="$5" device="$6"

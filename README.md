@@ -95,14 +95,11 @@ Shared music beds used by every episode (via Remotion `staticFile`).
 Generate / regenerate masters:
 
 ```bash
-# ACE-Step install is outside this repo (default):
-#   ~/Desktop/workstation/ACE-Step-1.5
-# Override with ACESTEP_HOME if needed. See tools/ace-step/README.md.
-
+# ACE-Step lives at ~/Desktop/workstation/ACE-Step-1.5 (ACESTEP_HOME).
 npm run generate:master-audio
-# soft plucked arpeggio beds (no continuous drone):
+# soft arpeggio fallback only:
 MUSIC_PROVIDER=fallback npm run generate:master-audio -- --force
-# background ACE-Step into staging (does not touch live masters):
+# ACE-Step into staging (does not overwrite live Studio masters):
 ./scripts/generate-master-audio-acestep-bg.sh
 ```
 
