@@ -133,6 +133,39 @@ def apply_lowmem_patches() -> None:
     InitServiceLoaderComponentsMixin._load_text_encoder_and_tokenizer = (  # type: ignore[method-assign]
         _load_text_encoder_lowmem
     )
+
+    # After prompt embeddings, drop the text encoder so DiT diffusion can
+    # page in turbo weights without jetsam on 8GB unified memory.
+    try:
+        from acestep.core.generation.handler.conditioning_embed import (
+            ConditioningEmbedMixin,
+        )
+
+        _orig_preprocess = ConditioningEmbedMixin.preprocess_batch
+
+        def _preprocess_release_encoder(self, batch):
+            import gc
+
+            result = _orig_preprocess(self, batch)
+            if getattr(self, "text_encoder", None) is not None:
+                print(
+                    "[ace-step] lowmem patch: releasing text_encoder before DiT",
+                    flush=True,
+                )
+                try:
+                    self.text_encoder.to("meta")
+                except Exception:
+                    pass
+                self.text_encoder = None
+                gc.collect()
+                if hasattr(self, "_release_system_memory"):
+                    self._release_system_memory()
+            return result
+
+        ConditioningEmbedMixin.preprocess_batch = _preprocess_release_encoder  # type: ignore[method-assign]
+    except Exception as exc:  # noqa: BLE001
+        print(f"[ace-step] lowmem patch: preprocess wrap skipped: {exc}", flush=True)
+
     apply_lowmem_patches._applied = True  # type: ignore[attr-defined]
     print("[ace-step] lowmem patches applied (dit/vae/text-encoder bf16)", flush=True)
 
