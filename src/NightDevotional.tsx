@@ -10,23 +10,31 @@ import { StoryCard } from "./components/StoryCard";
 import {
   CREAM_TEXT,
   CROSSFADE_FRAMES,
-  INTRO_DURATION_SEC,
   LULLABY_DURATION_SEC,
   PRAYER_DURATION_SEC,
 } from "./constants/timeline";
 import { getLullabyLyrics } from "./data/lullabyLyrics";
 import type { EpisodeConfig, StoryBeat } from "./types/episode";
+import type {
+  NarrationAvailability,
+  NarrationDurations,
+} from "./types/narration";
+import { narrationAudioPublicPath } from "./types/narration";
+import { resolveSceneDurations } from "./utils/narrationTiming";
 
 export type AudioAvailability = {
   intro: boolean;
   prayer: boolean;
   lullaby: boolean;
   midStory: boolean;
+  narration: NarrationAvailability;
 };
 
 export type NightDevotionalProps = {
+  slug: string;
   episode: EpisodeConfig;
   audio: AudioAvailability;
+  narration: NarrationDurations | null;
 };
 
 const MASTER = {
@@ -35,21 +43,57 @@ const MASTER = {
   lullaby: (variation: 1 | 2 | 3) => `assets/master/lullaby-${variation}.mp3`,
 } as const;
 
+/** Soft duck under spoken VO so beds stay warm, not competing. */
+const MUSIC_DUCKED = 0.22;
+const MUSIC_FULL = 0.85;
+const VO_VOLUME = 1;
+
 const FadeTiming = linearTiming({ durationInFrames: CROSSFADE_FRAMES });
 
+const emptyNarrationAvailability = (
+  episode: EpisodeConfig,
+): NarrationAvailability => ({
+  verse: false,
+  storyPart1: episode.storyPart1.map(() => false),
+  midStoryCue: false,
+  storyPart2: episode.storyPart2.map(() => false),
+});
+
 const IntroScene: React.FC<{
+  slug: string;
   episode: EpisodeConfig;
-  audioAvailable: boolean;
-}> = ({ episode, audioAvailable }) => {
+  musicAvailable: boolean;
+  verseAvailable: boolean;
+  verseFile: string | null;
+  durationInFrames: number;
+}> = ({
+  slug,
+  episode,
+  musicAvailable,
+  verseAvailable,
+  verseFile,
+  durationInFrames,
+}) => {
+  const musicVolume = verseAvailable ? MUSIC_DUCKED : MUSIC_FULL;
+
   return (
     <AbsoluteFill>
       <DimBackground mode="twilight" />
       <SafeAudio
-        name="Intro"
+        name="IntroMusic"
         srcPath={MASTER.intro}
-        available={audioAvailable}
-        volume={0.85}
+        available={musicAvailable}
+        volume={musicVolume}
       />
+      {verseAvailable && verseFile ? (
+        <SafeAudio
+          name="VerseNarration"
+          srcPath={narrationAudioPublicPath(slug, verseFile)}
+          available
+          volume={VO_VOLUME}
+          durationInFrames={durationInFrames}
+        />
+      ) : null}
       <AbsoluteFill
         style={{
           justifyContent: "center",
@@ -114,39 +158,89 @@ const IntroScene: React.FC<{
 };
 
 const StoryBeatScene: React.FC<{
+  slug: string;
   beat: StoryBeat;
   label?: string;
-}> = ({ beat, label }) => {
+  narrationAvailable: boolean;
+  narrationFile: string | null;
+  durationInFrames: number;
+  /** Soft bed under story VO (intro master, looped feel via short clip). */
+  bedAvailable: boolean;
+}> = ({
+  slug,
+  beat,
+  label,
+  narrationAvailable,
+  narrationFile,
+  durationInFrames,
+  bedAvailable,
+}) => {
+  const musicVolume = narrationAvailable ? MUSIC_DUCKED : 0.45;
+
   return (
     <AbsoluteFill>
       <DimBackground mode="storybook" />
+      <SafeAudio
+        name="StoryBed"
+        srcPath={MASTER.intro}
+        available={bedAvailable}
+        volume={musicVolume}
+        loop
+        durationInFrames={durationInFrames}
+      />
+      {narrationAvailable && narrationFile ? (
+        <SafeAudio
+          name="StoryNarration"
+          srcPath={narrationAudioPublicPath(slug, narrationFile)}
+          available
+          volume={VO_VOLUME}
+          durationInFrames={durationInFrames}
+        />
+      ) : null}
       <StoryCard text={beat.text} imagePath={beat.imagePath} label={label} />
     </AbsoluteFill>
   );
 };
 
 const MidStoryScene: React.FC<{
+  slug: string;
   episode: EpisodeConfig;
-  audioAvailable: boolean;
-}> = ({ episode, audioAvailable }) => {
-  const { fps } = useVideoConfig();
+  narrationAvailable: boolean;
+  narrationFile: string | null;
+  bedAvailable: boolean;
+  durationInFrames: number;
+}> = ({
+  slug,
+  episode,
+  narrationAvailable,
+  narrationFile,
+  bedAvailable,
+  durationInFrames,
+}) => {
   const cue = episode.midStoryCue;
+  const musicVolume = narrationAvailable ? MUSIC_DUCKED : 0.4;
 
   return (
     <AbsoluteFill>
       <DimBackground mode="storybook" />
-      <StoryCard
-        text="A quiet moment in the story…"
-        imagePath={cue.imagePath}
-        label="Interlude"
-      />
       <SafeAudio
-        name="MidStoryCue"
-        srcPath={cue.audioPath}
-        available={audioAvailable}
-        durationInFrames={Math.round(cue.durationSec * fps)}
-        volume={0.8}
+        name="MidStoryBed"
+        srcPath={MASTER.intro}
+        available={bedAvailable}
+        volume={musicVolume}
+        loop
+        durationInFrames={durationInFrames}
       />
+      {narrationAvailable && narrationFile ? (
+        <SafeAudio
+          name="MidStoryNarration"
+          srcPath={narrationAudioPublicPath(slug, narrationFile)}
+          available
+          volume={VO_VOLUME}
+          durationInFrames={durationInFrames}
+        />
+      ) : null}
+      <StoryCard text={cue.text} imagePath={cue.imagePath} label="Interlude" />
     </AbsoluteFill>
   );
 };
@@ -195,15 +289,19 @@ const LullabyScene: React.FC<{
 };
 
 /**
- * Full night-devotional timeline with master audio + sing-along lullaby lyrics.
+ * Full night-devotional timeline with optional Kokoro narration + ducked beds.
  */
 export const NightDevotional: React.FC<NightDevotionalProps> = ({
+  slug,
   episode,
   audio,
+  narration,
 }) => {
   const { fps } = useVideoConfig();
+  const timing = resolveSceneDurations(episode, narration);
+  const narrAvail = audio.narration ?? emptyNarrationAvailability(episode);
 
-  const introFrames = Math.round(INTRO_DURATION_SEC * fps);
+  const introFrames = Math.round(timing.introSec * fps);
   const prayerFrames = Math.round(PRAYER_DURATION_SEC * fps);
   const lullabyFrames = Math.round(LULLABY_DURATION_SEC * fps);
 
@@ -237,28 +335,61 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
   pushScene(
     "Intro",
     introFrames,
-    <IntroScene episode={episode} audioAvailable={audio.intro} />,
+    <IntroScene
+      slug={slug}
+      episode={episode}
+      musicAvailable={audio.intro}
+      verseAvailable={narrAvail.verse}
+      verseFile={narration?.verse.file ?? null}
+      durationInFrames={introFrames}
+    />,
   );
 
   episode.storyPart1.forEach((beat, index) => {
+    const frames = Math.round((timing.storyPart1[index] ?? beat.durationSec) * fps);
     pushScene(
       `Story1-${index + 1}`,
-      Math.round(beat.durationSec * fps),
-      <StoryBeatScene beat={beat} label="Story" />,
+      frames,
+      <StoryBeatScene
+        slug={slug}
+        beat={beat}
+        label="Story"
+        narrationAvailable={Boolean(narrAvail.storyPart1[index])}
+        narrationFile={narration?.storyPart1[index]?.file ?? null}
+        durationInFrames={frames}
+        bedAvailable={audio.intro}
+      />,
     );
   });
 
+  const midFrames = Math.round(timing.midStoryCue * fps);
   pushScene(
     "MidStory",
-    Math.round(episode.midStoryCue.durationSec * fps),
-    <MidStoryScene episode={episode} audioAvailable={audio.midStory} />,
+    midFrames,
+    <MidStoryScene
+      slug={slug}
+      episode={episode}
+      narrationAvailable={narrAvail.midStoryCue}
+      narrationFile={narration?.midStoryCue.file ?? null}
+      bedAvailable={audio.intro}
+      durationInFrames={midFrames}
+    />,
   );
 
   episode.storyPart2.forEach((beat, index) => {
+    const frames = Math.round((timing.storyPart2[index] ?? beat.durationSec) * fps);
     pushScene(
       `Story2-${index + 1}`,
-      Math.round(beat.durationSec * fps),
-      <StoryBeatScene beat={beat} label="Story" />,
+      frames,
+      <StoryBeatScene
+        slug={slug}
+        beat={beat}
+        label="Story"
+        narrationAvailable={Boolean(narrAvail.storyPart2[index])}
+        narrationFile={narration?.storyPart2[index]?.file ?? null}
+        durationInFrames={frames}
+        bedAvailable={audio.intro}
+      />,
     );
   });
 

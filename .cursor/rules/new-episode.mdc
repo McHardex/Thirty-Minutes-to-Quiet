@@ -9,7 +9,7 @@ When the user prompt matches **Generate Episode N: \<Title\>** (any N / title):
 
 ## 1. Inspect first
 
-1. Read `/src/types/episode.ts` for `EpisodeConfig`, `EpisodeNlContent`, `EpisodeModule`.
+1. Read `/src/types/episode.ts` for `EpisodeConfig`, `EpisodeNlContent`, `EpisodeModule`, narration types.
 2. Read `/src/Root.tsx` and `/src/episodes/index.ts` for how compositions are registered.
 
 ## 2. Author episode content
@@ -32,11 +32,29 @@ Required fields on `episode`:
 
 - `episodeNumber`, `title`, `lullabyVariation` (`1 | 2 | 3`)
 - `verse`: NKJV `reference` + `text`
-- `storyPart1` / `storyPart2`: warm bedtime `StoryBeat[]` (text, `imagePath` under `episodes/epXX/images/…`, `durationSec`)
-- `midStoryCue`: gentle interlude (`audioPath`, `imagePath`, `durationSec`)
+- `storyPart1` / `storyPart2`: warm bedtime `StoryBeat[]` (text, `imagePath` under `episodes/epXX/images/…`, `durationSec` placeholder until narrate)
+- `midStoryCue`: gentle interlude (`audioPath`, `imagePath`, `durationSec` placeholder)
 - `nl`: child-friendly Dutch translations of **every line** — `title`, `verse`, each `storyPart1`/`storyPart2` beat text (same array lengths), and `midStoryCue`
 
 Do not call external LLM APIs from scripts; write Dutch yourself in the module.
+
+### Storytelling & voice pacing (strict)
+
+Write for **ages 3–8**, bedtime, never scary / loud / fast.
+
+- **storyPart1** — Gentle sensory imagery: soft sounds, starry skies, calm water, gentle animals, warm lantern light, quiet boats. Curiosity and wonder only. No storms that frighten, no shouting, no danger beats.
+- **midStoryCue** — Quiet reassuring transition bridging curiosity into sleepiness. Use lines like: “Take a slow, cozy breath… snuggle deeper… God is near…” Soft, unhurried.
+- **storyPart2** — Shorter rhythmic lulling sentences on God’s protection, peace, and rest. Cadence that slows the heart for sleep.
+
+### Spoken text format (Kokoro TTS)
+
+Format English (and Dutch if narrated later) with **natural breathing punctuation** — not SSML:
+
+- Prefer `...`, commas, and short paragraphs for pauses
+- Avoid ALL CAPS, exclamation storms, and run-on lines
+- Example: `The water was so calm... soft as a blanket. Jesus smiled, and the stars listened.`
+
+`durationSec` on beats may be a rough placeholder; real timing comes from narration.
 
 ## 3. Register composition (idempotent)
 
@@ -47,15 +65,14 @@ In `/src/episodes/index.ts`:
 
 `Root.tsx` already maps `EPISODE_MODULES` → `<Composition id={NightDevotional-${slug}} />`. Do not add a second Composition for the same slug.
 
-## 4. Export captions
-
-Run:
+## 4. Narration + captions
 
 ```bash
+npm run episode:narrate -- ep-XX-<slug>
 npx tsx scripts/build-captions.ts ep-XX-<slug>
 ```
 
-This writes `/public/episodes/ep-XX-<slug>/en.srt`, `nl.srt`, and `youtube-meta.txt` timed to the 30fps NightDevotional timeline (no network / LLM calls).
+Narration writes `/public/episodes/<slug>/audio/*.wav` + `durations.json` (Kokoro local TTS, voice `af_heart` / `TTS_VOICE`). Captions write `en.srt`, `nl.srt`, `youtube-meta.txt` using those durations when present.
 
 Optional publish check:
 
@@ -66,6 +83,8 @@ npm run episode:render -- ep-XX-<slug> --test
 ## 5. Done checklist
 
 - [ ] Module path + slug match
+- [ ] Story text follows ages 3–8 sensory / lulling rules
+- [ ] Spoken lines use breathing punctuation (`...`, commas)
 - [ ] `nl.storyPart1` / `nl.storyPart2` lengths match English beats
 - [ ] Registry upserted once
-- [ ] Captions + youtube-meta generated successfully
+- [ ] Narration + captions + youtube-meta generated

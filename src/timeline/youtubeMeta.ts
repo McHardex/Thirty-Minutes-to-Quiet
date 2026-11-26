@@ -1,5 +1,6 @@
 import { FPS, LULLABY_LYRICS_VISIBLE_SEC } from "../constants/timeline";
 import type { EpisodeConfig } from "../types/episode";
+import type { NarrationDurations } from "../types/narration";
 import { getNightDevotionalSections } from "./sections";
 
 const pad2 = (n: number): string => String(n).padStart(2, "0");
@@ -23,10 +24,13 @@ const LULLABY_NAMES: Record<1 | 2 | 3, string> = {
 
 /**
  * Ready-to-paste YouTube title, warm family description, and chapter markers
- * from NightDevotional section offsets.
+ * from NightDevotional section offsets (narration-aware when provided).
  */
-export const buildYoutubeMeta = (episode: EpisodeConfig): string => {
-  const sections = getNightDevotionalSections(episode);
+export const buildYoutubeMeta = (
+  episode: EpisodeConfig,
+  narration: NarrationDurations | null = null,
+): string => {
+  const sections = getNightDevotionalSections(episode, narration);
   const intro = sections.find((s) => s.kind === "intro");
   const storyStart = sections.find((s) => s.kind === "story1");
   const prayer = sections.find((s) => s.kind === "prayer");

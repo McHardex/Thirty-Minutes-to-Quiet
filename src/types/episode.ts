@@ -5,6 +5,8 @@ export type StoryBeat = {
 };
 
 export type MidStoryCue = {
+  /** Spoken English mid-story line (Kokoro / on-screen). */
+  text: string;
   audioPath: string;
   imagePath: string;
   durationSec: number;
@@ -95,7 +97,7 @@ export const getNightDevotionalSequenceCount = (
 
 /**
  * Total composition frames = sum(sequence frames) − (sequences − 1) × crossfade.
- * Fixed blocks: intro 90s, prayer 60s, lullaby 30 min; story from episode config.
+ * Prefer resolved scene seconds (narration-aware) when provided.
  */
 export const getNightDevotionalDurationInFrames = (
   episode: EpisodeConfig,
@@ -105,21 +107,33 @@ export const getNightDevotionalDurationInFrames = (
     prayerSec: number;
     lullabySec: number;
     crossfadeFrames: number;
+    storyPart1Sec?: number[];
+    midStoryCueSec?: number;
+    storyPart2Sec?: number[];
   },
 ): number => {
-  const { fps, introSec, prayerSec, lullabySec, crossfadeFrames } = options;
+  const {
+    fps,
+    introSec,
+    prayerSec,
+    lullabySec,
+    crossfadeFrames,
+    storyPart1Sec,
+    midStoryCueSec,
+    storyPart2Sec,
+  } = options;
+
+  const part1 =
+    storyPart1Sec ?? episode.storyPart1.map((beat) => beat.durationSec);
+  const part2 =
+    storyPart2Sec ?? episode.storyPart2.map((beat) => beat.durationSec);
+  const mid = midStoryCueSec ?? episode.midStoryCue.durationSec;
 
   const sequenceFrames =
     Math.round(introSec * fps) +
-    episode.storyPart1.reduce(
-      (sum, beat) => sum + Math.round(beat.durationSec * fps),
-      0,
-    ) +
-    Math.round(episode.midStoryCue.durationSec * fps) +
-    episode.storyPart2.reduce(
-      (sum, beat) => sum + Math.round(beat.durationSec * fps),
-      0,
-    ) +
+    part1.reduce((sum, sec) => sum + Math.round(sec * fps), 0) +
+    Math.round(mid * fps) +
+    part2.reduce((sum, sec) => sum + Math.round(sec * fps), 0) +
     Math.round(prayerSec * fps) +
     Math.round(lullabySec * fps);
 

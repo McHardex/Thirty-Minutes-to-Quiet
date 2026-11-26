@@ -1,11 +1,12 @@
 import {
   CROSSFADE_FRAMES,
   FPS,
-  INTRO_DURATION_SEC,
   LULLABY_DURATION_SEC,
   PRAYER_DURATION_SEC,
 } from "../constants/timeline";
 import type { EpisodeConfig } from "../types/episode";
+import type { NarrationDurations } from "../types/narration";
+import { resolveSceneDurations } from "../utils/narrationTiming";
 
 export type SectionKind =
   | "intro"
@@ -31,35 +32,39 @@ type RawSection = Omit<DevotionalSection, "startFrame">;
 
 /**
  * Exact scene order + durations used by NightDevotional.
+ * When narration durations exist, story/intro lengths follow VO + breathing gaps.
  * startFrame[i] = sum(durations[0..i-1]) − i × CROSSFADE_FRAMES
  */
 export const getNightDevotionalSections = (
   episode: EpisodeConfig,
+  narration: NarrationDurations | null = null,
   fps: number = FPS,
   crossfadeFrames: number = CROSSFADE_FRAMES,
 ): DevotionalSection[] => {
+  const timing = resolveSceneDurations(episode, narration);
+
   const raw: RawSection[] = [
     {
       id: "Intro",
       kind: "intro",
-      durationInFrames: Math.round(INTRO_DURATION_SEC * fps),
+      durationInFrames: Math.round(timing.introSec * fps),
     },
-    ...episode.storyPart1.map((beat, index) => ({
+    ...timing.storyPart1.map((sec, index) => ({
       id: `Story1-${index + 1}`,
       kind: "story1" as const,
       beatIndex: index,
-      durationInFrames: Math.round(beat.durationSec * fps),
+      durationInFrames: Math.round(sec * fps),
     })),
     {
       id: "MidStory",
       kind: "midStory",
-      durationInFrames: Math.round(episode.midStoryCue.durationSec * fps),
+      durationInFrames: Math.round(timing.midStoryCue * fps),
     },
-    ...episode.storyPart2.map((beat, index) => ({
+    ...timing.storyPart2.map((sec, index) => ({
       id: `Story2-${index + 1}`,
       kind: "story2" as const,
       beatIndex: index,
-      durationInFrames: Math.round(beat.durationSec * fps),
+      durationInFrames: Math.round(sec * fps),
     })),
     {
       id: "Prayer",

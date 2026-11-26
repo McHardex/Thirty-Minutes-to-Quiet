@@ -20,6 +20,7 @@ Open Studio and select a composition such as **`NightDevotional-ep-01-peace-be-s
 | `npm run dev` | Remotion Studio (preview timeline) |
 | `npm run lint` | ESLint + TypeScript check |
 | `npm run captions:build -- <slug>` | Build captions + YouTube meta for one episode |
+| `npm run episode:narrate -- <slug>` | Local Kokoro TTS → `public/episodes/<slug>/audio/` |
 | `npm run episode:new -- "Generate Episode N: Title"` | Agent workflow to author a new episode |
 | `npm run episode:render -- <slug>` | Full publish bundle → `out/<slug>/` |
 | `npm run episode:render -- <slug> --test` | 30s verification render (frames 0–900) |
@@ -46,13 +47,25 @@ Cursor rule: `.cursor/rules/new-episode.mdc` (triggered by “Generate Episode N
 
 ### Captions & meta (`public/episodes/<slug>/`)
 
-Built by `scripts/build-captions.ts`. These are the **source** sidecars; the render step copies them into `out/`.
+Built by `scripts/build-captions.ts`. These are the **source** sidecars; the render step copies them into `out/`. Timestamps follow narration `durations.json` when present.
 
 | File | Meant for |
 |------|-----------|
 | **`en.srt`** | English subtitles timed to the 30fps composition (intro, story, prayer, lullaby lyrics). Upload as the English track on YouTube (or burn in later if you choose). |
 | **`nl.srt`** | Dutch (`nl`) child-friendly subtitles with the same timestamps as `en.srt`. Second language track for bilingual families. |
 | **`youtube-meta.txt`** | Ready-to-paste YouTube **title**, warm family **description** (includes NKJV reference), and **chapter markers** (`MM:SS` labels: Opening Scripture, Bedtime Story, The Lord’s Prayer, 10-Minute Sing-Along Lullaby, 20-Minute Instrumental Sleep). |
+
+### Narration (`public/episodes/<slug>/audio/`)
+
+Built by `scripts/generate-narration.ts` (local **Kokoro** TTS — no cloud API keys). Voice defaults to `af_heart` (`TTS_VOICE` to override). Background music softly ducks under these clips in Remotion.
+
+| File | Meant for |
+|------|-----------|
+| **`verse.wav`** | Spoken NKJV verse during the twilight intro (speed 0.95). |
+| **`story-part1-XX.wav`** | Spoken story beats, part 1 (speed 0.95). |
+| **`mid-story-cue.wav`** | Quiet “snuggle deeper” transition (speed 0.88). |
+| **`story-part2-XX.wav`** | Shorter lulling closing beats (speed 0.88). |
+| **`durations.json`** | Clip lengths at 30fps plus scene durations with **2s breathing gaps** — drives Remotion timing + captions. |
 
 ### Publish bundle (`out/<slug>/`)
 

@@ -30,6 +30,8 @@ import {
   type EpisodeConfig,
   type EpisodeModule,
 } from "../src/types/episode";
+import type { NarrationDurations } from "../src/types/narration";
+import { loadNarrationDurations } from "../src/utils/loadNarrationDurations";
 
 type CaptionCue = {
   startFrame: number;
@@ -138,8 +140,9 @@ const sectionEndFrame = (
 const buildLanguageCues = (
   episode: EpisodeConfig,
   language: "en" | "nl",
+  narration: NarrationDurations | null,
 ): CaptionCue[] => {
-  const sections = getNightDevotionalSections(episode);
+  const sections = getNightDevotionalSections(episode, narration);
   const cues: CaptionCue[] = [];
   const isNl = language === "nl";
 
@@ -177,7 +180,7 @@ const buildLanguageCues = (
       case "midStory": {
         const text = isNl
           ? episode.nl.midStoryCue
-          : "A quiet moment in the story…";
+          : episode.midStoryCue.text;
         cues.push(...chunkTextToCues(text, section.startFrame, end));
         break;
       }
@@ -285,6 +288,7 @@ const main = async (): Promise<void> => {
 
   const mod = await loadEpisodeModule(slug);
   assertEpisodeNlAligned(mod.episode);
+  const narration = loadNarrationDurations(slug);
 
   const outDir = path.resolve(process.cwd(), "public", "episodes", slug);
   mkdirSync(outDir, { recursive: true });
@@ -293,9 +297,17 @@ const main = async (): Promise<void> => {
   const nlPath = path.join(outDir, "nl.srt");
   const metaPath = path.join(outDir, "youtube-meta.txt");
 
-  writeFileSync(enPath, renderSrt(buildLanguageCues(mod.episode, "en")), "utf8");
-  writeFileSync(nlPath, renderSrt(buildLanguageCues(mod.episode, "nl")), "utf8");
-  writeFileSync(metaPath, buildYoutubeMeta(mod.episode), "utf8");
+  writeFileSync(
+    enPath,
+    renderSrt(buildLanguageCues(mod.episode, "en", narration)),
+    "utf8",
+  );
+  writeFileSync(
+    nlPath,
+    renderSrt(buildLanguageCues(mod.episode, "nl", narration)),
+    "utf8",
+  );
+  writeFileSync(metaPath, buildYoutubeMeta(mod.episode, narration), "utf8");
 
   console.log(`Wrote ${enPath}`);
   console.log(`Wrote ${nlPath}`);

@@ -12,6 +12,7 @@
     "@remotion/cli": "4.0.547",
     "@remotion/media": "4.0.547",
     "@remotion/transitions": "4.0.547",
+    "kokoro-js": "^1.2.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.547"
@@ -33,6 +34,7 @@
     "generate:master-audio": "tsx scripts/generate-master-audio.ts",
     "captions:build": "tsx scripts/build-captions.ts",
     "episode:new": "sh -c 'agent -p --force --trust \"$*\"' _",
+    "episode:narrate": "tsx scripts/generate-narration.ts",
     "episode:render": "tsx scripts/render-episode.ts"
   },
   "allowScripts": {

@@ -1,0 +1,106 @@
+{
+  "fps": 30,
+  "voice": "af_heart",
+  "breathingGapSec": 2,
+  "breathingGapFrames": 60,
+  "verse": {
+    "id": "verse",
+    "file": "verse.wav",
+    "text": "Mark 4:39 (NKJV). Then He arose and rebuked the wind, and said to the sea, \"Peace, be still!\" And the wind ceased and there was a great calm.",
+    "speed": 0.95,
+    "durationSec": 10.525,
+    "durationFrames": 316
+  },
+  "storyPart1": [
+    {
+      "id": "story-part1-01",
+      "file": "story-part1-01.wav",
+      "text": "As evening settled soft and gold over the quiet water... Jesus whispered to His friends, Let us sail to the other side.",
+      "speed": 0.95,
+      "durationSec": 7.975,
+      "durationFrames": 239
+    },
+    {
+      "id": "story-part1-02",
+      "file": "story-part1-02.wav",
+      "text": "They stepped into the little boat, just as they were. Other tiny boats drifted nearby... like lanterns on a calm lake.",
+      "speed": 0.95,
+      "durationSec": 7.475,
+      "durationFrames": 224
+    },
+    {
+      "id": "story-part1-03",
+      "file": "story-part1-03.wav",
+      "text": "A cool night breeze brushed the sails. Waves patted the wood, gentle as a heartbeat... splash, splash, soft.",
+      "speed": 0.95,
+      "durationSec": 7.35,
+      "durationFrames": 221
+    },
+    {
+      "id": "story-part1-04",
+      "file": "story-part1-04.wav",
+      "text": "Jesus rested in the back of the boat, asleep on a pillow... peaceful under the starry sky, while His friends watched the water shimmer.",
+      "speed": 0.95,
+      "durationSec": 8.45,
+      "durationFrames": 253
+    }
+  ],
+  "midStoryCue": {
+    "id": "mid-story-cue",
+    "file": "mid-story-cue.wav",
+    "text": "Take a slow, cozy breath... snuggle deeper under your blanket. God is near. The story is growing quiet... and safe.",
+    "speed": 0.88,
+    "durationSec": 8.7,
+    "durationFrames": 261
+  },
+  "storyPart2": [
+    {
+      "id": "story-part2-01",
+      "file": "story-part2-01.wav",
+      "text": "His friends leaned close, soft voices. Teacher... we feel small. Will You stay with us?",
+      "speed": 0.88,
+      "durationSec": 6.425,
+      "durationFrames": 193
+    },
+    {
+      "id": "story-part2-02",
+      "file": "story-part2-02.wav",
+      "text": "Jesus stood, kind and calm, and said to the water, \"Peace, be still.\" And the lake grew quiet... a great, gentle calm.",
+      "speed": 0.88,
+      "durationSec": 8.5,
+      "durationFrames": 255
+    },
+    {
+      "id": "story-part2-03",
+      "file": "story-part2-03.wav",
+      "text": "Why worry, little hearts? He is with you. His love is stronger than the wind... and softer than sleep.",
+      "speed": 0.88,
+      "durationSec": 6.875,
+      "durationFrames": 206
+    },
+    {
+      "id": "story-part2-04",
+      "file": "story-part2-04.wav",
+      "text": "They looked at one another in wonder... Who is this, that even the wind and the sea listen to Him? Rest now. You are safe.",
+      "speed": 0.88,
+      "durationSec": 7.775,
+      "durationFrames": 233
+    }
+  ],
+  "sceneDurationSec": {
+    "intro": 90,
+    "storyPart1": [
+      9.975,
+      9.475,
+      9.35,
+      10.45
+    ],
+    "midStoryCue": 10.7,
+    "storyPart2": [
+      8.425,
+      10.5,
+      8.875,
+      9.775
+    ]
+  }
+}
