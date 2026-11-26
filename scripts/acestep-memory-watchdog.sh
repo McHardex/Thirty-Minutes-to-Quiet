@@ -17,7 +17,9 @@ log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 
 free_mb() {
   # PhysMem unused from top (MB). Fallback 0.
-  top -l 1 -s 0 2>/dev/null | sed -n 's/.*[^0-9]\([0-9][0-9]*\)M unused.*/\1/p' | head -1
+  local v
+  v="$(top -l 1 -s 0 2>/dev/null | sed -n 's/.*[^0-9]\([0-9][0-9]*\)M unused.*/\1/p' | head -1)"
+  if [[ -z "$v" ]]; then echo 0; else echo "$v"; fi
 }
 
 chrome_mb() {
@@ -53,8 +55,11 @@ while true; do
   chrome="$(chrome_mb)"
   free="${free:-0}"
   chrome="${chrome:-0}"
+  # Non-numeric fallbacks (top/ps glitches must not abort the loop).
+  [[ "$free" =~ ^[0-9]+$ ]] || free=0
+  [[ "$chrome" =~ ^[0-9]+$ ]] || chrome=0
   log "free=${free}MB chrome=${chrome}MB"
-  if [[ "$free" -ge "$MIN_FREE_MB" && "$chrome" -le "$MAX_CHROME_MB" ]]; then
+  if (( free >= MIN_FREE_MB && chrome <= MAX_CHROME_MB )); then
     log "Memory gate open — launching ACE-Step staging job"
     nohup bash "$BG" >>"$STAGING/nohup.out" 2>&1 &
     log "launched pid=$!"
