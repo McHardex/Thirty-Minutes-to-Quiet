@@ -143,16 +143,11 @@ build_demo() {
   local chunks=() i seed cpath
   for ((i=0; i<n; i++)); do
     seed=$((base_seed + i * 17))
-    # Reuse intro chunks from aborted full run when present
-    if [[ "$stem" == "intro" && -s "$STAGING/chunks/intro-c${i}-s${seed}.mp3" ]]; then
-      cpath="$STAGING/chunks/intro-c${i}-s${seed}.mp3"
-      log "REUSE $(basename "$cpath")"
-    else
-      cpath="$STAGING/chunks/demo-${stem}-c${i}-s${seed}.mp3"
-      if ! gen_chunk "$caption" "$bpm" "$seed" "$cpath"; then
-        log "FAIL demo $stem (chunk $i)"
-        return 1
-      fi
+    # Always use prompt/seed-specific chunk names (never reuse old-prompt clips).
+    cpath="$STAGING/chunks/demo-${stem}-c${i}-s${seed}.mp3"
+    if ! gen_chunk "$caption" "$bpm" "$seed" "$cpath"; then
+      log "FAIL demo $stem (chunk $i)"
+      return 1
     fi
     chunks+=("$cpath")
   done
@@ -165,20 +160,27 @@ if [[ -s "$STAGING/preview-20s.mp3" && ! -s "$DEMO/preview-20s.mp3" ]]; then
   log "Copied preview-20s into demo/"
 fi
 
-build_demo "intro" 58 101 \
-  "gentle felt piano and harp opening melody, warm lullaby introduction, peaceful Christian night devotion, no drones no humming, 58 BPM, instrumental"
+# shellcheck source=acestep-track-prompts.sh
+source "$ROOT/scripts/acestep-track-prompts.sh"
 
-build_demo "prayer" 55 202 \
-  "quiet solo felt piano melody, reverent prayer atmosphere, sparse and intimate, no drones no humming, 55 BPM, instrumental"
+# Default: only build stems listed in ACESTEP_DEMO_ONLY (space-separated). Empty = all.
+DEMO_ONLY="${ACESTEP_DEMO_ONLY:-}"
 
-build_demo "lullaby-1" 55 303 \
-  "Jesus Loves Me inspired lullaby, soft felt piano melody only, gentle childlike peace, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
+maybe_demo() {
+  local stem="$1"
+  if [[ -n "$DEMO_ONLY" && " $DEMO_ONLY " != *" $stem "* ]]; then
+    log "SKIP demo $stem (ACESTEP_DEMO_ONLY=$DEMO_ONLY)"
+    return 0
+  fi
+  shift
+  build_demo "$stem" "$@"
+}
 
-build_demo "lullaby-2" 55 404 \
-  "All Through the Night inspired lullaby, soft acoustic guitar melody with warm strings, tender night hush, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
-
-build_demo "lullaby-3" 55 505 \
-  "Be Still My Soul inspired lullaby, felt piano melody with soft airy pad accents, serene calm, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
+maybe_demo "intro" "$ACESTEP_BPM_INTRO" "$ACESTEP_SEED_INTRO" "$ACESTEP_PROMPT_INTRO"
+maybe_demo "prayer" "$ACESTEP_BPM_PRAYER" "$ACESTEP_SEED_PRAYER" "$ACESTEP_PROMPT_PRAYER"
+maybe_demo "lullaby-1" "$ACESTEP_BPM_LULLABY1" "$ACESTEP_SEED_LULLABY1" "$ACESTEP_PROMPT_LULLABY1"
+maybe_demo "lullaby-2" "$ACESTEP_BPM_LULLABY2" "$ACESTEP_SEED_LULLABY2" "$ACESTEP_PROMPT_LULLABY2"
+maybe_demo "lullaby-3" "$ACESTEP_BPM_LULLABY3" "$ACESTEP_SEED_LULLABY3" "$ACESTEP_PROMPT_LULLABY3"
 
 {
   echo "finished=$(date -Iseconds)"

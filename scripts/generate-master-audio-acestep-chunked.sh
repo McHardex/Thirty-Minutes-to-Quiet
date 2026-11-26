@@ -212,8 +212,10 @@ if [[ "$FULL_MASTERS" != "1" && "$FULL_MASTERS" != "true" && "$FULL_MASTERS" != 
 else
   log "Full masters mode enabled"
 
-  build_track "intro.mp3" 45 58 101 \
-    "gentle felt piano and harp opening melody, warm lullaby introduction, peaceful Christian night devotion, no drones no humming, 58 BPM, instrumental"
+  # shellcheck source=acestep-track-prompts.sh
+  source "$ROOT/scripts/acestep-track-prompts.sh"
+  build_track "intro.mp3" 45 "$ACESTEP_BPM_INTRO" "$ACESTEP_SEED_INTRO" \
+    "$ACESTEP_PROMPT_INTRO"
 
   build_track "prayer.mp3" 60 55 202 \
     "quiet solo felt piano melody, reverent prayer atmosphere, sparse and intimate, no drones no humming, 55 BPM, instrumental"

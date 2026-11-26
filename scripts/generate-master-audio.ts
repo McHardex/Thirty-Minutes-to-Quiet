@@ -47,11 +47,11 @@ const TRACKS: MasterTrack[] = [
   {
     filename: "intro.mp3",
     durationSec: 45,
-    bpm: 58,
+    bpm: 68,
     freqs: [174.61, 220.0, 261.63, 329.63], // soft F major-ish
     caption:
-      "gentle felt piano and harp opening melody, warm lullaby introduction, peaceful Christian night devotion, no drones no humming, 58 BPM, instrumental",
-    seed: 101,
+      "Warm acoustic Christian bedtime lullaby intro, gentle fingerpicked nylon-string guitar, soft felt grand piano, delicate celesta bells, warm chamber strings, ethereal wordless female humming, 68 bpm, 3/4 waltz time signature, close-mic studio recording, warm reverb, peaceful, reverent, no drums, no percussion.",
+    seed: 1101,
   },
   {
     filename: "prayer.mp3",
