@@ -105,7 +105,7 @@ const resolveTemplateDuration = (
 ) => {
   if (PRAYER_DURATION_SEC < PRAYER_TRACK_DURATION_SEC) {
     throw new Error(
-      `Prayer section is ${PRAYER_DURATION_SEC}s but prayer audio is ${PRAYER_TRACK_DURATION_SEC}s. The hymn would be cut.`,
+      `Prayer section is ${PRAYER_DURATION_SEC}s but prayer audio is ${PRAYER_TRACK_DURATION_SEC}s. The prayer vocal would be cut.`,
     );
   }
   const lullabyFrames = resolveLullabyDurationInFrames(episode, {

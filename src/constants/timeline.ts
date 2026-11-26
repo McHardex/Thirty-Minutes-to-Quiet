@@ -1,10 +1,12 @@
 /** Fixed timeline blocks (seconds), independent of episode story length. */
 export const INTRO_DURATION_SEC = 90; // twilight 0:00–1:30
 /**
- * afinfo duration of public/assets/master/prayer.mp3 (sung prayer hymn).
- * The prayer sequence used to be a hard 60s and cut this vocal mid-phrase.
+ * afinfo duration of public/assets/master/prayer.mp3
+ * (user-supplied ACE Music prayer narration; do not regenerate).
+ * ffprobe reads 169.438667s; afinfo's 169.464s is the longer estimate,
+ * so the section covers the whole vocal and does not cut it off.
  */
-export const PRAYER_TRACK_DURATION_SEC = 149.88;
+export const PRAYER_TRACK_DURATION_SEC = 169.464;
 /**
  * Hold after the hymn ends so the 1.5s section-edge crossfade
  * does not fade the last phrase of the prayer.

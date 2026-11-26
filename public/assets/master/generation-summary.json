@@ -2,12 +2,12 @@
   "preferredProvider": "ace-music",
   "usedProvider": "ace-music",
   "demoMode": false,
-  "note": "Full-length ACE Music masters promoted to live paths 2026-11-26. Intro/story/prayer beds no longer loop (MASTER_AUDIO_DEMO_MODE=false). Lullaby hymn masters (~4min) still loop across the 30min sleep block until crossfade beds land. Prior short demos remain under acestep-staging/demo/. Lullabies are real hymn melodies (Jesus Loves Me, This Little Light of Mine, Be Still My Soul).",
+  "note": "Full-length ACE Music masters promoted to live paths 2026-11-26. Intro/story beds no longer loop (MASTER_AUDIO_DEMO_MODE=false). prayer.mp3 is the user-supplied ACE Music prayer narration (Kingdom Night - Prayer Narration.mp3, afinfo 169.464s) copied in place — not regenerated. Lullaby hymn masters (~4min) still loop across the 30min sleep block until crossfade beds land. Prior short demos remain under acestep-staging/demo/. Lullabies are real hymn melodies (Jesus Loves Me, This Little Light of Mine, Be Still My Soul).",
   "force": false,
   "generatedAt": "2026-11-26T18:15:37+01:00",
   "sources": {
     "intro": "acestep-staging/intro.mp3",
-    "prayer": "acestep-staging/prayer.mp3",
+    "prayer": "user-supplied: Kingdom Night - Prayer Narration.mp3",
     "lullaby-1": "acestep-staging/lullaby-1.mp3",
     "lullaby-2": "acestep-staging/lullaby-2.mp3",
     "lullaby-3": "acestep-staging/lullaby-3.mp3"
@@ -23,9 +23,10 @@
     {
       "file": "prayer.mp3",
       "provider": "ace-music",
-      "bytes": 3628538,
-      "durationSec": 149.84,
-      "skipped": false
+      "bytes": 4092083,
+      "durationSec": 169.464,
+      "source": "Kingdom Night - Prayer Narration.mp3",
+      "skipped": true
     },
     {
       "file": "lullaby-1.mp3",
