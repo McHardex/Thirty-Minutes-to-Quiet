@@ -55,11 +55,11 @@ def convert_to_mp3(src: Path, dest: Path) -> None:
 
 
 def apply_lowmem_patches() -> None:
-    """Keep DiT load under 8GB unified memory (tracked; upstream package is gitignored).
+    """Keep ACE-Step init under 8GB unified memory (tracked; upstream is gitignored).
 
-    Upstream CPU/MPS init uses float32, which inflates the bf16 turbo weights
-    (~4.5GB → ~9GB) and gets jetsam-killed on 8GB Macs. Force bf16 right before
-    DiT load and request low_cpu_mem_usage on from_pretrained.
+    Upstream CPU offload path casts DiT/VAE/text-encoder to float32, which
+    jetsam-kills on 8GB Macs during Qwen3-Embedding load. Force bf16 and
+    low_cpu_mem_usage across those loads.
     """
     import torch
     from transformers import AutoModel
@@ -67,15 +67,23 @@ def apply_lowmem_patches() -> None:
     from acestep.core.generation.handler.init_service_loader import (
         InitServiceLoaderMixin,
     )
+    from acestep.core.generation.handler.init_service_loader_components import (
+        InitServiceLoaderComponentsMixin,
+    )
+    from acestep.core.generation.handler.memory_utils import MemoryUtilsMixin
 
     if getattr(apply_lowmem_patches, "_applied", False):
         return
 
     _orig_load = InitServiceLoaderMixin._load_main_model_from_checkpoint
+    _orig_text = InitServiceLoaderComponentsMixin._load_text_encoder_and_tokenizer
+    _orig_vae_dtype = MemoryUtilsMixin._get_vae_dtype
     _orig_from_pretrained = AutoModel.from_pretrained
 
     def _from_pretrained_lowmem(*args, **kwargs):
         kwargs.setdefault("low_cpu_mem_usage", True)
+        if "dtype" not in kwargs and "torch_dtype" not in kwargs:
+            kwargs["dtype"] = torch.bfloat16
         return _orig_from_pretrained(*args, **kwargs)
 
     def _load_main_model_lowmem(self, *args, **kwargs):
@@ -88,10 +96,45 @@ def apply_lowmem_patches() -> None:
             )
         return _orig_load(self, *args, **kwargs)
 
+    def _get_vae_dtype_lowmem(self, device=None):
+        target = device or getattr(self, "device", "cpu")
+        if target in ("cpu", "mps"):
+            return torch.bfloat16
+        return _orig_vae_dtype(self, device)
+
+    def _load_text_encoder_lowmem(self, *, checkpoint_dir: str, device: str) -> str:
+        import os
+        from transformers import AutoTokenizer
+
+        text_encoder_path = os.path.join(checkpoint_dir, "Qwen3-Embedding-0.6B")
+        if not os.path.exists(text_encoder_path):
+            raise FileNotFoundError(f"Text encoder not found at {text_encoder_path}")
+
+        print(
+            "[ace-step] lowmem patch: loading text encoder dtype=bfloat16",
+            flush=True,
+        )
+        self.text_tokenizer = AutoTokenizer.from_pretrained(text_encoder_path)
+        self.text_encoder = AutoModel.from_pretrained(
+            text_encoder_path,
+            dtype=torch.bfloat16,
+            low_cpu_mem_usage=True,
+        )
+        if not self.offload_to_cpu:
+            self.text_encoder = self.text_encoder.to(device).to(self.dtype)
+        else:
+            self.text_encoder = self.text_encoder.to("cpu").to(torch.bfloat16)
+        self.text_encoder.eval()
+        return text_encoder_path
+
     AutoModel.from_pretrained = _from_pretrained_lowmem  # type: ignore[method-assign]
     InitServiceLoaderMixin._load_main_model_from_checkpoint = _load_main_model_lowmem  # type: ignore[method-assign]
+    MemoryUtilsMixin._get_vae_dtype = _get_vae_dtype_lowmem  # type: ignore[method-assign]
+    InitServiceLoaderComponentsMixin._load_text_encoder_and_tokenizer = (  # type: ignore[method-assign]
+        _load_text_encoder_lowmem
+    )
     apply_lowmem_patches._applied = True  # type: ignore[attr-defined]
-    print("[ace-step] lowmem patches applied", flush=True)
+    print("[ace-step] lowmem patches applied (dit/vae/text-encoder bf16)", flush=True)
 
 
 def main() -> int:
