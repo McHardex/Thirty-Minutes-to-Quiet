@@ -62,20 +62,34 @@ export const MUSIC_FULL = 0.78;
 export const MUSIC_STORY_BED = 0.42;
 /** Interlude ambience, distinct from the story bed but still under the voice. */
 export const MUSIC_INTERLUDE = 0.5;
-export const MUSIC_DUCKED = 0.2;
+/**
+ * Bed level under spoken VO. Keep low enough that hard piano attacks in
+ * intro.mp3 (peaks ~0.9 in ~10ms) cannot punch through a word — at 0.2 the
+ * attack under “sea” (~7.5s / media ~9.23s) was still competing with the VO.
+ */
+export const MUSIC_DUCKED = 0.06;
 export const MUSIC_PRAYER = 0.72;
 export const MUSIC_LULLABY = 0.88;
 export const VO_VOLUME = 1;
 /** Soft duck / unduck ramp when narration is active over a bed. */
 export const VO_DUCK_RAMP_FRAMES = 36; // 1.2s @ 30fps
 /**
- * Overlap when the music bed changes (story ↔ interlude) and when a bed loops.
+ * Overlap when the music bed *changes* (story ↔ interlude, story → prayer).
  * Twice the picture dissolve so the join is a breath, not a cut.
  */
 export const MUSIC_CROSSFADE_SEC = 8;
 export const MUSIC_CROSSFADE_FRAMES = MUSIC_CROSSFADE_SEC * FPS;
-/** Same overlap for lullaby loop seams. */
-export const LULLABY_LOOP_CROSSFADE_SEC = MUSIC_CROSSFADE_SEC;
+/**
+ * Same-file loop joins (intro bed restart, non-silent lullaby). Short so two
+ * copies of the melody are not audible together for seconds.
+ */
+export const MUSIC_LOOP_CROSSFADE_SEC = 1.2;
+export const MUSIC_LOOP_CROSSFADE_FRAMES = MUSIC_LOOP_CROSSFADE_SEC * FPS;
+/**
+ * Lullaby loop seam when the master has a measured silence tail. Fade through
+ * that tail so only one musical layer is audible (not an 8s double-bed).
+ */
+export const LULLABY_LOOP_CROSSFADE_SEC = 0.8;
 /**
  * Spoken lines wait this long after a new scene mounts so they do not begin
  * on the picture cut. The tail keeps the next line from colliding.
@@ -110,8 +124,10 @@ export const LULLABY_LEAD_SILENCE_SEC: Record<1 | 2 | 3, number> = {
   3: 0.1,
 };
 /**
- * Trailing silence (ffprobe silencedetect, noise=-45dB) excluded from loop
- * seams so a loop does not crossfade music into a hole.
+ * Trailing silence (ffprobe silencedetect, noise=-45dB).
+ * Lullaby loops with a usable tail (≥0.25s) play into it and crossfade there
+ * so only one musical layer is heard. Masters without a tail keep a short
+ * musical loop join instead.
  */
 export const LULLABY_TAIL_SILENCE_SEC: Record<1 | 2 | 3, number> = {
   1: 0.833,

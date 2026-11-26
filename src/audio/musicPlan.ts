@@ -5,11 +5,13 @@ import {
   INTRO_TRACK_DURATION_SEC,
   LULLABY_FINAL_DIM_SEC,
   LULLABY_LEAD_SILENCE_SEC,
+  LULLABY_LOOP_CROSSFADE_SEC,
   LULLABY_TAIL_SILENCE_SEC,
   LULLABY_TRACK_DURATION_SEC,
   MUSIC_CROSSFADE_FRAMES,
   MUSIC_FULL,
   MUSIC_INTERLUDE,
+  MUSIC_LOOP_CROSSFADE_FRAMES,
   MUSIC_LULLABY,
   MUSIC_PRAYER,
   MUSIC_STORY_BED,
@@ -477,17 +479,36 @@ export const buildMusicPlan = (options: {
 
     // Opening also skips the dead pad so the hard intro attack is faded, not slammed.
     const firstTrim = trimFrames > 0 ? trimFrames : leadFrames;
-    const musicalEnd = Math.max(1, fileFrames - tailFrames);
+    /**
+     * Lullaby masters with a silence tail: play into that tail and crossfade
+     * only there, so the outgoing copy is already quiet when the next starts.
+     * Other loops keep a short musical equal-power join (not the 8s bed change).
+     */
+    const fadeThroughTail =
+      group.spec.kind === "lullaby" && group.spec.tailSilenceSec >= 0.25;
+    const musicalEnd = fadeThroughTail
+      ? fileFrames
+      : Math.max(1, fileFrames - Math.max(0, tailFrames));
     const firstLength = Math.max(1, musicalEnd - firstTrim);
     const loopTrim = firstTrim;
     const loopLength = Math.max(1, musicalEnd - loopTrim);
+    const loopFadeFrames = fadeThroughTail
+      ? Math.max(
+          12,
+          Math.min(
+            roundFrames(LULLABY_LOOP_CROSSFADE_SEC, fps),
+            roundFrames(group.spec.tailSilenceSec, fps),
+            Math.floor(loopLength / 4),
+          ),
+        )
+      : Math.min(MUSIC_LOOP_CROSSFADE_FRAMES, Math.floor(loopLength / 4));
 
     const pieces = sliceBed({
       from,
       end,
       fadeInFrames: fadeIn,
       fadeOutFrames: fadeOut,
-      loopFadeFrames: MUSIC_CROSSFADE_FRAMES,
+      loopFadeFrames,
       firstTrim,
       firstLength,
       loopTrim,
@@ -595,8 +616,8 @@ export type PlanAudit = {
 
 /**
  * Flags double full-level playback of one file, a restarted intro at the
- * story join, and a trimmed prayer. Equal-power overlaps stay under the limit
- * (sin^2+cos^2 = 1, so normalized power stays near 1).
+ * story join, a trimmed prayer, and lullaby seams where two layers are both
+ * clearly audible (the old 8s equal-power loop join).
  */
 export const auditMusicPlan = (
   plan: MusicPlan,
@@ -660,6 +681,49 @@ export const auditMusicPlan = (
   if (worst > 1.35) {
     notes.push(
       `Same-file overlap power ${worst.toFixed(2)} at frame ${worstFrame} (double audio).`,
+    );
+  }
+
+  // Two lullaby copies both musically present = audible double-bed.
+  // Silence-tail seams (short fadeOut near EOF) are excluded: gain is high but
+  // the outgoing samples are already quiet.
+  const lullabySegs = plan.segments.filter((segment) =>
+    segment.src.includes("lullaby-"),
+  );
+  let doubleLullabyFrames = 0;
+  let doubleLullabyAt = 0;
+  for (let i = 0; i < lullabySegs.length - 1; i++) {
+    const a = lullabySegs[i]!;
+    const b = lullabySegs[i + 1]!;
+    if (a.src !== b.src) {
+      continue;
+    }
+    const silenceAligned =
+      a.fadeOutFrames > 0 && a.fadeOutFrames <= fps; /* ≤1s, into tail */
+    const seamStart = b.from;
+    const seamEnd = a.from + a.durationInFrames;
+    for (let frame = seamStart; frame < seamEnd; frame += 1) {
+      const ga = segmentGainAt(a, frame, plan.voWindows);
+      const gb = segmentGainAt(b, frame, plan.voWindows);
+      if (ga <= 0.25 || gb <= 0.25) {
+        continue;
+      }
+      const aLocal = frame - a.from;
+      if (
+        silenceAligned &&
+        aLocal >= a.durationInFrames - a.fadeOutFrames - 2
+      ) {
+        continue;
+      }
+      doubleLullabyFrames += 1;
+      if (!doubleLullabyAt) {
+        doubleLullabyAt = frame;
+      }
+    }
+  }
+  if (doubleLullabyFrames > fps) {
+    notes.push(
+      `Lullaby double-bed: ${doubleLullabyFrames} frames with both layers >0.25 (first at ${doubleLullabyAt}).`,
     );
   }
 
