@@ -12,7 +12,8 @@ type LullabyAudioProps = {
 };
 
 /**
- * Loops master lullaby; volume 1→0 over the final 2 minutes (synced with black fade).
+ * Plays master lullaby across the sleep block; volume 1→0 over the final 2 minutes
+ * (synced with black fade). Still loops ~4min full masters until crossfade beds land.
  */
 export const LullabyAudio: React.FC<LullabyAudioProps> = ({
   srcPath,

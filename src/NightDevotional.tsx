@@ -11,6 +11,7 @@ import {
   CREAM_TEXT,
   CROSSFADE_FRAMES,
   LULLABY_DURATION_SEC,
+  MASTER_AUDIO_DEMO_MODE,
   PRAYER_DURATION_SEC,
 } from "./constants/timeline";
 import { getLullabyLyrics } from "./data/lullabyLyrics";
@@ -84,7 +85,7 @@ const IntroScene: React.FC<{
         srcPath={MASTER.intro}
         available={musicAvailable}
         volume={musicVolume}
-        loop
+        loop={MASTER_AUDIO_DEMO_MODE}
         durationInFrames={durationInFrames}
       />
       {verseAvailable && verseFile ? (
@@ -166,7 +167,7 @@ const StoryBeatScene: React.FC<{
   narrationAvailable: boolean;
   narrationFile: string | null;
   durationInFrames: number;
-  /** Soft bed under story VO (intro master, looped feel via short clip). */
+  /** Soft bed under story VO (intro master). */
   bedAvailable: boolean;
 }> = ({
   slug,
@@ -187,7 +188,7 @@ const StoryBeatScene: React.FC<{
         srcPath={MASTER.intro}
         available={bedAvailable}
         volume={musicVolume}
-        loop
+        loop={MASTER_AUDIO_DEMO_MODE}
         durationInFrames={durationInFrames}
       />
       {narrationAvailable && narrationFile ? (
@@ -230,7 +231,7 @@ const MidStoryScene: React.FC<{
         srcPath={MASTER.intro}
         available={bedAvailable}
         volume={musicVolume}
-        loop
+        loop={MASTER_AUDIO_DEMO_MODE}
         durationInFrames={durationInFrames}
       />
       {narrationAvailable && narrationFile ? (
@@ -258,7 +259,7 @@ const PrayerScene: React.FC<{ audioAvailable: boolean }> = ({
         srcPath={MASTER.prayer}
         available={audioAvailable}
         volume={0.8}
-        loop
+        loop={MASTER_AUDIO_DEMO_MODE}
       />
       <PrayerCard />
     </AbsoluteFill>

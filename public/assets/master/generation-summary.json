@@ -1,53 +1,53 @@
 {
   "preferredProvider": "ace-music",
-  "usedProvider": "ace-music-demo",
-  "demoMode": true,
-  "note": "Short ACE Music demos promoted to live masters. Remotion loops them (intro/story beds, prayer, lullaby) until full-length masters replace these files. Prior soft-arpeggio fallbacks are in arpeggio-backup/. Lullabies regenerated 2026-11-26 with real hymn melodies (Jesus Loves Me, This Little Light of Mine, Be Still My Soul).",
+  "usedProvider": "ace-music",
+  "demoMode": false,
+  "note": "Full-length ACE Music masters promoted to live paths 2026-11-26. Intro/story/prayer beds no longer loop (MASTER_AUDIO_DEMO_MODE=false). Lullaby hymn masters (~4min) still loop across the 30min sleep block until crossfade beds land. Prior short demos remain under acestep-staging/demo/. Lullabies are real hymn melodies (Jesus Loves Me, This Little Light of Mine, Be Still My Soul).",
   "force": false,
-  "generatedAt": "2026-11-26T16:38:08+01:00",
+  "generatedAt": "2026-11-26T18:15:37+01:00",
   "sources": {
-    "intro": "acestep-staging/demo/intro-30s.mp3",
-    "prayer": "acestep-staging/demo/prayer-60s.mp3",
-    "lullaby-1": "acestep-staging/demo/lullaby-1-60s.mp3",
-    "lullaby-2": "acestep-staging/demo/lullaby-2-60s.mp3",
-    "lullaby-3": "acestep-staging/demo/lullaby-3-60s.mp3"
+    "intro": "acestep-staging/intro.mp3",
+    "prayer": "acestep-staging/prayer.mp3",
+    "lullaby-1": "acestep-staging/lullaby-1.mp3",
+    "lullaby-2": "acestep-staging/lullaby-2.mp3",
+    "lullaby-3": "acestep-staging/lullaby-3.mp3"
   },
   "results": [
     {
       "file": "intro.mp3",
-      "provider": "ace-music-demo",
-      "bytes": 1117195,
-      "durationSec": 44.8,
+      "provider": "ace-music",
+      "bytes": 2901539,
+      "durationSec": 119.92,
       "skipped": false
     },
     {
       "file": "prayer.mp3",
-      "provider": "ace-music-demo",
-      "bytes": 1454669,
-      "durationSec": 60.24,
+      "provider": "ace-music",
+      "bytes": 3628538,
+      "durationSec": 149.84,
       "skipped": false
     },
     {
       "file": "lullaby-1.mp3",
-      "provider": "ace-music-demo",
-      "bytes": 1461620,
-      "durationSec": 59.76,
+      "provider": "ace-music",
+      "bytes": 5761952,
+      "durationSec": 239.04,
       "hymn": "Jesus Loves Me",
       "skipped": false
     },
     {
       "file": "lullaby-2.mp3",
-      "provider": "ace-music-demo",
-      "bytes": 1432843,
-      "durationSec": 58.96,
+      "provider": "ace-music",
+      "bytes": 5769368,
+      "durationSec": 239.28,
       "hymn": "This Little Light of Mine",
       "skipped": false
     },
     {
       "file": "lullaby-3.mp3",
-      "provider": "ace-music-demo",
-      "bytes": 1454595,
-      "durationSec": 59.6,
+      "provider": "ace-music",
+      "bytes": 5783574,
+      "durationSec": 240.0,
       "hymn": "Be Still My Soul",
       "skipped": false
     }
