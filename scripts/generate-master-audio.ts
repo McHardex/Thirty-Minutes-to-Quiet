@@ -26,7 +26,9 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 const MASTER_DIR = path.join(PROJECT_ROOT, "public", "assets", "master");
-const ACE_STEP_DIR = path.join(PROJECT_ROOT, "tools", "ace-step");
+const ACE_STEP_DIR =
+  process.env.ACESTEP_HOME?.trim() ||
+  path.join(process.env.HOME ?? "", "Desktop", "workstation", "ACE-Step-1.5");
 const ACE_STEP_SCRIPT = path.join(ACE_STEP_DIR, "generate_track.py");
 
 type MusicProvider = "acestep" | "fallback";

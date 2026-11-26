@@ -6,11 +6,10 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 
-# ACE-Step local install — keep only our thin wrapper + README in git.
-# Clone upstream into tools/ace-step and run `uv sync` (see tools/ace-step/README.md).
+# ACE-Step lives outside this repo: ~/Desktop/workstation/ACE-Step-1.5
+# Override with ACESTEP_HOME. Keep only the pointer README in git.
 tools/ace-step/*
 !tools/ace-step/README.md
-!tools/ace-step/generate_track.py
 
 # ACE-Step staging outputs (large / regenerable)
 public/assets/master/acestep-staging/
