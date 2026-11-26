@@ -1,15 +1,18 @@
 import React from "react";
 import { Audio } from "@remotion/media";
-import { staticFile } from "remotion";
+import { staticFile, type LoopVolumeCurveBehavior, type VolumeProp } from "remotion";
 
 type SafeAudioProps = {
   /** Path relative to public/, e.g. assets/master/intro.mp3 */
   srcPath: string;
   available: boolean;
-  volume?: number | ((frame: number) => number);
+  volume?: VolumeProp;
   loop?: boolean;
   name?: string;
   durationInFrames?: number;
+  /** Delay start relative to parent sequence (frames). */
+  from?: number;
+  loopVolumeCurveBehavior?: LoopVolumeCurveBehavior;
 };
 
 /**
@@ -23,6 +26,8 @@ export const SafeAudio: React.FC<SafeAudioProps> = ({
   loop,
   name,
   durationInFrames,
+  from,
+  loopVolumeCurveBehavior,
 }) => {
   if (!available) {
     return null;
@@ -35,6 +40,8 @@ export const SafeAudio: React.FC<SafeAudioProps> = ({
       volume={volume}
       loop={loop}
       durationInFrames={durationInFrames}
+      from={from}
+      loopVolumeCurveBehavior={loopVolumeCurveBehavior}
     />
   );
 };

@@ -10,13 +10,39 @@ export const HEIGHT = 1080;
 /**
  * Full-length ACE Music masters are live under public/assets/master/.
  * Intro / story / prayer beds do not loop (tracks cover scene length).
- * LullabyAudio still loops ~4min hymn masters across the 30min sleep block
- * until crossfade beds land — that is not short-demo mode.
+ * Lullaby ~4min masters crossfade-loop across the 30min sleep block.
  */
 export const MASTER_AUDIO_DEMO_MODE = false;
 
 /** Sleep-mode lyric visibility and final blackout (within lullaby). */
 export const LULLABY_LYRICS_VISIBLE_SEC = 10 * 60;
 export const LULLABY_FINAL_DIM_SEC = 2 * 60;
+
+/**
+ * Bedtime audio mix (linear gains 0–1). Soft under VO; no sudden jumps.
+ * Section edge fades match visual TransitionSeries overlap (CROSSFADE_FRAMES).
+ */
+export const MUSIC_FULL = 0.78;
+export const MUSIC_STORY_BED = 0.42;
+export const MUSIC_DUCKED = 0.2;
+export const MUSIC_PRAYER = 0.72;
+export const MUSIC_LULLABY = 0.88;
+export const VO_VOLUME = 1;
+/** Soft duck / unduck ramp when narration is active over a bed. */
+export const VO_DUCK_RAMP_FRAMES = 30; // 1.0s @ 30fps
+/**
+ * Overlap when crossfade-looping ~4min lullaby masters through the 30min block.
+ * Longer than section fades so loop joins stay calm.
+ */
+export const LULLABY_LOOP_CROSSFADE_SEC = 5;
+/**
+ * Measured durations (ffprobe) for public/assets/master/lullaby-*.mp3.
+ * Used to place overlapping loop segments; keep in sync if masters change.
+ */
+export const LULLABY_TRACK_DURATION_SEC: Record<1 | 2 | 3, number> = {
+  1: 239.038667,
+  2: 239.278667,
+  3: 239.998667,
+};
 
 export const CREAM_TEXT = "#F5EFE6";

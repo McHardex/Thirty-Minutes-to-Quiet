@@ -1,5 +1,9 @@
 import React from "react";
-import { AbsoluteFill, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { DimBackground } from "./components/DimBackground";
@@ -12,7 +16,12 @@ import {
   CROSSFADE_FRAMES,
   LULLABY_DURATION_SEC,
   MASTER_AUDIO_DEMO_MODE,
+  MUSIC_DUCKED,
+  MUSIC_FULL,
+  MUSIC_PRAYER,
+  MUSIC_STORY_BED,
   PRAYER_DURATION_SEC,
+  VO_VOLUME,
 } from "./constants/timeline";
 import { getLullabyLyrics } from "./data/lullabyLyrics";
 import type { EpisodeConfig, StoryBeat } from "./types/episode";
@@ -21,6 +30,7 @@ import type {
   NarrationDurations,
 } from "./types/narration";
 import { narrationAudioPublicPath } from "./types/narration";
+import { bedVolumeForScene, sceneEdgeGain } from "./utils/audioEnvelope";
 import { resolveSceneDurations } from "./utils/narrationTiming";
 
 export type AudioAvailability = {
@@ -51,11 +61,6 @@ const ATMOSPHERE = {
   sleep: "episodes/ep01/images/atmosphere-sleep.jpg",
 } as const;
 
-/** Soft duck under spoken VO so beds stay warm, not competing. */
-const MUSIC_DUCKED = 0.22;
-const MUSIC_FULL = 0.85;
-const VO_VOLUME = 1;
-
 const FadeTiming = linearTiming({ durationInFrames: CROSSFADE_FRAMES });
 
 const emptyNarrationAvailability = (
@@ -73,6 +78,7 @@ const IntroScene: React.FC<{
   musicAvailable: boolean;
   verseAvailable: boolean;
   verseFile: string | null;
+  verseDurationFrames: number | null;
   durationInFrames: number;
 }> = ({
   slug,
@@ -80,9 +86,16 @@ const IntroScene: React.FC<{
   musicAvailable,
   verseAvailable,
   verseFile,
+  verseDurationFrames,
   durationInFrames,
 }) => {
-  const musicVolume = verseAvailable ? MUSIC_DUCKED : MUSIC_FULL;
+  const frame = useCurrentFrame();
+  const musicVolume = bedVolumeForScene(frame, durationInFrames, {
+    narrationActive: verseAvailable,
+    voDurationFrames: verseDurationFrames,
+    peakWhenFull: MUSIC_FULL,
+    peakWhenDucked: MUSIC_DUCKED,
+  });
 
   return (
     <AbsoluteFill>
@@ -182,6 +195,7 @@ const StoryBeatScene: React.FC<{
   label?: string;
   narrationAvailable: boolean;
   narrationFile: string | null;
+  narrationDurationFrames: number | null;
   durationInFrames: number;
   /** Soft bed under story VO (intro master). */
   bedAvailable: boolean;
@@ -192,11 +206,18 @@ const StoryBeatScene: React.FC<{
   label,
   narrationAvailable,
   narrationFile,
+  narrationDurationFrames,
   durationInFrames,
   bedAvailable,
   beatIndex = 0,
 }) => {
-  const musicVolume = narrationAvailable ? MUSIC_DUCKED : 0.45;
+  const frame = useCurrentFrame();
+  const musicVolume = bedVolumeForScene(frame, durationInFrames, {
+    narrationActive: narrationAvailable,
+    voDurationFrames: narrationDurationFrames,
+    peakWhenFull: MUSIC_STORY_BED,
+    peakWhenDucked: MUSIC_DUCKED,
+  });
 
   return (
     <AbsoluteFill>
@@ -234,6 +255,7 @@ const MidStoryScene: React.FC<{
   episode: EpisodeConfig;
   narrationAvailable: boolean;
   narrationFile: string | null;
+  narrationDurationFrames: number | null;
   bedAvailable: boolean;
   durationInFrames: number;
 }> = ({
@@ -241,11 +263,18 @@ const MidStoryScene: React.FC<{
   episode,
   narrationAvailable,
   narrationFile,
+  narrationDurationFrames,
   bedAvailable,
   durationInFrames,
 }) => {
   const cue = episode.midStoryCue;
-  const musicVolume = narrationAvailable ? MUSIC_DUCKED : 0.4;
+  const frame = useCurrentFrame();
+  const musicVolume = bedVolumeForScene(frame, durationInFrames, {
+    narrationActive: narrationAvailable,
+    voDurationFrames: narrationDurationFrames,
+    peakWhenFull: MUSIC_STORY_BED,
+    peakWhenDucked: MUSIC_DUCKED,
+  });
 
   return (
     <AbsoluteFill>
@@ -282,6 +311,10 @@ const PrayerScene: React.FC<{
   audioAvailable: boolean;
   durationInFrames: number;
 }> = ({ audioAvailable, durationInFrames }) => {
+  const frame = useCurrentFrame();
+  const musicVolume =
+    sceneEdgeGain(frame, durationInFrames) * MUSIC_PRAYER;
+
   return (
     <AbsoluteFill>
       <DimBackground mode="candlelight" />
@@ -289,8 +322,9 @@ const PrayerScene: React.FC<{
         name="Prayer"
         srcPath={MASTER.prayer}
         available={audioAvailable}
-        volume={0.8}
+        volume={musicVolume}
         loop={MASTER_AUDIO_DEMO_MODE}
+        durationInFrames={durationInFrames}
       />
       <PrayerCard
         atmospherePath={ATMOSPHERE.candlelight}
@@ -323,6 +357,7 @@ const LullabyScene: React.FC<{
         available={audioAvailable}
         durationInFrames={durationInFrames}
         fps={fps}
+        variation={episode.lullabyVariation}
       />
     </AbsoluteFill>
   );
@@ -330,6 +365,8 @@ const LullabyScene: React.FC<{
 
 /**
  * Full night-devotional timeline with optional Kokoro narration + ducked beds.
+ * Section music uses edge fades (matched to TransitionSeries) so intro→story,
+ * story→prayer, and prayer→lullaby crossfade calmly; lullaby loops crossfade.
  */
 export const NightDevotional: React.FC<NightDevotionalProps> = ({
   slug,
@@ -381,6 +418,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
       musicAvailable={audio.intro}
       verseAvailable={narrAvail.verse}
       verseFile={narration?.verse.file ?? null}
+      verseDurationFrames={narration?.verse.durationFrames ?? null}
       durationInFrames={introFrames}
     />,
   );
@@ -396,6 +434,9 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
         label="Story"
         narrationAvailable={Boolean(narrAvail.storyPart1[index])}
         narrationFile={narration?.storyPart1[index]?.file ?? null}
+        narrationDurationFrames={
+          narration?.storyPart1[index]?.durationFrames ?? null
+        }
         durationInFrames={frames}
         bedAvailable={audio.intro}
         beatIndex={index}
@@ -412,6 +453,9 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
       episode={episode}
       narrationAvailable={narrAvail.midStoryCue}
       narrationFile={narration?.midStoryCue.file ?? null}
+      narrationDurationFrames={
+        narration?.midStoryCue.durationFrames ?? null
+      }
       bedAvailable={audio.intro}
       durationInFrames={midFrames}
     />,
@@ -428,6 +472,9 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
         label="Story"
         narrationAvailable={Boolean(narrAvail.storyPart2[index])}
         narrationFile={narration?.storyPart2[index]?.file ?? null}
+        narrationDurationFrames={
+          narration?.storyPart2[index]?.durationFrames ?? null
+        }
         durationInFrames={frames}
         bedAvailable={audio.intro}
         beatIndex={5 + index}
