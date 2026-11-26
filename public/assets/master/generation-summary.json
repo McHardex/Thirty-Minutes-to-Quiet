@@ -1,8 +1,8 @@
 {
-  "preferredProvider": "acestep",
+  "preferredProvider": "fallback",
   "usedProvider": "fallback",
   "force": true,
-  "generatedAt": "2026-11-26T00:51:21.378Z",
+  "generatedAt": "2026-11-26T02:37:03.706Z",
   "results": [
     {
       "file": "intro.mp3",

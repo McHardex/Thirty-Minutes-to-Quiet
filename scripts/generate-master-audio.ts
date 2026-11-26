@@ -16,6 +16,7 @@ import {
   existsSync,
   mkdirSync,
   renameSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
@@ -47,7 +48,7 @@ const TRACKS: MasterTrack[] = [
     bpm: 58,
     freqs: [174.61, 220.0, 261.63, 329.63], // soft F major-ish
     caption:
-      "gentle felt piano and harp opening, warm lullaby introduction, soft ambient pad, peaceful Christian night devotion, 58 BPM, instrumental",
+      "gentle felt piano and harp opening melody, warm lullaby introduction, peaceful Christian night devotion, no drones no humming, 58 BPM, instrumental",
     seed: 101,
   },
   {
@@ -56,7 +57,7 @@ const TRACKS: MasterTrack[] = [
     bpm: 55,
     freqs: [146.83, 196.0, 246.94, 293.66], // quiet D minor-ish
     caption:
-      "quiet solo felt piano with soft ambient pad, reverent prayer atmosphere, sparse and intimate, 55 BPM, instrumental",
+      "quiet solo felt piano melody, reverent prayer atmosphere, sparse and intimate, no drones no humming, 55 BPM, instrumental",
     seed: 202,
   },
   {
@@ -65,7 +66,7 @@ const TRACKS: MasterTrack[] = [
     bpm: 55,
     freqs: [130.81, 164.81, 196.0, 261.63], // C major lullaby
     caption:
-      "Jesus Loves Me inspired lullaby, felt piano with warm soft vocal hum pads, gentle and childlike peace, seamless loop friendly, 55 BPM, instrumental",
+      "Jesus Loves Me inspired lullaby, soft felt piano melody only, gentle childlike peace, no drones no humming, seamless loop friendly, 55 BPM, instrumental",
     seed: 303,
   },
   {
@@ -74,7 +75,7 @@ const TRACKS: MasterTrack[] = [
     bpm: 55,
     freqs: [110.0, 146.83, 164.81, 220.0], // A minor soft guitar/strings feel
     caption:
-      "All Through the Night inspired lullaby, soft acoustic guitar and warm strings, tender night hush, seamless loop friendly, 55 BPM, instrumental",
+      "All Through the Night inspired lullaby, soft acoustic guitar melody with warm strings, tender night hush, no drones no humming, seamless loop friendly, 55 BPM, instrumental",
     seed: 404,
   },
   {
@@ -83,7 +84,7 @@ const TRACKS: MasterTrack[] = [
     bpm: 55,
     freqs: [123.47, 155.56, 185.0, 246.94], // Bb contemplative
     caption:
-      "Be Still My Soul inspired lullaby, felt piano and soft ambient pad, serene contemplative calm, seamless loop friendly, 55 BPM, instrumental",
+      "Be Still My Soul inspired lullaby, felt piano melody with soft airy pad accents, serene calm, no drones no humming, seamless loop friendly, 55 BPM, instrumental",
     seed: 505,
   },
 ];
@@ -175,8 +176,8 @@ function generateWithAceStep(track: MasterTrack, outPath: string): boolean {
 }
 
 /**
- * Soft 55–60 BPM felt-tone ambient via ffmpeg lavfi.
- * Layered sines + tremolo at BPM + lowpass + fades — loop-friendly for lullabies.
+ * Soft plucked arpeggio lullaby via ffmpeg (no continuous drone).
+ * Builds one 8-note bar with decaying notes, then loops it to duration.
  */
 function generateWithFfmpeg(track: MasterTrack, outPath: string): boolean {
   if (!which("ffmpeg")) {
@@ -184,34 +185,76 @@ function generateWithFfmpeg(track: MasterTrack, outPath: string): boolean {
     return false;
   }
 
-  const pulseHz = track.bpm / 60;
-  const inputs = track.freqs.flatMap((f, i) => [
-    "-f",
-    "lavfi",
-    "-i",
-    `sine=frequency=${f}:sample_rate=44100:duration=${track.durationSec}`,
-  ]);
-
-  const mixInputs = track.freqs.map((_, i) => `[${i}:a]`).join("");
-  const n = track.freqs.length;
-  const fadeOutStart = Math.max(0, track.durationSec - 4);
-
-  const filter = [
-    `${mixInputs}amix=inputs=${n}:duration=longest:normalize=0[mix]`,
-    // Gentle BPM pulse + warmth
-    `[mix]tremolo=f=${pulseHz.toFixed(4)}:d=0.28,lowpass=f=1400,highpass=f=80,volume=0.22[warm]`,
-    `[warm]afade=t=in:st=0:d=2.5,afade=t=out:st=${fadeOutStart}:d=4[out]`,
-  ].join(";");
-
+  const beatSec = 60 / track.bpm;
+  const noteSec = beatSec * 0.92;
+  const decayStart = Math.min(0.08, noteSec * 0.12);
+  const decayDur = Math.max(0.12, noteSec - decayStart);
+  // Walk the chord up then gently down — lullaby-like, not a held hum.
+  const pattern = [
+    track.freqs[0]!,
+    track.freqs[1]!,
+    track.freqs[2]!,
+    track.freqs[3]!,
+    track.freqs[2]!,
+    track.freqs[1]!,
+    track.freqs[0]!,
+    track.freqs[1]!,
+  ];
+  const barSec = beatSec * pattern.length;
+  const tmpDir = path.join(MASTER_DIR, `.tmp-${track.filename}`);
+  mkdirSync(tmpDir, { recursive: true });
+  const barPath = path.join(tmpDir, "bar.wav");
   const tmpOut = `${outPath}.ffmpeg-tmp.mp3`;
-  console.log(`[fallback] synthesizing ${track.filename} @ ${track.bpm} BPM…`);
-  const res = run("ffmpeg", [
+
+  console.log(
+    `[fallback] soft arpeggio ${track.filename} @ ${track.bpm} BPM (no drone)…`,
+  );
+
+  const filterParts: string[] = [];
+  const mixLabels: string[] = [];
+  pattern.forEach((freq, i) => {
+    const delayMs = Math.round(i * beatSec * 1000);
+    const label = `n${i}`;
+    // Short sine + quick attack + long decay = soft “pluck”, silence between notes.
+    filterParts.push(
+      `sine=frequency=${freq}:sample_rate=44100:duration=${noteSec.toFixed(4)},afade=t=in:st=0:d=0.02,afade=t=out:st=${decayStart.toFixed(4)}:d=${decayDur.toFixed(4)},adelay=${delayMs}|${delayMs}[${label}]`,
+    );
+    mixLabels.push(`[${label}]`);
+  });
+  filterParts.push(
+    `${mixLabels.join("")}amix=inputs=${pattern.length}:duration=longest:normalize=0,highpass=f=120,lowpass=f=3200,volume=0.55,afade=t=in:st=0:d=0.05,afade=t=out:st=${(barSec - 0.08).toFixed(4)}:d=0.08[out]`,
+  );
+
+  const barRes = run("ffmpeg", [
     "-y",
-    ...inputs,
     "-filter_complex",
-    filter,
+    filterParts.join(";"),
     "-map",
     "[out]",
+    "-t",
+    barSec.toFixed(4),
+    barPath,
+  ]);
+
+  if (!barRes.ok || !existsSync(barPath)) {
+    console.error(
+      `[fallback] bar synth failed for ${track.filename}: ${barRes.stderr.slice(-400)}`,
+    );
+    rmSync(tmpDir, { recursive: true, force: true });
+    return false;
+  }
+
+  const fadeOutStart = Math.max(0, track.durationSec - 3);
+  const loopRes = run("ffmpeg", [
+    "-y",
+    "-stream_loop",
+    "-1",
+    "-i",
+    barPath,
+    "-t",
+    String(track.durationSec),
+    "-af",
+    `afade=t=in:st=0:d=1.5,afade=t=out:st=${fadeOutStart}:d=3,volume=0.85`,
     "-codec:a",
     "libmp3lame",
     "-q:a",
@@ -219,8 +262,12 @@ function generateWithFfmpeg(track: MasterTrack, outPath: string): boolean {
     tmpOut,
   ]);
 
-  if (!res.ok || !existsSync(tmpOut)) {
-    console.error(`[fallback] ffmpeg failed for ${track.filename}: ${res.stderr.slice(-400)}`);
+  rmSync(tmpDir, { recursive: true, force: true });
+
+  if (!loopRes.ok || !existsSync(tmpOut)) {
+    console.error(
+      `[fallback] loop failed for ${track.filename}: ${loopRes.stderr.slice(-400)}`,
+    );
     return false;
   }
 

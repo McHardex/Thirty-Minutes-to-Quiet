@@ -77,13 +77,13 @@ Shared music beds used by every episode (via Remotion `staticFile`).
 | **`lullaby-1.mp3`** | 30-min loop variation 1 (*Jesus Loves Me*). |
 | **`lullaby-2.mp3`** | Variation 2 (*All Through the Night*). |
 | **`lullaby-3.mp3`** | Variation 3 (*Be Still, My Soul*). |
-| **`acestep-staging/`** | Optional ACE-Step AI renders (staging only). Does **not** replace live masters until you copy files over after reviewing quality. Studio keeps using the current masters (often ffmpeg felt-tone fallback) until then. |
+| **`acestep-staging/`** | Optional ACE-Step AI renders (staging only). Does **not** replace live masters until you copy files over after reviewing quality. Studio keeps using the soft arpeggio fallback until then. |
 
 Generate / regenerate masters:
 
 ```bash
 npm run generate:master-audio
-# force ffmpeg felt-tones:
+# soft plucked arpeggio beds (no continuous drone):
 MUSIC_PROVIDER=fallback npm run generate:master-audio -- --force
 # background ACE-Step into staging (does not touch live masters):
 ./scripts/generate-master-audio-acestep-bg.sh

@@ -10,13 +10,28 @@ LOG="$ROOT/public/assets/master/acestep-staging/generation.log"
 STATUS="$ROOT/public/assets/master/acestep-staging/STATUS.txt"
 
 mkdir -p "$STAGING"
+: >"$LOG"
 {
   echo "started=$(date -Iseconds)"
-  echo "device=cpu"
-  echo "note=Live fallback masters untouched. Review staging then copy over if you like quality."
+  echo "device=mps-then-cpu"
+  echo "note=Live masters use soft arpeggio fallback until you promote staging ACE-Step files."
 } >"$STATUS"
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
+
+# Prefer MPS (Apple Silicon); fall back to CPU if DiT init fails.
+run_ace() {
+  local caption="$1" bpm="$2" duration="$3" seed="$4" out="$5" device="$6"
+  (
+    cd "$ACE" && uv run python generate_track.py \
+      --caption "$caption" \
+      --bpm "$bpm" \
+      --duration "$duration" \
+      --device "$device" \
+      --seed "$seed" \
+      --out "$out"
+  ) >>"$LOG" 2>&1
+}
 
 generate_one() {
   local name="$1" duration="$2" bpm="$3" seed="$4" caption="$5"
@@ -25,22 +40,19 @@ generate_one() {
     log "SKIP $name (already exists)"
     return 0
   fi
-  log "START $name (${duration}s @ ${bpm} BPM)"
-  if (
-    cd "$ACE" && uv run python generate_track.py \
-      --caption "$caption" \
-      --bpm "$bpm" \
-      --duration "$duration" \
-      --device cpu \
-      --seed "$seed" \
-      --out "$out"
-  ) >>"$LOG" 2>&1; then
-    log "OK $name ($(wc -c <"$out") bytes)"
+  log "START $name (${duration}s @ ${bpm} BPM) device=mps"
+  if run_ace "$caption" "$bpm" "$duration" "$seed" "$out" mps; then
+    log "OK $name ($(wc -c <"$out") bytes) via mps"
     return 0
-  else
-    log "FAIL $name"
-    return 1
   fi
+  log "mps failed for $name — retrying on cpu"
+  rm -f "$out"
+  if run_ace "$caption" "$bpm" "$duration" "$seed" "$out" cpu; then
+    log "OK $name ($(wc -c <"$out") bytes) via cpu"
+    return 0
+  fi
+  log "FAIL $name"
+  return 1
 }
 
 log "=== ACE-Step background job ==="
@@ -48,23 +60,23 @@ log "Staging: $STAGING"
 
 # Short preview first so quality can be checked without waiting for all masters
 generate_one "preview-20s.mp3" 20 55 42 \
-  "gentle felt piano soft ambient instrumental night lullaby, peaceful Christian devotion"
+  "gentle felt piano melody, warm night lullaby, peaceful Christian devotion, no drones no humming, instrumental"
 
-# Full masters (same prompts as scripts/generate-master-audio.ts)
+# Full masters (aligned with scripts/generate-master-audio.ts)
 generate_one "intro.mp3" 45 58 101 \
-  "gentle felt piano and harp opening, warm lullaby introduction, soft ambient pad, peaceful Christian night devotion, 58 BPM, instrumental"
+  "gentle felt piano and harp opening melody, warm lullaby introduction, peaceful Christian night devotion, no drones no humming, 58 BPM, instrumental"
 
 generate_one "prayer.mp3" 60 55 202 \
-  "quiet solo felt piano with soft ambient pad, reverent prayer atmosphere, sparse and intimate, 55 BPM, instrumental"
+  "quiet solo felt piano melody, reverent prayer atmosphere, sparse and intimate, no drones no humming, 55 BPM, instrumental"
 
 generate_one "lullaby-1.mp3" 120 55 303 \
-  "Jesus Loves Me inspired lullaby, felt piano with warm soft vocal hum pads, gentle and childlike peace, seamless loop friendly, 55 BPM, instrumental"
+  "Jesus Loves Me inspired lullaby, soft felt piano melody only, gentle childlike peace, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
 
 generate_one "lullaby-2.mp3" 120 55 404 \
-  "All Through the Night inspired lullaby, soft acoustic guitar and warm strings, tender night hush, seamless loop friendly, 55 BPM, instrumental"
+  "All Through the Night inspired lullaby, soft acoustic guitar melody with warm strings, tender night hush, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
 
 generate_one "lullaby-3.mp3" 120 55 505 \
-  "Be Still My Soul inspired lullaby, felt piano and soft ambient pad, serene contemplative calm, seamless loop friendly, 55 BPM, instrumental"
+  "Be Still My Soul inspired lullaby, felt piano melody with soft airy pad accents, serene calm, no drones no humming, seamless loop friendly, 55 BPM, instrumental"
 
 {
   echo "finished=$(date -Iseconds)"
