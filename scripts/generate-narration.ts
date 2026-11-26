@@ -21,8 +21,9 @@ import type {
 } from "../src/types/narration";
 
 const BREATHING_GAP_SEC = 2;
-const SPEED_VERSE_STORY1 = 0.95;
-const SPEED_MID_STORY2 = 0.88;
+/** Bedtime pace (was 0.95 / 0.88 — ~21% slower for calmer reading). */
+const SPEED_VERSE_STORY1 = 0.75;
+const SPEED_MID_STORY2 = 0.68;
 const DEFAULT_VOICE = "af_heart";
 const MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
 
