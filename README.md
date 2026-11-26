@@ -30,10 +30,15 @@ npx remotion upgrade
 
 ## Project layout
 
-- `assets/master/` — reusable intro, prayer, and lullaby audio
-- `episodes/` — per-episode JSON scripts, images, and mid-story cues
-- `src/components/` — reusable visual layers and dim modes
+- `assets/master/` — working copies / notes for master audio (mirror media into `public/`)
+- `public/assets/master/` — master media served via `staticFile("assets/master/...")`
+- `episodes/` — per-episode JSON scripts (`episodes/ep01/episode.json`)
+- `public/episodes/` — episode images/audio via `staticFile("episodes/...")`
+- `src/components/` — DimBackground, StoryCard, PrayerCard
+- `src/NightDevotional.tsx` — main timeline composition
 - `src/types/episode.ts` — `EpisodeConfig` TypeScript schema
+
+Composition id: `NightDevotional` (1920×1080 @ 30fps). Duration = intro (90s) + story from episode.json + prayer (60s) + lullaby (30 min), minus 45-frame crossfades between scenes.
 
 ## Agent skills
 
