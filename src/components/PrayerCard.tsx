@@ -5,78 +5,96 @@ import {
   LORDS_PRAYER_NKJV,
   LORDS_PRAYER_REFERENCE_EN,
 } from "../data/lordsPrayer";
+import { KenBurnsImage } from "./KenBurnsImage";
 
 export { LORDS_PRAYER_NKJV } from "../data/lordsPrayer";
 
 export type PrayerCardProps = {
   lines?: readonly string[];
   reference?: string;
+  /** Optional candlelight atmosphere still under the prayer text. */
+  atmospherePath?: string;
+  durationInFrames?: number;
 };
 
 /**
- * Prayer card with large legible serif type and generous margins.
- * Soft settle animation via interpolate (no CSS transitions).
+ * Prayer overlay with large serif type. Soft settle + optional Ken Burns bed.
  */
 export const PrayerCard: React.FC<PrayerCardProps> = ({
   lines = LORDS_PRAYER_NKJV,
   reference = LORDS_PRAYER_REFERENCE_EN,
+  atmospherePath,
+  durationInFrames,
 }) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 24], [0.85, 1], {
+  const opacity = interpolate(frame, [0, 30], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   return (
-    <AbsoluteFill
-      style={{
-        justifyContent: "center",
-        alignItems: "center",
-        padding: "120px 200px",
-        opacity,
-      }}
-    >
-      <div style={{ maxWidth: 1100, textAlign: "center" }}>
-        <p
-          style={{
-            margin: "0 0 36px",
-            color: CREAM_TEXT,
-            opacity: 0.55,
-            fontFamily: "Georgia, 'Times New Roman', serif",
-            fontSize: 24,
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-          }}
-        >
-          Prayer
-        </p>
-        <div
-          style={{
-            color: CREAM_TEXT,
-            fontFamily: "Georgia, 'Times New Roman', serif",
-            fontSize: 42,
-            lineHeight: 1.55,
-            fontWeight: 400,
-          }}
-        >
-          {lines.map((line, i) => (
-            <p key={i} style={{ margin: "0 0 10px" }}>
-              {line}
-            </p>
-          ))}
+    <AbsoluteFill>
+      {atmospherePath ? (
+        <KenBurnsImage
+          srcPath={atmospherePath}
+          direction="zoom-in"
+          durationInFrames={durationInFrames}
+          vignette={0.7}
+          dim={0.48}
+        />
+      ) : null}
+
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "120px 200px",
+          opacity,
+        }}
+      >
+        <div style={{ maxWidth: 1100, textAlign: "center" }}>
+          <p
+            style={{
+              margin: "0 0 36px",
+              color: CREAM_TEXT,
+              opacity: 0.55,
+              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontSize: 24,
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+            }}
+          >
+            Prayer
+          </p>
+          <div
+            style={{
+              color: CREAM_TEXT,
+              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontSize: 42,
+              lineHeight: 1.55,
+              fontWeight: 400,
+              textShadow: "0 2px 28px rgba(0, 0, 0, 0.5)",
+            }}
+          >
+            {lines.map((line, i) => (
+              <p key={i} style={{ margin: "0 0 10px" }}>
+                {line}
+              </p>
+            ))}
+          </div>
+          <p
+            style={{
+              margin: "40px 0 0",
+              color: CREAM_TEXT,
+              opacity: 0.5,
+              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontSize: 22,
+            }}
+          >
+            {reference}
+          </p>
         </div>
-        <p
-          style={{
-            margin: "40px 0 0",
-            color: CREAM_TEXT,
-            opacity: 0.5,
-            fontFamily: "Georgia, 'Times New Roman', serif",
-            fontSize: 22,
-          }}
-        >
-          {reference}
-        </p>
-      </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

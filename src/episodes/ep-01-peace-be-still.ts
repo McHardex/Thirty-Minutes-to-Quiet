@@ -18,50 +18,50 @@ const episodeModule: EpisodeModule = {
     storyPart1: [
       {
         text: "As evening settled soft and gold over the quiet water... Jesus whispered to His friends, Let us sail to the other side.",
-        imagePath: "episodes/ep01/images/01-evening-departure.png",
+        imagePath: "episodes/ep01/images/01-evening-departure.jpg",
         durationSec: 14,
       },
       {
         text: "They stepped into the little boat, just as they were. Other tiny boats drifted nearby... like lanterns on a calm lake.",
-        imagePath: "episodes/ep01/images/02-boats-on-water.png",
+        imagePath: "episodes/ep01/images/02-boats-on-water.jpg",
         durationSec: 14,
       },
       {
         text: "A cool night breeze brushed the sails. Waves patted the wood, gentle as a heartbeat... splash, splash, soft.",
-        imagePath: "episodes/ep01/images/03-storm-rising.png",
+        imagePath: "episodes/ep01/images/03-storm-rising.jpg",
         durationSec: 14,
       },
       {
         text: "Jesus rested in the back of the boat, asleep on a pillow... peaceful under the starry sky, while His friends watched the water shimmer.",
-        imagePath: "episodes/ep01/images/04-jesus-asleep.png",
+        imagePath: "episodes/ep01/images/04-jesus-asleep.jpg",
         durationSec: 14,
       },
     ],
     midStoryCue: {
       text: "Take a slow, cozy breath... snuggle deeper under your blanket. God is near. The story is growing quiet... and safe.",
       audioPath: "episodes/ep-01-peace-be-still/audio/mid-story-cue.wav",
-      imagePath: "episodes/ep01/images/05-disciples-afraid.png",
+      imagePath: "episodes/ep01/images/05-disciples-afraid.jpg",
       durationSec: 16,
     },
     storyPart2: [
       {
         text: "His friends leaned close, soft voices. Teacher... we feel small. Will You stay with us?",
-        imagePath: "episodes/ep01/images/06-disciples-wake-jesus.png",
+        imagePath: "episodes/ep01/images/06-disciples-wake-jesus.jpg",
         durationSec: 12,
       },
       {
         text: 'Jesus stood, kind and calm, and said to the water, "Peace, be still." And the lake grew quiet... a great, gentle calm.',
-        imagePath: "episodes/ep01/images/07-peace-be-still.png",
+        imagePath: "episodes/ep01/images/07-peace-be-still.jpg",
         durationSec: 16,
       },
       {
         text: "Why worry, little hearts? He is with you. His love is stronger than the wind... and softer than sleep.",
-        imagePath: "episodes/ep01/images/08-why-fearful.png",
+        imagePath: "episodes/ep01/images/08-why-fearful.jpg",
         durationSec: 12,
       },
       {
         text: "They looked at one another in wonder... Who is this, that even the wind and the sea listen to Him? Rest now. You are safe.",
-        imagePath: "episodes/ep01/images/09-awe-and-wonder.png",
+        imagePath: "episodes/ep01/images/09-awe-and-wonder.jpg",
         durationSec: 14,
       },
     ],

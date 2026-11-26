@@ -44,6 +44,13 @@ const MASTER = {
   lullaby: (variation: 1 | 2 | 3) => `assets/master/lullaby-${variation}.mp3`,
 } as const;
 
+/** Shared ep-01 atmosphere stills (Ken Burns beds for non-story scenes). */
+const ATMOSPHERE = {
+  twilight: "episodes/ep01/images/atmosphere-twilight.jpg",
+  candlelight: "episodes/ep01/images/atmosphere-candlelight.jpg",
+  sleep: "episodes/ep01/images/atmosphere-sleep.jpg",
+} as const;
+
 /** Soft duck under spoken VO so beds stay warm, not competing. */
 const MUSIC_DUCKED = 0.22;
 const MUSIC_FULL = 0.85;
@@ -79,7 +86,12 @@ const IntroScene: React.FC<{
 
   return (
     <AbsoluteFill>
-      <DimBackground mode="twilight" />
+      <DimBackground
+        mode="twilight"
+        atmospherePath={ATMOSPHERE.twilight}
+        kenBurnsDirection="zoom-in"
+        sequenceDurationInFrames={durationInFrames}
+      />
       <SafeAudio
         name="IntroMusic"
         srcPath={MASTER.intro}
@@ -115,6 +127,7 @@ const IntroScene: React.FC<{
               fontSize: 26,
               letterSpacing: "0.22em",
               textTransform: "uppercase",
+              textShadow: "0 2px 20px rgba(0, 0, 0, 0.5)",
             }}
           >
             Kingdom Night Devotional · Episode{" "}
@@ -128,6 +141,7 @@ const IntroScene: React.FC<{
               fontSize: 88,
               fontWeight: 400,
               lineHeight: 1.1,
+              textShadow: "0 4px 32px rgba(0, 0, 0, 0.55)",
             }}
           >
             {episode.title}
@@ -139,6 +153,7 @@ const IntroScene: React.FC<{
               opacity: 0.7,
               fontFamily: "Georgia, 'Times New Roman', serif",
               fontSize: 28,
+              textShadow: "0 2px 18px rgba(0, 0, 0, 0.5)",
             }}
           >
             {episode.verse.reference}
@@ -150,6 +165,7 @@ const IntroScene: React.FC<{
               fontFamily: "Georgia, 'Times New Roman', serif",
               fontSize: 40,
               lineHeight: 1.45,
+              textShadow: "0 2px 24px rgba(0, 0, 0, 0.5)",
             }}
           >
             {episode.verse.text}
@@ -169,6 +185,7 @@ const StoryBeatScene: React.FC<{
   durationInFrames: number;
   /** Soft bed under story VO (intro master). */
   bedAvailable: boolean;
+  beatIndex?: number;
 }> = ({
   slug,
   beat,
@@ -177,6 +194,7 @@ const StoryBeatScene: React.FC<{
   narrationFile,
   durationInFrames,
   bedAvailable,
+  beatIndex = 0,
 }) => {
   const musicVolume = narrationAvailable ? MUSIC_DUCKED : 0.45;
 
@@ -200,7 +218,13 @@ const StoryBeatScene: React.FC<{
           durationInFrames={durationInFrames}
         />
       ) : null}
-      <StoryCard text={beat.text} imagePath={beat.imagePath} label={label} />
+      <StoryCard
+        text={beat.text}
+        imagePath={beat.imagePath}
+        label={label}
+        durationInFrames={durationInFrames}
+        beatIndex={beatIndex}
+      />
     </AbsoluteFill>
   );
 };
@@ -243,14 +267,21 @@ const MidStoryScene: React.FC<{
           durationInFrames={durationInFrames}
         />
       ) : null}
-      <StoryCard text={cue.text} imagePath={cue.imagePath} label="Interlude" />
+      <StoryCard
+        text={cue.text}
+        imagePath={cue.imagePath}
+        label="Interlude"
+        durationInFrames={durationInFrames}
+        beatIndex={4}
+      />
     </AbsoluteFill>
   );
 };
 
-const PrayerScene: React.FC<{ audioAvailable: boolean }> = ({
-  audioAvailable,
-}) => {
+const PrayerScene: React.FC<{
+  audioAvailable: boolean;
+  durationInFrames: number;
+}> = ({ audioAvailable, durationInFrames }) => {
   return (
     <AbsoluteFill>
       <DimBackground mode="candlelight" />
@@ -261,7 +292,10 @@ const PrayerScene: React.FC<{ audioAvailable: boolean }> = ({
         volume={0.8}
         loop={MASTER_AUDIO_DEMO_MODE}
       />
-      <PrayerCard />
+      <PrayerCard
+        atmospherePath={ATMOSPHERE.candlelight}
+        durationInFrames={durationInFrames}
+      />
     </AbsoluteFill>
   );
 };
@@ -281,6 +315,8 @@ const LullabyScene: React.FC<{
         mode="sleep"
         lyrics={lyrics}
         sequenceDurationInFrames={durationInFrames}
+        atmospherePath={ATMOSPHERE.sleep}
+        kenBurnsDirection="drift"
       />
       <LullabyAudio
         srcPath={lullabyPath}
@@ -362,6 +398,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
         narrationFile={narration?.storyPart1[index]?.file ?? null}
         durationInFrames={frames}
         bedAvailable={audio.intro}
+        beatIndex={index}
       />,
     );
   });
@@ -393,6 +430,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
         narrationFile={narration?.storyPart2[index]?.file ?? null}
         durationInFrames={frames}
         bedAvailable={audio.intro}
+        beatIndex={5 + index}
       />,
     );
   });
@@ -400,7 +438,10 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
   pushScene(
     "Prayer",
     prayerFrames,
-    <PrayerScene audioAvailable={audio.prayer} />,
+    <PrayerScene
+      audioAvailable={audio.prayer}
+      durationInFrames={prayerFrames}
+    />,
   );
 
   pushScene(

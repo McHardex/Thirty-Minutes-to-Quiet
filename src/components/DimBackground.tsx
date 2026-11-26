@@ -10,6 +10,7 @@ import {
   LULLABY_FINAL_DIM_SEC,
   LULLABY_LYRICS_VISIBLE_SEC,
 } from "../constants/timeline";
+import { KenBurnsImage, type KenBurnsDirection } from "./KenBurnsImage";
 
 export type DimMode = "twilight" | "storybook" | "candlelight" | "sleep";
 
@@ -56,6 +57,9 @@ type DimBackgroundProps = {
    * sequence-local, but useVideoConfig().durationInFrames is composition-wide).
    */
   sequenceDurationInFrames?: number;
+  /** Optional full-bleed atmosphere still (Ken Burns). */
+  atmospherePath?: string;
+  kenBurnsDirection?: KenBurnsDirection;
 };
 
 const TwinklingStars: React.FC = () => {
@@ -185,6 +189,8 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
   mode,
   lyrics = [],
   sequenceDurationInFrames,
+  atmospherePath,
+  kenBurnsDirection = "drift",
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -215,23 +221,45 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
   }
 
   const lanternPulse =
-    mode === "twilight"
+    mode === "twilight" && !atmospherePath
       ? interpolate(Math.sin(frame * 0.02), [-1, 1], [0.55, 0.85], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         })
       : 0;
 
+  const atmosphereDim =
+    mode === "sleep" ? 0.42 : mode === "candlelight" ? 0.45 : 0.32;
+  const atmosphereVignette =
+    mode === "sleep" ? 0.72 : mode === "candlelight" ? 0.68 : 0.58;
+
   return (
     <AbsoluteFill style={{ backgroundColor: MODE_BASE[mode] }}>
+      {atmospherePath ? (
+        <KenBurnsImage
+          srcPath={atmospherePath}
+          direction={kenBurnsDirection}
+          durationInFrames={sequenceDurationInFrames}
+          vignette={atmosphereVignette}
+          dim={atmosphereDim}
+        />
+      ) : null}
+
       {mode === "twilight" ? (
         <>
-          <TwinklingStars />
-          <AmberLanternGlow opacity={lanternPulse} />
+          {!atmospherePath ? <TwinklingStars /> : null}
+          {!atmospherePath ? <AmberLanternGlow opacity={lanternPulse} /> : (
+            <AmberLanternGlow
+              opacity={interpolate(Math.sin(frame * 0.02), [-1, 1], [0.25, 0.4], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              })}
+            />
+          )}
         </>
       ) : null}
 
-      {mode === "storybook" ? <StorybookVignette /> : null}
+      {mode === "storybook" && !atmospherePath ? <StorybookVignette /> : null}
 
       {mode === "candlelight" ? <CandleGlow /> : null}
 
