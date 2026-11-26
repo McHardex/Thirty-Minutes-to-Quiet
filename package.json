@@ -9,6 +9,7 @@
   },
   "private": true,
   "dependencies": {
+    "@remotion/captions": "4.0.547",
     "@remotion/cli": "4.0.547",
     "@remotion/media": "4.0.547",
     "@remotion/transitions": "4.0.547",

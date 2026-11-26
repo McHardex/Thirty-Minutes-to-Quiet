@@ -6,6 +6,7 @@ import {
   kenBurnsForBeatIndex,
   type KenBurnsDirection,
 } from "./KenBurnsImage";
+import { SyncedNarrationText } from "./SyncedNarrationText";
 
 export type StoryCardProps = {
   text: string;
@@ -21,6 +22,11 @@ export type StoryCardProps = {
   beatIndex?: number;
   vignette?: number;
   dim?: number;
+  /**
+   * VO length in frames for karaoke highlighting. When null/omitted, text
+   * renders static (no word sync).
+   */
+  narrationDurationFrames?: number | null;
 };
 
 /**
@@ -37,6 +43,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
   beatIndex = 0,
   vignette,
   dim,
+  narrationDurationFrames = null,
 }) => {
   const frame = useCurrentFrame();
   const textOpacity = interpolate(frame, [0, 28], [0, 1], {
@@ -97,19 +104,12 @@ export const StoryCard: React.FC<StoryCardProps> = ({
               {label}
             </p>
           ) : null}
-          <p
-            style={{
-              margin: 0,
-              color: CREAM_TEXT,
-              fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: 44,
-              lineHeight: 1.45,
-              fontWeight: 400,
-              textShadow: "0 2px 24px rgba(0, 0, 0, 0.45)",
-            }}
-          >
-            {text}
-          </p>
+          <SyncedNarrationText
+            text={text}
+            narrationDurationFrames={narrationDurationFrames}
+            fontSize={44}
+            lineHeight={1.45}
+          />
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

@@ -9,9 +9,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import type { Caption } from "@remotion/captions";
 import {
   FPS,
   LULLABY_LYRICS_VISIBLE_SEC,
+  PRAYER_TRACK_DURATION_SEC,
 } from "../src/constants/timeline";
 import {
   getLullabyLyrics,
@@ -32,6 +34,10 @@ import {
 } from "../src/types/episode";
 import type { NarrationDurations } from "../src/types/narration";
 import { loadNarrationDurations } from "../src/utils/loadNarrationDurations";
+import {
+  buildLineCaptions,
+  buildWordCaptions,
+} from "../src/utils/wordTimings";
 
 type CaptionCue = {
   startFrame: number;
@@ -309,9 +315,81 @@ const main = async (): Promise<void> => {
   );
   writeFileSync(metaPath, buildYoutubeMeta(mod.episode, narration), "utf8");
 
+  // Word/line timings for Remotion karaoke (scene-local ms; not absolute SRT).
+  const wordCaptionsPath = path.join(outDir, "word-captions.json");
+  const wordCaptions = buildEpisodeWordCaptions(mod.episode, narration);
+  writeFileSync(wordCaptionsPath, JSON.stringify(wordCaptions, null, 2), "utf8");
+
   console.log(`Wrote ${enPath}`);
   console.log(`Wrote ${nlPath}`);
   console.log(`Wrote ${metaPath}`);
+  console.log(`Wrote ${wordCaptionsPath}`);
+};
+
+type WordCaptionBundle = {
+  fps: number;
+  mode: "char-weighted-words" | "char-weighted-lines";
+  note: string;
+  scenes: Record<string, Caption[]>;
+};
+
+const buildEpisodeWordCaptions = (
+  episode: EpisodeConfig,
+  narration: NarrationDurations | null,
+): WordCaptionBundle => {
+  const scenes: Record<string, Caption[]> = {};
+
+  if (narration?.verse) {
+    scenes.introVerse = buildWordCaptions(
+      narration.verse.text,
+      narration.verse.durationSec * 1000,
+    );
+  } else {
+    scenes.introVerse = buildWordCaptions(
+      `${episode.verse.reference}. ${episode.verse.text}`,
+      30_000,
+    );
+  }
+
+  const part1 = narration?.storyPart1;
+  episode.storyPart1.forEach((beat, index) => {
+    const clip = part1?.[index];
+    const text = clip?.text ?? beat.text;
+    const ms = (clip?.durationSec ?? beat.durationSec) * 1000;
+    scenes[`storyPart1-${String(index + 1).padStart(2, "0")}`] =
+      buildWordCaptions(text, ms);
+  });
+
+  {
+    const clip = narration?.midStoryCue;
+    const text = clip?.text ?? episode.midStoryCue.text;
+    const ms = (clip?.durationSec ?? episode.midStoryCue.durationSec) * 1000;
+    scenes.midStoryCue = buildWordCaptions(text, ms);
+  }
+
+  const part2 = narration?.storyPart2;
+  episode.storyPart2.forEach((beat, index) => {
+    const clip = part2?.[index];
+    const text = clip?.text ?? beat.text;
+    const ms = (clip?.durationSec ?? beat.durationSec) * 1000;
+    scenes[`storyPart2-${String(index + 1).padStart(2, "0")}`] =
+      buildWordCaptions(text, ms);
+  });
+
+  // Prayer: ACE Music vocal — no word-level forced alignment available.
+  scenes.prayer = buildLineCaptions(
+    LORDS_PRAYER_NKJV,
+    PRAYER_TRACK_DURATION_SEC * 1000,
+  );
+
+  return {
+    fps: FPS,
+    mode: "char-weighted-words",
+    note:
+      "Intro/story: character-weighted word captions from Kokoro VO durations. " +
+      "Prayer: line-level soft progress across ACE prayer.mp3 (no Whisper sync).",
+    scenes,
+  };
 };
 
 main().catch((error: unknown) => {

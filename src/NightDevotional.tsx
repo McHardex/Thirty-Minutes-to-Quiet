@@ -11,6 +11,7 @@ import { LullabyAudio } from "./components/LullabyAudio";
 import { PrayerCard } from "./components/PrayerCard";
 import { SafeAudio } from "./components/SafeAudio";
 import { StoryCard } from "./components/StoryCard";
+import { SyncedNarrationText } from "./components/SyncedNarrationText";
 import {
   CREAM_TEXT,
   CROSSFADE_FRAMES,
@@ -87,6 +88,7 @@ const IntroScene: React.FC<{
   musicAvailable: boolean;
   verseAvailable: boolean;
   verseFile: string | null;
+  verseSpokenText: string | null;
   verseDurationFrames: number | null;
   durationInFrames: number;
 }> = ({
@@ -95,6 +97,7 @@ const IntroScene: React.FC<{
   musicAvailable,
   verseAvailable,
   verseFile,
+  verseSpokenText,
   verseDurationFrames,
   durationInFrames,
 }) => {
@@ -168,30 +171,22 @@ const IntroScene: React.FC<{
           >
             {episode.title}
           </h1>
-          <p
-            style={{
-              margin: "0 0 18px",
-              color: CREAM_TEXT,
-              opacity: 0.7,
-              fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: 28,
-              textShadow: "0 2px 18px rgba(0, 0, 0, 0.5)",
-            }}
-          >
-            {episode.verse.reference}
-          </p>
-          <p
-            style={{
-              margin: 0,
-              color: CREAM_TEXT,
-              fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: 40,
-              lineHeight: 1.45,
-              textShadow: "0 2px 24px rgba(0, 0, 0, 0.5)",
-            }}
-          >
-            {episode.verse.text}
-          </p>
+          {/*
+            Verse VO includes reference + body (see durations.json). Karaoke
+            spans the spoken clip; title stays static as the brand signal.
+          */}
+          <SyncedNarrationText
+            text={
+              verseSpokenText ??
+              `${episode.verse.reference}. ${episode.verse.text}`
+            }
+            narrationDurationFrames={
+              verseAvailable ? verseDurationFrames : null
+            }
+            fontSize={40}
+            lineHeight={1.45}
+            style={{ maxWidth: 1200, margin: "0 auto" }}
+          />
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -263,6 +258,9 @@ const StoryBeatScene: React.FC<{
         kenBurnsDirection={isInterlude ? "drift" : undefined}
         vignette={isInterlude ? 0.78 : undefined}
         dim={isInterlude ? 0.55 : undefined}
+        narrationDurationFrames={
+          narrationAvailable ? narrationDurationFrames : null
+        }
       />
     </AbsoluteFill>
   );
@@ -330,6 +328,9 @@ const MidStoryScene: React.FC<{
         kenBurnsDirection="zoom-out"
         vignette={0.78}
         dim={0.55}
+        narrationDurationFrames={
+          narrationAvailable ? narrationDurationFrames : null
+        }
       />
     </AbsoluteFill>
   );
@@ -456,6 +457,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
       musicAvailable={audio.intro}
       verseAvailable={narrAvail.verse}
       verseFile={narration?.verse.file ?? null}
+      verseSpokenText={narration?.verse.text ?? null}
       verseDurationFrames={narration?.verse.durationFrames ?? null}
       durationInFrames={introFrames}
     />,
