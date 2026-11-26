@@ -1,6 +1,6 @@
 import type { LullabyVariation } from "../types/episode";
 
-/** Soft sing-along lines for the first 10 minutes of the lullaby block. */
+/** Soft sing-along lines for the first 10 minutes of the lullaby block (EN). */
 export const LULLABY_LYRICS: Record<LullabyVariation, string[]> = {
   1: [
     "Jesus loves me! This I know,",
@@ -32,5 +32,40 @@ export const LULLABY_LYRICS: Record<LullabyVariation, string[]> = {
   ],
 };
 
+/** Child-friendly Dutch sing-along lines (same order as EN). */
+export const LULLABY_LYRICS_NL: Record<LullabyVariation, string[]> = {
+  1: [
+    "Jezus houdt van mij! Dat weet ik,",
+    "Want de Bijbel zegt het zo;",
+    "Kleine kinderen horen bij Hem;",
+    "Zij zijn zwak, maar Hij is sterk.",
+    "Ja, Jezus houdt van mij!",
+    "Ja, Jezus houdt van mij!",
+    "Ja, Jezus houdt van mij!",
+    "De Bijbel zegt het zo.",
+  ],
+  2: [
+    "Slaap, mijn kind, en vrede zij met jou,",
+    "De hele nacht;",
+    "Engelwachters stuurt God naar jou,",
+    "De hele nacht.",
+    "Zacht komen de slaperige uren,",
+    "Heuvel en dal liggen in rust,",
+    "Ik houd liefdevol de wacht,",
+    "De hele nacht.",
+  ],
+  3: [
+    "Wees stil, mijn ziel: de Heer staat aan jouw kant;",
+    "Draag geduldig het kruis van verdriet of pijn;",
+    "Laat jouw God het ordenen en zorgen;",
+    "In elke verandering blijft Hij trouw.",
+    "Wees stil, mijn ziel: jouw beste, hemelse Vriend",
+    "Leidt door moeilijke wegen naar een blij einde.",
+  ],
+};
+
 export const getLullabyLyrics = (variation: LullabyVariation): string[] =>
   LULLABY_LYRICS[variation];
+
+export const getLullabyLyricsNl = (variation: LullabyVariation): string[] =>
+  LULLABY_LYRICS_NL[variation];

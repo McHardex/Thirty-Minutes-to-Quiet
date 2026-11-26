@@ -17,6 +17,18 @@ export type Verse = {
 
 export type LullabyVariation = 1 | 2 | 3;
 
+/**
+ * Child-friendly Dutch (`nl`) translations for every spoken/on-screen line
+ * in the episode. Arrays must match English beat counts 1:1.
+ */
+export type EpisodeNlContent = {
+  title: string;
+  verse: Verse;
+  storyPart1: string[];
+  midStoryCue: string;
+  storyPart2: string[];
+};
+
 export type EpisodeConfig = {
   episodeNumber: number;
   title: string;
@@ -25,7 +37,21 @@ export type EpisodeConfig = {
   storyPart1: StoryBeat[];
   midStoryCue: MidStoryCue;
   storyPart2: StoryBeat[];
+  nl: EpisodeNlContent;
 };
+
+/**
+ * Module shape for `src/episodes/ep-XX-<slug>.ts`.
+ * `slug` must match the filename without extension (e.g. `ep-01-peace-be-still`).
+ */
+export type EpisodeModule = {
+  slug: string;
+  episode: EpisodeConfig;
+};
+
+/** Composition id used in Root.tsx — stable and idempotent per slug. */
+export const episodeCompositionId = (slug: string): string =>
+  `NightDevotional-${slug}`;
 
 /** public/ relative paths for locked master audio. */
 export const MASTER_AUDIO_PATHS = {
@@ -69,7 +95,7 @@ export const getNightDevotionalSequenceCount = (
 
 /**
  * Total composition frames = sum(sequence frames) − (sequences − 1) × crossfade.
- * Fixed blocks: intro 90s, prayer 60s, lullaby 30 min; story from episode.json.
+ * Fixed blocks: intro 90s, prayer 60s, lullaby 30 min; story from episode config.
  */
 export const getNightDevotionalDurationInFrames = (
   episode: EpisodeConfig,
@@ -81,13 +107,7 @@ export const getNightDevotionalDurationInFrames = (
     crossfadeFrames: number;
   },
 ): number => {
-  const {
-    fps,
-    introSec,
-    prayerSec,
-    lullabySec,
-    crossfadeFrames,
-  } = options;
+  const { fps, introSec, prayerSec, lullabySec, crossfadeFrames } = options;
 
   const sequenceFrames =
     Math.round(introSec * fps) +
@@ -106,4 +126,18 @@ export const getNightDevotionalDurationInFrames = (
   const transitionCount = getNightDevotionalSequenceCount(episode) - 1;
 
   return Math.max(1, sequenceFrames - transitionCount * crossfadeFrames);
+};
+
+/** Validate nl arrays match English beat counts. */
+export const assertEpisodeNlAligned = (episode: EpisodeConfig): void => {
+  if (episode.nl.storyPart1.length !== episode.storyPart1.length) {
+    throw new Error(
+      `nl.storyPart1 length (${episode.nl.storyPart1.length}) !== storyPart1 (${episode.storyPart1.length})`,
+    );
+  }
+  if (episode.nl.storyPart2.length !== episode.storyPart2.length) {
+    throw new Error(
+      `nl.storyPart2 length (${episode.nl.storyPart2.length}) !== storyPart2 (${episode.storyPart2.length})`,
+    );
+  }
 };

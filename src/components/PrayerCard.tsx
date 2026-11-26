@@ -1,21 +1,12 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { CREAM_TEXT } from "../constants/timeline";
+import {
+  LORDS_PRAYER_NKJV,
+  LORDS_PRAYER_REFERENCE_EN,
+} from "../data/lordsPrayer";
 
-/** The Lord's Prayer — Matthew 6:9–13 (NKJV). */
-export const LORDS_PRAYER_NKJV = [
-  "Our Father in heaven,",
-  "Hallowed be Your name.",
-  "Your kingdom come.",
-  "Your will be done",
-  "On earth as it is in heaven.",
-  "Give us this day our daily bread.",
-  "And forgive us our debts,",
-  "As we forgive our debtors.",
-  "And do not lead us into temptation,",
-  "But deliver us from the evil one.",
-  "For Yours is the kingdom and the power and the glory forever. Amen.",
-] as const;
+export { LORDS_PRAYER_NKJV } from "../data/lordsPrayer";
 
 export type PrayerCardProps = {
   lines?: readonly string[];
@@ -28,7 +19,7 @@ export type PrayerCardProps = {
  */
 export const PrayerCard: React.FC<PrayerCardProps> = ({
   lines = LORDS_PRAYER_NKJV,
-  reference = "Matthew 6:9–13 (NKJV)",
+  reference = LORDS_PRAYER_REFERENCE_EN,
 }) => {
   const frame = useCurrentFrame();
   const opacity = interpolate(frame, [0, 24], [0.85, 1], {

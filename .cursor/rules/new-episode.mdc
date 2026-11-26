@@ -1,0 +1,65 @@
+---
+description: Generate a new Night Devotional episode from "Generate Episode N: Title"
+alwaysApply: false
+---
+
+# Generate Episode N
+
+When the user prompt matches **Generate Episode N: \<Title\>** (any N / title):
+
+## 1. Inspect first
+
+1. Read `/src/types/episode.ts` for `EpisodeConfig`, `EpisodeNlContent`, `EpisodeModule`.
+2. Read `/src/Root.tsx` and `/src/episodes/index.ts` for how compositions are registered.
+
+## 2. Author episode content
+
+Create `/src/episodes/ep-XX-<slug>.ts` where `XX` is zero-padded episode number and `<slug>` is kebab-case from the title (e.g. `ep-02-jonah-and-the-fish`).
+
+Default-export an `EpisodeModule`:
+
+```ts
+import type { EpisodeModule } from "../types/episode";
+
+const episodeModule: EpisodeModule = {
+  slug: "ep-XX-<slug>",
+  episode: { /* EpisodeConfig */ },
+};
+export default episodeModule;
+```
+
+Required fields on `episode`:
+
+- `episodeNumber`, `title`, `lullabyVariation` (`1 | 2 | 3`)
+- `verse`: NKJV `reference` + `text`
+- `storyPart1` / `storyPart2`: warm bedtime `StoryBeat[]` (text, `imagePath` under `episodes/epXX/images/…`, `durationSec`)
+- `midStoryCue`: gentle interlude (`audioPath`, `imagePath`, `durationSec`)
+- `nl`: child-friendly Dutch translations of **every line** — `title`, `verse`, each `storyPart1`/`storyPart2` beat text (same array lengths), and `midStoryCue`
+
+Do not call external LLM APIs from scripts; write Dutch yourself in the module.
+
+## 3. Register composition (idempotent)
+
+In `/src/episodes/index.ts`:
+
+- Import the new module.
+- Upsert into `EPISODE_MODULES` by `slug` — **update if re-run, never duplicate**.
+
+`Root.tsx` already maps `EPISODE_MODULES` → `<Composition id={NightDevotional-${slug}} />`. Do not add a second Composition for the same slug.
+
+## 4. Export captions
+
+Run:
+
+```bash
+npx tsx scripts/build-captions.ts ep-XX-<slug>
+```
+
+This writes `/public/episodes/ep-XX-<slug>/en.srt` and `nl.srt` timed to the 30fps NightDevotional timeline (no network / LLM calls).
+
+## 5. Done checklist
+
+- [ ] Module path + slug match
+- [ ] `nl.storyPart1` / `nl.storyPart2` lengths match English beats
+- [ ] Registry upserted once
+- [ ] Captions generated successfully

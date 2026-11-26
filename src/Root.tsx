@@ -1,6 +1,5 @@
 import React from "react";
 import { CalculateMetadataFunction, Composition } from "remotion";
-import episode01 from "../episodes/ep01/episode.json";
 import {
   CROSSFADE_FRAMES,
   FPS,
@@ -10,12 +9,14 @@ import {
   PRAYER_DURATION_SEC,
   WIDTH,
 } from "./constants/timeline";
+import { EPISODE_MODULES } from "./episodes";
 import {
   NightDevotional,
   type AudioAvailability,
   type NightDevotionalProps,
 } from "./NightDevotional";
 import {
+  episodeCompositionId,
   getNightDevotionalDurationInFrames,
   type EpisodeConfig,
 } from "./types/episode";
@@ -56,36 +57,45 @@ const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = ({
   };
 };
 
-export const RemotionRoot: React.FC = () => {
-  const episode = episode01 as EpisodeConfig;
-  const durationInFrames = getNightDevotionalDurationInFrames(episode, {
-    fps: FPS,
-    introSec: INTRO_DURATION_SEC,
-    prayerSec: PRAYER_DURATION_SEC,
-    lullabySec: LULLABY_DURATION_SEC,
-    crossfadeFrames: CROSSFADE_FRAMES,
-  });
+const emptyAudio: AudioAvailability = {
+  intro: false,
+  prayer: false,
+  lullaby: false,
+  midStory: false,
+};
 
+export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="NightDevotional"
-        component={NightDevotional}
-        durationInFrames={durationInFrames}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-        defaultProps={{
-          episode,
-          audio: {
-            intro: false,
-            prayer: false,
-            lullaby: false,
-            midStory: false,
+      {EPISODE_MODULES.map((mod) => {
+        const durationInFrames = getNightDevotionalDurationInFrames(
+          mod.episode,
+          {
+            fps: FPS,
+            introSec: INTRO_DURATION_SEC,
+            prayerSec: PRAYER_DURATION_SEC,
+            lullabySec: LULLABY_DURATION_SEC,
+            crossfadeFrames: CROSSFADE_FRAMES,
           },
-        }}
-        calculateMetadata={calculateMetadata}
-      />
+        );
+
+        return (
+          <Composition
+            key={mod.slug}
+            id={episodeCompositionId(mod.slug)}
+            component={NightDevotional}
+            durationInFrames={durationInFrames}
+            fps={FPS}
+            width={WIDTH}
+            height={HEIGHT}
+            defaultProps={{
+              episode: mod.episode,
+              audio: emptyAudio,
+            }}
+            calculateMetadata={calculateMetadata}
+          />
+        );
+      })}
     </>
   );
 };
