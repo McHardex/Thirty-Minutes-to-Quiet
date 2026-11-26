@@ -1,0 +1,38 @@
+{
+  "preferredProvider": "acestep",
+  "usedProvider": "fallback",
+  "force": true,
+  "generatedAt": "2026-11-26T00:51:21.378Z",
+  "results": [
+    {
+      "file": "intro.mp3",
+      "provider": "fallback",
+      "bytes": 179941,
+      "skipped": false
+    },
+    {
+      "file": "prayer.mp3",
+      "provider": "fallback",
+      "bytes": 239637,
+      "skipped": false
+    },
+    {
+      "file": "lullaby-1.mp3",
+      "provider": "fallback",
+      "bytes": 478525,
+      "skipped": false
+    },
+    {
+      "file": "lullaby-2.mp3",
+      "provider": "fallback",
+      "bytes": 478525,
+      "skipped": false
+    },
+    {
+      "file": "lullaby-3.mp3",
+      "provider": "fallback",
+      "bytes": 478525,
+      "skipped": false
+    }
+  ]
+}

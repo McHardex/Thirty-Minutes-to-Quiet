@@ -12,12 +12,26 @@ import {
 } from "./constants/timeline";
 import {
   NightDevotional,
+  type AudioAvailability,
   type NightDevotionalProps,
 } from "./NightDevotional";
 import {
   getNightDevotionalDurationInFrames,
   type EpisodeConfig,
 } from "./types/episode";
+import { publicMediaExists } from "./utils/mediaExists";
+
+const resolveAudioAvailability = (
+  episode: EpisodeConfig,
+): AudioAvailability => {
+  const lullabyPath = `assets/master/lullaby-${episode.lullabyVariation}.mp3`;
+  return {
+    intro: publicMediaExists("assets/master/intro.mp3"),
+    prayer: publicMediaExists("assets/master/prayer.mp3"),
+    lullaby: publicMediaExists(lullabyPath),
+    midStory: publicMediaExists(episode.midStoryCue.audioPath),
+  };
+};
 
 const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = ({
   props,
@@ -35,7 +49,10 @@ const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = ({
     fps: FPS,
     width: WIDTH,
     height: HEIGHT,
-    props,
+    props: {
+      ...props,
+      audio: resolveAudioAvailability(props.episode),
+    },
   };
 };
 
@@ -60,7 +77,12 @@ export const RemotionRoot: React.FC = () => {
         height={HEIGHT}
         defaultProps={{
           episode,
-          enableAudio: false,
+          audio: {
+            intro: false,
+            prayer: false,
+            lullaby: false,
+            midStory: false,
+          },
         }}
         calculateMetadata={calculateMetadata}
       />

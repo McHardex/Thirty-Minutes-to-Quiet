@@ -5,3 +5,9 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# ACE-Step local install — keep only our thin wrapper + README in git.
+# Clone upstream into tools/ace-step and run `uv sync` (see tools/ace-step/README.md).
+tools/ace-step/*
+!tools/ace-step/README.md
+!tools/ace-step/generate_track.py

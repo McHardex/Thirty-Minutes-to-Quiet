@@ -159,11 +159,12 @@ const SleepLyrics: React.FC<{
         style={{
           color: CREAM_TEXT,
           fontFamily: "Georgia, 'Times New Roman', serif",
-          fontSize: 36,
-          lineHeight: 1.7,
+          fontSize: 34,
+          lineHeight: 1.75,
           textAlign: "center",
           maxWidth: 1100,
           fontWeight: 400,
+          letterSpacing: "0.02em",
         }}
       >
         {lyrics.map((line, i) => (
@@ -195,10 +196,11 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
     const seqDuration = sequenceDurationInFrames ?? LULLABY_LYRICS_VISIBLE_SEC * fps;
     const lyricsEnd = Math.min(LULLABY_LYRICS_VISIBLE_SEC * fps, seqDuration);
     const fadeLyricsEnd = Math.min(lyricsEnd + 2 * fps, seqDuration);
+    // Soft low-contrast sing-along for first 10 min, then fade out for remaining 20.
     lyricsOpacity = interpolate(
       frame,
       [0, fps, lyricsEnd, fadeLyricsEnd],
-      [0, 0.35, 0.35, 0],
+      [0, 0.28, 0.28, 0],
       {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",

@@ -40,6 +40,18 @@ npx remotion upgrade
 
 Composition id: `NightDevotional` (1920×1080 @ 30fps). Duration = intro (90s) + story from episode.json + prayer (60s) + lullaby (30 min), minus 45-frame crossfades between scenes.
 
+## Master audio
+
+Generate locked master tracks into `public/assets/master/`:
+
+```console
+npm run generate:master-audio
+# regenerate: npx tsx scripts/generate-master-audio.ts --force
+# force ffmpeg felt-tones: MUSIC_PROVIDER=fallback npm run generate:master-audio -- --force
+```
+
+Prefers local ACE-Step 1.5 (`tools/ace-step`, MPS + CPU offload); auto-falls back to soft 55–60 BPM ffmpeg synthesis if weights are missing.
+
 ## Agent skills
 
 Remotion agent skills are installed under `.agents/skills/` (via `npx remotion skills add`). Update with:

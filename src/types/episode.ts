@@ -27,6 +27,14 @@ export type EpisodeConfig = {
   storyPart2: StoryBeat[];
 };
 
+/** public/ relative paths for locked master audio. */
+export const MASTER_AUDIO_PATHS = {
+  intro: "assets/master/intro.mp3",
+  prayer: "assets/master/prayer.mp3",
+  lullaby: (variation: LullabyVariation): string =>
+    `assets/master/lullaby-${variation}.mp3`,
+} as const;
+
 export const getStoryContentDurationSec = (episode: EpisodeConfig): number => {
   const part1 = episode.storyPart1.reduce(
     (sum, beat) => sum + beat.durationSec,

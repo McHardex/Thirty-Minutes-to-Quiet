@@ -1,10 +1,11 @@
 import React from "react";
-import { AbsoluteFill, staticFile, useVideoConfig } from "remotion";
-import { Audio } from "@remotion/media";
+import { AbsoluteFill, useVideoConfig } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { DimBackground } from "./components/DimBackground";
+import { LullabyAudio } from "./components/LullabyAudio";
 import { PrayerCard } from "./components/PrayerCard";
+import { SafeAudio } from "./components/SafeAudio";
 import { StoryCard } from "./components/StoryCard";
 import {
   CREAM_TEXT,
@@ -13,26 +14,42 @@ import {
   LULLABY_DURATION_SEC,
   PRAYER_DURATION_SEC,
 } from "./constants/timeline";
+import { getLullabyLyrics } from "./data/lullabyLyrics";
 import type { EpisodeConfig, StoryBeat } from "./types/episode";
+
+export type AudioAvailability = {
+  intro: boolean;
+  prayer: boolean;
+  lullaby: boolean;
+  midStory: boolean;
+};
 
 export type NightDevotionalProps = {
   episode: EpisodeConfig;
-  /** When true, attempt to play master/episode audio via staticFile. */
-  enableAudio?: boolean;
+  audio: AudioAvailability;
 };
 
-const DEFAULT_LULLABY_LYRICS = [
-  "Peace, be still — the storm has passed.",
-  "Rest in the One who calms the sea.",
-  "Close your eyes; His love remains.",
-];
+const MASTER = {
+  intro: "assets/master/intro.mp3",
+  prayer: "assets/master/prayer.mp3",
+  lullaby: (variation: 1 | 2 | 3) => `assets/master/lullaby-${variation}.mp3`,
+} as const;
 
 const FadeTiming = linearTiming({ durationInFrames: CROSSFADE_FRAMES });
 
-const IntroScene: React.FC<{ episode: EpisodeConfig }> = ({ episode }) => {
+const IntroScene: React.FC<{
+  episode: EpisodeConfig;
+  audioAvailable: boolean;
+}> = ({ episode, audioAvailable }) => {
   return (
     <AbsoluteFill>
       <DimBackground mode="twilight" />
+      <SafeAudio
+        name="Intro"
+        srcPath={MASTER.intro}
+        available={audioAvailable}
+        volume={0.85}
+      />
       <AbsoluteFill
         style={{
           justifyContent: "center",
@@ -110,8 +127,8 @@ const StoryBeatScene: React.FC<{
 
 const MidStoryScene: React.FC<{
   episode: EpisodeConfig;
-  enableAudio: boolean;
-}> = ({ episode, enableAudio }) => {
+  audioAvailable: boolean;
+}> = ({ episode, audioAvailable }) => {
   const { fps } = useVideoConfig();
   const cue = episode.midStoryCue;
 
@@ -123,20 +140,29 @@ const MidStoryScene: React.FC<{
         imagePath={cue.imagePath}
         label="Interlude"
       />
-      {enableAudio ? (
-        <Audio
-          src={staticFile(cue.audioPath)}
-          durationInFrames={Math.round(cue.durationSec * fps)}
-        />
-      ) : null}
+      <SafeAudio
+        name="MidStoryCue"
+        srcPath={cue.audioPath}
+        available={audioAvailable}
+        durationInFrames={Math.round(cue.durationSec * fps)}
+        volume={0.8}
+      />
     </AbsoluteFill>
   );
 };
 
-const PrayerScene: React.FC = () => {
+const PrayerScene: React.FC<{ audioAvailable: boolean }> = ({
+  audioAvailable,
+}) => {
   return (
     <AbsoluteFill>
       <DimBackground mode="candlelight" />
+      <SafeAudio
+        name="Prayer"
+        srcPath={MASTER.prayer}
+        available={audioAvailable}
+        volume={0.8}
+      />
       <PrayerCard />
     </AbsoluteFill>
   );
@@ -144,33 +170,36 @@ const PrayerScene: React.FC = () => {
 
 const LullabyScene: React.FC<{
   episode: EpisodeConfig;
-  enableAudio: boolean;
+  audioAvailable: boolean;
   durationInFrames: number;
-}> = ({ episode, enableAudio, durationInFrames }) => {
-  const lullabyPath = `assets/master/lullaby-${episode.lullabyVariation}.mp3`;
+}> = ({ episode, audioAvailable, durationInFrames }) => {
+  const { fps } = useVideoConfig();
+  const lullabyPath = MASTER.lullaby(episode.lullabyVariation);
+  const lyrics = getLullabyLyrics(episode.lullabyVariation);
 
   return (
     <AbsoluteFill>
       <DimBackground
         mode="sleep"
-        lyrics={DEFAULT_LULLABY_LYRICS}
+        lyrics={lyrics}
         sequenceDurationInFrames={durationInFrames}
       />
-      {enableAudio ? (
-        <Audio src={staticFile(lullabyPath)} durationInFrames={durationInFrames} />
-      ) : null}
+      <LullabyAudio
+        srcPath={lullabyPath}
+        available={audioAvailable}
+        durationInFrames={durationInFrames}
+        fps={fps}
+      />
     </AbsoluteFill>
   );
 };
 
 /**
- * Full night-devotional timeline:
- * twilight intro → story part 1 → mid-story cue → story part 2 → prayer → lullaby.
- * Adjacent scenes crossfade over CROSSFADE_FRAMES via TransitionSeries.
+ * Full night-devotional timeline with master audio + sing-along lullaby lyrics.
  */
 export const NightDevotional: React.FC<NightDevotionalProps> = ({
   episode,
-  enableAudio = false,
+  audio,
 }) => {
   const { fps } = useVideoConfig();
 
@@ -180,7 +209,11 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
 
   const scenes: React.ReactNode[] = [];
 
-  const pushScene = (name: string, durationInFrames: number, child: React.ReactNode) => {
+  const pushScene = (
+    name: string,
+    durationInFrames: number,
+    child: React.ReactNode,
+  ) => {
     if (scenes.length > 0) {
       scenes.push(
         <TransitionSeries.Transition
@@ -201,7 +234,11 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
     );
   };
 
-  pushScene("Intro", introFrames, <IntroScene episode={episode} />);
+  pushScene(
+    "Intro",
+    introFrames,
+    <IntroScene episode={episode} audioAvailable={audio.intro} />,
+  );
 
   episode.storyPart1.forEach((beat, index) => {
     pushScene(
@@ -214,7 +251,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
   pushScene(
     "MidStory",
     Math.round(episode.midStoryCue.durationSec * fps),
-    <MidStoryScene episode={episode} enableAudio={enableAudio} />,
+    <MidStoryScene episode={episode} audioAvailable={audio.midStory} />,
   );
 
   episode.storyPart2.forEach((beat, index) => {
@@ -225,14 +262,18 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
     );
   });
 
-  pushScene("Prayer", prayerFrames, <PrayerScene />);
+  pushScene(
+    "Prayer",
+    prayerFrames,
+    <PrayerScene audioAvailable={audio.prayer} />,
+  );
 
   pushScene(
     "Lullaby",
     lullabyFrames,
     <LullabyScene
       episode={episode}
-      enableAudio={enableAudio}
+      audioAvailable={audio.lullaby}
       durationInFrames={lullabyFrames}
     />,
   );
