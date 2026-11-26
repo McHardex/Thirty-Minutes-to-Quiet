@@ -1,7 +1,5 @@
-# ACE-Step
+# ACE Music (online)
 
-Music generation uses the workstation install:
+Local ACE-Step was removed from this workstation (too slow / unstable on 8GB).
 
-`~/Desktop/workstation/ACE-Step-1.5`
-
-Override with `ACESTEP_HOME` if needed. Setup notes: that folder’s `WORKSTATION.md`.
+Use the **ace-music** MCP server (`https://acemusic.ai/mcp`) or the [ACE Music](https://acemusic.ai) site. Prompts live in `scripts/acestep-track-prompts.sh` and the agent-store music brief.
