@@ -17,9 +17,7 @@ log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 
 free_mb() {
   # PhysMem unused from top (MB). Fallback 0.
-  top -l 1 -s 0 2>/dev/null | awk -F'[, ]+' '/PhysMem/ {
-    for (i=1;i<=NF;i++) if ($i=="unused") { gsub(/M/,"",$(i-1)); print $(i-1); exit }
-  }'
+  top -l 1 -s 0 2>/dev/null | sed -n 's/.*[^0-9]\([0-9][0-9]*\)M unused.*/\1/p' | head -1
 }
 
 chrome_mb() {
