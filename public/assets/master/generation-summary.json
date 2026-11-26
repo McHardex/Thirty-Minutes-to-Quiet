@@ -2,15 +2,15 @@
   "preferredProvider": "ace-music",
   "usedProvider": "ace-music-demo",
   "demoMode": true,
-  "note": "Short ACE Music demos promoted to live masters. Remotion loops them (intro/story beds, prayer, lullaby) until full-length masters replace these files. Prior soft-arpeggio fallbacks are in arpeggio-backup/.",
+  "note": "Short ACE Music demos promoted to live masters. Remotion loops them (intro/story beds, prayer, lullaby) until full-length masters replace these files. Prior soft-arpeggio fallbacks are in arpeggio-backup/. Lullabies regenerated 2026-11-26 with real hymn melodies (Jesus Loves Me, This Little Light of Mine, Be Still My Soul).",
   "force": false,
-  "generatedAt": "2026-11-26T14:12:32+01:00",
+  "generatedAt": "2026-11-26T16:38:08+01:00",
   "sources": {
     "intro": "acestep-staging/demo/intro-30s.mp3",
     "prayer": "acestep-staging/demo/prayer-60s.mp3",
-    "lullaby-1": "acestep-staging/demo/lullaby-1-45s.mp3",
-    "lullaby-2": "acestep-staging/demo/lullaby-2-45s.mp3",
-    "lullaby-3": "acestep-staging/demo/lullaby-3-45s.mp3"
+    "lullaby-1": "acestep-staging/demo/lullaby-1-60s.mp3",
+    "lullaby-2": "acestep-staging/demo/lullaby-2-60s.mp3",
+    "lullaby-3": "acestep-staging/demo/lullaby-3-60s.mp3"
   },
   "results": [
     {
@@ -30,22 +30,25 @@
     {
       "file": "lullaby-1.mp3",
       "provider": "ace-music-demo",
-      "bytes": 1099893,
-      "durationSec": 44.64,
+      "bytes": 1461620,
+      "durationSec": 59.76,
+      "hymn": "Jesus Loves Me",
       "skipped": false
     },
     {
       "file": "lullaby-2.mp3",
       "provider": "ace-music-demo",
-      "bytes": 1099517,
-      "durationSec": 44.8,
+      "bytes": 1432843,
+      "durationSec": 58.96,
+      "hymn": "This Little Light of Mine",
       "skipped": false
     },
     {
       "file": "lullaby-3.mp3",
       "provider": "ace-music-demo",
-      "bytes": 1098388,
-      "durationSec": 44.8,
+      "bytes": 1454595,
+      "durationSec": 59.6,
+      "hymn": "Be Still My Soul",
       "skipped": false
     }
   ]
