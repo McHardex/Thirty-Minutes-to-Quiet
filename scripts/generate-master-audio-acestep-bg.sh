@@ -13,24 +13,34 @@ mkdir -p "$STAGING"
 : >"$LOG"
 {
   echo "started=$(date -Iseconds)"
-  echo "device=mps-then-cpu"
+  echo "device=cpu-then-mps"
   echo "note=Live masters use soft arpeggio fallback until you promote staging ACE-Step files."
+  echo "offload=dit-on-cpu use_mlx_dit=false"
 } >"$STATUS"
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 
-# Prefer MPS (Apple Silicon); fall back to CPU if DiT init fails.
+# On 8GB Apple Silicon, prefer CPU + DiT offload first (MPS jetsam-kills mid-load).
+# Fall back to MPS only if CPU fails.
+export PYTHONUNBUFFERED=1
+export PYTORCH_ENABLE_MPS_FALLBACK=1
+
 run_ace() {
   local caption="$1" bpm="$2" duration="$3" seed="$4" out="$5" device="$6"
+  local rc=0
   (
-    cd "$ACE" && uv run python generate_track.py \
+    cd "$ACE" && uv run python -u generate_track.py \
       --caption "$caption" \
       --bpm "$bpm" \
       --duration "$duration" \
       --device "$device" \
       --seed "$seed" \
       --out "$out"
-  ) >>"$LOG" 2>&1
+  ) >>"$LOG" 2>&1 || rc=$?
+  if [[ "$rc" -ne 0 ]]; then
+    log "run_ace exit=$rc device=$device out=$out"
+  fi
+  return "$rc"
 }
 
 generate_one() {
@@ -40,15 +50,15 @@ generate_one() {
     log "SKIP $name (already exists)"
     return 0
   fi
-  log "START $name (${duration}s @ ${bpm} BPM) device=mps"
-  if run_ace "$caption" "$bpm" "$duration" "$seed" "$out" mps; then
-    log "OK $name ($(wc -c <"$out") bytes) via mps"
-    return 0
-  fi
-  log "mps failed for $name — retrying on cpu"
-  rm -f "$out"
+  log "START $name (${duration}s @ ${bpm} BPM) device=cpu"
   if run_ace "$caption" "$bpm" "$duration" "$seed" "$out" cpu; then
     log "OK $name ($(wc -c <"$out") bytes) via cpu"
+    return 0
+  fi
+  log "cpu failed for $name — retrying on mps"
+  rm -f "$out"
+  if run_ace "$caption" "$bpm" "$duration" "$seed" "$out" mps; then
+    log "OK $name ($(wc -c <"$out") bytes) via mps"
     return 0
   fi
   log "FAIL $name"

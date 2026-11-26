@@ -101,11 +101,15 @@ def main() -> int:
             device = "cpu"
 
     dit_handler = AceStepHandler()
+    # On 8GB Apple Silicon, DiT must stay on CPU or from_pretrained + .to(mps)
+    # spikes past unified memory and the process is jetsam-killed mid-load.
     status_msg, ok = dit_handler.initialize_service(
         project_root=str(PROJECT_ROOT),
         config_path=args.config,
         device=device,
         offload_to_cpu=True,
+        offload_dit_to_cpu=True,
+        use_mlx_dit=False,
     )
     if not ok:
         print(f"[ace-step] DiT init failed: {status_msg}", file=sys.stderr)
