@@ -14,7 +14,7 @@ export type StoryBeat = {
   text: string;
   imagePath: string;
   durationSec: number;
-  /** Pause: narration names the interlude, and the bed is not the story bed. */
+  /** Quiet beat: slower narration and a different bed. It does not name itself. */
   kind?: "story" | "interlude";
   /** Required when kind is "interlude". */
   bed?: InterludeBedId;

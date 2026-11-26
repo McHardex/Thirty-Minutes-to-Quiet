@@ -13,18 +13,29 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { KokoroTTS } from "kokoro-js";
-import { FPS, INTRO_DURATION_SEC } from "../src/constants/timeline";
-import type { EpisodeModule } from "../src/types/episode";
+import { FPS, VO_TAIL_SEC } from "../src/constants/timeline";
+import type { EpisodeModule, StoryBeat } from "../src/types/episode";
+import {
+  introSceneSec,
+  voicedSceneSec,
+} from "../src/utils/narrationTiming";
 import type {
   NarrationClip,
   NarrationDurations,
 } from "../src/types/narration";
 import { loadNarrationDurations } from "../src/utils/loadNarrationDurations";
 
-const BREATHING_GAP_SEC = 2;
 /** Bedtime pace (was 0.95 / 0.88 — ~21% slower for calmer reading). */
 const SPEED_VERSE_STORY1 = 0.75;
+/** Quieter half, and every interlude, so the quieter pace is the distinction. */
 const SPEED_MID_STORY2 = 0.68;
+
+const speedForBeat = (beat: StoryBeat, part: 1 | 2): number => {
+  if (beat.kind === "interlude") {
+    return SPEED_MID_STORY2;
+  }
+  return part === 1 ? SPEED_VERSE_STORY1 : SPEED_MID_STORY2;
+};
 const DEFAULT_VOICE = "af_heart";
 const MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
 
@@ -44,7 +55,7 @@ const loadEpisodeModule = async (slug: string): Promise<EpisodeModule> => {
 const secToFrames = (sec: number, fps: number = FPS): number =>
   Math.max(1, Math.round(sec * fps));
 
-const withBreath = (clipSec: number): number => clipSec + BREATHING_GAP_SEC;
+const withBreath = (clipSec: number): number => voicedSceneSec(clipSec);
 
 const measureDurationSec = (
   audio: {
@@ -159,7 +170,7 @@ const main = async (): Promise<void> => {
       id: `story-part1-${String(i + 1).padStart(2, "0")}`,
       file: `story-part1-${String(i + 1).padStart(2, "0")}.wav`,
       text: beat.text,
-      speed: SPEED_VERSE_STORY1,
+      speed: speedForBeat(beat, 1),
     })),
     {
       id: "mid-story-cue",
@@ -171,7 +182,7 @@ const main = async (): Promise<void> => {
       id: `story-part2-${String(i + 1).padStart(2, "0")}`,
       file: `story-part2-${String(i + 1).padStart(2, "0")}.wav`,
       text: beat.text,
-      speed: SPEED_MID_STORY2,
+      speed: speedForBeat(beat, 2),
     })),
   ];
 
@@ -211,7 +222,7 @@ const main = async (): Promise<void> => {
         id,
         file: `${id}.wav`,
         text: beat.text,
-        speed: SPEED_VERSE_STORY1,
+        speed: speedForBeat(beat, 1),
         voice,
         outDir,
         previous: priorById.get(id),
@@ -238,7 +249,7 @@ const main = async (): Promise<void> => {
         id,
         file: `${id}.wav`,
         text: beat.text,
-        speed: SPEED_MID_STORY2,
+        speed: speedForBeat(beat, 2),
         voice,
         outDir,
         previous: priorById.get(id),
@@ -249,14 +260,14 @@ const main = async (): Promise<void> => {
   const durations: NarrationDurations = {
     fps: FPS,
     voice,
-    breathingGapSec: BREATHING_GAP_SEC,
-    breathingGapFrames: secToFrames(BREATHING_GAP_SEC),
+    breathingGapSec: VO_TAIL_SEC,
+    breathingGapFrames: secToFrames(VO_TAIL_SEC),
     verse,
     storyPart1,
     midStoryCue,
     storyPart2,
     sceneDurationSec: {
-      intro: Math.max(INTRO_DURATION_SEC, withBreath(verse.durationSec)),
+      intro: introSceneSec(verse.durationSec),
       storyPart1: storyPart1.map((c) => withBreath(c.durationSec)),
       midStoryCue: withBreath(midStoryCue.durationSec),
       storyPart2: storyPart2.map((c) => withBreath(c.durationSec)),

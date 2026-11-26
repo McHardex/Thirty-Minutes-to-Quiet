@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { CREAM_TEXT } from "../constants/timeline";
+import { CREAM_TEXT, CROSSFADE_FRAMES } from "../constants/timeline";
 import {
   LORDS_PRAYER_NKJV,
   LORDS_PRAYER_REFERENCE_EN,
@@ -32,7 +32,12 @@ export const PrayerCard: React.FC<PrayerCardProps> = ({
   syncHighlight = true,
 }) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 30], [0, 1], {
+  const duration = Math.max(CROSSFADE_FRAMES + 8, durationInFrames ?? 300);
+  const inStart = Math.round(CROSSFADE_FRAMES * 0.5);
+  const inEnd = inStart + 36;
+  const outStart = Math.max(inEnd + 1, duration - CROSSFADE_FRAMES);
+  const outEnd = Math.max(outStart + 1, duration - Math.round(CROSSFADE_FRAMES * 0.35));
+  const opacity = interpolate(frame, [inStart, inEnd, outStart, outEnd], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

@@ -12,6 +12,11 @@ export type SyncedNarrationTextProps = {
    * local frame 0; after that, all words settle as fully spoken.
    */
   narrationDurationFrames: number | null;
+  /**
+   * Scene frame when speech starts. Highlight stays on upcoming words until
+   * then, so a lead-in breath does not light the first word early.
+   */
+  fromFrame?: number;
   /** Optional prebuilt captions (scene-local ms). Overrides text timing. */
   captions?: Caption[];
   fontSize?: number;
@@ -33,6 +38,7 @@ const ACTIVE_OPACITY = 1;
 export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
   text,
   narrationDurationFrames,
+  fromFrame = 0,
   captions: captionsProp,
   fontSize = 44,
   lineHeight = 1.45,
@@ -52,7 +58,7 @@ export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
     return buildWordCaptions(text, durationMs);
   }, [captionsProp, text, narrationDurationFrames, fps]);
 
-  const timeMs = (frame / fps) * 1000;
+  const timeMs = ((frame - fromFrame) / fps) * 1000;
   const activeIndex = captionsActiveIndex(captions, timeMs);
   const settled =
     captions.length > 0 &&
@@ -105,16 +111,6 @@ export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
           color = SPOKEN;
         }
 
-        // Soft pulse on the active token.
-        const scale = isActive
-          ? interpolate(
-              timeMs,
-              [caption.startMs, caption.startMs + 80, caption.endMs],
-              [1, 1.04, 1],
-              { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-            )
-          : 1;
-
         return (
           <span
             key={`${caption.startMs}-${index}`}
@@ -122,9 +118,23 @@ export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
               display: "inline-block",
               color,
               opacity,
-              transform: `scale(${scale})`,
+              scale:
+                isActive && caption.endMs - caption.startMs > 100
+                  ? interpolate(
+                      frame,
+                      [
+                        fromFrame + (caption.startMs / 1000) * fps,
+                        fromFrame + ((caption.startMs + 80) / 1000) * fps,
+                        fromFrame + (caption.endMs / 1000) * fps,
+                      ],
+                      [1, 1.04, 1],
+                      {
+                        extrapolateLeft: "clamp",
+                        extrapolateRight: "clamp",
+                      },
+                    )
+                  : 1,
               transformOrigin: "center bottom",
-              transition: undefined,
               textShadow: isActive
                 ? "0 0 18px rgba(245, 239, 230, 0.35), 0 2px 24px rgba(0, 0, 0, 0.45)"
                 : "0 2px 24px rgba(0, 0, 0, 0.45)",

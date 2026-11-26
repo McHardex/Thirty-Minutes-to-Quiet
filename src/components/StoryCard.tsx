@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { CREAM_TEXT } from "../constants/timeline";
+import { CREAM_TEXT, CROSSFADE_FRAMES } from "../constants/timeline";
 import {
   KenBurnsImage,
   kenBurnsForBeatIndex,
@@ -27,6 +27,8 @@ export type StoryCardProps = {
    * renders static (no word sync).
    */
   narrationDurationFrames?: number | null;
+  /** Scene frame when the spoken line starts (karaoke + avoids lighting words early). */
+  narrationFromFrame?: number;
 };
 
 /**
@@ -44,13 +46,30 @@ export const StoryCard: React.FC<StoryCardProps> = ({
   vignette,
   dim,
   narrationDurationFrames = null,
+  narrationFromFrame = 0,
 }) => {
   const frame = useCurrentFrame();
-  const textOpacity = interpolate(frame, [0, 28], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const textRise = interpolate(frame, [0, 28], [14, 0], {
+  const duration = Math.max(8, durationInFrames ?? 90);
+  const inStart = Math.min(
+    Math.round(CROSSFADE_FRAMES * 0.55),
+    Math.max(0, duration - 8),
+  );
+  const inEnd = Math.min(duration - 3, inStart + 28);
+  const outStart = Math.max(inEnd + 1, duration - CROSSFADE_FRAMES);
+  const outEnd = Math.max(
+    outStart + 1,
+    duration - Math.round(CROSSFADE_FRAMES * 0.35),
+  );
+  const textOpacity = interpolate(
+    frame,
+    [inStart, inEnd, outStart, outEnd],
+    [0, 1, 1, 0],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
+  );
+  const textRise = interpolate(frame, [inStart, inEnd], [14, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -107,6 +126,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
           <SyncedNarrationText
             text={text}
             narrationDurationFrames={narrationDurationFrames}
+            fromFrame={narrationFromFrame}
             fontSize={44}
             lineHeight={1.45}
           />

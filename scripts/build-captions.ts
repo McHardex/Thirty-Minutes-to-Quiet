@@ -14,6 +14,7 @@ import {
   FPS,
   LULLABY_LYRICS_VISIBLE_SEC,
   PRAYER_TRACK_DURATION_SEC,
+  VO_LEAD_IN_SEC,
 } from "../src/constants/timeline";
 import {
   getLullabyLyrics,
@@ -180,14 +181,22 @@ const buildLanguageCues = (
         const text = isNl
           ? episode.nl.storyPart1[idx]!
           : episode.storyPart1[idx]!.text;
-        cues.push(...chunkTextToCues(text, section.startFrame, end));
+        const lead = Math.round(VO_LEAD_IN_SEC * FPS);
+        const clipFrames = narration?.storyPart1[idx]?.durationFrames;
+        const start = section.startFrame + lead;
+        const spokenEnd = clipFrames ? start + clipFrames : end;
+        cues.push(...chunkTextToCues(text, start, Math.min(end, spokenEnd)));
         break;
       }
       case "midStory": {
         const text = isNl
           ? episode.nl.midStoryCue
           : episode.midStoryCue.text;
-        cues.push(...chunkTextToCues(text, section.startFrame, end));
+        const lead = Math.round(VO_LEAD_IN_SEC * FPS);
+        const clipFrames = narration?.midStoryCue.durationFrames;
+        const start = section.startFrame + lead;
+        const spokenEnd = clipFrames ? start + clipFrames : end;
+        cues.push(...chunkTextToCues(text, start, Math.min(end, spokenEnd)));
         break;
       }
       case "story2": {
@@ -195,7 +204,11 @@ const buildLanguageCues = (
         const text = isNl
           ? episode.nl.storyPart2[idx]!
           : episode.storyPart2[idx]!.text;
-        cues.push(...chunkTextToCues(text, section.startFrame, end));
+        const lead = Math.round(VO_LEAD_IN_SEC * FPS);
+        const clipFrames = narration?.storyPart2[idx]?.durationFrames;
+        const start = section.startFrame + lead;
+        const spokenEnd = clipFrames ? start + clipFrames : end;
+        cues.push(...chunkTextToCues(text, start, Math.min(end, spokenEnd)));
         break;
       }
       case "prayer": {

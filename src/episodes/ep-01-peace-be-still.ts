@@ -4,7 +4,7 @@ import type { EpisodeModule } from "../types/episode";
  * Episode 01 — Peace, Be Still
  * Soft bedtime retelling for ages 3–8 (Kokoro breathing punctuation).
  * Story stills stay on the photographic 01–09 plates.
- * Pauses use a different bed than the story, and say they are an interlude.
+ * Quiet beats use a different bed and a slower pace. They do not announce themselves.
  * Asset paths remain under public/episodes/ep01/…
  */
 const episodeModule: EpisodeModule = {
@@ -31,7 +31,7 @@ const episodeModule: EpisodeModule = {
       {
         kind: "interlude",
         bed: "lullaby-3",
-        text: "This is an interlude. A pause in the story. Snuggle deeper, little one, and take one slow breath with me. The boat is waiting. We will sail on when this quiet pause is done.",
+        text: "Snuggle deeper, little one. Take one slow breath with me... in, and out. The little boat is waiting on the soft water. When you are ready, we will sail on together.",
         imagePath: "episodes/ep01/images/atmosphere-twilight.jpg",
         durationSec: 20,
       },
@@ -53,7 +53,7 @@ const episodeModule: EpisodeModule = {
     ],
     midStoryCue: {
       bed: "lullaby-2",
-      text: "Here is another interlude — a pause, just for you. You can close your eyes. Breathe in... and breathe out. This pause is not the storm. It is a quiet rest in your own bed. In a moment, we will hear what Jesus says to the wind.",
+      text: "You can close your eyes. Breathe in... and breathe out. The wind is far away from this room. You are in your own bed, held and warm. In a moment, we will hear what Jesus says to the wind.",
       audioPath: "episodes/ep-01-peace-be-still/audio/mid-story-cue.wav",
       imagePath: "episodes/ep01/images/05-disciples-afraid.jpg",
       durationSec: 22,
@@ -68,7 +68,7 @@ const episodeModule: EpisodeModule = {
         kind: "interlude",
         bed: "lullaby-3",
         trimBeforeSec: 80,
-        text: "This is an interlude, a soft pause, so the calm can sink in. Listen. No more whoosh. No more splash. Only still water, and a quiet room. The story has one last gentle part after this pause.",
+        text: "Listen. No more whoosh. No more splash. Only still water, and a quiet room. Let the calm sink in, slow and soft. There is one last gentle part of the story, when you are ready.",
         imagePath: "episodes/ep01/images/atmosphere-sleep.jpg",
         durationSec: 20,
       },
@@ -92,16 +92,16 @@ const episodeModule: EpisodeModule = {
       storyPart1: [
         "Kleintje, kom maar dichtbij. De dag liep ten einde, en het meer droeg een zachte gouden deken. Jezus keek naar Zijn vrienden, die de hele dag met Hem hadden gelopen, en Hij glimlachte. Laten we naar de overkant varen, zei Hij. Geen haast. Alleen een houten boot, een avondbries, en een reis die ze samen zouden maken.",
         "Ze verlieten de drukke oever en stapten in het kleine bootje, precies zoals ze waren... geen extra jassen, geen grote tassen, alleen zichzelf. Andere piepkleine bootjes kwamen mee, deinend ernaast als drijvende lantaarns. Het hout zei tik, tik, tik, terwijl het water tegen de zijkanten klopte. Daar gingen ze, naar de overkant.",
-        "Dit is een interlude. Een pauze in het verhaal. Kruip dieper weg, kleintje, en haal één langzame adem met mij. De boot wacht. We varen verder als deze stille pauze voorbij is.",
+        "Kruip dieper weg, kleintje. Haal één langzame adem met mij... in, en uit. Het kleine bootje wacht op het zachte water. Als je zover bent, varen we samen verder.",
         "Toen veranderde de wind van lied. Woesh... hij duwde tegen het zeil, en de kleine golven werden hoog. Plons, plons, plons... water klom over de rand en begon de boot te vullen. De vrienden hielden zich stevig vast. Schommel, schommel, schommel. Er stond een grote wind op het meer, en de boot werd zwaar van het water.",
         "En waar was Jezus? Achter in de boot, in slaap op een kussen. De wind was luid, de boot schommelde... en Hij rustte, vredig als een fluistering voor het slapengaan. Zijn vrienden staarden met grote ogen. Hoe kan Hij slapen, vroegen ze zich af, terwijl het water naar binnen komt?",
         "O, ze waren bang. Hartjes bonsden als kleine trommels. Ze reikten naar Jezus en wekten Hem, met stemmen die trilden in de wind. Meester, zeiden ze... geeft U er niet om dat wij vergaan? De golven staan in de boot. Heer, red ons. Wees nu alstublieft bij ons.",
       ],
       midStoryCue:
-        "Hier is nog een interlude — een pauze, alleen voor jou. Je mag je ogen dichtdoen. Adem in... en adem uit. Deze pauze is niet de storm. Het is een stille rust in je eigen bed. Zo meteen horen we wat Jezus tegen de wind zegt.",
+        "Je mag je ogen dichtdoen. Adem in... en adem uit. De wind is ver weg van deze kamer. Je ligt in je eigen bed, vastgehouden en warm. Zo meteen horen we wat Jezus tegen de wind zegt.",
       storyPart2: [
         "Jezus stond op in de boot, vriendelijk en vast. Hij keek naar de luide wind. Hij keek naar de wilde zee. Toen zei Hij: Vrede, wees stil. En de wind ging liggen. Hij gehoorzaamde Hem. De golven gingen zitten, een voor een, tot er een grote stilte kwam... glad als een deken tot aan je kin.",
-        "Dit is een interlude, een zachte pauze, zodat de rust kan zakken. Luister. Geen woesh meer. Geen plons meer. Alleen stil water, en een stille kamer. Het verhaal heeft nog één zacht stukje na deze pauze.",
+        "Luister. Geen woesh meer. Geen plons meer. Alleen stil water, en een stille kamer. Laat de rust langzaam en zacht zakken. Er is nog één zacht stukje van het verhaal, als je zover bent.",
         "Jezus keerde Zich naar Zijn vrienden. Zijn stem was warm, niet boos. Waarom zijn jullie zo bang? vroeg Hij. Hoe komt het dat jullie geen geloof hebben? Ik was de hele tijd hier in de boot. Je hoeft de wind niet alleen te dragen. Ik ben bij je.",
         "De vrienden keken naar Jezus, toen naar het stille meer, en toen naar elkaar. Wie is Deze, fluisterden ze, dat zelfs de wind en de zee Hem gehoorzamen? Ze waren vol verwondering. De grote stilte bleef op het water. En nu, kleintje, mag diezelfde vrede bij jou blijven. Rust. Jij bent veilig.",
       ],

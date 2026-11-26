@@ -1,0 +1,652 @@
+import {
+  CROSSFADE_FRAMES,
+  FPS,
+  INTRO_LEAD_SILENCE_SEC,
+  INTRO_TRACK_DURATION_SEC,
+  LULLABY_FINAL_DIM_SEC,
+  LULLABY_TAIL_SILENCE_SEC,
+  LULLABY_TRACK_DURATION_SEC,
+  MUSIC_CROSSFADE_FRAMES,
+  MUSIC_FULL,
+  MUSIC_INTERLUDE,
+  MUSIC_LULLABY,
+  MUSIC_PRAYER,
+  MUSIC_STORY_BED,
+  OPENING_FADE_SEC,
+  OPENING_VO_DELAY_SEC,
+  PRAYER_SOUND_END_SEC,
+  PRAYER_TRACK_DURATION_SEC,
+  VO_LEAD_IN_SEC,
+} from "../constants/timeline";
+import type { DevotionalSection } from "../timeline/sections";
+import {
+  interludeBedPublicPath,
+  MASTER_AUDIO_PATHS,
+  type EpisodeConfig,
+  type InterludeBedId,
+  type LullabyVariation,
+} from "../types/episode";
+import type { NarrationDurations } from "../types/narration";
+import {
+  bedGain,
+  equalPowerIn,
+  equalPowerOut,
+  finalDimGain,
+  type DuckWindow,
+  type LevelKey,
+} from "../utils/audioEnvelope";
+
+export type MusicFileAvailability = {
+  intro: boolean;
+  prayer: boolean;
+  lullaby: boolean;
+  interludeBeds: Record<InterludeBedId, boolean>;
+};
+
+export type MusicSegment = {
+  key: string;
+  name: string;
+  src: string;
+  available: boolean;
+  from: number;
+  durationInFrames: number;
+  trimBefore: number;
+  fadeInFrames: number;
+  fadeOutFrames: number;
+  levelKeys: readonly LevelKey[];
+  duck: boolean;
+  finalDimStart: number | null;
+  finalDimEnd: number | null;
+};
+
+export type MusicPlan = {
+  segments: MusicSegment[];
+  voWindows: DuckWindow[];
+};
+
+type BedKind = "story" | "interlude" | "prayer" | "lullaby";
+
+type BedSpec = {
+  mergeKey: string;
+  kind: BedKind;
+  src: string;
+  available: boolean;
+  /** Seconds into the file for a non-opening span. */
+  trimSec: number;
+  fileSec: number;
+  leadSilenceSec: number;
+  tailSilenceSec: number;
+  canLoop: boolean;
+  level: number;
+};
+
+const floorFrames = (sec: number, fps: number): number =>
+  Math.max(0, Math.floor(sec * fps + 1e-6));
+
+const roundFrames = (sec: number, fps: number): number =>
+  Math.max(0, Math.round(sec * fps));
+
+const storyBed = (level: number, available: boolean): BedSpec => ({
+  mergeKey: "story-bed",
+  kind: "story",
+  src: MASTER_AUDIO_PATHS.intro,
+  available,
+  trimSec: 0,
+  fileSec: INTRO_TRACK_DURATION_SEC,
+  leadSilenceSec: INTRO_LEAD_SILENCE_SEC,
+  tailSilenceSec: 0,
+  canLoop: true,
+  level,
+});
+
+const interludeBed = (
+  bed: InterludeBedId,
+  trimSec: number,
+  available: boolean,
+): BedSpec => {
+  const variation = bed === "lullaby-2" ? 2 : 3;
+  return {
+    mergeKey: `interlude:${bed}:${trimSec}`,
+    kind: "interlude",
+    src: interludeBedPublicPath(bed),
+    available,
+    trimSec,
+    fileSec: LULLABY_TRACK_DURATION_SEC[variation],
+    leadSilenceSec: 0,
+    tailSilenceSec: LULLABY_TAIL_SILENCE_SEC[variation],
+    canLoop: true,
+    level: MUSIC_INTERLUDE,
+  };
+};
+
+const prayerBed = (available: boolean): BedSpec => ({
+  mergeKey: "prayer",
+  kind: "prayer",
+  src: MASTER_AUDIO_PATHS.prayer,
+  available,
+  trimSec: 0,
+  fileSec: PRAYER_TRACK_DURATION_SEC,
+  leadSilenceSec: 0,
+  tailSilenceSec: 0,
+  canLoop: false,
+  level: MUSIC_PRAYER,
+});
+
+const lullabyBed = (
+  variation: LullabyVariation,
+  available: boolean,
+): BedSpec => ({
+  mergeKey: `lullaby:${variation}`,
+  kind: "lullaby",
+  src: MASTER_AUDIO_PATHS.lullaby(variation),
+  available,
+  trimSec: 0,
+  fileSec: LULLABY_TRACK_DURATION_SEC[variation],
+  leadSilenceSec: 0,
+  tailSilenceSec: LULLABY_TAIL_SILENCE_SEC[variation],
+  canLoop: true,
+  level: MUSIC_LULLABY,
+});
+
+const bedForSection = (
+  section: DevotionalSection,
+  episode: EpisodeConfig,
+  audio: MusicFileAvailability,
+): BedSpec => {
+  if (section.kind === "intro") {
+    return storyBed(MUSIC_FULL, audio.intro);
+  }
+  if (section.kind === "prayer") {
+    return prayerBed(audio.prayer);
+  }
+  if (section.kind === "lullaby") {
+    return lullabyBed(episode.lullabyVariation, audio.lullaby);
+  }
+  if (section.kind === "midStory") {
+    return interludeBed(
+      episode.midStoryCue.bed,
+      episode.midStoryCue.trimBeforeSec ?? 0,
+      audio.interludeBeds[episode.midStoryCue.bed],
+    );
+  }
+  const beat =
+    section.kind === "story1"
+      ? episode.storyPart1[section.beatIndex ?? 0]
+      : episode.storyPart2[section.beatIndex ?? 0];
+  if (beat?.kind === "interlude") {
+    if (!beat.bed) {
+      throw new Error(`Interlude section ${section.id} is missing a music bed.`);
+    }
+    return interludeBed(
+      beat.bed,
+      beat.trimBeforeSec ?? 0,
+      audio.interludeBeds[beat.bed],
+    );
+  }
+  return storyBed(MUSIC_STORY_BED, audio.intro);
+};
+
+type Group = {
+  spec: BedSpec;
+  sections: DevotionalSection[];
+};
+
+const groupSections = (
+  sections: readonly DevotionalSection[],
+  episode: EpisodeConfig,
+  audio: MusicFileAvailability,
+): Group[] => {
+  const groups: Group[] = [];
+  for (const section of sections) {
+    const spec = bedForSection(section, episode, audio);
+    const prev = groups[groups.length - 1];
+    if (prev && prev.spec.mergeKey === spec.mergeKey) {
+      prev.sections.push(section);
+    } else {
+      groups.push({ spec, sections: [section] });
+    }
+  }
+  return groups;
+};
+
+const bedLevelFor = (group: Group, section: DevotionalSection): number => {
+  if (section.kind === "intro") {
+    return MUSIC_FULL;
+  }
+  if (group.spec.kind === "story") {
+    return MUSIC_STORY_BED;
+  }
+  return group.spec.level;
+};
+
+const levelKeysFor = (
+  group: Group,
+  spanFrom: number,
+): LevelKey[] => {
+  const keys: LevelKey[] = [];
+  let level = group.sections[0]
+    ? bedLevelFor(group, group.sections[0]!)
+    : group.spec.level;
+  keys.push({ frame: spanFrom, level });
+  for (const section of group.sections) {
+    const next = bedLevelFor(group, section);
+    if (Math.abs(next - level) < 0.001) {
+      continue;
+    }
+    const rampStart = section.startFrame;
+    const rampEnd = section.startFrame + MUSIC_CROSSFADE_FRAMES;
+    const last = keys[keys.length - 1]!;
+    if (last.frame !== rampStart) {
+      keys.push({ frame: rampStart, level });
+    }
+    keys.push({ frame: rampEnd, level: next });
+    level = next;
+  }
+  return keys;
+};
+
+type LoopPiece = {
+  from: number;
+  durationInFrames: number;
+  trimBefore: number;
+  fadeInFrames: number;
+  fadeOutFrames: number;
+};
+
+const capFades = (
+  duration: number,
+  fadeIn: number,
+  fadeOut: number,
+): { fadeIn: number; fadeOut: number } => {
+  const room = Math.max(0, duration - 3);
+  let inn = Math.min(Math.max(0, fadeIn), room);
+  let out = Math.min(Math.max(0, fadeOut), room);
+  if (inn + out > duration - 1 && inn + out > 0) {
+    const scale = (duration - 1) / (inn + out);
+    inn = Math.floor(inn * scale);
+    out = Math.floor(out * scale);
+  }
+  return { fadeIn: inn, fadeOut: out };
+};
+
+/**
+ * One shot, or equal-power loop slices when the span is longer than the file.
+ * Loop joins skip leading/trailing silence so the seam is music against music.
+ */
+const sliceBed = (options: {
+  from: number;
+  end: number;
+  fadeInFrames: number;
+  fadeOutFrames: number;
+  loopFadeFrames: number;
+  firstTrim: number;
+  firstLength: number;
+  loopTrim: number;
+  loopLength: number;
+  canLoop: boolean;
+}): LoopPiece[] => {
+  const span = options.end - options.from;
+  if (span <= 1) {
+    return [];
+  }
+  const pieces: LoopPiece[] = [];
+  let cursor = options.from;
+  let index = 0;
+  while (cursor < options.end && index < 32) {
+    const isFirst = index === 0;
+    const mediaLen = Math.max(1, isFirst ? options.firstLength : options.loopLength);
+    const remaining = options.end - cursor;
+    const dur = Math.max(1, Math.min(mediaLen, remaining));
+    const stride = Math.max(1, mediaLen - options.loopFadeFrames);
+    const nextFrom = cursor + stride;
+    const more =
+      options.canLoop &&
+      nextFrom < options.end - 4 &&
+      dur > options.loopFadeFrames;
+    const fades = capFades(
+      dur,
+      isFirst ? options.fadeInFrames : options.loopFadeFrames,
+      more ? options.loopFadeFrames : options.fadeOutFrames,
+    );
+    pieces.push({
+      from: cursor,
+      durationInFrames: dur,
+      trimBefore: isFirst ? options.firstTrim : options.loopTrim,
+      fadeInFrames: fades.fadeIn,
+      fadeOutFrames: fades.fadeOut,
+    });
+    if (!more) {
+      break;
+    }
+    cursor = nextFrom;
+    index += 1;
+  }
+  return pieces;
+};
+
+const buildVoWindows = (
+  sections: readonly DevotionalSection[],
+  narration: NarrationDurations | null,
+  fps: number,
+): DuckWindow[] => {
+  if (!narration) {
+    return [];
+  }
+  const lead = roundFrames(VO_LEAD_IN_SEC, fps);
+  const opening = roundFrames(OPENING_VO_DELAY_SEC, fps);
+  const windows: DuckWindow[] = [];
+  for (const section of sections) {
+    if (section.kind === "intro") {
+      windows.push({
+        startFrame: section.startFrame + opening,
+        durationFrames: narration.verse.durationFrames,
+      });
+      continue;
+    }
+    if (section.kind === "midStory") {
+      windows.push({
+        startFrame: section.startFrame + lead,
+        durationFrames: narration.midStoryCue.durationFrames,
+      });
+      continue;
+    }
+    if (section.kind === "story1" || section.kind === "story2") {
+      const clips =
+        section.kind === "story1" ? narration.storyPart1 : narration.storyPart2;
+      const clip = clips[section.beatIndex ?? 0];
+      if (!clip) {
+        continue;
+      }
+      windows.push({
+        startFrame: section.startFrame + lead,
+        durationFrames: clip.durationFrames,
+      });
+    }
+  }
+  return windows;
+};
+
+const displayName = (
+  kind: BedKind,
+  groupIndex: number,
+  pieceIndex: number,
+): string => {
+  const label =
+    kind === "story"
+      ? "Story bed"
+      : kind === "interlude"
+        ? "Interlude bed"
+        : kind === "prayer"
+          ? "Prayer"
+          : "Lullaby";
+  const loop = pieceIndex === 0 ? "" : ` loop ${pieceIndex + 1}`;
+  return `${label} ${groupIndex + 1}${loop}`;
+};
+
+/**
+ * Absolute-timeline music. Consecutive scenes that share a bed are one
+ * playback (the file is not restarted on the picture cut). A bed change
+ * overlaps by MUSIC_CROSSFADE_FRAMES. Prayer plays the supplied file once,
+ * with no fade-out. The lullaby rises at the prayer's natural silence.
+ */
+export const buildMusicPlan = (options: {
+  episode: EpisodeConfig;
+  sections: readonly DevotionalSection[];
+  narration: NarrationDurations | null;
+  fps?: number;
+  audio: MusicFileAvailability;
+}): MusicPlan => {
+  const fps = options.fps ?? FPS;
+  const { episode, sections, audio } = options;
+  const groups = groupSections(sections, episode, audio);
+  const prayer = sections.find((section) => section.kind === "prayer");
+  const lullaby = sections.find((section) => section.kind === "lullaby");
+  const totalEnd = lullaby
+    ? lullaby.startFrame + lullaby.durationInFrames
+    : sections.length > 0
+      ? sections[sections.length - 1]!.startFrame +
+        sections[sections.length - 1]!.durationInFrames
+      : 0;
+  const finalDimStart =
+    lullaby != null
+      ? Math.max(0, totalEnd - roundFrames(LULLABY_FINAL_DIM_SEC, fps))
+      : null;
+
+  const segments: MusicSegment[] = [];
+
+  groups.forEach((group, groupIndex) => {
+    const next = groups[groupIndex + 1];
+    const prev = groups[groupIndex - 1];
+    const first = group.sections[0]!;
+    const last = group.sections[group.sections.length - 1]!;
+    const naturalStart = first.startFrame;
+    const naturalEnd = last.startFrame + last.durationInFrames;
+    const includesIntro = group.sections.some((section) => section.kind === "intro");
+
+    let from = naturalStart;
+    let end = naturalEnd;
+    let fadeIn = 0;
+    let fadeOut = 0;
+
+    if (group.spec.kind === "lullaby") {
+      const prayerStart = prayer?.startFrame ?? naturalStart;
+      from = prayerStart + roundFrames(PRAYER_SOUND_END_SEC, fps);
+      end = totalEnd;
+      fadeIn = MUSIC_CROSSFADE_FRAMES;
+      fadeOut = 0;
+    } else if (group.spec.kind === "prayer") {
+      from = naturalStart;
+      end = naturalEnd;
+      // Short rise. The file already has leading silence; do not fade the words.
+      fadeIn = 12;
+      fadeOut = 0;
+    } else {
+      if (prev && !includesIntro) {
+        from = Math.max(0, naturalStart - CROSSFADE_FRAMES);
+        fadeIn = MUSIC_CROSSFADE_FRAMES;
+      } else if (includesIntro) {
+        from = naturalStart;
+        fadeIn = roundFrames(OPENING_FADE_SEC, fps);
+      }
+      if (next?.spec.kind === "prayer") {
+        // Finish the bed fade shortly after the prayer words begin.
+        end = next.sections[0]!.startFrame + roundFrames(2, fps);
+        fadeOut = MUSIC_CROSSFADE_FRAMES;
+      } else if (next) {
+        end = naturalEnd;
+        fadeOut = MUSIC_CROSSFADE_FRAMES;
+      }
+    }
+
+    if (end - from <= 1) {
+      return;
+    }
+
+    const fileFrames = Math.max(1, floorFrames(group.spec.fileSec, fps));
+    const leadFrames = floorFrames(group.spec.leadSilenceSec, fps);
+    const tailFrames = floorFrames(group.spec.tailSilenceSec, fps);
+    const trimFrames = floorFrames(group.spec.trimSec, fps);
+    const openingStory = group.spec.kind === "story" && includesIntro;
+    const firstTrim = openingStory ? 0 : trimFrames > 0 ? trimFrames : leadFrames;
+    const musicalEnd = Math.max(1, fileFrames - tailFrames);
+    const firstLength =
+      group.spec.kind === "prayer"
+        ? end - from
+        : Math.max(1, musicalEnd - firstTrim);
+    const loopTrim = openingStory ? leadFrames : firstTrim;
+    const loopLength = Math.max(1, musicalEnd - loopTrim);
+
+    const pieces = sliceBed({
+      from,
+      end,
+      fadeInFrames: fadeIn,
+      fadeOutFrames: fadeOut,
+      loopFadeFrames: MUSIC_CROSSFADE_FRAMES,
+      firstTrim,
+      firstLength,
+      loopTrim,
+      loopLength,
+      canLoop: group.spec.canLoop && group.spec.kind !== "prayer",
+    });
+
+    const keys = levelKeysFor(group, from);
+    const duck = group.spec.kind === "story" || group.spec.kind === "interlude";
+    pieces.forEach((piece, pieceIndex) => {
+      segments.push({
+        key: `${group.spec.mergeKey}-${groupIndex}-${pieceIndex}`,
+        name: displayName(group.spec.kind, groupIndex, pieceIndex),
+        src: group.spec.src,
+        available: group.spec.available,
+        from: piece.from,
+        durationInFrames: piece.durationInFrames,
+        trimBefore: piece.trimBefore,
+        fadeInFrames: piece.fadeInFrames,
+        fadeOutFrames: piece.fadeOutFrames,
+        levelKeys: keys,
+        duck,
+        finalDimStart: group.spec.kind === "lullaby" ? finalDimStart : null,
+        finalDimEnd: group.spec.kind === "lullaby" ? totalEnd - 1 : null,
+      });
+    });
+  });
+
+  const prayerFileFrames = floorFrames(169.438667, fps);
+  for (const segment of segments) {
+    if (segment.src !== MASTER_AUDIO_PATHS.prayer) {
+      continue;
+    }
+    if (segment.trimBefore !== 0 || segment.fadeOutFrames !== 0) {
+      throw new Error("Prayer playback must not be trimmed or faded out.");
+    }
+    if (segment.durationInFrames < prayerFileFrames) {
+      throw new Error(
+        `Prayer segment is ${segment.durationInFrames} frames but the file is ${prayerFileFrames} frames.`,
+      );
+    }
+  }
+
+  return {
+    segments,
+    voWindows: buildVoWindows(sections, options.narration, fps),
+  };
+};
+
+/** Local-frame envelope for one placed segment. `localFrame` is 0 at `from`. */
+export const segmentEdgeGain = (
+  segment: MusicSegment,
+  localFrame: number,
+): number => {
+  let gain = 1;
+  if (segment.fadeInFrames > 0) {
+    gain *= equalPowerIn(localFrame / segment.fadeInFrames);
+  }
+  if (segment.fadeOutFrames > 0) {
+    const hold = Math.min(
+      2,
+      Math.max(0, segment.durationInFrames - segment.fadeOutFrames - 1),
+    );
+    const start = segment.durationInFrames - segment.fadeOutFrames - hold;
+    gain *= equalPowerOut((localFrame - start) / Math.max(1, segment.fadeOutFrames));
+  }
+  return gain;
+};
+
+export const segmentGainAt = (
+  segment: MusicSegment,
+  absoluteFrame: number,
+  windows: readonly DuckWindow[],
+): number => {
+  const local = absoluteFrame - segment.from;
+  if (local < 0 || local >= segment.durationInFrames) {
+    return 0;
+  }
+  return bedGain(absoluteFrame, {
+    keys: segment.levelKeys,
+    edge: segmentEdgeGain(segment, local),
+    windows,
+    duck: segment.duck,
+    finalDim: finalDimGain(
+      absoluteFrame,
+      segment.finalDimStart,
+      segment.finalDimEnd,
+    ),
+  });
+};
+
+export type PlanAudit = {
+  ok: boolean;
+  notes: string[];
+};
+
+/**
+ * Flags double full-level playback of one file, a restarted intro at the
+ * story join, and a trimmed prayer. Equal-power overlaps stay under the limit
+ * (sin^2+cos^2 = 1, so normalized power stays near 1).
+ */
+export const auditMusicPlan = (
+  plan: MusicPlan,
+  sections: readonly DevotionalSection[],
+  fps: number = FPS,
+): PlanAudit => {
+  const notes: string[] = [];
+  const story = sections.find((section) => section.kind === "story1");
+  if (story) {
+    const frame = story.startFrame + 2;
+    const covers = plan.segments.filter((segment) => {
+      const local = frame - segment.from;
+      return (
+        segment.src === MASTER_AUDIO_PATHS.intro &&
+        local >= 0 &&
+        local < segment.durationInFrames
+      );
+    });
+    if (covers.length !== 1) {
+      notes.push(
+        `Intro→story at frame ${frame} is covered by ${covers.length} intro-bed segments.`,
+      );
+    } else {
+      const sourceSec =
+        (covers[0]!.trimBefore + (frame - covers[0]!.from)) / fps;
+      if (sourceSec < 60) {
+        notes.push(
+          `Intro→story restarts the bed (source ${sourceSec.toFixed(2)}s, expected the continuing intro).`,
+        );
+      }
+    }
+  }
+
+  const end = sections.length
+    ? sections[sections.length - 1]!.startFrame +
+      sections[sections.length - 1]!.durationInFrames
+    : 0;
+  let worst = 0;
+  let worstFrame = 0;
+  for (let frame = 0; frame < end; frame += 10) {
+    const bySrc = new Map<string, number>();
+    for (const segment of plan.segments) {
+      const gain = segmentGainAt(segment, frame, plan.voWindows);
+      if (gain <= 0) {
+        continue;
+      }
+      const level = Math.max(
+        0.05,
+        segment.levelKeys.reduce((max, key) => Math.max(max, key.level), 0),
+      );
+      const power = (gain / level) ** 2;
+      bySrc.set(segment.src, (bySrc.get(segment.src) ?? 0) + power);
+    }
+    for (const power of bySrc.values()) {
+      if (power > worst) {
+        worst = power;
+        worstFrame = frame;
+      }
+    }
+  }
+  if (worst > 1.35) {
+    notes.push(
+      `Same-file overlap power ${worst.toFixed(2)} at frame ${worstFrame} (double audio).`,
+    );
+  }
+
+  return { ok: notes.length === 0, notes };
+};

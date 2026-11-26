@@ -1,8 +1,8 @@
 {
   "fps": 30,
   "voice": "af_heart",
-  "breathingGapSec": 2,
-  "breathingGapFrames": 60,
+  "breathingGapSec": 4.5,
+  "breathingGapFrames": 135,
   "verse": {
     "id": "verse",
     "file": "verse.wav",
@@ -31,10 +31,10 @@
     {
       "id": "story-part1-03",
       "file": "story-part1-03.wav",
-      "text": "This is an interlude. A pause in the story. Snuggle deeper, little one, and take one slow breath with me. The boat is waiting. We will sail on when this quiet pause is done.",
-      "speed": 0.75,
-      "durationSec": 15.15,
-      "durationFrames": 455
+      "text": "Snuggle deeper, little one. Take one slow breath with me... in, and out. The little boat is waiting on the soft water. When you are ready, we will sail on together.",
+      "speed": 0.68,
+      "durationSec": 15.4,
+      "durationFrames": 462
     },
     {
       "id": "story-part1-04",
@@ -64,10 +64,10 @@
   "midStoryCue": {
     "id": "mid-story-cue",
     "file": "mid-story-cue.wav",
-    "text": "Here is another interlude — a pause, just for you. You can close your eyes. Breathe in... and breathe out. This pause is not the storm. It is a quiet rest in your own bed. In a moment, we will hear what Jesus says to the wind.",
+    "text": "You can close your eyes. Breathe in... and breathe out. The wind is far away from this room. You are in your own bed, held and warm. In a moment, we will hear what Jesus says to the wind.",
     "speed": 0.68,
-    "durationSec": 21.2,
-    "durationFrames": 636
+    "durationSec": 17.525,
+    "durationFrames": 526
   },
   "storyPart2": [
     {
@@ -81,10 +81,10 @@
     {
       "id": "story-part2-02",
       "file": "story-part2-02.wav",
-      "text": "This is an interlude, a soft pause, so the calm can sink in. Listen. No more whoosh. No more splash. Only still water, and a quiet room. The story has one last gentle part after this pause.",
+      "text": "Listen. No more whoosh. No more splash. Only still water, and a quiet room. Let the calm sink in, slow and soft. There is one last gentle part of the story, when you are ready.",
       "speed": 0.68,
-      "durationSec": 19.5,
-      "durationFrames": 585
+      "durationSec": 17.875,
+      "durationFrames": 536
     },
     {
       "id": "story-part2-03",
@@ -106,19 +106,19 @@
   "sceneDurationSec": {
     "intro": 90,
     "storyPart1": [
-      26.675,
-      26.725,
-      17.15,
-      26.2,
-      23.125,
-      22.7
+      31.675,
+      31.725,
+      22.4,
+      31.2,
+      28.125,
+      27.7
     ],
-    "midStoryCue": 23.2,
+    "midStoryCue": 24.525,
     "storyPart2": [
-      27.85,
-      21.5,
-      23.175,
-      26.875
+      32.85,
+      24.875,
+      28.175,
+      31.875
     ]
   }
 }

@@ -7,6 +7,7 @@ import {
 } from "remotion";
 import {
   CREAM_TEXT,
+  CROSSFADE_FRAMES,
   LULLABY_FINAL_DIM_SEC,
   LULLABY_LYRICS_VISIBLE_SEC,
 } from "../constants/timeline";
@@ -202,10 +203,12 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
     const seqDuration = sequenceDurationInFrames ?? LULLABY_LYRICS_VISIBLE_SEC * fps;
     const lyricsEnd = Math.min(LULLABY_LYRICS_VISIBLE_SEC * fps, seqDuration);
     const fadeLyricsEnd = Math.min(lyricsEnd + 2 * fps, seqDuration);
-    // Soft low-contrast sing-along for first 10 min, then fade out for remaining 20.
+    const lyricIn = Math.min(CROSSFADE_FRAMES, Math.max(0, lyricsEnd - fps - 2));
+    const lyricFull = Math.min(lyricIn + fps, Math.max(lyricIn + 1, lyricsEnd - 1));
+    // Soft low-contrast sing-along after the picture dissolve, then fade out.
     lyricsOpacity = interpolate(
       frame,
-      [0, fps, lyricsEnd, fadeLyricsEnd],
+      [lyricIn, lyricFull, lyricsEnd, Math.max(lyricsEnd + 1, fadeLyricsEnd)],
       [0, 0.28, 0.28, 0],
       {
         extrapolateLeft: "clamp",

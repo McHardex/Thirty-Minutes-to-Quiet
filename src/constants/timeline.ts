@@ -8,10 +8,17 @@ export const INTRO_DURATION_SEC = 90; // twilight 0:00–1:30
  */
 export const PRAYER_TRACK_DURATION_SEC = 169.464;
 /**
- * Hold after the hymn ends so the 1.5s section-edge crossfade
- * does not fade the last phrase of the prayer.
+ * ffprobe silencedetect (noise=-45dB): the prayer waveform is silent from here
+ * through the end of the file. The lullaby rises through that tail.
+ * Do not start the lullaby earlier — the vocal is still present before this.
  */
-export const PRAYER_END_PAD_SEC = 4;
+export const PRAYER_SOUND_END_SEC = 167.11;
+/**
+ * Hold after the file ends so the lullaby can rise without fading the vocal.
+ * The prayer Audio is not edge-faded; the file plays in full, including its
+ * own trailing silence.
+ */
+export const PRAYER_END_PAD_SEC = 8;
 export const PRAYER_DURATION_SEC =
   PRAYER_TRACK_DURATION_SEC + PRAYER_END_PAD_SEC;
 /**
@@ -22,15 +29,18 @@ export const PRAYER_DURATION_SEC =
 export const TOTAL_DURATION_SEC = 30 * 60;
 /** @deprecated Prefer resolveLullabyDurationInFrames — lullaby is the TOTAL remainder. */
 export const LULLABY_DURATION_SEC = TOTAL_DURATION_SEC;
-export const CROSSFADE_FRAMES = 45;
 export const FPS = 30;
+/** Picture dissolve between scenes. */
+export const CROSSFADE_SEC = 4;
+export const CROSSFADE_FRAMES = CROSSFADE_SEC * FPS;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
 
 /**
- * Full-length ACE Music masters are live under public/assets/master/.
- * Intro / story / prayer beds do not loop (tracks cover scene length).
- * Lullaby ~4min masters crossfade-loop across the lullaby remainder of TOTAL.
+ * Full-length ACE Music masters live under public/assets/master/.
+ * Story beds continue across picture cuts (they are not restarted per scene).
+ * When a bed is shorter than the span, it equal-power loop-crossfades.
+ * Lullaby masters loop the same way across the remainder of TOTAL.
  */
 export const MASTER_AUDIO_DEMO_MODE = false;
 
@@ -41,21 +51,54 @@ export const LULLABY_FINAL_DIM_SEC = 2 * 60;
 
 /**
  * Bedtime audio mix (linear gains 0–1). Soft under VO; no sudden jumps.
- * Section edge fades match visual TransitionSeries overlap (CROSSFADE_FRAMES).
+ * Picture fades are CROSSFADE_FRAMES. Music-bed handoffs are longer and live
+ * outside TransitionSeries so overlapping scenes cannot double the same file.
  */
 export const MUSIC_FULL = 0.78;
 export const MUSIC_STORY_BED = 0.42;
+/** Interlude ambience, distinct from the story bed but still under the voice. */
+export const MUSIC_INTERLUDE = 0.5;
 export const MUSIC_DUCKED = 0.2;
 export const MUSIC_PRAYER = 0.72;
 export const MUSIC_LULLABY = 0.88;
 export const VO_VOLUME = 1;
 /** Soft duck / unduck ramp when narration is active over a bed. */
-export const VO_DUCK_RAMP_FRAMES = 30; // 1.0s @ 30fps
+export const VO_DUCK_RAMP_FRAMES = 36; // 1.2s @ 30fps
 /**
- * Overlap when crossfade-looping ~4min lullaby masters through the TOTAL remainder.
- * Longer than section fades so loop joins stay calm.
+ * Overlap when the music bed changes (story ↔ interlude) and when a bed loops.
+ * Twice the picture dissolve so the join is a breath, not a cut.
  */
-export const LULLABY_LOOP_CROSSFADE_SEC = 5;
+export const MUSIC_CROSSFADE_SEC = 8;
+export const MUSIC_CROSSFADE_FRAMES = MUSIC_CROSSFADE_SEC * FPS;
+/** Same overlap for lullaby loop seams. */
+export const LULLABY_LOOP_CROSSFADE_SEC = MUSIC_CROSSFADE_SEC;
+/**
+ * Spoken lines wait this long after a new scene mounts so they do not begin
+ * on the picture cut. The tail keeps the next line from colliding.
+ */
+export const VO_LEAD_IN_SEC = 2.5;
+export const VO_TAIL_SEC = 4.5;
+/** Clickless speech edges. Short so words are not swallowed. */
+export const VO_EDGE_FADE_FRAMES = 8;
+/** Opening of the episode (not a join): music and verse ease in from silence. */
+export const OPENING_FADE_SEC = 2;
+export const OPENING_VO_DELAY_SEC = 0.8;
+/**
+ * ffprobe duration of public/assets/master/intro.mp3.
+ * The intro scene is 90s; the file is longer and must keep playing into the story.
+ */
+export const INTRO_TRACK_DURATION_SEC = 119.918667;
+/** Leading silence in intro.mp3. The opening plays through it; loops skip it. */
+export const INTRO_LEAD_SILENCE_SEC = 0.87;
+/**
+ * Trailing silence (ffprobe silencedetect, noise=-45dB) excluded from loop
+ * seams so a loop does not crossfade music into a hole.
+ */
+export const LULLABY_TAIL_SILENCE_SEC: Record<1 | 2 | 3, number> = {
+  1: 0.833,
+  2: 2.224,
+  3: 0,
+};
 /**
  * Measured durations (ffprobe) for public/assets/master/lullaby-*.mp3.
  * Used to place overlapping loop segments; keep in sync if masters change.

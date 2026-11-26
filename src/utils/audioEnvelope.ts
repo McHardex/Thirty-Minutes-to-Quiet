@@ -1,21 +1,31 @@
 import { interpolate } from "remotion";
 import {
-  CROSSFADE_FRAMES,
   MUSIC_DUCKED,
-  MUSIC_FULL,
   VO_DUCK_RAMP_FRAMES,
+  VO_EDGE_FADE_FRAMES,
 } from "../constants/timeline";
 
-const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
+const clamp01 = (n: number): number => Math.max(0, Math.min(1, n));
+
+/** Equal-power fade in. 0 at t<=0, 1 at t>=1. Sum of squares with the pair is 1. */
+export const equalPowerIn = (t: number): number =>
+  Math.sin(clamp01(t) * (Math.PI / 2));
+
+/** Equal-power fade out. 1 at t<=0, 0 at t>=1. */
+export const equalPowerOut = (t: number): number =>
+  Math.cos(clamp01(t) * (Math.PI / 2));
+
+const easeInOut = (t: number): number =>
+  (1 - Math.cos(Math.PI * clamp01(t))) / 2;
 
 /**
- * Fade gain at scene edges so TransitionSeries overlaps become calm crossfades
- * instead of additive volume bumps or hard cuts.
+ * Short speech edge. Reaches silence a couple of frames before the file is
+ * cut so the last sample is not a click, without eating a word.
  */
-export const sceneEdgeGain = (
-  frame: number,
+export const voEdgeGain = (
+  localFrame: number,
   durationInFrames: number,
-  fadeFrames: number = CROSSFADE_FRAMES,
+  fadeFrames: number = VO_EDGE_FADE_FRAMES,
 ): number => {
   if (durationInFrames <= 1) {
     return 1;
@@ -24,124 +34,110 @@ export const sceneEdgeGain = (
     1,
     Math.min(fadeFrames, Math.floor((durationInFrames - 1) / 2)),
   );
-  return interpolate(
-    frame,
-    [0, fade, Math.max(fade, durationInFrames - 1 - fade), durationInFrames - 1],
-    [0, 1, 1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  const hold = Math.min(2, Math.max(0, durationInFrames - fade - 1));
+  const outStart = durationInFrames - fade - hold;
+  return (
+    equalPowerIn(localFrame / fade) *
+    equalPowerOut((localFrame - outStart) / fade)
   );
 };
 
-/**
- * Soft duck under spoken VO: ramp into ducked level, hold while VO plays,
- * then gently rise in the breathing gap before the scene-edge fade-out.
- */
-export const voDuckGain = (
-  frame: number,
-  options: {
-    /** Last frame where VO is considered active (exclusive of breathing gap). */
-    voActiveThroughFrame: number;
-    ducked?: number;
-    full?: number;
-    rampFrames?: number;
-  },
-): number => {
-  const ducked = options.ducked ?? MUSIC_DUCKED;
-  const full = options.full ?? MUSIC_FULL;
-  const ramp = Math.max(1, options.rampFrames ?? VO_DUCK_RAMP_FRAMES);
-  const voEnd = Math.max(0, options.voActiveThroughFrame);
-
-  if (frame <= voEnd) {
-    // Soft approach into duck at the start of the scene / VO.
-    const t = clamp01(frame / ramp);
-    return full + (ducked - full) * t;
-  }
-
-  // Soft unduck after VO ends (breathing gap).
-  const unduckT = clamp01((frame - voEnd) / ramp);
-  return ducked + (full - ducked) * unduckT;
+export type LevelKey = {
+  frame: number;
+  level: number;
 };
 
-/** Multiply independent linear gains (edge × duck × peak). */
-export const combineGains = (...gains: number[]): number =>
-  gains.reduce((acc, g) => acc * g, 1);
-
-/**
- * Music volume for a scene that may include Kokoro narration.
- * Always applies section edge fades; ducks softly while VO is active.
- */
-export const bedVolumeForScene = (
-  frame: number,
-  durationInFrames: number,
-  options: {
-    narrationActive: boolean;
-    /** VO length in frames; when null/0 and narrationActive, duck whole scene. */
-    voDurationFrames?: number | null;
-    peakWhenFull: number;
-    peakWhenDucked?: number;
-    edgeFadeFrames?: number;
-    duckRampFrames?: number;
-  },
-): number => {
-  const edge = sceneEdgeGain(
-    frame,
-    durationInFrames,
-    options.edgeFadeFrames ?? CROSSFADE_FRAMES,
-  );
-
-  if (!options.narrationActive) {
-    return combineGains(edge, options.peakWhenFull);
-  }
-
-  const voThrough =
-    options.voDurationFrames != null && options.voDurationFrames > 0
-      ? Math.min(durationInFrames - 1, options.voDurationFrames)
-      : durationInFrames - 1;
-
-  const duckedPeak = options.peakWhenDucked ?? MUSIC_DUCKED;
-  const duck = voDuckGain(frame, {
-    voActiveThroughFrame: voThrough,
-    ducked: duckedPeak,
-    full: options.peakWhenFull,
-    rampFrames: options.duckRampFrames,
-  });
-
-  // duck already encodes absolute level (full↔ducked); only multiply edge.
-  return combineGains(edge, duck);
-};
-
-/**
- * Complementary crossfade pair for overlapping loop segments.
- * During [0, fadeFrames) of the overlap: outgoing fades 1→0, incoming 0→1.
- */
-export const loopSegmentGain = (
-  localFrame: number,
-  segmentDurationFrames: number,
-  fadeFrames: number,
-  options: { fadeIn: boolean; fadeOut: boolean },
-): number => {
-  if (segmentDurationFrames <= 1) {
+/** Piecewise level. Ramps between keys use a cosine ease (no slope kink). */
+export const levelAt = (frame: number, keys: readonly LevelKey[]): number => {
+  if (keys.length === 0) {
     return 1;
   }
-  const fade = Math.max(
-    1,
-    Math.min(fadeFrames, Math.floor((segmentDurationFrames - 1) / 2)),
-  );
+  const first = keys[0]!;
+  if (frame <= first.frame) {
+    return first.level;
+  }
+  for (let i = 1; i < keys.length; i++) {
+    const a = keys[i - 1]!;
+    const b = keys[i]!;
+    if (frame <= b.frame) {
+      const span = Math.max(1, b.frame - a.frame);
+      const t = easeInOut((frame - a.frame) / span);
+      return a.level + (b.level - a.level) * t;
+    }
+  }
+  return keys[keys.length - 1]!.level;
+};
 
-  let gain = 1;
-  if (options.fadeIn) {
-    gain *= interpolate(localFrame, [0, fade], [0, 1], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
+export type DuckWindow = {
+  startFrame: number;
+  durationFrames: number;
+};
+
+/**
+ * 0 outside speech, 1 while a line is up, cosine ramps on either side.
+ * Overlapping windows take the stronger duck.
+ */
+export const duckAmount = (
+  frame: number,
+  windows: readonly DuckWindow[],
+  rampFrames: number = VO_DUCK_RAMP_FRAMES,
+): number => {
+  const ramp = Math.max(1, rampFrames);
+  let amount = 0;
+  for (const window of windows) {
+    const start = window.startFrame;
+    const end = window.startFrame + window.durationFrames;
+    if (frame < start - ramp || frame > end + ramp) {
+      continue;
+    }
+    let local = 1;
+    if (frame < start) {
+      local = easeInOut((frame - (start - ramp)) / ramp);
+    } else if (frame > end) {
+      local = easeInOut(1 - (frame - end) / ramp);
+    }
+    amount = Math.max(amount, local);
   }
-  if (options.fadeOut) {
-    gain *= interpolate(
-      localFrame,
-      [segmentDurationFrames - 1 - fade, segmentDurationFrames - 1],
-      [1, 0],
-      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-    );
+  return amount;
+};
+
+/**
+ * Bed level with a soft duck toward MUSIC_DUCKED while VO is active.
+ * `edgeGain` is the crossfade / loop envelope (already equal-power).
+ */
+export const bedGain = (
+  frame: number,
+  options: {
+    keys: readonly LevelKey[];
+    edge: number;
+    windows: readonly DuckWindow[];
+    duck: boolean;
+    ducked?: number;
+    rampFrames?: number;
+    finalDim?: number;
+  },
+): number => {
+  const level = levelAt(frame, options.keys);
+  const ducked = options.ducked ?? MUSIC_DUCKED;
+  const amount = options.duck
+    ? duckAmount(frame, options.windows, options.rampFrames)
+    : 0;
+  const mixed = level + (ducked - level) * amount;
+  const dim = options.finalDim ?? 1;
+  return Math.max(0, options.edge * mixed * dim);
+};
+
+/** Final lullaby dim, 1 before `start`, 0 at `end`. */
+export const finalDimGain = (
+  frame: number,
+  start: number | null,
+  end: number | null,
+): number => {
+  if (start == null || end == null || end <= start) {
+    return 1;
   }
-  return gain;
+  return interpolate(frame, [start, end], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 };
