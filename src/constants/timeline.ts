@@ -3,10 +3,14 @@ export const INTRO_DURATION_SEC = 90; // twilight 0:00–1:30
 /**
  * afinfo duration of public/assets/master/prayer.mp3
  * (user-supplied ACE Music prayer narration; do not regenerate).
- * ffprobe reads 169.438667s; afinfo's 169.464s is the longer estimate,
- * so the section covers the whole vocal and does not cut it off.
+ * Used for the prayer *section* length so the scene outlasts the file.
  */
 export const PRAYER_TRACK_DURATION_SEC = 169.464;
+/**
+ * ffprobe duration of the same file — the decodable media length.
+ * Prayer <Audio> must not run past this (EOF at non-zero volume clicks).
+ */
+export const PRAYER_MEDIA_DURATION_SEC = 169.438667;
 /**
  * ffprobe silencedetect (noise=-45dB): the prayer waveform is silent from here
  * through the end of the file. The lullaby rises through that tail.
@@ -14,9 +18,9 @@ export const PRAYER_TRACK_DURATION_SEC = 169.464;
  */
 export const PRAYER_SOUND_END_SEC = 167.11;
 /**
- * Hold after the file ends so the lullaby can rise without fading the vocal.
- * The prayer Audio is not edge-faded; the file plays in full, including its
- * own trailing silence.
+ * Hold after the file ends so the lullaby can keep rising after prayer Audio
+ * has stopped. Prayer volume equal-power fades across the silence tail only
+ * (never across the vocal); the file content is not edited.
  */
 export const PRAYER_END_PAD_SEC = 8;
 export const PRAYER_DURATION_SEC =
@@ -88,8 +92,23 @@ export const OPENING_VO_DELAY_SEC = 0.8;
  * The intro scene is 90s; the file is longer and must keep playing into the story.
  */
 export const INTRO_TRACK_DURATION_SEC = 119.918667;
-/** Leading silence in intro.mp3. The opening plays through it; loops skip it. */
-export const INTRO_LEAD_SILENCE_SEC = 0.87;
+/**
+ * Skip dead pad before the musical attack in intro.mp3.
+ * -45dB silence ends ~0.87s, but the real attack is a hard slam at ~1.55s
+ * (peak jumps ~0.02→0.59 in 10ms). Opening and loops trim to just before
+ * that attack so the equal-power fade-in softens it instead of playing it
+ * at near-full envelope.
+ */
+export const INTRO_LEAD_SILENCE_SEC = 1.52;
+/**
+ * Leading silence (ffprobe silencedetect, noise=-45dB) skipped on lullaby
+ * starts and loop seams so the fade-in begins on tone, not a hole.
+ */
+export const LULLABY_LEAD_SILENCE_SEC: Record<1 | 2 | 3, number> = {
+  1: 0.1,
+  2: 0.1,
+  3: 0.1,
+};
 /**
  * Trailing silence (ffprobe silencedetect, noise=-45dB) excluded from loop
  * seams so a loop does not crossfade music into a hole.

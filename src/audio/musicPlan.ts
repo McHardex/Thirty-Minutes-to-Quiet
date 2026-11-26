@@ -4,6 +4,7 @@ import {
   INTRO_LEAD_SILENCE_SEC,
   INTRO_TRACK_DURATION_SEC,
   LULLABY_FINAL_DIM_SEC,
+  LULLABY_LEAD_SILENCE_SEC,
   LULLABY_TAIL_SILENCE_SEC,
   LULLABY_TRACK_DURATION_SEC,
   MUSIC_CROSSFADE_FRAMES,
@@ -14,8 +15,8 @@ import {
   MUSIC_STORY_BED,
   OPENING_FADE_SEC,
   OPENING_VO_DELAY_SEC,
+  PRAYER_MEDIA_DURATION_SEC,
   PRAYER_SOUND_END_SEC,
-  PRAYER_TRACK_DURATION_SEC,
   VO_LEAD_IN_SEC,
 } from "../constants/timeline";
 import type { DevotionalSection } from "../timeline/sections";
@@ -112,7 +113,7 @@ const interludeBed = (
     available,
     trimSec,
     fileSec: LULLABY_TRACK_DURATION_SEC[variation],
-    leadSilenceSec: 0,
+    leadSilenceSec: trimSec > 0 ? 0 : LULLABY_LEAD_SILENCE_SEC[variation],
     tailSilenceSec: LULLABY_TAIL_SILENCE_SEC[variation],
     canLoop: true,
     level: MUSIC_INTERLUDE,
@@ -125,7 +126,7 @@ const prayerBed = (available: boolean): BedSpec => ({
   src: MASTER_AUDIO_PATHS.prayer,
   available,
   trimSec: 0,
-  fileSec: PRAYER_TRACK_DURATION_SEC,
+  fileSec: PRAYER_MEDIA_DURATION_SEC,
   leadSilenceSec: 0,
   tailSilenceSec: 0,
   canLoop: false,
@@ -142,7 +143,7 @@ const lullabyBed = (
   available,
   trimSec: 0,
   fileSec: LULLABY_TRACK_DURATION_SEC[variation],
-  leadSilenceSec: 0,
+  leadSilenceSec: LULLABY_LEAD_SILENCE_SEC[variation],
   tailSilenceSec: LULLABY_TAIL_SILENCE_SEC[variation],
   canLoop: true,
   level: MUSIC_LULLABY,
@@ -386,8 +387,9 @@ const displayName = (
 /**
  * Absolute-timeline music. Consecutive scenes that share a bed are one
  * playback (the file is not restarted on the picture cut). A bed change
- * overlaps by MUSIC_CROSSFADE_FRAMES. Prayer plays the supplied file once,
- * with no fade-out. The lullaby rises at the prayer's natural silence.
+ * overlaps by MUSIC_CROSSFADE_FRAMES. Prayer plays the supplied file once
+ * (media length only — never past EOF) and equal-power fades across its
+ * silence tail only. The lullaby rises at PRAYER_SOUND_END_SEC.
  */
 export const buildMusicPlan = (options: {
   episode: EpisodeConfig;
@@ -428,18 +430,29 @@ export const buildMusicPlan = (options: {
     let fadeIn = 0;
     let fadeOut = 0;
 
+    const fileFrames = Math.max(1, floorFrames(group.spec.fileSec, fps));
+    const leadFrames = floorFrames(group.spec.leadSilenceSec, fps);
+    const tailFrames = floorFrames(group.spec.tailSilenceSec, fps);
+    const trimFrames = floorFrames(group.spec.trimSec, fps);
+    const soundEndFrames = roundFrames(PRAYER_SOUND_END_SEC, fps);
+    const prayerMediaFrames = floorFrames(PRAYER_MEDIA_DURATION_SEC, fps);
+    // Silence-only fade on the prayer file so the lullaby can rise without an EOF click.
+    const prayerSilenceFade = Math.max(1, prayerMediaFrames - soundEndFrames);
+
     if (group.spec.kind === "lullaby") {
       const prayerStart = prayer?.startFrame ?? naturalStart;
-      from = prayerStart + roundFrames(PRAYER_SOUND_END_SEC, fps);
+      from = prayerStart + soundEndFrames;
       end = totalEnd;
+      // Long equal-power rise; prayer's silence-tail fade covers the overlap.
       fadeIn = MUSIC_CROSSFADE_FRAMES;
       fadeOut = 0;
     } else if (group.spec.kind === "prayer") {
       from = naturalStart;
-      end = naturalEnd;
+      // Stop at the media end — the section pad continues without Audio.
+      end = naturalStart + prayerMediaFrames;
       // Short rise. The file already has leading silence; do not fade the words.
       fadeIn = 12;
-      fadeOut = 0;
+      fadeOut = prayerSilenceFade;
     } else {
       if (prev && !includesIntro) {
         from = Math.max(0, naturalStart - CROSSFADE_FRAMES);
@@ -462,18 +475,11 @@ export const buildMusicPlan = (options: {
       return;
     }
 
-    const fileFrames = Math.max(1, floorFrames(group.spec.fileSec, fps));
-    const leadFrames = floorFrames(group.spec.leadSilenceSec, fps);
-    const tailFrames = floorFrames(group.spec.tailSilenceSec, fps);
-    const trimFrames = floorFrames(group.spec.trimSec, fps);
-    const openingStory = group.spec.kind === "story" && includesIntro;
-    const firstTrim = openingStory ? 0 : trimFrames > 0 ? trimFrames : leadFrames;
+    // Opening also skips the dead pad so the hard intro attack is faded, not slammed.
+    const firstTrim = trimFrames > 0 ? trimFrames : leadFrames;
     const musicalEnd = Math.max(1, fileFrames - tailFrames);
-    const firstLength =
-      group.spec.kind === "prayer"
-        ? end - from
-        : Math.max(1, musicalEnd - firstTrim);
-    const loopTrim = openingStory ? leadFrames : firstTrim;
+    const firstLength = Math.max(1, musicalEnd - firstTrim);
+    const loopTrim = firstTrim;
     const loopLength = Math.max(1, musicalEnd - loopTrim);
 
     const pieces = sliceBed({
@@ -510,17 +516,26 @@ export const buildMusicPlan = (options: {
     });
   });
 
-  const prayerFileFrames = floorFrames(169.438667, fps);
+  const prayerFileFrames = floorFrames(PRAYER_MEDIA_DURATION_SEC, fps);
+  const prayerSilenceFade = Math.max(
+    1,
+    prayerFileFrames - roundFrames(PRAYER_SOUND_END_SEC, fps),
+  );
   for (const segment of segments) {
     if (segment.src !== MASTER_AUDIO_PATHS.prayer) {
       continue;
     }
-    if (segment.trimBefore !== 0 || segment.fadeOutFrames !== 0) {
-      throw new Error("Prayer playback must not be trimmed or faded out.");
+    if (segment.trimBefore !== 0) {
+      throw new Error("Prayer playback must not be trimmed.");
     }
-    if (segment.durationInFrames < prayerFileFrames) {
+    if (segment.durationInFrames !== prayerFileFrames) {
       throw new Error(
-        `Prayer segment is ${segment.durationInFrames} frames but the file is ${prayerFileFrames} frames.`,
+        `Prayer segment is ${segment.durationInFrames} frames but the media is ${prayerFileFrames} frames.`,
+      );
+    }
+    if (segment.fadeOutFrames !== prayerSilenceFade) {
+      throw new Error(
+        `Prayer fade-out must cover only the silence tail (${prayerSilenceFade} frames), got ${segment.fadeOutFrames}.`,
       );
     }
   }
