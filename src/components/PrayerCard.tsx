@@ -6,7 +6,6 @@ import {
   LORDS_PRAYER_REFERENCE_EN,
 } from "../data/lordsPrayer";
 import { KenBurnsImage } from "./KenBurnsImage";
-import { SyncedPrayerLines } from "./SyncedPrayerLines";
 
 export { LORDS_PRAYER_NKJV } from "../data/lordsPrayer";
 
@@ -16,20 +15,17 @@ export type PrayerCardProps = {
   /** Optional candlelight atmosphere still under the prayer text. */
   atmospherePath?: string;
   durationInFrames?: number;
-  /** When false, render static lines (no soft progress highlight). */
-  syncHighlight?: boolean;
 };
 
 /**
  * Prayer overlay with large serif type. Soft settle + optional Ken Burns bed.
- * Line highlights track the ACE prayer vocal window (proportional timing).
+ * Text stays static (no line/word karaoke) — ACE prayer.mp3 timing is uneven.
  */
 export const PrayerCard: React.FC<PrayerCardProps> = ({
   lines = LORDS_PRAYER_NKJV,
   reference = LORDS_PRAYER_REFERENCE_EN,
   atmospherePath,
   durationInFrames,
-  syncHighlight = true,
 }) => {
   const frame = useCurrentFrame();
   const duration = Math.max(CROSSFADE_FRAMES + 8, durationInFrames ?? 300);
@@ -76,26 +72,22 @@ export const PrayerCard: React.FC<PrayerCardProps> = ({
           >
             Prayer
           </p>
-          {syncHighlight ? (
-            <SyncedPrayerLines lines={lines} fontSize={42} />
-          ) : (
-            <div
-              style={{
-                color: CREAM_TEXT,
-                fontFamily: "Georgia, 'Times New Roman', serif",
-                fontSize: 42,
-                lineHeight: 1.55,
-                fontWeight: 400,
-                textShadow: "0 2px 28px rgba(0, 0, 0, 0.5)",
-              }}
-            >
-              {lines.map((line, i) => (
-                <p key={i} style={{ margin: "0 0 10px" }}>
-                  {line}
-                </p>
-              ))}
-            </div>
-          )}
+          <div
+            style={{
+              color: CREAM_TEXT,
+              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontSize: 42,
+              lineHeight: 1.55,
+              fontWeight: 400,
+              textShadow: "0 2px 28px rgba(0, 0, 0, 0.5)",
+            }}
+          >
+            {lines.map((line, i) => (
+              <p key={i} style={{ margin: "0 0 10px" }}>
+                {line}
+              </p>
+            ))}
+          </div>
           <p
             style={{
               margin: "40px 0 0",
