@@ -134,6 +134,25 @@ def apply_lowmem_patches() -> None:
         _load_text_encoder_lowmem
     )
 
+    # Skip MLX DiT/VAE on 8GB hosts — convert_and_load doubles DiT residency.
+    try:
+        from acestep.core.generation.handler.init_service_setup import (
+            InitServiceSetupMixin,
+        )
+
+        def _skip_mlx(self, *, device: str, use_mlx_dit: bool, mlx_compile_requested: bool):
+            print("[ace-step] lowmem patch: skipping MLX DiT/VAE init", flush=True)
+            self.mlx_decoder = None
+            self.use_mlx_dit = False
+            self.mlx_dit_compiled = False
+            self.mlx_vae = None
+            self.use_mlx_vae = False
+            return ("Disabled by lowmem", "Disabled by lowmem")
+
+        InitServiceSetupMixin._initialize_mlx_backends = _skip_mlx  # type: ignore[method-assign]
+    except Exception as exc:  # noqa: BLE001
+        print(f"[ace-step] lowmem patch: mlx skip failed: {exc}", flush=True)
+
     # After prompt embeddings, drop the text encoder so DiT diffusion can
     # page in turbo weights without jetsam on 8GB unified memory.
     try:
@@ -167,7 +186,7 @@ def apply_lowmem_patches() -> None:
         print(f"[ace-step] lowmem patch: preprocess wrap skipped: {exc}", flush=True)
 
     apply_lowmem_patches._applied = True  # type: ignore[attr-defined]
-    print("[ace-step] lowmem patches applied (dit/vae/text-encoder bf16)", flush=True)
+    print("[ace-step] lowmem patches applied (dit/vae/text-encoder bf16, no mlx)", flush=True)
 
 
 def main() -> int:
