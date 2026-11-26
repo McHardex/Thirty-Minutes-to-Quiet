@@ -19,8 +19,11 @@ import {
   getNightDevotionalDurationInFrames,
   type EpisodeConfig,
 } from "./types/episode";
-import type { NarrationAvailability } from "./types/narration";
-import { loadNarrationDurations } from "./utils/loadNarrationDurations";
+import type {
+  NarrationAvailability,
+  NarrationDurations,
+} from "./types/narration";
+import { fetchNarrationDurations } from "./utils/fetchNarrationDurations";
 import { publicMediaExists } from "./utils/mediaExists";
 import { resolveSceneDurations } from "./utils/narrationTiming";
 
@@ -59,7 +62,7 @@ const resolveNarrationAvailability = (
 const resolveAudioAvailability = (
   slug: string,
   episode: EpisodeConfig,
-  narration: ReturnType<typeof loadNarrationDurations>,
+  narration: NarrationDurations | null,
 ): AudioAvailability => {
   const lullabyPath = `assets/master/lullaby-${episode.lullabyVariation}.mp3`;
   const narrationFiles = narration
@@ -80,10 +83,10 @@ const resolveAudioAvailability = (
   };
 };
 
-const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = ({
+const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = async ({
   props,
 }) => {
-  const narration = loadNarrationDurations(props.slug);
+  const narration = await fetchNarrationDurations(props.slug);
   const timing = resolveSceneDurations(props.episode, narration);
   const durationInFrames = getNightDevotionalDurationInFrames(props.episode, {
     fps: FPS,
@@ -126,8 +129,9 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {EPISODE_MODULES.map((mod) => {
-        const narration = loadNarrationDurations(mod.slug);
-        const timing = resolveSceneDurations(mod.episode, narration);
+        // Initial duration uses episode config fallbacks; calculateMetadata
+        // replaces it with VO-timed lengths from durations.json (browser-safe fetch).
+        const timing = resolveSceneDurations(mod.episode, null);
         const durationInFrames = getNightDevotionalDurationInFrames(
           mod.episode,
           {
