@@ -69,7 +69,19 @@ export const MUSIC_INTERLUDE = 0.5;
  */
 export const MUSIC_DUCKED = 0.06;
 export const MUSIC_PRAYER = 0.72;
+/**
+ * Lullaby bed levels — gentle “dim the room” taper across the long fill.
+ * Final 2-min silence is still `finalDimGain` × the level at `LULLABY_FINAL_DIM_SEC`.
+ */
 export const MUSIC_LULLABY = 0.88;
+/** After sing-along lyrics (~10 min into lullaby). */
+export const MUSIC_LULLABY_AFTER_LYRICS = 0.7;
+/** Start of the last third of the lullaby fill. */
+export const MUSIC_LULLABY_LAST_THIRD = 0.48;
+/** Level at the start of the final 2-min fade (then × finalDim → 0). */
+export const MUSIC_LULLABY_PRE_FADE = 0.32;
+/** Late quiet beats just before prayer (story bed under VO stays ducked). */
+export const MUSIC_INTERLUDE_LATE = 0.38;
 export const VO_VOLUME = 1;
 /** Soft duck / unduck ramp when narration is active over a bed. */
 export const VO_DUCK_RAMP_FRAMES = 36; // 1.2s @ 30fps

@@ -11,7 +11,10 @@ import {
   LULLABY_FINAL_DIM_SEC,
   LULLABY_LYRICS_VISIBLE_SEC,
 } from "../constants/timeline";
-import { KenBurnsImage, type KenBurnsDirection } from "./KenBurnsImage";
+import {
+  KenBurnsImage,
+  type KenBurnsDirection,
+} from "./KenBurnsImage";
 
 export type DimMode = "twilight" | "storybook" | "candlelight" | "sleep";
 
@@ -198,13 +201,27 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
 
   let blackout = 0;
   let lyricsOpacity = 0;
+  /** Extra sleep-only veil that deepens across the long fill (before final blackout). */
+  let sleepVeil = 0;
+  let sleepMotionAmount = 1;
+  let atmosphereDim =
+    mode === "sleep" ? 0.42 : mode === "candlelight" ? 0.45 : 0.32;
+  let atmosphereVignette =
+    mode === "sleep" ? 0.72 : mode === "candlelight" ? 0.68 : 0.58;
 
   if (mode === "sleep") {
-    const seqDuration = sequenceDurationInFrames ?? LULLABY_LYRICS_VISIBLE_SEC * fps;
+    const seqDuration =
+      sequenceDurationInFrames ?? LULLABY_LYRICS_VISIBLE_SEC * fps;
     const lyricsEnd = Math.min(LULLABY_LYRICS_VISIBLE_SEC * fps, seqDuration);
     const fadeLyricsEnd = Math.min(lyricsEnd + 2 * fps, seqDuration);
-    const lyricIn = Math.min(CROSSFADE_FRAMES, Math.max(0, lyricsEnd - fps - 2));
-    const lyricFull = Math.min(lyricIn + fps, Math.max(lyricIn + 1, lyricsEnd - 1));
+    const lyricIn = Math.min(
+      CROSSFADE_FRAMES,
+      Math.max(0, lyricsEnd - fps - 2),
+    );
+    const lyricFull = Math.min(
+      lyricIn + fps,
+      Math.max(lyricIn + 1, lyricsEnd - 1),
+    );
     // Soft low-contrast sing-along after the picture dissolve, then fade out.
     lyricsOpacity = interpolate(
       frame,
@@ -216,11 +233,44 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
       },
     );
 
+    const lastThird = Math.floor((seqDuration * 2) / 3);
     const dimStart = Math.max(0, seqDuration - LULLABY_FINAL_DIM_SEC * fps);
-    blackout = interpolate(frame, [dimStart, Math.max(dimStart + 1, seqDuration - 1)], [0, 1], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
+    // Progressive “dim the room”: steady through lyrics, deeper last third.
+    atmosphereDim = interpolate(
+      frame,
+      [0, lyricsEnd, lastThird, Math.max(lastThird + 1, dimStart)],
+      [0.42, 0.52, 0.68, 0.78],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+    );
+    atmosphereVignette = interpolate(
+      frame,
+      [0, lyricsEnd, lastThird, Math.max(lastThird + 1, dimStart)],
+      [0.72, 0.78, 0.88, 0.94],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+    );
+    sleepVeil = interpolate(
+      frame,
+      [lyricsEnd, lastThird, Math.max(lastThird + 1, dimStart)],
+      [0, 0.22, 0.42],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+    );
+    // Nearly freeze the picture in the final third.
+    sleepMotionAmount = interpolate(
+      frame,
+      [0, lyricsEnd, lastThird, Math.max(lastThird + 1, dimStart)],
+      [1, 0.55, 0.22, 0.08],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+    );
+
+    blackout = interpolate(
+      frame,
+      [dimStart, Math.max(dimStart + 1, seqDuration - 1)],
+      [0, 1],
+      {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      },
+    );
   }
 
   const lanternPulse =
@@ -231,11 +281,6 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
         })
       : 0;
 
-  const atmosphereDim =
-    mode === "sleep" ? 0.42 : mode === "candlelight" ? 0.45 : 0.32;
-  const atmosphereVignette =
-    mode === "sleep" ? 0.72 : mode === "candlelight" ? 0.68 : 0.58;
-
   return (
     <AbsoluteFill style={{ backgroundColor: MODE_BASE[mode] }}>
       {atmospherePath ? (
@@ -245,6 +290,8 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
           durationInFrames={sequenceDurationInFrames}
           vignette={atmosphereVignette}
           dim={atmosphereDim}
+          motionAmount={mode === "sleep" ? sleepMotionAmount : 1}
+          motionEase={mode === "sleep" ? "decelerate" : "linear"}
         />
       ) : null}
 
@@ -268,6 +315,14 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
 
       {mode === "sleep" ? (
         <>
+          {sleepVeil > 0 ? (
+            <AbsoluteFill
+              style={{
+                backgroundColor: "rgba(4, 6, 12, 1)",
+                opacity: sleepVeil,
+              }}
+            />
+          ) : null}
           <SleepLyrics lyrics={lyrics} opacity={lyricsOpacity} />
           <AbsoluteFill
             style={{

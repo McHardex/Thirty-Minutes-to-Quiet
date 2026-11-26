@@ -6,13 +6,18 @@ import {
   LULLABY_FINAL_DIM_SEC,
   LULLABY_LEAD_SILENCE_SEC,
   LULLABY_LOOP_CROSSFADE_SEC,
+  LULLABY_LYRICS_VISIBLE_SEC,
   LULLABY_TAIL_SILENCE_SEC,
   LULLABY_TRACK_DURATION_SEC,
   MUSIC_CROSSFADE_FRAMES,
   MUSIC_FULL,
   MUSIC_INTERLUDE,
+  MUSIC_INTERLUDE_LATE,
   MUSIC_LOOP_CROSSFADE_FRAMES,
   MUSIC_LULLABY,
+  MUSIC_LULLABY_AFTER_LYRICS,
+  MUSIC_LULLABY_LAST_THIRD,
+  MUSIC_LULLABY_PRE_FADE,
   MUSIC_PRAYER,
   MUSIC_STORY_BED,
   OPENING_FADE_SEC,
@@ -219,13 +224,72 @@ const bedLevelFor = (group: Group, section: DevotionalSection): number => {
   if (group.spec.kind === "story") {
     return MUSIC_STORY_BED;
   }
+  // Late quiet beats (story part 2 interludes / mid-story) sit softer before prayer.
+  if (group.spec.kind === "interlude" && section.kind === "story2") {
+    return MUSIC_INTERLUDE_LATE;
+  }
+  if (group.spec.kind === "interlude" && section.kind === "midStory") {
+    return MUSIC_INTERLUDE_LATE;
+  }
   return group.spec.level;
+};
+
+/**
+ * Long lullaby fill: gently lower the bed across lyrics → last third → pre-fade,
+ * then `finalDimGain` finishes the last 2 minutes to silence. No new attacks.
+ */
+const lullabyLevelKeys = (
+  spanFrom: number,
+  lullabyStart: number,
+  lullabyDuration: number,
+  fps: number,
+): LevelKey[] => {
+  const lyricsEnd = lullabyStart + roundFrames(LULLABY_LYRICS_VISIBLE_SEC, fps);
+  const lastThird = lullabyStart + Math.floor((lullabyDuration * 2) / 3);
+  const finalDimStart = Math.max(
+    0,
+    lullabyStart + lullabyDuration - roundFrames(LULLABY_FINAL_DIM_SEC, fps),
+  );
+  const keys: LevelKey[] = [
+    { frame: spanFrom, level: MUSIC_LULLABY },
+    { frame: Math.max(spanFrom, lyricsEnd), level: MUSIC_LULLABY_AFTER_LYRICS },
+    {
+      frame: Math.max(spanFrom, lastThird),
+      level: MUSIC_LULLABY_LAST_THIRD,
+    },
+    {
+      frame: Math.max(spanFrom, finalDimStart),
+      level: MUSIC_LULLABY_PRE_FADE,
+    },
+  ];
+  // Drop duplicate / out-of-order frames if the fill is unusually short.
+  const deduped: LevelKey[] = [];
+  for (const key of keys) {
+    const prev = deduped[deduped.length - 1];
+    if (prev && key.frame <= prev.frame) {
+      prev.level = key.level;
+      continue;
+    }
+    deduped.push({ ...key });
+  }
+  return deduped;
 };
 
 const levelKeysFor = (
   group: Group,
   spanFrom: number,
+  fps: number = FPS,
 ): LevelKey[] => {
+  if (group.spec.kind === "lullaby") {
+    const lullaby = group.sections[0]!;
+    return lullabyLevelKeys(
+      spanFrom,
+      lullaby.startFrame,
+      lullaby.durationInFrames,
+      fps,
+    );
+  }
+
   const keys: LevelKey[] = [];
   let level = group.sections[0]
     ? bedLevelFor(group, group.sections[0]!)
@@ -516,7 +580,7 @@ export const buildMusicPlan = (options: {
       canLoop: group.spec.canLoop && group.spec.kind !== "prayer",
     });
 
-    const keys = levelKeysFor(group, from);
+    const keys = levelKeysFor(group, from, fps);
     const duck = group.spec.kind === "story" || group.spec.kind === "interlude";
     pieces.forEach((piece, pieceIndex) => {
       segments.push({

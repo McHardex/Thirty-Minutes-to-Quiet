@@ -22,6 +22,8 @@ export type StoryCardProps = {
   beatIndex?: number;
   vignette?: number;
   dim?: number;
+  /** Scales Ken Burns travel (1 = full). Late quiet beats use a smaller value. */
+  motionAmount?: number;
   /**
    * VO length in frames for karaoke highlighting. When null/omitted, text
    * renders static (no word sync).
@@ -45,6 +47,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
   beatIndex = 0,
   vignette,
   dim,
+  motionAmount = 1,
   narrationDurationFrames = null,
   narrationFromFrame = 0,
 }) => {
@@ -85,6 +88,8 @@ export const StoryCard: React.FC<StoryCardProps> = ({
           durationInFrames={durationInFrames}
           vignette={vignette ?? 0.62}
           dim={dim ?? 0.38}
+          motionAmount={motionAmount}
+          motionEase={motionAmount < 1 ? "decelerate" : "linear"}
         />
       ) : null}
 

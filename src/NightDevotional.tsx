@@ -192,6 +192,8 @@ const StoryBeatScene: React.FC<{
   narrationFromFrame: number;
   durationInFrames: number;
   beatIndex?: number;
+  /** Story part 2 (and late quiet beats) settle darker/slower before prayer. */
+  settleTowardSleep?: boolean;
 }> = ({
   slug,
   beat,
@@ -202,8 +204,18 @@ const StoryBeatScene: React.FC<{
   narrationFromFrame,
   durationInFrames,
   beatIndex = 0,
+  settleTowardSleep = false,
 }) => {
   const isInterlude = beat.kind === "interlude";
+  const late = settleTowardSleep;
+  const kenBurnsDirection = isInterlude
+    ? "drift"
+    : late
+      ? "zoom-out"
+      : undefined;
+  const vignette = isInterlude ? (late ? 0.86 : 0.78) : late ? 0.74 : undefined;
+  const dim = isInterlude ? (late ? 0.64 : 0.55) : late ? 0.5 : undefined;
+  const motionAmount = late ? (isInterlude ? 0.45 : 0.62) : 1;
 
   return (
     <AbsoluteFill>
@@ -222,9 +234,10 @@ const StoryBeatScene: React.FC<{
         label={label}
         durationInFrames={durationInFrames}
         beatIndex={beatIndex}
-        kenBurnsDirection={isInterlude ? "drift" : undefined}
-        vignette={isInterlude ? 0.78 : undefined}
-        dim={isInterlude ? 0.55 : undefined}
+        kenBurnsDirection={kenBurnsDirection}
+        vignette={vignette}
+        dim={dim}
+        motionAmount={motionAmount}
         narrationDurationFrames={
           narrationAvailable ? narrationDurationFrames : null
         }
@@ -269,9 +282,10 @@ const MidStoryScene: React.FC<{
         imagePath={cue.imagePath}
         durationInFrames={durationInFrames}
         beatIndex={4}
-        kenBurnsDirection="zoom-out"
-        vignette={0.78}
-        dim={0.55}
+        kenBurnsDirection="drift"
+        vignette={0.84}
+        dim={0.6}
+        motionAmount={0.5}
         narrationDurationFrames={
           narrationAvailable ? narrationDurationFrames : null
         }
@@ -433,6 +447,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
         narrationFromFrame={voiceFrom}
         durationInFrames={frames}
         beatIndex={segment.beatIndex}
+        settleTowardSleep={segment.kind === "story2"}
       />,
     );
   });

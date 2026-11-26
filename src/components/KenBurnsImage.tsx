@@ -16,6 +16,8 @@ export type KenBurnsDirection =
   | "pan-up"
   | "drift";
 
+export type KenBurnsMotionEase = "linear" | "decelerate";
+
 export type KenBurnsImageProps = {
   /** Path relative to `public/`. */
   srcPath: string;
@@ -30,6 +32,16 @@ export type KenBurnsImageProps = {
   vignette?: number;
   /** Extra dim overlay for text legibility (0–1). */
   dim?: number;
+  /**
+   * Scales pan/zoom travel away from a calm rest pose (1 = full, 0 = still).
+   * Sleep mode tapers this so the last third barely moves.
+   */
+  motionAmount?: number;
+  /**
+   * `decelerate` front-loads motion and nearly freezes the last third —
+   * parent dimming the room, not a steady sightseeing pan.
+   */
+  motionEase?: KenBurnsMotionEase;
 };
 
 /**
@@ -42,43 +54,54 @@ export const KenBurnsImage: React.FC<KenBurnsImageProps> = ({
   durationInFrames,
   vignette = 0.55,
   dim = 0.35,
+  motionAmount = 1,
+  motionEase = "linear",
 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames: compositionDuration } = useVideoConfig();
   const span = Math.max(1, durationInFrames ?? compositionDuration);
-  const t = interpolate(frame, [0, span], [0, 1], {
+  const linearT = interpolate(frame, [0, span], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+  // Ease-out cubic: most travel early; last third crawls toward rest.
+  const t =
+    motionEase === "decelerate"
+      ? 1 - Math.pow(1 - linearT, 3)
+      : linearT;
+  const amount = Math.max(0, Math.min(1, motionAmount));
 
   let scale = 1.08;
   let translateX = 0;
   let translateY = 0;
 
+  const mix = (from: number, to: number): number =>
+    from + (to - from) * t * amount;
+
   switch (direction) {
     case "zoom-in":
-      scale = interpolate(t, [0, 1], [1.04, 1.12]);
-      translateY = interpolate(t, [0, 1], [0, -1.2]);
+      scale = mix(1.04, 1.12);
+      translateY = mix(0, -1.2);
       break;
     case "zoom-out":
-      scale = interpolate(t, [0, 1], [1.14, 1.05]);
+      scale = mix(1.14, 1.05);
       break;
     case "pan-left":
-      scale = 1.14;
-      translateX = interpolate(t, [0, 1], [2.5, -2.5]);
+      scale = 1.08 + 0.06 * amount;
+      translateX = mix(2.5, -2.5);
       break;
     case "pan-right":
-      scale = 1.14;
-      translateX = interpolate(t, [0, 1], [-2.5, 2.5]);
+      scale = 1.08 + 0.06 * amount;
+      translateX = mix(-2.5, 2.5);
       break;
     case "pan-up":
-      scale = 1.12;
-      translateY = interpolate(t, [0, 1], [2, -2]);
+      scale = 1.08 + 0.04 * amount;
+      translateY = mix(2, -2);
       break;
     case "drift":
-      scale = interpolate(t, [0, 1], [1.06, 1.1]);
-      translateX = interpolate(t, [0, 1], [-1.2, 1.2]);
-      translateY = interpolate(t, [0, 1], [0.8, -0.8]);
+      scale = mix(1.06, 1.1);
+      translateX = mix(-1.2, 1.2);
+      translateY = mix(0.8, -0.8);
       break;
     default:
       break;
