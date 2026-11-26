@@ -15,92 +15,110 @@
     {
       "id": "story-part1-01",
       "file": "story-part1-01.wav",
-      "text": "As evening settled soft and gold over the quiet water... Jesus whispered to His friends, Let us sail to the other side.",
+      "text": "Little one, come sit close. The day was ending, and the lake wore a soft gold blanket. Jesus looked at His friends, the ones who had walked with Him all day, and He smiled. Let us sail to the other side, He said. No rush. Just a wooden boat, an evening breeze, and a journey they would take together.",
       "speed": 0.75,
-      "durationSec": 10.375,
-      "durationFrames": 311
+      "durationSec": 24.675,
+      "durationFrames": 740
     },
     {
       "id": "story-part1-02",
       "file": "story-part1-02.wav",
-      "text": "They stepped into the little boat, just as they were. Other tiny boats drifted nearby... like lanterns on a calm lake.",
+      "text": "They left the busy shore and stepped into the little boat, just as they were... no extra coats, no big bags, just themselves. Other tiny boats came along, bobbing beside them like floating lanterns. The wood said tap, tap, tap, as the water patted the sides. Off they went, toward the other side.",
       "speed": 0.75,
-      "durationSec": 9.875,
-      "durationFrames": 296
+      "durationSec": 24.725,
+      "durationFrames": 742
     },
     {
       "id": "story-part1-03",
       "file": "story-part1-03.wav",
-      "text": "A cool night breeze brushed the sails. Waves patted the wood, gentle as a heartbeat... splash, splash, soft.",
+      "text": "This is an interlude. A pause in the story. Snuggle deeper, little one, and take one slow breath with me. The boat is waiting. We will sail on when this quiet pause is done.",
       "speed": 0.75,
-      "durationSec": 9.875,
-      "durationFrames": 296
+      "durationSec": 15.15,
+      "durationFrames": 455
     },
     {
       "id": "story-part1-04",
       "file": "story-part1-04.wav",
-      "text": "Jesus rested in the back of the boat, asleep on a pillow... peaceful under the starry sky, while His friends watched the water shimmer.",
+      "text": "Then the wind changed its song. Whoosh... it pushed at the sail, and the little waves grew tall. Splash, splash, splash... water climbed over the edge and began to fill the boat. The friends held on tight. Rock, rock, rock. A great wind was on the lake, and the boat grew heavy with water.",
       "speed": 0.75,
-      "durationSec": 11.275,
-      "durationFrames": 338
+      "durationSec": 24.2,
+      "durationFrames": 726
+    },
+    {
+      "id": "story-part1-05",
+      "file": "story-part1-05.wav",
+      "text": "And where was Jesus? In the back of the boat, asleep on a pillow. The wind was loud, the boat was rocking... and He rested, peaceful as a bedtime hush. His friends stared with wide eyes. How can He sleep, they wondered, when the water is coming in?",
+      "speed": 0.75,
+      "durationSec": 21.125,
+      "durationFrames": 634
+    },
+    {
+      "id": "story-part1-06",
+      "file": "story-part1-06.wav",
+      "text": "Oh, they were afraid. Hearts thumped like little drums. They reached for Jesus and woke Him, voices shaky in the wind. Teacher, they said... do You not care that we are perishing? The waves are in the boat. Lord, save us. Please be with us now.",
+      "speed": 0.75,
+      "durationSec": 20.7,
+      "durationFrames": 621
     }
   ],
   "midStoryCue": {
     "id": "mid-story-cue",
     "file": "mid-story-cue.wav",
-    "text": "Take a slow, cozy breath... snuggle deeper under your blanket. God is near. The story is growing quiet... and safe.",
+    "text": "Here is another interlude — a pause, just for you. You can close your eyes. Breathe in... and breathe out. This pause is not the storm. It is a quiet rest in your own bed. In a moment, we will hear what Jesus says to the wind.",
     "speed": 0.68,
-    "durationSec": 12,
-    "durationFrames": 360
+    "durationSec": 21.2,
+    "durationFrames": 636
   },
   "storyPart2": [
     {
       "id": "story-part2-01",
       "file": "story-part2-01.wav",
-      "text": "His friends leaned close, soft voices. Teacher... we feel small. Will You stay with us?",
+      "text": "Jesus stood up in the boat, kind and steady. He looked at the loud wind. He looked at the wild sea. Then He said, Peace, be still. And the wind ceased. It obeyed Him. The waves sat down, one by one, until there was a great calm... smooth as a blanket pulled up to your chin.",
       "speed": 0.68,
-      "durationSec": 9,
-      "durationFrames": 270
+      "durationSec": 25.85,
+      "durationFrames": 776
     },
     {
       "id": "story-part2-02",
       "file": "story-part2-02.wav",
-      "text": "Jesus stood, kind and calm, and said to the water, \"Peace, be still.\" And the lake grew quiet... a great, gentle calm.",
+      "text": "This is an interlude, a soft pause, so the calm can sink in. Listen. No more whoosh. No more splash. Only still water, and a quiet room. The story has one last gentle part after this pause.",
       "speed": 0.68,
-      "durationSec": 11.625,
-      "durationFrames": 349
+      "durationSec": 19.5,
+      "durationFrames": 585
     },
     {
       "id": "story-part2-03",
       "file": "story-part2-03.wav",
-      "text": "Why worry, little hearts? He is with you. His love is stronger than the wind... and softer than sleep.",
+      "text": "Jesus turned to His friends. His voice was warm, not angry. Why are you so fearful? He asked. How is it that you have no faith? I was here in the boat the whole time. You do not have to carry the wind alone. I am with you.",
       "speed": 0.68,
-      "durationSec": 9.4,
-      "durationFrames": 282
+      "durationSec": 21.175,
+      "durationFrames": 635
     },
     {
       "id": "story-part2-04",
       "file": "story-part2-04.wav",
-      "text": "They looked at one another in wonder... Who is this, that even the wind and the sea listen to Him? Rest now. You are safe.",
+      "text": "The friends looked at Jesus, then at the quiet lake, then at each other. Who is this, they whispered, that even the wind and the sea obey Him? They were full of wonder. The great calm stayed on the water. And now, little one, that same peace can stay with you. Rest. You are safe.",
       "speed": 0.68,
-      "durationSec": 10.775,
-      "durationFrames": 323
+      "durationSec": 24.875,
+      "durationFrames": 746
     }
   ],
   "sceneDurationSec": {
     "intro": 90,
     "storyPart1": [
-      12.375,
-      11.875,
-      11.875,
-      13.275
+      26.675,
+      26.725,
+      17.15,
+      26.2,
+      23.125,
+      22.7
     ],
-    "midStoryCue": 14,
+    "midStoryCue": 23.2,
     "storyPart2": [
-      11,
-      13.625,
-      11.4,
-      12.775
+      27.85,
+      21.5,
+      23.175,
+      26.875
     ]
   }
 }

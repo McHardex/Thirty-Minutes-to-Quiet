@@ -3,6 +3,8 @@ import type { EpisodeModule } from "../types/episode";
 /**
  * Episode 01 — Peace, Be Still
  * Soft bedtime retelling for ages 3–8 (Kokoro breathing punctuation).
+ * Story stills stay on the photographic 01–09 plates.
+ * Pauses use a different bed than the story, and say they are an interlude.
  * Asset paths remain under public/episodes/ep01/…
  */
 const episodeModule: EpisodeModule = {
@@ -17,52 +19,68 @@ const episodeModule: EpisodeModule = {
     },
     storyPart1: [
       {
-        text: "As evening settled soft and gold over the quiet water... Jesus whispered to His friends, Let us sail to the other side.",
+        text: "Little one, come sit close. The day was ending, and the lake wore a soft gold blanket. Jesus looked at His friends, the ones who had walked with Him all day, and He smiled. Let us sail to the other side, He said. No rush. Just a wooden boat, an evening breeze, and a journey they would take together.",
         imagePath: "episodes/ep01/images/01-evening-departure.jpg",
-        durationSec: 14,
+        durationSec: 28,
       },
       {
-        text: "They stepped into the little boat, just as they were. Other tiny boats drifted nearby... like lanterns on a calm lake.",
+        text: "They left the busy shore and stepped into the little boat, just as they were... no extra coats, no big bags, just themselves. Other tiny boats came along, bobbing beside them like floating lanterns. The wood said tap, tap, tap, as the water patted the sides. Off they went, toward the other side.",
         imagePath: "episodes/ep01/images/02-boats-on-water.jpg",
-        durationSec: 14,
+        durationSec: 28,
       },
       {
-        text: "A cool night breeze brushed the sails. Waves patted the wood, gentle as a heartbeat... splash, splash, soft.",
+        kind: "interlude",
+        bed: "lullaby-3",
+        text: "This is an interlude. A pause in the story. Snuggle deeper, little one, and take one slow breath with me. The boat is waiting. We will sail on when this quiet pause is done.",
+        imagePath: "episodes/ep01/images/atmosphere-twilight.jpg",
+        durationSec: 20,
+      },
+      {
+        text: "Then the wind changed its song. Whoosh... it pushed at the sail, and the little waves grew tall. Splash, splash, splash... water climbed over the edge and began to fill the boat. The friends held on tight. Rock, rock, rock. A great wind was on the lake, and the boat grew heavy with water.",
         imagePath: "episodes/ep01/images/03-storm-rising.jpg",
-        durationSec: 14,
+        durationSec: 30,
       },
       {
-        text: "Jesus rested in the back of the boat, asleep on a pillow... peaceful under the starry sky, while His friends watched the water shimmer.",
+        text: "And where was Jesus? In the back of the boat, asleep on a pillow. The wind was loud, the boat was rocking... and He rested, peaceful as a bedtime hush. His friends stared with wide eyes. How can He sleep, they wondered, when the water is coming in?",
         imagePath: "episodes/ep01/images/04-jesus-asleep.jpg",
-        durationSec: 14,
+        durationSec: 26,
+      },
+      {
+        text: "Oh, they were afraid. Hearts thumped like little drums. They reached for Jesus and woke Him, voices shaky in the wind. Teacher, they said... do You not care that we are perishing? The waves are in the boat. Lord, save us. Please be with us now.",
+        imagePath: "episodes/ep01/images/06-disciples-wake-jesus.jpg",
+        durationSec: 28,
       },
     ],
     midStoryCue: {
-      text: "Take a slow, cozy breath... snuggle deeper under your blanket. God is near. The story is growing quiet... and safe.",
+      bed: "lullaby-2",
+      text: "Here is another interlude — a pause, just for you. You can close your eyes. Breathe in... and breathe out. This pause is not the storm. It is a quiet rest in your own bed. In a moment, we will hear what Jesus says to the wind.",
       audioPath: "episodes/ep-01-peace-be-still/audio/mid-story-cue.wav",
       imagePath: "episodes/ep01/images/05-disciples-afraid.jpg",
-      durationSec: 16,
+      durationSec: 22,
     },
     storyPart2: [
       {
-        text: "His friends leaned close, soft voices. Teacher... we feel small. Will You stay with us?",
-        imagePath: "episodes/ep01/images/06-disciples-wake-jesus.jpg",
-        durationSec: 12,
-      },
-      {
-        text: 'Jesus stood, kind and calm, and said to the water, "Peace, be still." And the lake grew quiet... a great, gentle calm.',
+        text: "Jesus stood up in the boat, kind and steady. He looked at the loud wind. He looked at the wild sea. Then He said, Peace, be still. And the wind ceased. It obeyed Him. The waves sat down, one by one, until there was a great calm... smooth as a blanket pulled up to your chin.",
         imagePath: "episodes/ep01/images/07-peace-be-still.jpg",
-        durationSec: 16,
+        durationSec: 32,
       },
       {
-        text: "Why worry, little hearts? He is with you. His love is stronger than the wind... and softer than sleep.",
+        kind: "interlude",
+        bed: "lullaby-3",
+        trimBeforeSec: 80,
+        text: "This is an interlude, a soft pause, so the calm can sink in. Listen. No more whoosh. No more splash. Only still water, and a quiet room. The story has one last gentle part after this pause.",
+        imagePath: "episodes/ep01/images/atmosphere-sleep.jpg",
+        durationSec: 20,
+      },
+      {
+        text: "Jesus turned to His friends. His voice was warm, not angry. Why are you so fearful? He asked. How is it that you have no faith? I was here in the boat the whole time. You do not have to carry the wind alone. I am with you.",
         imagePath: "episodes/ep01/images/08-why-fearful.jpg",
-        durationSec: 12,
+        durationSec: 26,
       },
       {
-        text: "They looked at one another in wonder... Who is this, that even the wind and the sea listen to Him? Rest now. You are safe.",
+        text: "The friends looked at Jesus, then at the quiet lake, then at each other. Who is this, they whispered, that even the wind and the sea obey Him? They were full of wonder. The great calm stayed on the water. And now, little one, that same peace can stay with you. Rest. You are safe.",
         imagePath: "episodes/ep01/images/09-awe-and-wonder.jpg",
-        durationSec: 14,
+        durationSec: 30,
       },
     ],
     nl: {
@@ -72,18 +90,20 @@ const episodeModule: EpisodeModule = {
         text: 'Toen stond Hij op en bestrafte de wind, en zei tegen de zee: "Vrede, wees stil!" En de wind ging liggen, en er kwam een grote stilte.',
       },
       storyPart1: [
-        "Toen de avond zacht en goud over het stille water kwam... fluisterde Jezus tegen Zijn vrienden: Laten we naar de overkant varen.",
-        "Ze stapten in het kleine bootje, precies zoals ze waren. Andere piepkleine bootjes dreven mee... als lantaarns op een kalm meer.",
-        "Een koele avondbries aaide de zeilen. Golven klopten zacht tegen het hout... plons, plons, zacht.",
-        "Jezus rustte achterin de boot, slapend op een kussen... vredig onder de sterrenhemel, terwijl Zijn vrienden naar het glinsterende water keken.",
+        "Kleintje, kom maar dichtbij. De dag liep ten einde, en het meer droeg een zachte gouden deken. Jezus keek naar Zijn vrienden, die de hele dag met Hem hadden gelopen, en Hij glimlachte. Laten we naar de overkant varen, zei Hij. Geen haast. Alleen een houten boot, een avondbries, en een reis die ze samen zouden maken.",
+        "Ze verlieten de drukke oever en stapten in het kleine bootje, precies zoals ze waren... geen extra jassen, geen grote tassen, alleen zichzelf. Andere piepkleine bootjes kwamen mee, deinend ernaast als drijvende lantaarns. Het hout zei tik, tik, tik, terwijl het water tegen de zijkanten klopte. Daar gingen ze, naar de overkant.",
+        "Dit is een interlude. Een pauze in het verhaal. Kruip dieper weg, kleintje, en haal één langzame adem met mij. De boot wacht. We varen verder als deze stille pauze voorbij is.",
+        "Toen veranderde de wind van lied. Woesh... hij duwde tegen het zeil, en de kleine golven werden hoog. Plons, plons, plons... water klom over de rand en begon de boot te vullen. De vrienden hielden zich stevig vast. Schommel, schommel, schommel. Er stond een grote wind op het meer, en de boot werd zwaar van het water.",
+        "En waar was Jezus? Achter in de boot, in slaap op een kussen. De wind was luid, de boot schommelde... en Hij rustte, vredig als een fluistering voor het slapengaan. Zijn vrienden staarden met grote ogen. Hoe kan Hij slapen, vroegen ze zich af, terwijl het water naar binnen komt?",
+        "O, ze waren bang. Hartjes bonsden als kleine trommels. Ze reikten naar Jezus en wekten Hem, met stemmen die trilden in de wind. Meester, zeiden ze... geeft U er niet om dat wij vergaan? De golven staan in de boot. Heer, red ons. Wees nu alstublieft bij ons.",
       ],
       midStoryCue:
-        "Neem een langzame, warme ademhaling... kruip dieper onder je dekentje. God is dichtbij. Het verhaal wordt stil... en veilig.",
+        "Hier is nog een interlude — een pauze, alleen voor jou. Je mag je ogen dichtdoen. Adem in... en adem uit. Deze pauze is niet de storm. Het is een stille rust in je eigen bed. Zo meteen horen we wat Jezus tegen de wind zegt.",
       storyPart2: [
-        "Zijn vrienden leunden dichterbij, met zachte stemmen. Meester... we voelen ons klein. Blijft U bij ons?",
-        'Jezus stond op, vriendelijk en kalm, en zei tegen het water: "Vrede, wees stil." En het meer werd stil... een grote, zachte rust.',
-        "Waarom tobben, kleine hartjes? Hij is bij jou. Zijn liefde is sterker dan de wind... en zachter dan slaap.",
-        "Ze keken elkaar vol verwondering aan... Wie is Deze, dat zelfs de wind en de zee naar Hem luisteren? Rust nu. Jij bent veilig.",
+        "Jezus stond op in de boot, vriendelijk en vast. Hij keek naar de luide wind. Hij keek naar de wilde zee. Toen zei Hij: Vrede, wees stil. En de wind ging liggen. Hij gehoorzaamde Hem. De golven gingen zitten, een voor een, tot er een grote stilte kwam... glad als een deken tot aan je kin.",
+        "Dit is een interlude, een zachte pauze, zodat de rust kan zakken. Luister. Geen woesh meer. Geen plons meer. Alleen stil water, en een stille kamer. Het verhaal heeft nog één zacht stukje na deze pauze.",
+        "Jezus keerde Zich naar Zijn vrienden. Zijn stem was warm, niet boos. Waarom zijn jullie zo bang? vroeg Hij. Hoe komt het dat jullie geen geloof hebben? Ik was de hele tijd hier in de boot. Je hoeft de wind niet alleen te dragen. Ik ben bij je.",
+        "De vrienden keken naar Jezus, toen naar het stille meer, en toen naar elkaar. Wie is Deze, fluisterden ze, dat zelfs de wind en de zee Hem gehoorzamen? Ze waren vol verwondering. De grote stilte bleef op het water. En nu, kleintje, mag diezelfde vrede bij jou blijven. Rust. Jij bent veilig.",
       ],
     },
   },

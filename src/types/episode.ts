@@ -1,7 +1,25 @@
+/**
+ * Master beds that are not the story bed (`intro.mp3`).
+ * Prayer stays reserved for the prayer section so that hymn is not sliced.
+ * Episode lullaby-1 stays reserved for the sleep ending.
+ */
+export type InterludeBedId = "lullaby-2" | "lullaby-3";
+
+export const INTERLUDE_BED_PATHS: Record<InterludeBedId, string> = {
+  "lullaby-2": "assets/master/lullaby-2.mp3",
+  "lullaby-3": "assets/master/lullaby-3.mp3",
+};
+
 export type StoryBeat = {
   text: string;
   imagePath: string;
   durationSec: number;
+  /** Pause: narration names the interlude, and the bed is not the story bed. */
+  kind?: "story" | "interlude";
+  /** Required when kind is "interlude". */
+  bed?: InterludeBedId;
+  /** Start later in a reused hymn so two pauses are not the same phrase. */
+  trimBeforeSec?: number;
 };
 
 export type MidStoryCue = {
@@ -10,7 +28,13 @@ export type MidStoryCue = {
   audioPath: string;
   imagePath: string;
   durationSec: number;
+  /** Distinct from the story intro bed. */
+  bed: InterludeBedId;
+  trimBeforeSec?: number;
 };
+
+export const interludeBedPublicPath = (bed: InterludeBedId): string =>
+  INTERLUDE_BED_PATHS[bed];
 
 export type Verse = {
   reference: string;
@@ -54,6 +78,57 @@ export type EpisodeModule = {
 /** Composition id used in Root.tsx — stable and idempotent per slug. */
 export const episodeCompositionId = (slug: string): string =>
   `NightDevotional-${slug}`;
+
+export type StorySegment =
+  | {
+      name: string;
+      kind: "story1" | "story2";
+      beatIndex: number;
+      beat: StoryBeat;
+    }
+  | {
+      name: string;
+      kind: "midStory";
+    };
+
+/**
+ * Story / pause order shared by NightDevotional and the section timeline.
+ * Interludes are named Interlude-1, Interlude-2, … in playback order.
+ */
+export const listStorySegments = (episode: EpisodeConfig): StorySegment[] => {
+  const segments: StorySegment[] = [];
+  let interludeNumber = 0;
+  let story1Number = 0;
+  let story2Number = 0;
+  const interludeName = (): string => {
+    interludeNumber += 1;
+    return `Interlude-${interludeNumber}`;
+  };
+
+  episode.storyPart1.forEach((beat, beatIndex) => {
+    const isPause = beat.kind === "interlude";
+    segments.push({
+      name: isPause ? interludeName() : `Story1-${++story1Number}`,
+      kind: "story1",
+      beatIndex,
+      beat,
+    });
+  });
+
+  segments.push({ name: interludeName(), kind: "midStory" });
+
+  episode.storyPart2.forEach((beat, beatIndex) => {
+    const isPause = beat.kind === "interlude";
+    segments.push({
+      name: isPause ? interludeName() : `Story2-${++story2Number}`,
+      kind: "story2",
+      beatIndex,
+      beat,
+    });
+  });
+
+  return segments;
+};
 
 /** public/ relative paths for locked master audio. */
 export const MASTER_AUDIO_PATHS = {

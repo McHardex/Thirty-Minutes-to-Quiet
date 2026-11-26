@@ -1,6 +1,12 @@
-import type { EpisodeConfig } from "../types/episode";
+import type { EpisodeConfig, StoryBeat } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
 import { INTRO_DURATION_SEC } from "../constants/timeline";
+
+/** Keep scene lists aligned with the episode when narration is stale or partial. */
+const alignBeatDurations = (secs: number[], beats: StoryBeat[]): number[] =>
+  beats.map((beat, index) =>
+    typeof secs[index] === "number" ? secs[index]! : beat.durationSec,
+  );
 
 /**
  * Effective scene durations (seconds) for NightDevotional / captions.
@@ -27,8 +33,14 @@ export const resolveSceneDurations = (
 
   return {
     introSec: Math.max(INTRO_DURATION_SEC, narration.sceneDurationSec.intro),
-    storyPart1: narration.sceneDurationSec.storyPart1,
+    storyPart1: alignBeatDurations(
+      narration.sceneDurationSec.storyPart1,
+      episode.storyPart1,
+    ),
     midStoryCue: narration.sceneDurationSec.midStoryCue,
-    storyPart2: narration.sceneDurationSec.storyPart2,
+    storyPart2: alignBeatDurations(
+      narration.sceneDurationSec.storyPart2,
+      episode.storyPart2,
+    ),
   };
 };

@@ -1,6 +1,17 @@
 /** Fixed timeline blocks (seconds), independent of episode story length. */
 export const INTRO_DURATION_SEC = 90; // twilight 0:00–1:30
-export const PRAYER_DURATION_SEC = 60; // candlelight prayer block
+/**
+ * afinfo duration of public/assets/master/prayer.mp3 (sung prayer hymn).
+ * The prayer sequence used to be a hard 60s and cut this vocal mid-phrase.
+ */
+export const PRAYER_TRACK_DURATION_SEC = 149.88;
+/**
+ * Hold after the hymn ends so the 1.5s section-edge crossfade
+ * does not fade the last phrase of the prayer.
+ */
+export const PRAYER_END_PAD_SEC = 4;
+export const PRAYER_DURATION_SEC =
+  PRAYER_TRACK_DURATION_SEC + PRAYER_END_PAD_SEC;
 /**
  * Every NightDevotional composition is exactly this long (template length).
  * Intro + story + prayer take what they need; lullaby fills the remainder and

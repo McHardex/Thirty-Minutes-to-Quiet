@@ -6,6 +6,7 @@ import {
   TOTAL_DURATION_SEC,
 } from "../constants/timeline";
 import {
+  listStorySegments,
   resolveLullabyDurationInFrames,
   type EpisodeConfig,
 } from "../types/episode";
@@ -58,29 +59,35 @@ export const getNightDevotionalSections = (
     storyPart2Sec: timing.storyPart2,
   });
 
+  const storySections: RawSection[] = listStorySegments(episode).map(
+    (segment) => {
+      if (segment.kind === "midStory") {
+        return {
+          id: segment.name,
+          kind: "midStory" as const,
+          durationInFrames: Math.round(timing.midStoryCue * fps),
+        };
+      }
+      const sec =
+        segment.kind === "story1"
+          ? timing.storyPart1[segment.beatIndex]
+          : timing.storyPart2[segment.beatIndex];
+      return {
+        id: segment.name,
+        kind: segment.kind,
+        beatIndex: segment.beatIndex,
+        durationInFrames: Math.round((sec ?? segment.beat.durationSec) * fps),
+      };
+    },
+  );
+
   const raw: RawSection[] = [
     {
       id: "Intro",
       kind: "intro",
       durationInFrames: Math.round(timing.introSec * fps),
     },
-    ...timing.storyPart1.map((sec, index) => ({
-      id: `Story1-${index + 1}`,
-      kind: "story1" as const,
-      beatIndex: index,
-      durationInFrames: Math.round(sec * fps),
-    })),
-    {
-      id: "MidStory",
-      kind: "midStory",
-      durationInFrames: Math.round(timing.midStoryCue * fps),
-    },
-    ...timing.storyPart2.map((sec, index) => ({
-      id: `Story2-${index + 1}`,
-      kind: "story2" as const,
-      beatIndex: index,
-      durationInFrames: Math.round(sec * fps),
-    })),
+    ...storySections,
     {
       id: "Prayer",
       kind: "prayer",

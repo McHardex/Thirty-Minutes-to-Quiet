@@ -67,7 +67,7 @@ export const buildYoutubeMeta = (
     `${frameToChapterTimestamp(storyStart.startFrame)} Bedtime Story`,
     `${frameToChapterTimestamp(prayer.startFrame)} The Lord's Prayer`,
     `${frameToChapterTimestamp(lullaby.startFrame)} 10-Minute Sing-Along Lullaby`,
-    `${frameToChapterTimestamp(instrumentalSleepFrame)} 20-Minute Instrumental Sleep`,
+    `${frameToChapterTimestamp(instrumentalSleepFrame)} Instrumental Sleep`,
   ].join("\n");
 
   return [

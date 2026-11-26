@@ -12,6 +12,8 @@ type SafeAudioProps = {
   durationInFrames?: number;
   /** Delay start relative to parent sequence (frames). */
   from?: number;
+  /** Skip this many frames from the start of the media. */
+  trimBefore?: number;
   loopVolumeCurveBehavior?: LoopVolumeCurveBehavior;
 };
 
@@ -27,6 +29,7 @@ export const SafeAudio: React.FC<SafeAudioProps> = ({
   name,
   durationInFrames,
   from,
+  trimBefore,
   loopVolumeCurveBehavior,
 }) => {
   if (!available) {
@@ -41,6 +44,7 @@ export const SafeAudio: React.FC<SafeAudioProps> = ({
       loop={loop}
       durationInFrames={durationInFrames}
       from={from}
+      trimBefore={trimBefore}
       loopVolumeCurveBehavior={loopVolumeCurveBehavior}
     />
   );

@@ -26,8 +26,11 @@ import {
 } from "./constants/timeline";
 import { getLullabyLyrics } from "./data/lullabyLyrics";
 import {
+  interludeBedPublicPath,
+  listStorySegments,
   resolveLullabyDurationInFrames,
   type EpisodeConfig,
+  type InterludeBedId,
   type StoryBeat,
 } from "./types/episode";
 import type {
@@ -43,6 +46,7 @@ export type AudioAvailability = {
   prayer: boolean;
   lullaby: boolean;
   midStory: boolean;
+  interludeBeds: Record<InterludeBedId, boolean>;
   narration: NarrationAvailability;
 };
 
@@ -202,8 +206,10 @@ const StoryBeatScene: React.FC<{
   narrationFile: string | null;
   narrationDurationFrames: number | null;
   durationInFrames: number;
-  /** Soft bed under story VO (intro master). */
+  /** Soft bed under story VO. Interludes must not use the story intro bed. */
+  bedSrc: string;
   bedAvailable: boolean;
+  trimBefore?: number;
   beatIndex?: number;
 }> = ({
   slug,
@@ -213,10 +219,13 @@ const StoryBeatScene: React.FC<{
   narrationFile,
   narrationDurationFrames,
   durationInFrames,
+  bedSrc,
   bedAvailable,
+  trimBefore,
   beatIndex = 0,
 }) => {
   const frame = useCurrentFrame();
+  const isInterlude = beat.kind === "interlude";
   const musicVolume = bedVolumeForScene(frame, durationInFrames, {
     narrationActive: narrationAvailable,
     voDurationFrames: narrationDurationFrames,
@@ -226,14 +235,15 @@ const StoryBeatScene: React.FC<{
 
   return (
     <AbsoluteFill>
-      <DimBackground mode="storybook" />
+      <DimBackground mode={isInterlude ? "candlelight" : "storybook"} />
       <SafeAudio
-        name="StoryBed"
-        srcPath={MASTER.intro}
+        name={isInterlude ? "InterludeBed" : "StoryBed"}
+        srcPath={bedSrc}
         available={bedAvailable}
         volume={musicVolume}
         loop={MASTER_AUDIO_DEMO_MODE}
         durationInFrames={durationInFrames}
+        trimBefore={trimBefore}
       />
       {narrationAvailable && narrationFile ? (
         <SafeAudio
@@ -250,6 +260,9 @@ const StoryBeatScene: React.FC<{
         label={label}
         durationInFrames={durationInFrames}
         beatIndex={beatIndex}
+        kenBurnsDirection={isInterlude ? "drift" : undefined}
+        vignette={isInterlude ? 0.78 : undefined}
+        dim={isInterlude ? 0.55 : undefined}
       />
     </AbsoluteFill>
   );
@@ -263,6 +276,7 @@ const MidStoryScene: React.FC<{
   narrationDurationFrames: number | null;
   bedAvailable: boolean;
   durationInFrames: number;
+  trimBefore?: number;
 }> = ({
   slug,
   episode,
@@ -271,9 +285,11 @@ const MidStoryScene: React.FC<{
   narrationDurationFrames,
   bedAvailable,
   durationInFrames,
+  trimBefore,
 }) => {
   const cue = episode.midStoryCue;
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const musicVolume = bedVolumeForScene(frame, durationInFrames, {
     narrationActive: narrationAvailable,
     voDurationFrames: narrationDurationFrames,
@@ -283,14 +299,18 @@ const MidStoryScene: React.FC<{
 
   return (
     <AbsoluteFill>
-      <DimBackground mode="storybook" />
+      <DimBackground mode="candlelight" />
       <SafeAudio
-        name="MidStoryBed"
-        srcPath={MASTER.intro}
+        name="InterludeBed"
+        srcPath={interludeBedPublicPath(cue.bed)}
         available={bedAvailable}
         volume={musicVolume}
         loop={MASTER_AUDIO_DEMO_MODE}
         durationInFrames={durationInFrames}
+        trimBefore={
+          trimBefore ??
+          (cue.trimBeforeSec ? Math.round(cue.trimBeforeSec * fps) : undefined)
+        }
       />
       {narrationAvailable && narrationFile ? (
         <SafeAudio
@@ -307,6 +327,9 @@ const MidStoryScene: React.FC<{
         label="Interlude"
         durationInFrames={durationInFrames}
         beatIndex={4}
+        kenBurnsDirection="zoom-out"
+        vignette={0.78}
+        dim={0.55}
       />
     </AbsoluteFill>
   );
@@ -438,61 +461,72 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
     />,
   );
 
-  episode.storyPart1.forEach((beat, index) => {
-    const frames = Math.round((timing.storyPart1[index] ?? beat.durationSec) * fps);
-    pushScene(
-      `Story1-${index + 1}`,
-      frames,
-      <StoryBeatScene
-        slug={slug}
-        beat={beat}
-        label="Story"
-        narrationAvailable={Boolean(narrAvail.storyPart1[index])}
-        narrationFile={narration?.storyPart1[index]?.file ?? null}
-        narrationDurationFrames={
-          narration?.storyPart1[index]?.durationFrames ?? null
-        }
-        durationInFrames={frames}
-        bedAvailable={audio.intro}
-        beatIndex={index}
-      />,
-    );
-  });
-
-  const midFrames = Math.round(timing.midStoryCue * fps);
-  pushScene(
-    "MidStory",
-    midFrames,
-    <MidStoryScene
-      slug={slug}
-      episode={episode}
-      narrationAvailable={narrAvail.midStoryCue}
-      narrationFile={narration?.midStoryCue.file ?? null}
-      narrationDurationFrames={
-        narration?.midStoryCue.durationFrames ?? null
+  const storyBed = (beat: StoryBeat): { src: string; available: boolean; trimBefore?: number } => {
+    if (beat.kind === "interlude") {
+      if (!beat.bed) {
+        throw new Error("Interlude beat is missing a music bed.");
       }
-      bedAvailable={audio.intro}
-      durationInFrames={midFrames}
-    />,
-  );
+      return {
+        src: interludeBedPublicPath(beat.bed),
+        available: audio.interludeBeds[beat.bed],
+        trimBefore: beat.trimBeforeSec
+          ? Math.round(beat.trimBeforeSec * fps)
+          : undefined,
+      };
+    }
+    return { src: MASTER.intro, available: audio.intro };
+  };
 
-  episode.storyPart2.forEach((beat, index) => {
-    const frames = Math.round((timing.storyPart2[index] ?? beat.durationSec) * fps);
+  listStorySegments(episode).forEach((segment) => {
+    if (segment.kind === "midStory") {
+      const frames = Math.round(timing.midStoryCue * fps);
+      pushScene(
+        segment.name,
+        frames,
+        <MidStoryScene
+          slug={slug}
+          episode={episode}
+          narrationAvailable={narrAvail.midStoryCue}
+          narrationFile={narration?.midStoryCue.file ?? null}
+          narrationDurationFrames={
+            narration?.midStoryCue.durationFrames ?? null
+          }
+          bedAvailable={audio.interludeBeds[episode.midStoryCue.bed]}
+          durationInFrames={frames}
+        />,
+      );
+      return;
+    }
+
+    const part =
+      segment.kind === "story1" ? timing.storyPart1 : timing.storyPart2;
+    const clips =
+      segment.kind === "story1" ? narration?.storyPart1 : narration?.storyPart2;
+    const available =
+      segment.kind === "story1"
+        ? narrAvail.storyPart1
+        : narrAvail.storyPart2;
+    const frames = Math.round(
+      (part[segment.beatIndex] ?? segment.beat.durationSec) * fps,
+    );
+    const bed = storyBed(segment.beat);
     pushScene(
-      `Story2-${index + 1}`,
+      segment.name,
       frames,
       <StoryBeatScene
         slug={slug}
-        beat={beat}
-        label="Story"
-        narrationAvailable={Boolean(narrAvail.storyPart2[index])}
-        narrationFile={narration?.storyPart2[index]?.file ?? null}
+        beat={segment.beat}
+        label={segment.beat.kind === "interlude" ? "Interlude" : "Story"}
+        narrationAvailable={Boolean(available[segment.beatIndex])}
+        narrationFile={clips?.[segment.beatIndex]?.file ?? null}
         narrationDurationFrames={
-          narration?.storyPart2[index]?.durationFrames ?? null
+          clips?.[segment.beatIndex]?.durationFrames ?? null
         }
         durationInFrames={frames}
-        bedAvailable={audio.intro}
-        beatIndex={5 + index}
+        bedSrc={bed.src}
+        bedAvailable={bed.available}
+        trimBefore={bed.trimBefore}
+        beatIndex={segment.beatIndex}
       />,
     );
   });

@@ -19,6 +19,8 @@ export type StoryCardProps = {
   kenBurnsDirection?: KenBurnsDirection;
   /** Index into the episode beat list for default motion variety. */
   beatIndex?: number;
+  vignette?: number;
+  dim?: number;
 };
 
 /**
@@ -33,6 +35,8 @@ export const StoryCard: React.FC<StoryCardProps> = ({
   durationInFrames,
   kenBurnsDirection,
   beatIndex = 0,
+  vignette,
+  dim,
 }) => {
   const frame = useCurrentFrame();
   const textOpacity = interpolate(frame, [0, 28], [0, 1], {
@@ -53,8 +57,8 @@ export const StoryCard: React.FC<StoryCardProps> = ({
           srcPath={imagePath}
           direction={direction}
           durationInFrames={durationInFrames}
-          vignette={0.62}
-          dim={0.38}
+          vignette={vignette ?? 0.62}
+          dim={dim ?? 0.38}
         />
       ) : null}
 
