@@ -1,6 +1,6 @@
 /**
- * Build en.srt + nl.srt for an episode module, timed to the NightDevotional
- * TransitionSeries timeline (30fps, CROSSFADE_FRAMES overlaps).
+ * Build en.srt + nl.srt + youtube-meta.txt for an episode module, timed to the
+ * NightDevotional TransitionSeries timeline (30fps, CROSSFADE_FRAMES overlaps).
  *
  * Usage: npx tsx scripts/build-captions.ts ep-01-peace-be-still
  *
@@ -24,6 +24,7 @@ import {
   LORDS_PRAYER_REFERENCE_NL,
 } from "../src/data/lordsPrayer";
 import { getNightDevotionalSections } from "../src/timeline/sections";
+import { buildYoutubeMeta } from "../src/timeline/youtubeMeta";
 import {
   assertEpisodeNlAligned,
   type EpisodeConfig,
@@ -290,12 +291,15 @@ const main = async (): Promise<void> => {
 
   const enPath = path.join(outDir, "en.srt");
   const nlPath = path.join(outDir, "nl.srt");
+  const metaPath = path.join(outDir, "youtube-meta.txt");
 
   writeFileSync(enPath, renderSrt(buildLanguageCues(mod.episode, "en")), "utf8");
   writeFileSync(nlPath, renderSrt(buildLanguageCues(mod.episode, "nl")), "utf8");
+  writeFileSync(metaPath, buildYoutubeMeta(mod.episode), "utf8");
 
   console.log(`Wrote ${enPath}`);
   console.log(`Wrote ${nlPath}`);
+  console.log(`Wrote ${metaPath}`);
 };
 
 main().catch((error: unknown) => {

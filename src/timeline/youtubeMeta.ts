@@ -1,0 +1,87 @@
+import { FPS, LULLABY_LYRICS_VISIBLE_SEC } from "../constants/timeline";
+import type { EpisodeConfig } from "../types/episode";
+import { getNightDevotionalSections } from "./sections";
+
+const pad2 = (n: number): string => String(n).padStart(2, "0");
+
+/** YouTube chapter timestamp MM:SS from composition frame. */
+export const frameToChapterTimestamp = (
+  frame: number,
+  fps: number = FPS,
+): string => {
+  const totalSec = Math.max(0, Math.floor(frame / fps));
+  const minutes = Math.floor(totalSec / 60);
+  const seconds = totalSec % 60;
+  return `${pad2(minutes)}:${pad2(seconds)}`;
+};
+
+const LULLABY_NAMES: Record<1 | 2 | 3, string> = {
+  1: "Jesus Loves Me",
+  2: "All Through the Night",
+  3: "Be Still, My Soul",
+};
+
+/**
+ * Ready-to-paste YouTube title, warm family description, and chapter markers
+ * from NightDevotional section offsets.
+ */
+export const buildYoutubeMeta = (episode: EpisodeConfig): string => {
+  const sections = getNightDevotionalSections(episode);
+  const intro = sections.find((s) => s.kind === "intro");
+  const storyStart = sections.find((s) => s.kind === "story1");
+  const prayer = sections.find((s) => s.kind === "prayer");
+  const lullaby = sections.find((s) => s.kind === "lullaby");
+
+  if (!intro || !storyStart || !prayer || !lullaby) {
+    throw new Error("Episode timeline missing required sections for YouTube meta");
+  }
+
+  const instrumentalSleepFrame =
+    lullaby.startFrame + LULLABY_LYRICS_VISIBLE_SEC * FPS;
+
+  const epPad = String(episode.episodeNumber).padStart(2, "0");
+  const title = `Kingdom Night Devotional · Ep ${epPad}: ${episode.title} | Bedtime Bible Story & Lullaby`;
+
+  const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
+
+  const description = [
+    `Settle in for a gentle Kingdom Night Devotional with your family.`,
+    ``,
+    `Tonight's episode: "${episode.title}"`,
+    `Scripture (NKJV): ${episode.verse.reference}`,
+    `"${episode.verse.text}"`,
+    ``,
+    `This quiet bedtime video includes a warm Bible story, the Lord's Prayer,`,
+    `a 10-minute sing-along lullaby (${lullabyName}), and soft instrumental music`,
+    `to help little ones drift into peaceful sleep.`,
+    ``,
+    `Chapters:`,
+  ].join("\n");
+
+  const chapters = [
+    `${frameToChapterTimestamp(intro.startFrame)} Opening Scripture`,
+    `${frameToChapterTimestamp(storyStart.startFrame)} Bedtime Story`,
+    `${frameToChapterTimestamp(prayer.startFrame)} The Lord's Prayer`,
+    `${frameToChapterTimestamp(lullaby.startFrame)} 10-Minute Sing-Along Lullaby`,
+    `${frameToChapterTimestamp(instrumentalSleepFrame)} 20-Minute Instrumental Sleep`,
+  ].join("\n");
+
+  return [
+    "=== YOUTUBE TITLE ===",
+    title,
+    "",
+    "=== YOUTUBE DESCRIPTION ===",
+    description,
+    chapters,
+    "",
+    "=== CHAPTERS (paste under description) ===",
+    chapters,
+    "",
+  ].join("\n");
+};
+
+/**
+ * Warm opening title/verse frame inside the intro (before storybook / sleep dims).
+ * ~3s into twilight — title and verse are settled on screen.
+ */
+export const getTitleCardFrame = (): number => Math.round(3 * FPS);

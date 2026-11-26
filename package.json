@@ -32,7 +32,8 @@
     "lint": "eslint src && tsc",
     "generate:master-audio": "tsx scripts/generate-master-audio.ts",
     "captions:build": "tsx scripts/build-captions.ts",
-    "episode:new": "sh -c 'agent -p --force --trust \"$*\"' _"
+    "episode:new": "sh -c 'agent -p --force --trust \"$*\"' _",
+    "episode:render": "tsx scripts/render-episode.ts"
   },
   "allowScripts": {
     "esbuild": false

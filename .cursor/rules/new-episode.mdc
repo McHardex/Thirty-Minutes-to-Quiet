@@ -55,11 +55,17 @@ Run:
 npx tsx scripts/build-captions.ts ep-XX-<slug>
 ```
 
-This writes `/public/episodes/ep-XX-<slug>/en.srt` and `nl.srt` timed to the 30fps NightDevotional timeline (no network / LLM calls).
+This writes `/public/episodes/ep-XX-<slug>/en.srt`, `nl.srt`, and `youtube-meta.txt` timed to the 30fps NightDevotional timeline (no network / LLM calls).
+
+Optional publish check:
+
+```bash
+npm run episode:render -- ep-XX-<slug> --test
+```
 
 ## 5. Done checklist
 
 - [ ] Module path + slug match
 - [ ] `nl.storyPart1` / `nl.storyPart2` lengths match English beats
 - [ ] Registry upserted once
-- [ ] Captions generated successfully
+- [ ] Captions + youtube-meta generated successfully
