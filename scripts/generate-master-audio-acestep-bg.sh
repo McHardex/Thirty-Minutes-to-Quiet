@@ -24,6 +24,9 @@ log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 # Fall back to MPS only if CPU fails.
 export PYTHONUNBUFFERED=1
 export PYTORCH_ENABLE_MPS_FALLBACK=1
+# Keep checkpoint-native bf16 — float32 inflate OOMs on 8GB unified memory.
+export ACESTEP_CPU_DTYPE="${ACESTEP_CPU_DTYPE:-bfloat16}"
+export ACESTEP_INIT_LLM="${ACESTEP_INIT_LLM:-false}"
 
 run_ace() {
   local caption="$1" bpm="$2" duration="$3" seed="$4" out="$5" device="$6"

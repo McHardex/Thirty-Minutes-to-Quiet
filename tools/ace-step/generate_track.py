@@ -28,6 +28,8 @@ os.environ.pop("ALL_PROXY", None)
 
 # Prefer DiT-only path when LM weights are unavailable.
 os.environ.setdefault("ACESTEP_INIT_LLM", "false")
+# Avoid float32 inflate of the bf16 turbo checkpoint on low-RAM Apple Silicon.
+os.environ.setdefault("ACESTEP_CPU_DTYPE", "bfloat16")
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -50,6 +52,46 @@ def convert_to_mp3(src: Path, dest: Path) -> None:
         str(dest),
     ]
     subprocess.run(cmd, check=True, capture_output=True)
+
+
+def apply_lowmem_patches() -> None:
+    """Keep DiT load under 8GB unified memory (tracked; upstream package is gitignored).
+
+    Upstream CPU/MPS init uses float32, which inflates the bf16 turbo weights
+    (~4.5GB → ~9GB) and gets jetsam-killed on 8GB Macs. Force bf16 right before
+    DiT load and request low_cpu_mem_usage on from_pretrained.
+    """
+    import torch
+    from transformers import AutoModel
+
+    from acestep.core.generation.handler.init_service_loader import (
+        InitServiceLoaderMixin,
+    )
+
+    if getattr(apply_lowmem_patches, "_applied", False):
+        return
+
+    _orig_load = InitServiceLoaderMixin._load_main_model_from_checkpoint
+    _orig_from_pretrained = AutoModel.from_pretrained
+
+    def _from_pretrained_lowmem(*args, **kwargs):
+        kwargs.setdefault("low_cpu_mem_usage", True)
+        return _orig_from_pretrained(*args, **kwargs)
+
+    def _load_main_model_lowmem(self, *args, **kwargs):
+        device = getattr(self, "device", "cpu")
+        if device in ("cpu", "mps") and getattr(self, "dtype", None) == torch.float32:
+            self.dtype = torch.bfloat16
+            print(
+                "[ace-step] lowmem patch: forcing dtype=bfloat16 before DiT load",
+                flush=True,
+            )
+        return _orig_load(self, *args, **kwargs)
+
+    AutoModel.from_pretrained = _from_pretrained_lowmem  # type: ignore[method-assign]
+    InitServiceLoaderMixin._load_main_model_from_checkpoint = _load_main_model_lowmem  # type: ignore[method-assign]
+    apply_lowmem_patches._applied = True  # type: ignore[attr-defined]
+    print("[ace-step] lowmem patches applied", flush=True)
 
 
 def main() -> int:
@@ -88,6 +130,11 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         print(f"[ace-step] import failed: {exc}", file=sys.stderr)
         return 2
+
+    try:
+        apply_lowmem_patches()
+    except Exception as exc:  # noqa: BLE001
+        print(f"[ace-step] lowmem patch warning: {exc}", flush=True)
 
     device = args.device
     if device == "mps":
