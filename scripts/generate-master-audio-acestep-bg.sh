@@ -29,10 +29,11 @@ log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 # Fall back to MPS only if CPU fails.
 export PYTHONUNBUFFERED=1
 export PYTORCH_ENABLE_MPS_FALLBACK=1
-# Keep checkpoint-native bf16 — float32 inflate OOMs on 8GB unified memory.
+# Tier-2 8GB: native bf16 + accelerate disk offload (see ACE-Step-1.5/.env).
 export ACESTEP_CPU_DTYPE="${ACESTEP_CPU_DTYPE:-bfloat16}"
 export ACESTEP_INIT_LLM="${ACESTEP_INIT_LLM:-false}"
-export ACESTEP_QUANTIZATION="${ACESTEP_QUANTIZATION:-int8_weight_only}"
+export ACESTEP_QUANTIZATION="${ACESTEP_QUANTIZATION:-none}"
+export ACESTEP_DISK_OFFLOAD="${ACESTEP_DISK_OFFLOAD:-1}"
 # Prefer workstation ACE-Step .env when present
 if [[ -f "$ACE/.env" ]]; then
   set -a
