@@ -35,6 +35,16 @@ npx remotion upgrade
 - `src/components/` — reusable visual layers and dim modes
 - `src/types/episode.ts` — `EpisodeConfig` TypeScript schema
 
+## Agent skills
+
+Remotion agent skills are installed under `.agents/skills/` (via `npx remotion skills add`). Update with:
+
+```console
+npx remotion skills update
+```
+
+See [Remotion agents](https://www.remotion.dev/docs/agents).
+
 ## Docs
 
 [Remotion fundamentals](https://www.remotion.dev/docs/the-fundamentals)
