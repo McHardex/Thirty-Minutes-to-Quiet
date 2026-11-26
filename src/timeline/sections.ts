@@ -1,10 +1,14 @@
 import {
   CROSSFADE_FRAMES,
   FPS,
-  LULLABY_DURATION_SEC,
+  LULLABY_FINAL_DIM_SEC,
   PRAYER_DURATION_SEC,
+  TOTAL_DURATION_SEC,
 } from "../constants/timeline";
-import type { EpisodeConfig } from "../types/episode";
+import {
+  resolveLullabyDurationInFrames,
+  type EpisodeConfig,
+} from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
 import { resolveSceneDurations } from "../utils/narrationTiming";
 
@@ -42,6 +46,17 @@ export const getNightDevotionalSections = (
   crossfadeFrames: number = CROSSFADE_FRAMES,
 ): DevotionalSection[] => {
   const timing = resolveSceneDurations(episode, narration);
+  const lullabyFrames = resolveLullabyDurationInFrames(episode, {
+    fps,
+    introSec: timing.introSec,
+    prayerSec: PRAYER_DURATION_SEC,
+    crossfadeFrames,
+    totalDurationSec: TOTAL_DURATION_SEC,
+    minLullabySec: LULLABY_FINAL_DIM_SEC,
+    storyPart1Sec: timing.storyPart1,
+    midStoryCueSec: timing.midStoryCue,
+    storyPart2Sec: timing.storyPart2,
+  });
 
   const raw: RawSection[] = [
     {
@@ -74,7 +89,7 @@ export const getNightDevotionalSections = (
     {
       id: "Lullaby",
       kind: "lullaby",
-      durationInFrames: Math.round(LULLABY_DURATION_SEC * fps),
+      durationInFrames: lullabyFrames,
     },
   ];
 

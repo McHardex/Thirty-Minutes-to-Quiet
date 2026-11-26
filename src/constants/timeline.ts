@@ -1,7 +1,14 @@
 /** Fixed timeline blocks (seconds), independent of episode story length. */
 export const INTRO_DURATION_SEC = 90; // twilight 0:00–1:30
 export const PRAYER_DURATION_SEC = 60; // candlelight prayer block
-export const LULLABY_DURATION_SEC = 30 * 60; // sleep / lullaby block
+/**
+ * Every NightDevotional composition is exactly this long (template length).
+ * Intro + story + prayer take what they need; lullaby fills the remainder and
+ * fades out over LULLABY_FINAL_DIM_SEC at the end.
+ */
+export const TOTAL_DURATION_SEC = 30 * 60;
+/** @deprecated Prefer resolveLullabyDurationInFrames — lullaby is the TOTAL remainder. */
+export const LULLABY_DURATION_SEC = TOTAL_DURATION_SEC;
 export const CROSSFADE_FRAMES = 45;
 export const FPS = 30;
 export const WIDTH = 1920;
@@ -10,12 +17,13 @@ export const HEIGHT = 1080;
 /**
  * Full-length ACE Music masters are live under public/assets/master/.
  * Intro / story / prayer beds do not loop (tracks cover scene length).
- * Lullaby ~4min masters crossfade-loop across the 30min sleep block.
+ * Lullaby ~4min masters crossfade-loop across the lullaby remainder of TOTAL.
  */
 export const MASTER_AUDIO_DEMO_MODE = false;
 
 /** Sleep-mode lyric visibility and final blackout (within lullaby). */
 export const LULLABY_LYRICS_VISIBLE_SEC = 10 * 60;
+/** Last lullaby fades to silence over this window (synced with sleep blackout). */
 export const LULLABY_FINAL_DIM_SEC = 2 * 60;
 
 /**
@@ -31,7 +39,7 @@ export const VO_VOLUME = 1;
 /** Soft duck / unduck ramp when narration is active over a bed. */
 export const VO_DUCK_RAMP_FRAMES = 30; // 1.0s @ 30fps
 /**
- * Overlap when crossfade-looping ~4min lullaby masters through the 30min block.
+ * Overlap when crossfade-looping ~4min lullaby masters through the TOTAL remainder.
  * Longer than section fades so loop joins stay calm.
  */
 export const LULLABY_LOOP_CROSSFADE_SEC = 5;

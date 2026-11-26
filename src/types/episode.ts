@@ -96,8 +96,68 @@ export const getNightDevotionalSequenceCount = (
 };
 
 /**
+ * Lullaby sequence frames so the whole composition equals TOTAL_DURATION_SEC.
+ * Content (intro/story/prayer) is fixed by VO; lullaby fills the remainder.
+ */
+export const resolveLullabyDurationInFrames = (
+  episode: EpisodeConfig,
+  options: {
+    fps: number;
+    introSec: number;
+    prayerSec: number;
+    crossfadeFrames: number;
+    totalDurationSec: number;
+    minLullabySec: number;
+    storyPart1Sec?: number[];
+    midStoryCueSec?: number;
+    storyPart2Sec?: number[];
+  },
+): number => {
+  const {
+    fps,
+    introSec,
+    prayerSec,
+    crossfadeFrames,
+    totalDurationSec,
+    minLullabySec,
+    storyPart1Sec,
+    midStoryCueSec,
+    storyPart2Sec,
+  } = options;
+
+  const part1 =
+    storyPart1Sec ?? episode.storyPart1.map((beat) => beat.durationSec);
+  const part2 =
+    storyPart2Sec ?? episode.storyPart2.map((beat) => beat.durationSec);
+  const mid = midStoryCueSec ?? episode.midStoryCue.durationSec;
+
+  const otherFrames =
+    Math.round(introSec * fps) +
+    part1.reduce((sum, sec) => sum + Math.round(sec * fps), 0) +
+    Math.round(mid * fps) +
+    part2.reduce((sum, sec) => sum + Math.round(sec * fps), 0) +
+    Math.round(prayerSec * fps);
+
+  const transitionCount = getNightDevotionalSequenceCount(episode) - 1;
+  const totalFrames = Math.round(totalDurationSec * fps);
+  // total = other + lullaby − transitions×crossfade  →  lullaby = total − other + …
+  const lullabyFrames =
+    totalFrames - otherFrames + transitionCount * crossfadeFrames;
+  const minFrames = Math.round(minLullabySec * fps);
+
+  if (lullabyFrames < minFrames) {
+    throw new Error(
+      `Episode content leaves ${lullabyFrames} frames for lullaby; need ≥ ${minFrames} to keep a ${totalDurationSec}s template with fade-out.`,
+    );
+  }
+
+  return lullabyFrames;
+};
+
+/**
  * Total composition frames = sum(sequence frames) − (sequences − 1) × crossfade.
  * Prefer resolved scene seconds (narration-aware) when provided.
+ * When building the fixed template, pass lullabySec from resolveLullabyDurationInFrames / fps.
  */
 export const getNightDevotionalDurationInFrames = (
   episode: EpisodeConfig,
@@ -105,7 +165,9 @@ export const getNightDevotionalDurationInFrames = (
     fps: number;
     introSec: number;
     prayerSec: number;
-    lullabySec: number;
+    /** Prefer lullabyFrames when filling the fixed TOTAL template. */
+    lullabySec?: number;
+    lullabyFrames?: number;
     crossfadeFrames: number;
     storyPart1Sec?: number[];
     midStoryCueSec?: number;
@@ -117,6 +179,7 @@ export const getNightDevotionalDurationInFrames = (
     introSec,
     prayerSec,
     lullabySec,
+    lullabyFrames,
     crossfadeFrames,
     storyPart1Sec,
     midStoryCueSec,
@@ -129,13 +192,17 @@ export const getNightDevotionalDurationInFrames = (
     storyPart2Sec ?? episode.storyPart2.map((beat) => beat.durationSec);
   const mid = midStoryCueSec ?? episode.midStoryCue.durationSec;
 
+  const lullaby =
+    lullabyFrames ??
+    Math.round((lullabySec ?? 0) * fps);
+
   const sequenceFrames =
     Math.round(introSec * fps) +
     part1.reduce((sum, sec) => sum + Math.round(sec * fps), 0) +
     Math.round(mid * fps) +
     part2.reduce((sum, sec) => sum + Math.round(sec * fps), 0) +
     Math.round(prayerSec * fps) +
-    Math.round(lullabySec * fps);
+    lullaby;
 
   const transitionCount = getNightDevotionalSequenceCount(episode) - 1;
 

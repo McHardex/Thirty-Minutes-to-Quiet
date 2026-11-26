@@ -4,8 +4,9 @@ import {
   CROSSFADE_FRAMES,
   FPS,
   HEIGHT,
-  LULLABY_DURATION_SEC,
+  LULLABY_FINAL_DIM_SEC,
   PRAYER_DURATION_SEC,
+  TOTAL_DURATION_SEC,
   WIDTH,
 } from "./constants/timeline";
 import { EPISODE_MODULES } from "./episodes";
@@ -17,6 +18,7 @@ import {
 import {
   episodeCompositionId,
   getNightDevotionalDurationInFrames,
+  resolveLullabyDurationInFrames,
   type EpisodeConfig,
 } from "./types/episode";
 import type {
@@ -83,21 +85,47 @@ const resolveAudioAvailability = (
   };
 };
 
-const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = async ({
-  props,
-}) => {
-  const narration = await fetchNarrationDurations(props.slug);
-  const timing = resolveSceneDurations(props.episode, narration);
-  const durationInFrames = getNightDevotionalDurationInFrames(props.episode, {
+const resolveTemplateDuration = (
+  episode: EpisodeConfig,
+  timing: ReturnType<typeof resolveSceneDurations>,
+) => {
+  const lullabyFrames = resolveLullabyDurationInFrames(episode, {
     fps: FPS,
     introSec: timing.introSec,
     prayerSec: PRAYER_DURATION_SEC,
-    lullabySec: LULLABY_DURATION_SEC,
+    crossfadeFrames: CROSSFADE_FRAMES,
+    totalDurationSec: TOTAL_DURATION_SEC,
+    minLullabySec: LULLABY_FINAL_DIM_SEC,
+    storyPart1Sec: timing.storyPart1,
+    midStoryCueSec: timing.midStoryCue,
+    storyPart2Sec: timing.storyPart2,
+  });
+  // Template is always exactly TOTAL_DURATION_SEC; lullaby fill guarantees it.
+  const durationInFrames = getNightDevotionalDurationInFrames(episode, {
+    fps: FPS,
+    introSec: timing.introSec,
+    prayerSec: PRAYER_DURATION_SEC,
+    lullabyFrames,
     crossfadeFrames: CROSSFADE_FRAMES,
     storyPart1Sec: timing.storyPart1,
     midStoryCueSec: timing.midStoryCue,
     storyPart2Sec: timing.storyPart2,
   });
+  const expected = Math.round(TOTAL_DURATION_SEC * FPS);
+  if (durationInFrames !== expected) {
+    throw new Error(
+      `Template duration mismatch: expected ${expected}, got ${durationInFrames} (lullabyFrames=${lullabyFrames}).`,
+    );
+  }
+  return { lullabyFrames, durationInFrames };
+};
+
+const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = async ({
+  props,
+}) => {
+  const narration = await fetchNarrationDurations(props.slug);
+  const timing = resolveSceneDurations(props.episode, narration);
+  const { durationInFrames } = resolveTemplateDuration(props.episode, timing);
 
   return {
     durationInFrames,
@@ -131,19 +159,11 @@ export const RemotionRoot: React.FC = () => {
       {EPISODE_MODULES.map((mod) => {
         // Initial duration uses episode config fallbacks; calculateMetadata
         // replaces it with VO-timed lengths from durations.json (browser-safe fetch).
+        // Template length is always TOTAL_DURATION_SEC (lullaby fills the remainder).
         const timing = resolveSceneDurations(mod.episode, null);
-        const durationInFrames = getNightDevotionalDurationInFrames(
+        const { durationInFrames } = resolveTemplateDuration(
           mod.episode,
-          {
-            fps: FPS,
-            introSec: timing.introSec,
-            prayerSec: PRAYER_DURATION_SEC,
-            lullabySec: LULLABY_DURATION_SEC,
-            crossfadeFrames: CROSSFADE_FRAMES,
-            storyPart1Sec: timing.storyPart1,
-            midStoryCueSec: timing.midStoryCue,
-            storyPart2Sec: timing.storyPart2,
-          },
+          timing,
         );
 
         return (

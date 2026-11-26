@@ -1,6 +1,6 @@
 # Kingdom Night Devotional
 
-Remotion bedtime video — **1920×1080 @ 30fps**. Scripture → story → Lord’s Prayer → sing-along lullaby → sleep music (~33 min).
+Remotion bedtime video — **1920×1080 @ 30fps**, fixed **30‑minute** template. Scripture → story → Lord’s Prayer → sing-along lullaby → sleep music (lullaby fills the remainder and fades out).
 
 ## Workflow
 
@@ -18,7 +18,7 @@ Composition id: `NightDevotional-<slug>` (e.g. `NightDevotional-ep-01-peace-be-s
 ## Music
 
 - **Live beds:** `public/assets/master/{intro,prayer,lullaby-1,lullaby-2,lullaby-3}.mp3` (Studio uses these via `staticFile`).
-- **Full-length masters (current):** ACE Music full tracks are live. `MASTER_AUDIO_DEMO_MODE` is **off** — intro / story / prayer beds do **not** loop (tracks cover scene length). Soft duck under VO still applies. Lullaby hymn masters (~4 min) still loop across the 30‑min sleep block until crossfade beds land. See `generation-summary.json` (`demoMode: false`). Short demos remain under `acestep-staging/demo/`; prior ffmpeg placeholders in `arpeggio-backup/`.
+- **Full-length masters (current):** ACE Music full tracks are live. `MASTER_AUDIO_DEMO_MODE` is **off** — intro / story / prayer beds do **not** loop. Soft duck under VO still applies. Every composition is **exactly 30 minutes** (`TOTAL_DURATION_SEC`); lullaby fills the remainder with crossfade-looped ~4‑min hymn masters and a final 2‑min fade to silence. See `generation-summary.json` (`demoMode: false`). Short demos remain under `acestep-staging/demo/`; prior ffmpeg placeholders in `arpeggio-backup/`.
 - **Generation:** [ACE Music](https://acemusic.ai) online (MCP `ace-music` → `https://acemusic.ai/mcp`). Local ACE-Step is **not** used on this 8GB Mac.
 - **Prompts / brief:** agent store `docs/music-brief.md`; `scripts/acestep-track-prompts.sh`.
 - **Staging:** `public/assets/master/acestep-staging/` (full exports + `demo/` / `demo-live/`).

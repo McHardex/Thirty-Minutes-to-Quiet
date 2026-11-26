@@ -14,17 +14,22 @@ import { StoryCard } from "./components/StoryCard";
 import {
   CREAM_TEXT,
   CROSSFADE_FRAMES,
-  LULLABY_DURATION_SEC,
+  LULLABY_FINAL_DIM_SEC,
   MASTER_AUDIO_DEMO_MODE,
   MUSIC_DUCKED,
   MUSIC_FULL,
   MUSIC_PRAYER,
   MUSIC_STORY_BED,
   PRAYER_DURATION_SEC,
+  TOTAL_DURATION_SEC,
   VO_VOLUME,
 } from "./constants/timeline";
 import { getLullabyLyrics } from "./data/lullabyLyrics";
-import type { EpisodeConfig, StoryBeat } from "./types/episode";
+import {
+  resolveLullabyDurationInFrames,
+  type EpisodeConfig,
+  type StoryBeat,
+} from "./types/episode";
 import type {
   NarrationAvailability,
   NarrationDurations,
@@ -380,7 +385,17 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
 
   const introFrames = Math.round(timing.introSec * fps);
   const prayerFrames = Math.round(PRAYER_DURATION_SEC * fps);
-  const lullabyFrames = Math.round(LULLABY_DURATION_SEC * fps);
+  const lullabyFrames = resolveLullabyDurationInFrames(episode, {
+    fps,
+    introSec: timing.introSec,
+    prayerSec: PRAYER_DURATION_SEC,
+    crossfadeFrames: CROSSFADE_FRAMES,
+    totalDurationSec: TOTAL_DURATION_SEC,
+    minLullabySec: LULLABY_FINAL_DIM_SEC,
+    storyPart1Sec: timing.storyPart1,
+    midStoryCueSec: timing.midStoryCue,
+    storyPart2Sec: timing.storyPart2,
+  });
 
   const scenes: React.ReactNode[] = [];
 

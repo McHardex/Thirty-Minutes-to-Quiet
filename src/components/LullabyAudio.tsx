@@ -29,8 +29,8 @@ type LoopSegment = {
 };
 
 /**
- * Crossfade-loops a ~4min lullaby master across the ~30min sleep block.
- * Overlapping segments join with a calm ~5s crossfade (no hard loop click).
+ * Crossfade-loops a ~4min lullaby master across the lullaby remainder of the
+ * fixed 30min template. Overlapping segments join with a calm ~5s crossfade.
  * Volume: soft section fade-in, steady bed, final 2min dim to silence (with black).
  */
 export const LullabyAudio: React.FC<LullabyAudioProps> = ({
