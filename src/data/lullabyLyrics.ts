@@ -2,7 +2,8 @@ import type { LullabyVariation } from "../types/episode";
 
 /**
  * Soft sing-along lines for the first 10 minutes of the lullaby block (EN).
- * On-screen layout is shared: pass title + these lines into `LullabyLyrics`.
+ * On-screen layout is shared: pass `LULLABY_NAMES[variation]` + these lines
+ * into `LullabyLyrics` so the full hymn follows `lullabyVariation` rotation.
  */
 export const LULLABY_LYRICS: Record<LullabyVariation, string[]> = {
   1: [

@@ -29,6 +29,6 @@ Generated 2026-11-26 for Thirty Minutes to Quiet — `ep-01-peace-be-still`.
 | --- | --- |
 | `atmosphere-twilight.jpg` | Intro / verse |
 | `atmosphere-candlelight.jpg` | Prayer |
-| `atmosphere-sleep.jpg` | Lullaby |
+| `atmosphere-sleep.jpg` | Lullaby — Jesus resting with a child (photographic bedtime still; replaces empty-room plate) |
 
 Motion is applied in Remotion via `KenBurnsImage` (slow zoom / pan) plus existing `TransitionSeries` fades between scenes. Plates are 1280×720 (16:9), matching the composition aspect.

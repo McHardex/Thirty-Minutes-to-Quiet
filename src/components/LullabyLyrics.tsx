@@ -1,7 +1,6 @@
 import React, { useMemo } from "react";
 import {
   AbsoluteFill,
-  Easing,
   interpolate,
   useCurrentFrame,
   useVideoConfig,
@@ -21,55 +20,34 @@ const BODY_PEAK = 0.78;
 export type LullabyLyricsProps = {
   /** Hymn display name (e.g. from LULLABY_NAMES). */
   title: string;
-  /** Ordered sing-along lines for tonight's hymn. */
+  /** Ordered sing-along lines for tonight's hymn — shown together on one screen. */
   lines: readonly string[];
   /**
    * Duration of the enclosing lullaby sequence in frames.
-   * Drives fade-in/out and page pacing (same contract as sleep DimBackground).
+   * Drives fade-in/out (same contract as sleep DimBackground).
    */
   sequenceDurationInFrames: number;
-  /**
-   * How many lines appear together. Default 2 (couplet).
-   * Keep fixed across episodes — do not tweak per hymn.
-   */
-  linesPerPage?: number;
-};
-
-type LyricPage = {
-  lines: string[];
-  key: string;
-};
-
-const chunkLines = (lines: readonly string[], perPage: number): LyricPage[] => {
-  const pages: LyricPage[] = [];
-  const size = Math.max(1, perPage);
-  for (let i = 0; i < lines.length; i += size) {
-    const slice = lines.slice(i, i + size);
-    pages.push({ lines: [...slice], key: `p-${i}` });
-  }
-  return pages;
 };
 
 /**
  * Shared sleep-mode hymn lyrics overlay for every Quiet Half-Hour episode.
- * Plug in `title` + `lines`; layout, typography, and pacing stay fixed.
- * Soft couplet paging — calm bedtime, not karaoke flash.
+ * Plug in `title` + `lines` from `LULLABY_NAMES` / `getLullabyLyrics(variation)`.
+ * Full hymn on one composed page — no couplet paging, no karaoke highlight.
  */
 export const LullabyLyrics: React.FC<LullabyLyricsProps> = ({
   title,
   lines,
   sequenceDurationInFrames,
-  linesPerPage = 2,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const pages = useMemo(
-    () => chunkLines(lines, linesPerPage),
-    [lines, linesPerPage],
+  const body = useMemo(
+    () => lines.map((line) => line.trim()).filter((line) => line.length > 0),
+    [lines],
   );
 
-  if (pages.length === 0) {
+  if (body.length === 0) {
     return null;
   }
 
@@ -97,53 +75,11 @@ export const LullabyLyrics: React.FC<LullabyLyricsProps> = ({
     return null;
   }
 
-  // Page window starts once lyrics are fully in; holds through lyricsEnd.
-  const pageStart = lyricFull;
-  const pageSpan = Math.max(1, lyricsEnd - pageStart);
-  const pageCount = pages.length;
-  const framesPerPage = pageSpan / pageCount;
-  // Soft crossfade between couplets (~1.4s).
-  const pageFade = Math.min(Math.round(1.4 * fps), Math.floor(framesPerPage / 3));
-
-  const rawIndex = (frame - pageStart) / framesPerPage;
-  const pageIndex = Math.min(
-    pageCount - 1,
-    Math.max(0, Math.floor(rawIndex)),
-  );
-  const pageLocal = (frame - pageStart) - pageIndex * framesPerPage;
-
-  const pageOpacity = (() => {
-    // Master fade brings the first couplet in; do not dip to 0 at pageStart.
-    if (frame < pageStart || pageCount === 1) {
-      return 1;
-    }
-    const fadeOutAt = Math.max(pageFade + 1, framesPerPage - pageFade);
-    if (pageIndex === 0) {
-      return interpolate(pageLocal, [0, fadeOutAt, framesPerPage], [1, 1, 0], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-        easing: Easing.inOut(Easing.sin),
-      });
-    }
-    if (pageIndex >= pageCount - 1) {
-      // Last page: fade in only (master handles the exit).
-      return interpolate(pageLocal, [0, pageFade], [0, 1], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-        easing: Easing.inOut(Easing.sin),
-      });
-    }
-    return interpolate(
-      pageLocal,
-      [0, pageFade, fadeOutAt, framesPerPage],
-      [0, 1, 1, 0],
-      {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-        easing: Easing.inOut(Easing.sin),
-      },
-    );
-  })();
+  // Scale type so every hymn (6–8 lines, some long) fits one calm page.
+  const longLine = body.some((line) => line.length > 42);
+  const manyLines = body.length >= 8;
+  const fontSize = longLine ? 30 : manyLines ? 34 : 36;
+  const lineGap = longLine ? 10 : 12;
 
   // Barely-there settle — a breath, not a bounce.
   const settleY = interpolate(
@@ -153,14 +89,13 @@ export const LullabyLyrics: React.FC<LullabyLyricsProps> = ({
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
-  const page = pages[pageIndex]!;
-
   return (
     <AbsoluteFill
       style={{
-        justifyContent: "center",
+        // Lower-half page: keeps Jesus + child readable in the upper bed plane.
+        justifyContent: "flex-end",
         alignItems: "center",
-        padding: "0 200px",
+        padding: "0 160px 112px",
         opacity: masterOpacity,
         pointerEvents: "none",
       }}
@@ -170,7 +105,7 @@ export const LullabyLyrics: React.FC<LullabyLyricsProps> = ({
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          maxWidth: 1040,
+          maxWidth: longLine ? 1180 : 1040,
           width: "100%",
           translate: `0 ${settleY}px`,
         }}
@@ -193,8 +128,8 @@ export const LullabyLyrics: React.FC<LullabyLyricsProps> = ({
 
         <div
           style={{
-            marginTop: 22,
-            marginBottom: 36,
+            marginTop: 20,
+            marginBottom: 28,
             width: 56,
             height: 1,
             backgroundColor: RULE_COLOR,
@@ -203,26 +138,25 @@ export const LullabyLyrics: React.FC<LullabyLyricsProps> = ({
 
         <div
           style={{
-            opacity: pageOpacity,
             textAlign: "center",
-            minHeight: 140,
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            gap: 14,
+            alignItems: "center",
+            gap: lineGap,
           }}
         >
-          {page.lines.map((line, i) => (
+          {body.map((line, i) => (
             <p
-              key={`${page.key}-${i}`}
+              key={`lyric-${i}`}
               style={{
                 margin: 0,
                 color: CREAM_TEXT,
                 fontFamily: "Georgia, 'Times New Roman', serif",
-                fontSize: 46,
-                lineHeight: 1.55,
+                fontSize,
+                lineHeight: 1.45,
                 fontWeight: 400,
-                letterSpacing: "0.03em",
+                letterSpacing: "0.02em",
                 textShadow: "0 2px 28px rgba(0, 0, 0, 0.55)",
               }}
             >
