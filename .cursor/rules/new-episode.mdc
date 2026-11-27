@@ -84,7 +84,7 @@ Narration writes `/public/episodes/<slug>/audio/*.wav` + `durations.json` (Kokor
 - `youtube-meta.txt` — TITLE / DESCRIPTION (w/ chapters) / TAGS / CHAPTERS
 - `thumbnail-brief.txt`
 
-Chapter liturgy: Quiet begins → Story — [hook] → Prayer → Night song — [hymn] → Soft fade. Description always names Quiet Half-Hour, the promise line, story + night song, and EN+NL captions. Never use “Bible Bedtime Stories” as the primary category phrase.
+Chapter liturgy: Quiet begins → Story — [hook] → Prayer → Night song — [hymn] → Soft fade. Chapter timestamps are Remotion timeline math (narration-aware section starts) written into `youtube-meta.txt` — paste as-is; never scrub-estimate. Description always names Quiet Half-Hour, the promise line, story + night song, and EN+NL captions. Never use “Bible Bedtime Stories” as the primary category phrase.
 
 Optional full pack (MP4 + thumbnail still + copies into `out/<slug>/`):
 
