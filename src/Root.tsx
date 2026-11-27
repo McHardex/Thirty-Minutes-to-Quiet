@@ -192,7 +192,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        id="NightDevotional-ep-01-peace-be-still"
+        id="QuietHalfHour-ep-01-peace-be-still"
         component={NightDevotional}
         durationInFrames={compositionDurationInFrames("ep-01-peace-be-still")}
         fps={FPS}

@@ -134,8 +134,13 @@ export type EpisodeModule = {
 };
 
 /** Composition id used in Root.tsx — stable and idempotent per slug. */
+export const COMPOSITION_ID_PREFIX = "QuietHalfHour";
+
+/** Legacy Studio / CLI prefix (still accepted by render helpers). */
+export const LEGACY_COMPOSITION_ID_PREFIX = "NightDevotional";
+
 export const episodeCompositionId = (slug: string): string =>
-  `NightDevotional-${slug}`;
+  `${COMPOSITION_ID_PREFIX}-${slug}`;
 
 export type StorySegment =
   | {

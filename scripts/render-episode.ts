@@ -12,7 +12,8 @@
  *   npm run episode:render -- ep-01-peace-be-still --test
  *
  * Accepts slug (`ep-01-peace-be-still`) or composition id
- * (`NightDevotional-ep-01-peace-be-still`). Prefix match if unique.
+ * (`QuietHalfHour-ep-01-peace-be-still`). Legacy `NightDevotional-`
+ * prefix still accepted. Prefix match if unique.
  */
 import { spawnSync } from "node:child_process";
 import {
@@ -24,6 +25,8 @@ import {
 import path from "node:path";
 import { EPISODE_MODULES, getEpisodeModuleBySlug } from "../src/episodes";
 import {
+  COMPOSITION_ID_PREFIX,
+  LEGACY_COMPOSITION_ID_PREFIX,
   episodeCompositionId,
   type EpisodeModule,
 } from "../src/types/episode";
@@ -33,6 +36,18 @@ const ROOT = process.cwd();
 const PUBLIC_EPISODES = path.join(ROOT, "public", "episodes");
 const OUT_ROOT = path.join(ROOT, "out");
 
+const stripCompositionPrefix = (raw: string): string => {
+  for (const prefix of [
+    `${COMPOSITION_ID_PREFIX}-`,
+    `${LEGACY_COMPOSITION_ID_PREFIX}-`,
+  ]) {
+    if (raw.startsWith(prefix)) {
+      return raw.slice(prefix.length);
+    }
+  }
+  return raw;
+};
+
 const usage = (): never => {
   console.error(
     [
@@ -41,7 +56,7 @@ const usage = (): never => {
       "Examples:",
       "  npm run episode:render -- ep-01-peace-be-still",
       "  npm run episode:render -- ep-01-peace-be-still --test",
-      "  npm run episode:render -- NightDevotional-ep-01-peace-be-still",
+      `  npm run episode:render -- ${COMPOSITION_ID_PREFIX}-ep-01-peace-be-still`,
       "",
       "Registered slugs:",
       ...EPISODE_MODULES.map((m) => `  - ${m.slug}`),
@@ -56,9 +71,7 @@ const resolveModule = (input: string): EpisodeModule => {
     usage();
   }
 
-  const withoutPrefix = raw.startsWith("NightDevotional-")
-    ? raw.slice("NightDevotional-".length)
-    : raw;
+  const withoutPrefix = stripCompositionPrefix(raw);
 
   const exact = getEpisodeModuleBySlug(withoutPrefix);
   if (exact) {

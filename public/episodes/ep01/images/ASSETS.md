@@ -1,6 +1,6 @@
 # Episode 01 visual assets
 
-Generated 2026-11-26 for Kingdom Night Devotional — `ep-01-peace-be-still`.
+Generated 2026-11-26 for Thirty Minutes to Quiet — `ep-01-peace-be-still`.
 
 ## Provenance
 
