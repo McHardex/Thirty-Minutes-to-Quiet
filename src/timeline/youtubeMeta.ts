@@ -12,11 +12,13 @@ export const YOUTUBE_BRAND = {
   channelName: "Thirty Minutes to Quiet",
   ritualName: "the Quiet Half-Hour",
   ritualShort: "Quiet Half-Hour",
-  category: "30-minute Christian bedtime routine",
+  /** Banner / channel secondary line (age signal lives here, not in the channel name). */
+  bannerTagline: "Quiet Half-Hour · Christian bedtime routine for kids",
+  category: "30-minute Christian bedtime routine for kids",
   titleSuffix: "30-Minute Christian Bedtime Routine",
   promiseLine:
-    "A complete 30-minute bedtime routine: Bible story, prayer, and a familiar night song — so the room can go quiet.",
-  tagline: "A complete 30-minute Christian bedtime routine",
+    "A complete 30-minute bedtime routine for kids: Bible story, prayer, and a familiar night song — so the room can go quiet.",
+  tagline: "Quiet Half-Hour · Christian bedtime routine for kids",
   hashtags: [
     "#ChristianBedtime",
     "#BedtimeRoutine",
@@ -210,7 +212,7 @@ export const buildYoutubeUploadMeta = (
     .join("\n");
 
   const description = [
-    `Tonight’s ${YOUTUBE_BRAND.ritualShort} — a complete 30-minute Christian bedtime routine.`,
+    `Tonight’s ${YOUTUBE_BRAND.ritualShort} — a complete 30-minute Christian bedtime routine for kids.`,
     ``,
     `Bible story, prayer, and a familiar night song, so the room can go quiet.`,
     ``,
@@ -219,7 +221,7 @@ export const buildYoutubeUploadMeta = (
     ``,
     `English + Dutch captions available.`,
     ``,
-    `This is a bedtime routine, not overnight background noise. Press play when lights go down.`,
+    `This is a bedtime routine for children, not overnight background noise. Press play when lights go down.`,
     ``,
     `Chapters:`,
     chapterBlock,
