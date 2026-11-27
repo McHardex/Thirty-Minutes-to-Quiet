@@ -151,7 +151,7 @@ export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
     ``,
     `ASK FIRST: do not generate thumbnail art until the user gives art direction.`,
     `Do not invent scenes. Layout reference: public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png`,
-    `Logo: public/brand/quiet-mark.png (QuietMark icon only — no “QuietMark” caption under the badge)`,
+    `Logo: public/brand/quiet-mark.png (QuietMark icon only — no word under the mark; no circular badge plate)`,
     ``,
     `Channel: ${YOUTUBE_BRAND.channelName}`,
     `Ritual: ${YOUTUBE_BRAND.ritualName}`,

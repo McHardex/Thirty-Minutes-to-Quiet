@@ -90,8 +90,8 @@ Chapter liturgy: Quiet begins → Story — [hook] → Prayer → Night song —
 
 **ALWAYS ask the user for thumbnail art direction before generating any thumbnail image.** Do not invent scenes, characters, or compositions.
 
-- Brand logo: `public/brand/quiet-mark.png` / `public/brand/quiet-mark.svg` (QuietMark icon only — never caption “QuietMark” under the badge)
-- Liked system reference: `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` (Daniel-bold layout lock)
+- Brand logo: `public/brand/quiet-mark.png` / `public/brand/quiet-mark.svg` (QuietMark icon only — never caption “QuietMark” under the mark; no circular badge plate on thumbs)
+- Liked system reference: `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` (Daniel-bold baseline — icon only, no circle, no word)
 - Template lock (Project store): `docs/thumbnail-template-lock.md`
 - `thumbnail-brief.txt` from `captions:build` is a starting note only — it does **not** authorize generating art
 - **Ep-01 known direction** (use only when the user asks to generate): Jesus on the boat with children
