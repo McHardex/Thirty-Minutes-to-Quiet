@@ -82,15 +82,27 @@ Narration writes `/public/episodes/<slug>/audio/*.wav` + `durations.json` (Kokor
 
 - `en.srt` / `nl.srt`
 - `youtube-meta.txt` — TITLE / DESCRIPTION (w/ chapters) / TAGS / CHAPTERS
-- `thumbnail-brief.txt`
+- `thumbnail-brief.txt` — **text brief only**; not a finished thumbnail
 
 Chapter liturgy: Quiet begins → Story — [hook] → Prayer → Night song — [hymn] → Soft fade. Chapter timestamps are Remotion timeline math (narration-aware section starts) written into `youtube-meta.txt` — paste as-is; never scrub-estimate. Description always names Quiet Half-Hour, the promise line, story + night song, and EN+NL captions. Never use “Bible Bedtime Stories” as the primary category phrase.
+
+### Thumbnails (ask-first — mandatory)
+
+**ALWAYS ask the user for thumbnail art direction before generating any thumbnail image.** Do not invent scenes, characters, or compositions.
+
+- Brand logo: `public/brand/quiet-mark.png` / `public/brand/quiet-mark.svg` (QuietMark icon only — never caption “QuietMark” under the badge)
+- Liked system reference: `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` (Daniel-bold layout lock)
+- Template lock (Project store): `docs/thumbnail-template-lock.md`
+- `thumbnail-brief.txt` from `captions:build` is a starting note only — it does **not** authorize generating art
+- **Ep-01 known direction** (use only when the user asks to generate): Jesus on the boat with children
 
 Optional full pack (MP4 + thumbnail still + copies into `out/<slug>/`):
 
 ```bash
 npm run episode:render -- ep-XX-<slug> --test
 ```
+
+Do **not** treat render’s `thumbnail.png` as the production YouTube thumb unless the user already approved art direction for that episode.
 
 ## 5. Done checklist
 
@@ -101,3 +113,4 @@ npm run episode:render -- ep-XX-<slug> --test
 - [ ] Registry upserted once
 - [ ] Narration + full upload-pack text generated (`youtube-meta`, SRTs, thumbnail brief)
 - [ ] Title matches `[Story hook] | 30-Minute Christian Bedtime Routine`
+- [ ] Thumbnail: asked user for art direction before any image gen (or skipped gen)

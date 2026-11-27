@@ -147,11 +147,15 @@ export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
   const lines = [
     `Thumbnail brief — ${episode.title}`,
     ``,
+    `ASK FIRST: do not generate thumbnail art until the user gives art direction.`,
+    `Do not invent scenes. Layout reference: public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png`,
+    `Logo: public/brand/quiet-mark.png (QuietMark icon only — no “QuietMark” caption under the badge)`,
+    ``,
     `Channel: ${YOUTUBE_BRAND.channelName}`,
     `Ritual: ${YOUTUBE_BRAND.ritualName}`,
     ``,
-    `Pattern:`,
-    `- Soft night atmosphere; full-bleed calm image (scripture moment), not loud kids-cartoon energy`,
+    `Pattern (Daniel-bold lock):`,
+    `- Soft night atmosphere; story art plate + type overlay (not full-frame AI text-in-image)`,
     `- On-image text: story hook only ("${episode.title}") — not the full YouTube title`,
     `- Optional subline (one line max): "${YOUTUBE_BRAND.ritualShort}" or "30 min"`,
     `- No pill clusters, no fake LIVE, no scare imagery`,
@@ -161,8 +165,8 @@ export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
 
   if (episode.episodeNumber === 1) {
     lines.push(
-      `Ep-01 specific:`,
-      `- Visual: boat / water after the storm — still water, soft night light`,
+      `Ep-01 known direction (only when user asks to generate):`,
+      `- Visual: Jesus on the boat with children`,
       `- On-image text: Peace, Be Still`,
       `- Subline (optional): Quiet Half-Hour`,
       `- Mood: relieved calm, not the storm peak`,

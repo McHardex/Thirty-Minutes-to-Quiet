@@ -52,9 +52,13 @@ You do **not** need brand docs or Context to preview.
 | Spoken voice files | `public/episodes/<slug>/audio/` |
 | Music | `public/assets/master/` |
 | Captions + YouTube paste text | `public/episodes/<slug>/` |
+| QuietMark logo | `public/brand/quiet-mark.png` / `.svg` |
+| Liked thumb system example | `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` |
 | Finished video + upload pack | `out/<slug>/` (created when you render) |
 
 `<slug>` for episode 01 is `ep-01-peace-be-still`.
+
+**Thumbnails — ask first.** Never invent a thumbnail scene. Always ask the user for art direction before generating. Layout reference: the Daniel example above. Ep-01 known direction (only when asked to generate): Jesus on the boat with children.
 
 ---
 
