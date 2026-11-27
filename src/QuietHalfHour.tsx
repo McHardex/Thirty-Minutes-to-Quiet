@@ -9,6 +9,7 @@ import {
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { DimBackground } from "./components/DimBackground";
+import { LullabyLyrics } from "./components/LullabyLyrics";
 import { MusicBedTrack } from "./components/MusicBedTrack";
 import { NarrationCue } from "./components/NarrationCue";
 import { PrayerCard } from "./components/PrayerCard";
@@ -28,6 +29,7 @@ import {
 import { YOUTUBE_BRAND } from "./timeline/youtubeMeta";
 import { getLullabyLyrics } from "./data/lullabyLyrics";
 import {
+  LULLABY_NAMES,
   listStorySegments,
   resolveLullabyDurationInFrames,
   type EpisodeConfig,
@@ -389,16 +391,20 @@ const LullabyScene: React.FC<{
   episode: EpisodeConfig;
   durationInFrames: number;
 }> = ({ episode, durationInFrames }) => {
-  const lyrics = getLullabyLyrics(episode.lullabyVariation);
+  const variation = episode.lullabyVariation;
 
   return (
     <AbsoluteFill>
       <DimBackground
         mode="sleep"
-        lyrics={lyrics}
         sequenceDurationInFrames={durationInFrames}
         atmospherePath={episode.atmosphere.sleep}
         kenBurnsDirection="drift"
+      />
+      <LullabyLyrics
+        title={LULLABY_NAMES[variation]}
+        lines={getLullabyLyrics(variation)}
+        sequenceDurationInFrames={durationInFrames}
       />
       <SoftEndCard durationInFrames={durationInFrames} />
     </AbsoluteFill>

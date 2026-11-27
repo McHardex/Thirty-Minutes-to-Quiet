@@ -6,8 +6,6 @@ import {
   useVideoConfig,
 } from "remotion";
 import {
-  CREAM_TEXT,
-  CROSSFADE_FRAMES,
   LULLABY_FINAL_DIM_SEC,
   LULLABY_LYRICS_VISIBLE_SEC,
 } from "../constants/timeline";
@@ -53,12 +51,11 @@ const MODE_BASE: Record<DimMode, string> = {
 
 type DimBackgroundProps = {
   mode: DimMode;
-  /** Optional lullaby lyric lines (sleep mode only). */
-  lyrics?: string[];
   /**
    * Duration of the enclosing sequence in frames.
-   * Required for sleep-mode lyric fade / final blackout (useCurrentFrame is
+   * Required for sleep-mode dim / final blackout (useCurrentFrame is
    * sequence-local, but useVideoConfig().durationInFrames is composition-wide).
+   * Lyric overlay lives in `LullabyLyrics`, not here.
    */
   sequenceDurationInFrames?: number;
   /** Optional full-bleed atmosphere still (Ken Burns). */
@@ -146,52 +143,13 @@ const StorybookVignette: React.FC = () => {
   );
 };
 
-const SleepLyrics: React.FC<{
-  lyrics: string[];
-  opacity: number;
-}> = ({ lyrics, opacity }) => {
-  if (lyrics.length === 0 || opacity <= 0) {
-    return null;
-  }
-
-  return (
-    <AbsoluteFill
-      style={{
-        justifyContent: "center",
-        alignItems: "center",
-        padding: "0 160px",
-        opacity,
-      }}
-    >
-      <div
-        style={{
-          color: CREAM_TEXT,
-          fontFamily: "Georgia, 'Times New Roman', serif",
-          fontSize: 34,
-          lineHeight: 1.75,
-          textAlign: "center",
-          maxWidth: 1100,
-          fontWeight: 400,
-          letterSpacing: "0.02em",
-        }}
-      >
-        {lyrics.map((line, i) => (
-          <p key={i} style={{ margin: "0 0 12px" }}>
-            {line}
-          </p>
-        ))}
-      </div>
-    </AbsoluteFill>
-  );
-};
-
 /**
  * Progressive low-blue-light backgrounds for each quiet-half-hour phase.
  * Animations use useCurrentFrame + interpolate only (no CSS transitions).
+ * Sleep hymn text is composed separately via `LullabyLyrics`.
  */
 export const DimBackground: React.FC<DimBackgroundProps> = ({
   mode,
-  lyrics = [],
   sequenceDurationInFrames,
   atmospherePath,
   kenBurnsDirection = "drift",
@@ -200,7 +158,6 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
   const { fps } = useVideoConfig();
 
   let blackout = 0;
-  let lyricsOpacity = 0;
   /** Extra sleep-only veil that deepens across the long fill (before final blackout). */
   let sleepVeil = 0;
   let sleepMotionAmount = 1;
@@ -213,25 +170,6 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
     const seqDuration =
       sequenceDurationInFrames ?? LULLABY_LYRICS_VISIBLE_SEC * fps;
     const lyricsEnd = Math.min(LULLABY_LYRICS_VISIBLE_SEC * fps, seqDuration);
-    const fadeLyricsEnd = Math.min(lyricsEnd + 2 * fps, seqDuration);
-    const lyricIn = Math.min(
-      CROSSFADE_FRAMES,
-      Math.max(0, lyricsEnd - fps - 2),
-    );
-    const lyricFull = Math.min(
-      lyricIn + fps,
-      Math.max(lyricIn + 1, lyricsEnd - 1),
-    );
-    // Soft low-contrast sing-along after the picture dissolve, then fade out.
-    lyricsOpacity = interpolate(
-      frame,
-      [lyricIn, lyricFull, lyricsEnd, Math.max(lyricsEnd + 1, fadeLyricsEnd)],
-      [0, 0.28, 0.28, 0],
-      {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      },
-    );
 
     const lastThird = Math.floor((seqDuration * 2) / 3);
     const dimStart = Math.max(0, seqDuration - LULLABY_FINAL_DIM_SEC * fps);
@@ -323,7 +261,6 @@ export const DimBackground: React.FC<DimBackgroundProps> = ({
               }}
             />
           ) : null}
-          <SleepLyrics lyrics={lyrics} opacity={lyricsOpacity} />
           <AbsoluteFill
             style={{
               backgroundColor: "#000000",
