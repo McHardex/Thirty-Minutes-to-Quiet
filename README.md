@@ -30,21 +30,77 @@ Open Cursor from **this** folder (needed for ACE Music MCP too).
 
 ---
 
-## 3. Preview episode 01
+## 3. Preview in Studio
 
 ```bash
 npm i
 npm run dev
 ```
 
-In Remotion Studio, open **`QuietHalfHour-ep-01-peace-be-still`**.  
-Unmute audio. Scrub Intro / Story / Prayer / Lullaby.
+In Remotion Studio, open a composition (unmute audio; scrub Intro / Story / Prayer / Lullaby):
+
+| Episode | Studio id | Slug |
+| --- | --- | --- |
+| 01 Peace, Be Still | `QuietHalfHour-ep-01-peace-be-still` | `ep-01-peace-be-still` |
+| 02 David and Goliath | `QuietHalfHour-ep-02-david-and-goliath` | `ep-02-david-and-goliath` |
 
 You do **not** need brand docs or Context to preview.
 
 ---
 
-## 4. Where files live
+## 4. Run from Cursor chat (preferred)
+
+Open this folder in Cursor, then ask in chat. Agents follow `.cursor/rules/new-episode.mdc`.
+
+### New episode
+
+```
+Create episode N: <Story title>.
+Thumb art: <your direction — characters, mood, focal>.
+```
+
+Example:
+
+```
+Create episode 3: Daniel and the Lions.
+Thumb art: Daniel calm among soft lions, warm moonlight, QuietMark icon only.
+```
+
+That pass should produce the module, EN+NL story, narrate, captions/YouTube meta, atmosphere stills, thumb (after your art direction), and `episode:thumbnail` — **not** a full 30-min MP4 unless you ask.
+
+### Full render (30:00 MP4 + upload pack)
+
+After you like the episode (or anytime you want the file):
+
+```
+Render episode ep-02-david-and-goliath
+```
+
+or:
+
+```
+Full render QuietHalfHour-ep-02-david-and-goliath
+```
+
+Agent runs `npm run episode:render -- <slug>` (MP4 + Daniel-bold thumb + copies into `out/<slug>/`). Takes a while; leave the chat running.
+
+Smoke test only (~30s, still composes brand thumb):
+
+```
+Test render ep-02-david-and-goliath
+```
+
+### Smaller rebuilds via chat
+
+| Say in chat | What it runs |
+| --- | --- |
+| Re-narrate ep-02… | `npm run episode:narrate -- <slug>` |
+| Rebuild captions for ep-02… | `npm run captions:build -- <slug>` |
+| Compose thumbnail for ep-02… | `npm run episode:thumbnail -- <slug>` (needs `thumbnail-art.png`) |
+
+---
+
+## 5. Where files live
 
 | What | Folder |
 | --- | --- |
@@ -58,37 +114,35 @@ You do **not** need brand docs or Context to preview.
 | Channel About / banner tagline | `docs/channel/` |
 | Finished video + upload pack | `out/<slug>/` (created when you render) |
 
-`<slug>` for episode 01 is `ep-01-peace-be-still`.
-
-**Thumbnails — ask first.** Never invent a thumbnail scene. Always ask the user for art direction before generating art. Then drop the plate at `public/episodes/<slug>/thumbnail-art.png` and run `episode:thumbnail` (or `episode:render`, which calls it). Layout: Daniel-bold lock (QuietMark icon only; fixed subline `Christian bedtime for kids`). Ep-01 known direction: Jesus on the boat with children.
+**Thumbnails — ask first.** Never invent a thumbnail scene. Always ask for art direction before generating art. Then drop the plate at `public/episodes/<slug>/thumbnail-art.png` and run `episode:thumbnail` (or `episode:render`, which calls it). Layout: Daniel-bold lock (QuietMark icon only; fixed subline `Christian bedtime for kids`).
 
 ---
 
-## 5. Commands (when to use which)
+## 6. Commands (CLI, same as chat)
 
 ```bash
 # Only if you changed the story/spoken text — rebuilds the voiceover
-npm run episode:narrate -- ep-01-peace-be-still
+npm run episode:narrate -- ep-02-david-and-goliath
 
 # After content or timing changes — rebuilds captions, YouTube paste text
 # (title / description / chapters / tags), and the thumbnail brief
-npm run captions:build -- ep-01-peace-be-still
+npm run captions:build -- ep-02-david-and-goliath
 
 # Brand YouTube thumb (Daniel-bold) — needs thumbnail-art.png already in place
-npm run episode:thumbnail -- ep-01-peace-be-still
+npm run episode:thumbnail -- ep-02-david-and-goliath
 
 # When you’re ready to upload — MP4 + brand thumb + full pack → out/<slug>/
-npm run episode:render -- ep-01-peace-be-still
+npm run episode:render -- ep-02-david-and-goliath
 
 # Short smoke test only (~30s) — not a full episode (still composes brand thumb)
-npm run episode:render -- ep-01-peace-be-still --test
+npm run episode:render -- ep-02-david-and-goliath --test
 ```
 
-New episode (agent): `npm run episode:new -- "Generate Episode N: Title"`
+Swap the slug for any registered episode. New episode via agent CLI wrapper: `npm run episode:new -- "Generate Episode N: Title"`.
 
 ---
 
-## 6. What you get for YouTube
+## 7. What you get for YouTube
 
 After `captions:build`, paste-ready text is in `public/episodes/<slug>/`:
 
@@ -100,6 +154,6 @@ After `episode:thumbnail` or `episode:render`, brand `thumbnail.png` (1920×1080
 
 ---
 
-## 7. Extra packaging notes (optional)
+## 8. Extra packaging notes (optional)
 
 Day-to-day Studio work does not need these. They’re packaging notes in this Cursor Project’s Context under `docs/` (channel packaging, Figma Make prompts, preferences) if you want deeper YouTube/brand detail later.
