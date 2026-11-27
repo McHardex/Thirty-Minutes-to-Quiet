@@ -281,6 +281,73 @@ export const RemotionRoot: React.FC = () => {
         }}
         calculateMetadata={calculateMetadata}
       />
+      <Composition
+        id="QuietHalfHour-ep-02-david-and-goliath"
+        component={QuietHalfHour}
+        durationInFrames={compositionDurationInFrames(
+          "ep-02-david-and-goliath",
+        )}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          slug: "ep-02-david-and-goliath",
+          episode: {
+            episodeNumber: 2,
+            title: "David and Goliath",
+            lullabyVariation: 2,
+            atmosphere: {
+              twilight: "episodes/ep02/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep02/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep02/images/atmosphere-sleep.jpg",
+            },
+            verse: {
+              reference: "1 Samuel 17:47 (NKJV)",
+              text: "Then all this assembly shall know that the Lord does not save with sword and spear; for the battle is the Lord's, and He will give you into our hands.",
+            },
+            storyPart1: [],
+            midStoryCue: {
+              bed: "lullaby-1",
+              text: "",
+              audioPath:
+                "episodes/ep-02-david-and-goliath/audio/mid-story-cue.wav",
+              imagePath: "episodes/ep02/images/atmosphere-candlelight.jpg",
+              durationSec: 1,
+            },
+            storyPart2: [],
+            nl: {
+              title: "David en Goliath",
+              verse: {
+                reference: "1 Samuel 17:47",
+                text: "",
+              },
+              storyPart1: [],
+              midStoryCue: "",
+              storyPart2: [],
+            },
+          },
+          audio: {
+            intro: false,
+            prayer: false,
+            lullaby: false,
+            midStory: false,
+            interludeBeds: {
+              "lullaby-1": false,
+              "lullaby-2": false,
+              "lullaby-3": false,
+            },
+            narration: {
+              verse: false,
+              storyPart1: [],
+              midStoryCue: false,
+              storyPart2: [],
+            },
+          },
+          narration: null,
+          wordCaptions: null,
+        }}
+        calculateMetadata={calculateMetadata}
+      />
       {/*
         Daniel-bold brand thumb — still only (1 frame).
         Art must already live under public/episodes/<slug>/thumbnail-art.*
@@ -297,6 +364,20 @@ export const RemotionRoot: React.FC = () => {
           slug: "ep-01-peace-be-still",
           artPath: "episodes/ep-01-peace-be-still/thumbnail-art.png",
           storyHook: "Peace, Be Still",
+        }}
+        calculateMetadata={thumbnailCalculateMetadata}
+      />
+      <Composition
+        id="Thumbnail-ep-02-david-and-goliath"
+        component={EpisodeThumbnail}
+        durationInFrames={1}
+        fps={FPS}
+        width={THUMBNAIL_WIDTH}
+        height={THUMBNAIL_HEIGHT}
+        defaultProps={{
+          slug: "ep-02-david-and-goliath",
+          artPath: "episodes/ep-02-david-and-goliath/thumbnail-art.png",
+          storyHook: "David and Goliath",
         }}
         calculateMetadata={thumbnailCalculateMetadata}
       />
