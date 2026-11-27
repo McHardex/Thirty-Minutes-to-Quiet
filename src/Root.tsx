@@ -10,14 +10,13 @@ import {
   TOTAL_DURATION_SEC,
   WIDTH,
 } from "./constants/timeline";
-import { EPISODE_MODULES } from "./episodes";
+import { getEpisodeModuleBySlug } from "./episodes";
 import {
   NightDevotional,
   type AudioAvailability,
   type NightDevotionalProps,
 } from "./NightDevotional";
 import {
-  episodeCompositionId,
   getNightDevotionalDurationInFrames,
   INTERLUDE_BED_PATHS,
   resolveLullabyDurationInFrames,
@@ -31,6 +30,23 @@ import type {
 import { fetchNarrationDurations } from "./utils/fetchNarrationDurations";
 import { publicMediaExists } from "./utils/mediaExists";
 import { resolveSceneDurations } from "./utils/narrationTiming";
+
+/**
+ * Remotion Studio can only save defaultProps when each <Composition> has a
+ * JSX string-literal `id` and an inline object-literal `defaultProps` whose
+ * values are statically extractable (JSON literals / staticFile / Date).
+ * Episode modules stay the source of truth — calculateMetadata replaces the
+ * stub episode + audio from the slug before render.
+ *
+ * @see https://www.remotion.dev/docs/troubleshooting/cannot-save-default-props
+ */
+const resolveEpisodeOrThrow = (slug: string): EpisodeConfig => {
+  const mod = getEpisodeModuleBySlug(slug);
+  if (!mod) {
+    throw new Error(`Unknown episode slug: ${slug}`);
+  }
+  return mod.episode;
+};
 
 const resolveNarrationAvailability = (
   slug: string,
@@ -142,9 +158,10 @@ const resolveTemplateDuration = (
 const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = async ({
   props,
 }) => {
+  const episode = resolveEpisodeOrThrow(props.slug);
   const narration = await fetchNarrationDurations(props.slug);
-  const timing = resolveSceneDurations(props.episode, narration);
-  const { durationInFrames } = resolveTemplateDuration(props.episode, timing);
+  const timing = resolveSceneDurations(episode, narration);
+  const { durationInFrames } = resolveTemplateDuration(episode, timing);
 
   return {
     durationInFrames,
@@ -153,62 +170,85 @@ const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = async
     height: HEIGHT,
     props: {
       ...props,
+      episode,
       narration,
-      audio: resolveAudioAvailability(props.slug, props.episode, narration),
+      audio: resolveAudioAvailability(props.slug, episode, narration),
     },
   };
 };
 
-const emptyAudio = (episode: EpisodeConfig): AudioAvailability => ({
-  intro: false,
-  prayer: false,
-  lullaby: false,
-  midStory: false,
-  interludeBeds: {
-    "lullaby-1": false,
-    "lullaby-2": false,
-    "lullaby-3": false,
-  },
-  narration: {
-    verse: false,
-    storyPart1: episode.storyPart1.map(() => false),
-    midStoryCue: false,
-    storyPart2: episode.storyPart2.map(() => false),
-  },
-});
+const compositionDurationInFrames = (slug: string): number => {
+  const episode = resolveEpisodeOrThrow(slug);
+  const timing = resolveSceneDurations(episode, null);
+  return resolveTemplateDuration(episode, timing).durationInFrames;
+};
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {EPISODE_MODULES.map((mod) => {
-        // Initial duration uses episode config fallbacks; calculateMetadata
-        // replaces it with VO-timed lengths from durations.json (browser-safe fetch).
-        // Template length is always TOTAL_DURATION_SEC (lullaby fills the remainder).
-        const timing = resolveSceneDurations(mod.episode, null);
-        const { durationInFrames } = resolveTemplateDuration(
-          mod.episode,
-          timing,
-        );
-
-        return (
-          <Composition
-            key={mod.slug}
-            id={episodeCompositionId(mod.slug)}
-            component={NightDevotional}
-            durationInFrames={durationInFrames}
-            fps={FPS}
-            width={WIDTH}
-            height={HEIGHT}
-            defaultProps={{
-              slug: mod.slug,
-              episode: mod.episode,
-              audio: emptyAudio(mod.episode),
-              narration: null,
-            }}
-            calculateMetadata={calculateMetadata}
-          />
-        );
-      })}
+      <Composition
+        id="NightDevotional-ep-01-peace-be-still"
+        component={NightDevotional}
+        durationInFrames={compositionDurationInFrames("ep-01-peace-be-still")}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          slug: "ep-01-peace-be-still",
+          episode: {
+            episodeNumber: 1,
+            title: "Peace, Be Still",
+            lullabyVariation: 1,
+            atmosphere: {
+              twilight: "episodes/ep01/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep01/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep01/images/atmosphere-sleep.jpg",
+            },
+            verse: {
+              reference: "Mark 4:39 (NKJV)",
+              text: 'Then He arose and rebuked the wind, and said to the sea, "Peace, be still!" And the wind ceased and there was a great calm.',
+            },
+            storyPart1: [],
+            midStoryCue: {
+              bed: "lullaby-2",
+              text: "",
+              audioPath: "episodes/ep-01-peace-be-still/audio/mid-story-cue.wav",
+              imagePath: "episodes/ep01/images/05-disciples-afraid.jpg",
+              durationSec: 1,
+            },
+            storyPart2: [],
+            nl: {
+              title: "Vrede, wees stil",
+              verse: {
+                reference: "Marcus 4:39",
+                text: "",
+              },
+              storyPart1: [],
+              midStoryCue: "",
+              storyPart2: [],
+            },
+          },
+          audio: {
+            intro: false,
+            prayer: false,
+            lullaby: false,
+            midStory: false,
+            interludeBeds: {
+              "lullaby-1": false,
+              "lullaby-2": false,
+              "lullaby-3": false,
+            },
+            narration: {
+              verse: false,
+              storyPart1: [],
+              midStoryCue: false,
+              storyPart2: [],
+            },
+          },
+          narration: null,
+        }}
+        calculateMetadata={calculateMetadata}
+      />
     </>
   );
 };

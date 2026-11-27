@@ -65,7 +65,7 @@ In `/src/episodes/index.ts`:
 - Import the new module.
 - Upsert into `EPISODE_MODULES` by `slug` — **update if re-run, never duplicate**.
 
-`Root.tsx` already maps `EPISODE_MODULES` → `<Composition id={NightDevotional-${slug}} />`. Do not add a second Composition for the same slug.
+In `/src/Root.tsx`, add (or update) one explicit `<Composition>` for the slug — Remotion Studio requires a JSX string-literal `id` and an inline JSON-literal `defaultProps` (no `.map()`, no `id={episodeCompositionId(...)}`, no `defaultProps={variable}`). Use `id="NightDevotional-ep-XX-<slug>"`, a minimal stub `episode`/`audio` object literal, `narration: null`, and the shared `calculateMetadata` (it loads the real episode from `getEpisodeModuleBySlug`). Do not register the same slug twice.
 
 ## 4. Narration + captions
 
