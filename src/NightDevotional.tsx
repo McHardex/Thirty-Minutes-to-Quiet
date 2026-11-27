@@ -1,4 +1,5 @@
 import React from "react";
+import type { Caption } from "@remotion/captions";
 import {
   AbsoluteFill,
   interpolate,
@@ -36,6 +37,8 @@ import type {
   NarrationDurations,
 } from "./types/narration";
 import { narrationAudioPublicPath } from "./types/narration";
+import type { WordCaptionBundle } from "./types/wordCaptions";
+import { storyPartCaptionKey } from "./types/wordCaptions";
 import { resolveSceneDurations } from "./utils/narrationTiming";
 
 export type AudioAvailability = {
@@ -52,6 +55,8 @@ export type NightDevotionalProps = {
   episode: EpisodeConfig;
   audio: AudioAvailability;
   narration: NarrationDurations | null;
+  /** Speech-aligned karaoke captions from word-captions.json (intro/story only). */
+  wordCaptions?: WordCaptionBundle | null;
 };
 
 const FadeTiming = linearTiming({ durationInFrames: CROSSFADE_FRAMES });
@@ -72,6 +77,7 @@ const IntroScene: React.FC<{
   verseFile: string | null;
   verseSpokenText: string | null;
   verseDurationFrames: number | null;
+  verseCaptions?: Caption[];
   durationInFrames: number;
 }> = ({
   slug,
@@ -80,6 +86,7 @@ const IntroScene: React.FC<{
   verseFile,
   verseSpokenText,
   verseDurationFrames,
+  verseCaptions,
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
@@ -165,6 +172,7 @@ const IntroScene: React.FC<{
               verseAvailable ? verseDurationFrames : null
             }
             fromFrame={verseFrom}
+            captions={verseCaptions}
             fontSize={40}
             lineHeight={1.45}
             style={{ maxWidth: 1200, margin: "0 auto" }}
@@ -183,6 +191,7 @@ const StoryBeatScene: React.FC<{
   narrationFile: string | null;
   narrationDurationFrames: number | null;
   narrationFromFrame: number;
+  narrationCaptions?: Caption[];
   durationInFrames: number;
   beatIndex?: number;
   /** Story part 2 (and late quiet beats) settle darker/slower before prayer. */
@@ -195,6 +204,7 @@ const StoryBeatScene: React.FC<{
   narrationFile,
   narrationDurationFrames,
   narrationFromFrame,
+  narrationCaptions,
   durationInFrames,
   beatIndex = 0,
   settleTowardSleep = false,
@@ -235,6 +245,7 @@ const StoryBeatScene: React.FC<{
           narrationAvailable ? narrationDurationFrames : null
         }
         narrationFromFrame={narrationFromFrame}
+        captions={narrationCaptions}
       />
     </AbsoluteFill>
   );
@@ -247,6 +258,7 @@ const MidStoryScene: React.FC<{
   narrationFile: string | null;
   narrationDurationFrames: number | null;
   narrationFromFrame: number;
+  narrationCaptions?: Caption[];
   durationInFrames: number;
 }> = ({
   slug,
@@ -255,6 +267,7 @@ const MidStoryScene: React.FC<{
   narrationFile,
   narrationDurationFrames,
   narrationFromFrame,
+  narrationCaptions,
   durationInFrames,
 }) => {
   const cue = episode.midStoryCue;
@@ -283,6 +296,7 @@ const MidStoryScene: React.FC<{
           narrationAvailable ? narrationDurationFrames : null
         }
         narrationFromFrame={narrationFromFrame}
+        captions={narrationCaptions}
       />
     </AbsoluteFill>
   );
@@ -333,11 +347,13 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
   episode,
   audio,
   narration,
+  wordCaptions = null,
 }) => {
   const { fps } = useVideoConfig();
   const timing = resolveSceneDurations(episode, narration);
   const narrAvail = audio.narration ?? emptyNarrationAvailability(episode);
   const voiceFrom = Math.round(VO_LEAD_IN_SEC * fps);
+  const sceneCaptions = wordCaptions?.scenes ?? null;
 
   const introFrames = Math.round(timing.introSec * fps);
   const prayerFrames = Math.round(PRAYER_DURATION_SEC * fps);
@@ -390,6 +406,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
       verseFile={narration?.verse.file ?? null}
       verseSpokenText={narration?.verse.text ?? null}
       verseDurationFrames={narration?.verse.durationFrames ?? null}
+      verseCaptions={sceneCaptions?.introVerse}
       durationInFrames={introFrames}
     />,
   );
@@ -409,6 +426,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
             narration?.midStoryCue.durationFrames ?? null
           }
           narrationFromFrame={voiceFrom}
+          narrationCaptions={sceneCaptions?.midStoryCue}
           durationInFrames={frames}
         />,
       );
@@ -423,6 +441,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
       segment.kind === "story1"
         ? narrAvail.storyPart1
         : narrAvail.storyPart2;
+    const captionPart = segment.kind === "story1" ? 1 : 2;
     const frames = Math.round(
       (part[segment.beatIndex] ?? segment.beat.durationSec) * fps,
     );
@@ -439,6 +458,11 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
           clips?.[segment.beatIndex]?.durationFrames ?? null
         }
         narrationFromFrame={voiceFrom}
+        narrationCaptions={
+          sceneCaptions?.[
+            storyPartCaptionKey(captionPart, segment.beatIndex)
+          ]
+        }
         durationInFrames={frames}
         beatIndex={segment.beatIndex}
         settleTowardSleep={segment.kind === "story2"}

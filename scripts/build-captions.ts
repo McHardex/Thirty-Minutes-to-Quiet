@@ -6,7 +6,7 @@
  *
  * No external LLM / network calls — captions come only from episode + lyric data.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Caption } from "@remotion/captions";
@@ -33,10 +33,13 @@ import {
   type EpisodeConfig,
   type EpisodeModule,
 } from "../src/types/episode";
-import type { NarrationDurations } from "../src/types/narration";
+import type { NarrationClip, NarrationDurations } from "../src/types/narration";
+import type { WordCaptionBundle } from "../src/types/wordCaptions";
 import { loadNarrationDurations } from "../src/utils/loadNarrationDurations";
+import { detectSpeechRegions } from "../src/utils/wavSpeechRegions";
 import {
   buildLineCaptions,
+  buildSpeechAlignedWordCaptions,
   buildWordCaptions,
 } from "../src/utils/wordTimings";
 
@@ -330,7 +333,7 @@ const main = async (): Promise<void> => {
 
   // Word/line timings for Remotion karaoke (scene-local ms; not absolute SRT).
   const wordCaptionsPath = path.join(outDir, "word-captions.json");
-  const wordCaptions = buildEpisodeWordCaptions(mod.episode, narration);
+  const wordCaptions = buildEpisodeWordCaptions(slug, mod.episode, narration);
   writeFileSync(wordCaptionsPath, JSON.stringify(wordCaptions, null, 2), "utf8");
 
   console.log(`Wrote ${enPath}`);
@@ -339,57 +342,82 @@ const main = async (): Promise<void> => {
   console.log(`Wrote ${wordCaptionsPath}`);
 };
 
-type WordCaptionBundle = {
-  fps: number;
-  mode: "char-weighted-words" | "char-weighted-lines";
-  note: string;
-  scenes: Record<string, Caption[]>;
+const clipCaptions = (
+  slug: string,
+  clip: NarrationClip | undefined,
+  fallbackText: string,
+  fallbackSec: number,
+): Caption[] => {
+  const text = clip?.text ?? fallbackText;
+  const ms = (clip?.durationSec ?? fallbackSec) * 1000;
+  if (!clip) {
+    return buildWordCaptions(text, ms);
+  }
+  const wavPath = path.resolve(
+    process.cwd(),
+    "public",
+    "episodes",
+    slug,
+    "audio",
+    clip.file,
+  );
+  if (!existsSync(wavPath)) {
+    return buildWordCaptions(text, ms);
+  }
+  try {
+    const regions = detectSpeechRegions(wavPath);
+    return buildSpeechAlignedWordCaptions(text, regions, ms);
+  } catch (error) {
+    console.warn(
+      `  ! speech align failed for ${clip.file}; falling back to char-weight`,
+      error,
+    );
+    return buildWordCaptions(text, ms);
+  }
 };
 
 const buildEpisodeWordCaptions = (
+  slug: string,
   episode: EpisodeConfig,
   narration: NarrationDurations | null,
 ): WordCaptionBundle => {
   const scenes: Record<string, Caption[]> = {};
 
-  if (narration?.verse) {
-    scenes.introVerse = buildWordCaptions(
-      narration.verse.text,
-      narration.verse.durationSec * 1000,
-    );
-  } else {
-    scenes.introVerse = buildWordCaptions(
-      `${episode.verse.reference}. ${episode.verse.text}`,
-      30_000,
-    );
-  }
+  scenes.introVerse = clipCaptions(
+    slug,
+    narration?.verse,
+    `${episode.verse.reference}. ${episode.verse.text}`,
+    30,
+  );
 
   const part1 = narration?.storyPart1;
   episode.storyPart1.forEach((beat, index) => {
-    const clip = part1?.[index];
-    const text = clip?.text ?? beat.text;
-    const ms = (clip?.durationSec ?? beat.durationSec) * 1000;
-    scenes[`storyPart1-${String(index + 1).padStart(2, "0")}`] =
-      buildWordCaptions(text, ms);
+    scenes[`storyPart1-${String(index + 1).padStart(2, "0")}`] = clipCaptions(
+      slug,
+      part1?.[index],
+      beat.text,
+      beat.durationSec,
+    );
   });
 
-  {
-    const clip = narration?.midStoryCue;
-    const text = clip?.text ?? episode.midStoryCue.text;
-    const ms = (clip?.durationSec ?? episode.midStoryCue.durationSec) * 1000;
-    scenes.midStoryCue = buildWordCaptions(text, ms);
-  }
+  scenes.midStoryCue = clipCaptions(
+    slug,
+    narration?.midStoryCue,
+    episode.midStoryCue.text,
+    episode.midStoryCue.durationSec,
+  );
 
   const part2 = narration?.storyPart2;
   episode.storyPart2.forEach((beat, index) => {
-    const clip = part2?.[index];
-    const text = clip?.text ?? beat.text;
-    const ms = (clip?.durationSec ?? beat.durationSec) * 1000;
-    scenes[`storyPart2-${String(index + 1).padStart(2, "0")}`] =
-      buildWordCaptions(text, ms);
+    scenes[`storyPart2-${String(index + 1).padStart(2, "0")}`] = clipCaptions(
+      slug,
+      part2?.[index],
+      beat.text,
+      beat.durationSec,
+    );
   });
 
-  // Prayer: ACE Music vocal — no word-level forced alignment available.
+  // Prayer timings kept for inspection only — Remotion PrayerCard is static.
   scenes.prayer = buildLineCaptions(
     LORDS_PRAYER_NKJV,
     PRAYER_TRACK_DURATION_SEC * 1000,
@@ -397,10 +425,11 @@ const buildEpisodeWordCaptions = (
 
   return {
     fps: FPS,
-    mode: "char-weighted-words",
+    mode: "speech-aligned-words",
     note:
-      "Intro/story: character-weighted word captions from Kokoro VO durations. " +
-      "Prayer: line-level soft progress across ACE prayer.mp3 (no Whisper sync).",
+      "Intro/story: speech-region-aligned word captions from Kokoro WAVs " +
+      "(skips lead/trail silence and mid-breath pauses). " +
+      "Prayer: line-level timings stored for reference only — UI has no karaoke.",
     scenes,
   };
 };

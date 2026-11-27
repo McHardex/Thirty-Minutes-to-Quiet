@@ -9,6 +9,7 @@
  *   public/episodes/<slug>/audio/*.wav
  *   public/episodes/<slug>/audio/durations.json
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -281,6 +282,20 @@ const main = async (): Promise<void> => {
   console.log(
     `Clips: verse + ${storyPart1.length} story1 + mid + ${storyPart2.length} story2`,
   );
+
+  console.log("\nRebuilding speech-aligned word captions…");
+  const captions = spawnSync(
+    process.execPath,
+    [
+      path.resolve(process.cwd(), "node_modules", "tsx", "dist", "cli.mjs"),
+      path.resolve(process.cwd(), "scripts", "build-captions.ts"),
+      slug,
+    ],
+    { stdio: "inherit" },
+  );
+  if (captions.status !== 0) {
+    throw new Error("build-captions failed after narration generate");
+  }
 };
 
 main().catch((error: unknown) => {

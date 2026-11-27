@@ -28,6 +28,7 @@ import type {
   NarrationDurations,
 } from "./types/narration";
 import { fetchNarrationDurations } from "./utils/fetchNarrationDurations";
+import { fetchWordCaptions } from "./utils/fetchWordCaptions";
 import { publicMediaExists } from "./utils/mediaExists";
 import { resolveSceneDurations } from "./utils/narrationTiming";
 
@@ -159,7 +160,10 @@ const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = async
   props,
 }) => {
   const episode = resolveEpisodeOrThrow(props.slug);
-  const narration = await fetchNarrationDurations(props.slug);
+  const [narration, wordCaptions] = await Promise.all([
+    fetchNarrationDurations(props.slug),
+    fetchWordCaptions(props.slug),
+  ]);
   const timing = resolveSceneDurations(episode, narration);
   const { durationInFrames } = resolveTemplateDuration(episode, timing);
 
@@ -172,6 +176,7 @@ const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = async
       ...props,
       episode,
       narration,
+      wordCaptions,
       audio: resolveAudioAvailability(props.slug, episode, narration),
     },
   };
@@ -246,6 +251,7 @@ export const RemotionRoot: React.FC = () => {
             },
           },
           narration: null,
+          wordCaptions: null,
         }}
         calculateMetadata={calculateMetadata}
       />

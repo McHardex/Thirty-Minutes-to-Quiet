@@ -1,4 +1,5 @@
 import React from "react";
+import type { Caption } from "@remotion/captions";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { CREAM_TEXT, CROSSFADE_FRAMES } from "../constants/timeline";
 import {
@@ -31,6 +32,8 @@ export type StoryCardProps = {
   narrationDurationFrames?: number | null;
   /** Scene frame when the spoken line starts (karaoke + avoids lighting words early). */
   narrationFromFrame?: number;
+  /** Prebuilt speech-aligned captions (scene-local ms). */
+  captions?: Caption[];
 };
 
 /**
@@ -50,6 +53,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
   motionAmount = 1,
   narrationDurationFrames = null,
   narrationFromFrame = 0,
+  captions,
 }) => {
   const frame = useCurrentFrame();
   const duration = Math.max(8, durationInFrames ?? 90);
@@ -132,6 +136,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
             text={text}
             narrationDurationFrames={narrationDurationFrames}
             fromFrame={narrationFromFrame}
+            captions={captions}
             fontSize={44}
             lineHeight={1.45}
           />

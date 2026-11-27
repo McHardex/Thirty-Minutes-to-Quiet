@@ -2,7 +2,11 @@ import React, { useMemo } from "react";
 import type { Caption } from "@remotion/captions";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { CREAM_TEXT } from "../constants/timeline";
-import { buildWordCaptions, captionsActiveIndex } from "../utils/wordTimings";
+import {
+  buildWordCaptions,
+  captionsActiveIndex,
+  captionsSpokenThroughIndex,
+} from "../utils/wordTimings";
 
 export type SyncedNarrationTextProps = {
   /** Spoken prose to highlight word-by-word. */
@@ -60,6 +64,7 @@ export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
 
   const timeMs = ((frame - fromFrame) / fps) * 1000;
   const activeIndex = captionsActiveIndex(captions, timeMs);
+  const spokenThrough = captionsSpokenThroughIndex(captions, timeMs);
   const settled =
     captions.length > 0 &&
     timeMs >= captions[captions.length - 1]!.endMs;
@@ -99,7 +104,9 @@ export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
     >
       {captions.map((caption, index) => {
         const isActive = !settled && index === activeIndex;
-        const spokenOrPast = settled || index < activeIndex;
+        // During pause gaps activeIndex is -1; keep finished words spoken.
+        const spokenOrPast =
+          settled || (index <= spokenThrough && index !== activeIndex);
 
         let opacity = UPCOMING_OPACITY;
         let color = CREAM_TEXT;

@@ -1,2409 +1,2409 @@
 {
   "fps": 30,
-  "mode": "char-weighted-words",
-  "note": "Intro/story: character-weighted word captions from Kokoro VO durations. Prayer: line-level soft progress across ACE prayer.mp3 (no Whisper sync).",
+  "mode": "speech-aligned-words",
+  "note": "Intro/story: speech-region-aligned word captions from Kokoro WAVs (skips lead/trail silence and mid-breath pauses). Prayer: line-level timings stored for reference only — UI has no karaoke.",
   "scenes": {
     "introVerse": [
       {
         "text": "Mark",
-        "startMs": 0,
-        "endMs": 526,
-        "timestampMs": 263,
+        "startMs": 380,
+        "endMs": 1449,
+        "timestampMs": 915,
         "confidence": null
       },
       {
         "text": " 4:39",
-        "startMs": 526,
-        "endMs": 921,
-        "timestampMs": 724,
+        "startMs": 1449,
+        "endMs": 2251,
+        "timestampMs": 1850,
         "confidence": null
       },
       {
         "text": " (NKJV).",
-        "startMs": 921,
-        "endMs": 1447,
-        "timestampMs": 1184,
+        "startMs": 2251,
+        "endMs": 3320,
+        "timestampMs": 2786,
         "confidence": null
       },
       {
         "text": " Then",
-        "startMs": 1447,
-        "endMs": 1973,
-        "timestampMs": 1710,
+        "startMs": 3920,
+        "endMs": 4471,
+        "timestampMs": 4196,
         "confidence": null
       },
       {
         "text": " He",
-        "startMs": 1973,
-        "endMs": 2236,
-        "timestampMs": 2105,
+        "startMs": 4471,
+        "endMs": 4747,
+        "timestampMs": 4609,
         "confidence": null
       },
       {
         "text": " arose",
-        "startMs": 2236,
-        "endMs": 2894,
-        "timestampMs": 2565,
+        "startMs": 4747,
+        "endMs": 5436,
+        "timestampMs": 5092,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 2894,
-        "endMs": 3289,
-        "timestampMs": 3092,
+        "startMs": 5436,
+        "endMs": 5850,
+        "timestampMs": 5643,
         "confidence": null
       },
       {
         "text": " rebuked",
-        "startMs": 3289,
-        "endMs": 4210,
-        "timestampMs": 3750,
+        "startMs": 5850,
+        "endMs": 6815,
+        "timestampMs": 6333,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 4210,
-        "endMs": 4605,
-        "timestampMs": 4408,
+        "startMs": 6815,
+        "endMs": 7229,
+        "timestampMs": 7022,
         "confidence": null
       },
       {
         "text": " wind,",
-        "startMs": 4605,
-        "endMs": 5131,
-        "timestampMs": 4868,
+        "startMs": 7229,
+        "endMs": 7780,
+        "timestampMs": 7505,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 5131,
-        "endMs": 5526,
-        "timestampMs": 5329,
+        "startMs": 8060,
+        "endMs": 8249,
+        "timestampMs": 8155,
         "confidence": null
       },
       {
         "text": " said",
-        "startMs": 5526,
-        "endMs": 6052,
-        "timestampMs": 5789,
+        "startMs": 8249,
+        "endMs": 8501,
+        "timestampMs": 8375,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 6052,
-        "endMs": 6315,
-        "timestampMs": 6184,
+        "startMs": 8501,
+        "endMs": 8627,
+        "timestampMs": 8564,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 6315,
-        "endMs": 6710,
-        "timestampMs": 6513,
+        "startMs": 8627,
+        "endMs": 8816,
+        "timestampMs": 8722,
         "confidence": null
       },
       {
         "text": " sea,",
-        "startMs": 6710,
-        "endMs": 7105,
-        "timestampMs": 6908,
+        "startMs": 8816,
+        "endMs": 9005,
+        "timestampMs": 8911,
         "confidence": null
       },
       {
         "text": " \"Peace,",
-        "startMs": 7105,
-        "endMs": 7763,
-        "timestampMs": 7434,
+        "startMs": 9005,
+        "endMs": 9320,
+        "timestampMs": 9163,
         "confidence": null
       },
       {
         "text": " be",
-        "startMs": 7763,
-        "endMs": 8026,
-        "timestampMs": 7895,
+        "startMs": 10140,
+        "endMs": 10265,
+        "timestampMs": 10203,
         "confidence": null
       },
       {
         "text": " still!\"",
-        "startMs": 8026,
-        "endMs": 8684,
-        "timestampMs": 8355,
+        "startMs": 10265,
+        "endMs": 10576,
+        "timestampMs": 10421,
         "confidence": null
       },
       {
         "text": " And",
-        "startMs": 8684,
-        "endMs": 9079,
-        "timestampMs": 8882,
+        "startMs": 10576,
+        "endMs": 10763,
+        "timestampMs": 10670,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 9079,
-        "endMs": 9474,
-        "timestampMs": 9277,
+        "startMs": 10763,
+        "endMs": 10950,
+        "timestampMs": 10857,
         "confidence": null
       },
       {
         "text": " wind",
-        "startMs": 9474,
-        "endMs": 10000,
-        "timestampMs": 9737,
+        "startMs": 10950,
+        "endMs": 11199,
+        "timestampMs": 11075,
         "confidence": null
       },
       {
         "text": " ceased",
-        "startMs": 10000,
-        "endMs": 10789,
-        "timestampMs": 10395,
+        "startMs": 11199,
+        "endMs": 11573,
+        "timestampMs": 11386,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 10789,
-        "endMs": 11184,
-        "timestampMs": 10987,
+        "startMs": 11573,
+        "endMs": 11760,
+        "timestampMs": 11667,
         "confidence": null
       },
       {
         "text": " there",
-        "startMs": 11184,
-        "endMs": 11842,
-        "timestampMs": 11513,
+        "startMs": 11760,
+        "endMs": 12071,
+        "timestampMs": 11916,
         "confidence": null
       },
       {
         "text": " was",
-        "startMs": 11842,
-        "endMs": 12237,
-        "timestampMs": 12040,
+        "startMs": 12071,
+        "endMs": 12258,
+        "timestampMs": 12165,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 12237,
-        "endMs": 12369,
-        "timestampMs": 12303,
+        "startMs": 12258,
+        "endMs": 12320,
+        "timestampMs": 12289,
         "confidence": null
       },
       {
         "text": " great",
-        "startMs": 12369,
-        "endMs": 13027,
-        "timestampMs": 12698,
+        "startMs": 12320,
+        "endMs": 12631,
+        "timestampMs": 12476,
         "confidence": null
       },
       {
         "text": " calm.",
-        "startMs": 13027,
-        "endMs": 13550,
-        "timestampMs": 13289,
+        "startMs": 12631,
+        "endMs": 12880,
+        "timestampMs": 12756,
         "confidence": null
       }
     ],
     "storyPart1-01": [
       {
         "text": "It",
-        "startMs": 0,
-        "endMs": 222,
-        "timestampMs": 111,
+        "startMs": 360,
+        "endMs": 544,
+        "timestampMs": 452,
         "confidence": null
       },
       {
         "text": " was",
-        "startMs": 222,
-        "endMs": 556,
-        "timestampMs": 389,
+        "startMs": 544,
+        "endMs": 819,
+        "timestampMs": 682,
         "confidence": null
       },
       {
         "text": " evening",
-        "startMs": 556,
-        "endMs": 1334,
-        "timestampMs": 945,
+        "startMs": 819,
+        "endMs": 1462,
+        "timestampMs": 1141,
         "confidence": null
       },
       {
         "text": " by",
-        "startMs": 1334,
-        "endMs": 1556,
-        "timestampMs": 1445,
+        "startMs": 1462,
+        "endMs": 1646,
+        "timestampMs": 1554,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 1556,
-        "endMs": 1890,
-        "timestampMs": 1723,
+        "startMs": 1646,
+        "endMs": 1921,
+        "timestampMs": 1784,
         "confidence": null
       },
       {
         "text": " water.",
-        "startMs": 1890,
-        "endMs": 2446,
-        "timestampMs": 2168,
+        "startMs": 1921,
+        "endMs": 2380,
+        "timestampMs": 2151,
         "confidence": null
       },
       {
         "text": " Jesus",
-        "startMs": 2446,
-        "endMs": 3002,
-        "timestampMs": 2724,
+        "startMs": 3060,
+        "endMs": 3537,
+        "timestampMs": 3299,
         "confidence": null
       },
       {
         "text": " had",
-        "startMs": 3002,
-        "endMs": 3336,
-        "timestampMs": 3169,
+        "startMs": 3537,
+        "endMs": 3823,
+        "timestampMs": 3680,
         "confidence": null
       },
       {
         "text": " been",
-        "startMs": 3336,
-        "endMs": 3781,
-        "timestampMs": 3559,
+        "startMs": 3823,
+        "endMs": 4205,
+        "timestampMs": 4014,
         "confidence": null
       },
       {
         "text": " with",
-        "startMs": 3781,
-        "endMs": 4226,
-        "timestampMs": 4004,
+        "startMs": 4205,
+        "endMs": 4587,
+        "timestampMs": 4396,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 4226,
-        "endMs": 4560,
-        "timestampMs": 4393,
+        "startMs": 4587,
+        "endMs": 4873,
+        "timestampMs": 4730,
         "confidence": null
       },
       {
         "text": " people",
-        "startMs": 4560,
-        "endMs": 5227,
-        "timestampMs": 4894,
+        "startMs": 4873,
+        "endMs": 5446,
+        "timestampMs": 5160,
         "confidence": null
       },
       {
         "text": " all",
-        "startMs": 5227,
-        "endMs": 5561,
-        "timestampMs": 5394,
+        "startMs": 5446,
+        "endMs": 5732,
+        "timestampMs": 5589,
         "confidence": null
       },
       {
         "text": " day.",
-        "startMs": 5561,
-        "endMs": 5895,
-        "timestampMs": 5728,
+        "startMs": 5732,
+        "endMs": 6020,
+        "timestampMs": 5876,
         "confidence": null
       },
       {
         "text": " Now",
-        "startMs": 5895,
-        "endMs": 6229,
-        "timestampMs": 6062,
+        "startMs": 6500,
+        "endMs": 6766,
+        "timestampMs": 6633,
         "confidence": null
       },
       {
         "text": " He",
-        "startMs": 6229,
-        "endMs": 6451,
-        "timestampMs": 6340,
+        "startMs": 6766,
+        "endMs": 6943,
+        "timestampMs": 6855,
         "confidence": null
       },
       {
         "text": " said",
-        "startMs": 6451,
-        "endMs": 6896,
-        "timestampMs": 6674,
+        "startMs": 6943,
+        "endMs": 7297,
+        "timestampMs": 7120,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 6896,
-        "endMs": 7118,
-        "timestampMs": 7007,
+        "startMs": 7297,
+        "endMs": 7474,
+        "timestampMs": 7386,
         "confidence": null
       },
       {
         "text": " His",
-        "startMs": 7118,
-        "endMs": 7452,
-        "timestampMs": 7285,
+        "startMs": 7474,
+        "endMs": 7740,
+        "timestampMs": 7607,
         "confidence": null
       },
       {
         "text": " friends...",
-        "startMs": 7452,
-        "endMs": 8230,
-        "timestampMs": 7841,
+        "startMs": 7740,
+        "endMs": 8360,
+        "timestampMs": 8050,
         "confidence": null
       },
       {
         "text": " Let",
-        "startMs": 8230,
-        "endMs": 8564,
-        "timestampMs": 8397,
+        "startMs": 8860,
+        "endMs": 9122,
+        "timestampMs": 8991,
         "confidence": null
       },
       {
         "text": " us",
-        "startMs": 8564,
-        "endMs": 8786,
-        "timestampMs": 8675,
+        "startMs": 9122,
+        "endMs": 9296,
+        "timestampMs": 9209,
         "confidence": null
       },
       {
         "text": " go",
-        "startMs": 8786,
-        "endMs": 9008,
-        "timestampMs": 8897,
+        "startMs": 9296,
+        "endMs": 9470,
+        "timestampMs": 9383,
         "confidence": null
       },
       {
         "text": " over",
-        "startMs": 9008,
-        "endMs": 9453,
-        "timestampMs": 9231,
+        "startMs": 9470,
+        "endMs": 9819,
+        "timestampMs": 9645,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 9453,
-        "endMs": 9675,
-        "timestampMs": 9564,
+        "startMs": 9819,
+        "endMs": 9993,
+        "timestampMs": 9906,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 9675,
-        "endMs": 10009,
-        "timestampMs": 9842,
+        "startMs": 9993,
+        "endMs": 10255,
+        "timestampMs": 10124,
         "confidence": null
       },
       {
         "text": " other",
-        "startMs": 10009,
-        "endMs": 10565,
-        "timestampMs": 10287,
+        "startMs": 10255,
+        "endMs": 10691,
+        "timestampMs": 10473,
         "confidence": null
       },
       {
         "text": " side.",
-        "startMs": 10565,
-        "endMs": 11010,
-        "timestampMs": 10788,
+        "startMs": 10691,
+        "endMs": 11040,
+        "timestampMs": 10866,
         "confidence": null
       },
       {
         "text": " So",
-        "startMs": 11010,
-        "endMs": 11232,
-        "timestampMs": 11121,
+        "startMs": 11540,
+        "endMs": 11697,
+        "timestampMs": 11619,
         "confidence": null
       },
       {
         "text": " they",
-        "startMs": 11232,
-        "endMs": 11677,
-        "timestampMs": 11455,
+        "startMs": 11697,
+        "endMs": 12010,
+        "timestampMs": 11854,
         "confidence": null
       },
       {
         "text": " got",
-        "startMs": 11677,
-        "endMs": 12011,
-        "timestampMs": 11844,
+        "startMs": 12010,
+        "endMs": 12245,
+        "timestampMs": 12128,
         "confidence": null
       },
       {
         "text": " ready",
-        "startMs": 12011,
-        "endMs": 12567,
-        "timestampMs": 12289,
+        "startMs": 12245,
+        "endMs": 12636,
+        "timestampMs": 12441,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 12567,
-        "endMs": 12789,
-        "timestampMs": 12678,
+        "startMs": 12636,
+        "endMs": 12793,
+        "timestampMs": 12715,
         "confidence": null
       },
       {
         "text": " cross",
-        "startMs": 12789,
-        "endMs": 13345,
-        "timestampMs": 13067,
+        "startMs": 12793,
+        "endMs": 13184,
+        "timestampMs": 12989,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 13345,
-        "endMs": 13679,
-        "timestampMs": 13512,
+        "startMs": 13184,
+        "endMs": 13419,
+        "timestampMs": 13302,
         "confidence": null
       },
       {
         "text": " lake",
-        "startMs": 13679,
-        "endMs": 14124,
-        "timestampMs": 13902,
+        "startMs": 13419,
+        "endMs": 13732,
+        "timestampMs": 13576,
         "confidence": null
       },
       {
         "text": " in",
-        "startMs": 14124,
-        "endMs": 14346,
-        "timestampMs": 14235,
+        "startMs": 13732,
+        "endMs": 13889,
+        "timestampMs": 13811,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 14346,
-        "endMs": 14457,
-        "timestampMs": 14402,
+        "startMs": 13889,
+        "endMs": 13967,
+        "timestampMs": 13928,
         "confidence": null
       },
       {
         "text": " boat.",
-        "startMs": 14457,
-        "endMs": 14900,
-        "timestampMs": 14679,
+        "startMs": 13967,
+        "endMs": 14280,
+        "timestampMs": 14124,
         "confidence": null
       }
     ],
     "storyPart1-02": [
       {
         "text": "They",
-        "startMs": 0,
-        "endMs": 417,
-        "timestampMs": 209,
+        "startMs": 360,
+        "endMs": 703,
+        "timestampMs": 532,
         "confidence": null
       },
       {
         "text": " left",
-        "startMs": 417,
-        "endMs": 834,
-        "timestampMs": 626,
+        "startMs": 703,
+        "endMs": 1046,
+        "timestampMs": 875,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 834,
-        "endMs": 1147,
-        "timestampMs": 991,
+        "startMs": 1046,
+        "endMs": 1303,
+        "timestampMs": 1175,
         "confidence": null
       },
       {
         "text": " crowd",
-        "startMs": 1147,
-        "endMs": 1668,
-        "timestampMs": 1408,
+        "startMs": 1303,
+        "endMs": 1732,
+        "timestampMs": 1518,
         "confidence": null
       },
       {
         "text": " behind",
-        "startMs": 1668,
-        "endMs": 2293,
-        "timestampMs": 1981,
+        "startMs": 1732,
+        "endMs": 2247,
+        "timestampMs": 1990,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 2293,
-        "endMs": 2606,
-        "timestampMs": 2450,
+        "startMs": 2247,
+        "endMs": 2504,
+        "timestampMs": 2376,
         "confidence": null
       },
       {
         "text": " took",
-        "startMs": 2606,
-        "endMs": 3023,
-        "timestampMs": 2815,
+        "startMs": 2504,
+        "endMs": 2847,
+        "timestampMs": 2676,
         "confidence": null
       },
       {
         "text": " Jesus",
-        "startMs": 3023,
-        "endMs": 3544,
-        "timestampMs": 3284,
+        "startMs": 2847,
+        "endMs": 3276,
+        "timestampMs": 3062,
         "confidence": null
       },
       {
         "text": " into",
-        "startMs": 3544,
-        "endMs": 3961,
-        "timestampMs": 3753,
+        "startMs": 3276,
+        "endMs": 3619,
+        "timestampMs": 3448,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 3961,
-        "endMs": 4274,
-        "timestampMs": 4118,
+        "startMs": 3619,
+        "endMs": 3876,
+        "timestampMs": 3748,
         "confidence": null
       },
       {
         "text": " boat,",
-        "startMs": 4274,
-        "endMs": 4691,
-        "timestampMs": 4483,
+        "startMs": 3876,
+        "endMs": 4220,
+        "timestampMs": 4048,
         "confidence": null
       },
       {
         "text": " just",
-        "startMs": 4691,
-        "endMs": 5108,
-        "timestampMs": 4900,
+        "startMs": 4540,
+        "endMs": 5056,
+        "timestampMs": 4798,
         "confidence": null
       },
       {
         "text": " as",
-        "startMs": 5108,
-        "endMs": 5316,
-        "timestampMs": 5212,
+        "startMs": 5056,
+        "endMs": 5314,
+        "timestampMs": 5185,
         "confidence": null
       },
       {
         "text": " He",
-        "startMs": 5316,
-        "endMs": 5524,
-        "timestampMs": 5420,
+        "startMs": 5314,
+        "endMs": 5572,
+        "timestampMs": 5443,
         "confidence": null
       },
       {
         "text": " was.",
-        "startMs": 5524,
-        "endMs": 5837,
-        "timestampMs": 5681,
+        "startMs": 5572,
+        "endMs": 5960,
+        "timestampMs": 5766,
         "confidence": null
       },
       {
         "text": " Other",
-        "startMs": 5837,
-        "endMs": 6358,
-        "timestampMs": 6098,
+        "startMs": 6720,
+        "endMs": 7072,
+        "timestampMs": 6896,
         "confidence": null
       },
       {
         "text": " little",
-        "startMs": 6358,
-        "endMs": 6983,
-        "timestampMs": 6671,
+        "startMs": 7072,
+        "endMs": 7494,
+        "timestampMs": 7283,
         "confidence": null
       },
       {
         "text": " boats",
-        "startMs": 6983,
-        "endMs": 7504,
-        "timestampMs": 7244,
+        "startMs": 7494,
+        "endMs": 7846,
+        "timestampMs": 7670,
         "confidence": null
       },
       {
         "text": " came",
-        "startMs": 7504,
-        "endMs": 7921,
-        "timestampMs": 7713,
+        "startMs": 7846,
+        "endMs": 8127,
+        "timestampMs": 7987,
         "confidence": null
       },
       {
         "text": " along",
-        "startMs": 7921,
-        "endMs": 8442,
-        "timestampMs": 8182,
+        "startMs": 8127,
+        "endMs": 8479,
+        "timestampMs": 8303,
         "confidence": null
       },
       {
         "text": " with",
-        "startMs": 8442,
-        "endMs": 8859,
-        "timestampMs": 8651,
+        "startMs": 8479,
+        "endMs": 8760,
+        "timestampMs": 8620,
         "confidence": null
       },
       {
         "text": " them.",
-        "startMs": 8859,
-        "endMs": 9276,
-        "timestampMs": 9068,
+        "startMs": 8760,
+        "endMs": 9040,
+        "timestampMs": 8900,
         "confidence": null
       },
       {
         "text": " Off",
-        "startMs": 9276,
-        "endMs": 9589,
-        "timestampMs": 9433,
+        "startMs": 9580,
+        "endMs": 9779,
+        "timestampMs": 9680,
         "confidence": null
       },
       {
         "text": " they",
-        "startMs": 9589,
-        "endMs": 10006,
-        "timestampMs": 9798,
+        "startMs": 9779,
+        "endMs": 10045,
+        "timestampMs": 9912,
         "confidence": null
       },
       {
         "text": " went",
-        "startMs": 10006,
-        "endMs": 10423,
-        "timestampMs": 10215,
+        "startMs": 10045,
+        "endMs": 10311,
+        "timestampMs": 10178,
         "confidence": null
       },
       {
         "text": " across",
-        "startMs": 10423,
-        "endMs": 11048,
-        "timestampMs": 10736,
+        "startMs": 10311,
+        "endMs": 10709,
+        "timestampMs": 10510,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 11048,
-        "endMs": 11361,
-        "timestampMs": 11205,
+        "startMs": 10709,
+        "endMs": 10908,
+        "timestampMs": 10809,
         "confidence": null
       },
       {
         "text": " water...",
-        "startMs": 11361,
-        "endMs": 11882,
-        "timestampMs": 11622,
+        "startMs": 10908,
+        "endMs": 11240,
+        "timestampMs": 11074,
         "confidence": null
       },
       {
         "text": " toward",
-        "startMs": 11882,
-        "endMs": 12507,
-        "timestampMs": 12195,
+        "startMs": 11740,
+        "endMs": 12193,
+        "timestampMs": 11967,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 12507,
-        "endMs": 12820,
-        "timestampMs": 12664,
+        "startMs": 12193,
+        "endMs": 12420,
+        "timestampMs": 12307,
         "confidence": null
       },
       {
         "text": " other",
-        "startMs": 12820,
-        "endMs": 13341,
-        "timestampMs": 13081,
+        "startMs": 12420,
+        "endMs": 12798,
+        "timestampMs": 12609,
         "confidence": null
       },
       {
         "text": " side.",
-        "startMs": 13341,
-        "endMs": 13750,
-        "timestampMs": 13546,
+        "startMs": 12798,
+        "endMs": 13100,
+        "timestampMs": 12949,
         "confidence": null
       }
     ],
     "storyPart1-03": [
       {
         "text": "The",
-        "startMs": 0,
-        "endMs": 428,
-        "timestampMs": 214,
+        "startMs": 360,
+        "endMs": 630,
+        "timestampMs": 495,
         "confidence": null
       },
       {
         "text": " boat",
-        "startMs": 428,
-        "endMs": 999,
-        "timestampMs": 714,
+        "startMs": 630,
+        "endMs": 990,
+        "timestampMs": 810,
         "confidence": null
       },
       {
         "text": " moves",
-        "startMs": 999,
-        "endMs": 1713,
-        "timestampMs": 1356,
+        "startMs": 990,
+        "endMs": 1440,
+        "timestampMs": 1215,
         "confidence": null
       },
       {
         "text": " gently",
-        "startMs": 1713,
-        "endMs": 2569,
-        "timestampMs": 2141,
+        "startMs": 1440,
+        "endMs": 1980,
+        "timestampMs": 1710,
         "confidence": null
       },
       {
         "text": " on",
-        "startMs": 2569,
-        "endMs": 2854,
-        "timestampMs": 2712,
+        "startMs": 1980,
+        "endMs": 2160,
+        "timestampMs": 2070,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 2854,
-        "endMs": 3282,
-        "timestampMs": 3068,
+        "startMs": 2160,
+        "endMs": 2430,
+        "timestampMs": 2295,
         "confidence": null
       },
       {
         "text": " water...",
-        "startMs": 3282,
-        "endMs": 3996,
-        "timestampMs": 3639,
+        "startMs": 2430,
+        "endMs": 2880,
+        "timestampMs": 2655,
         "confidence": null
       },
       {
         "text": " Soft",
-        "startMs": 3996,
-        "endMs": 4567,
-        "timestampMs": 4282,
+        "startMs": 3600,
+        "endMs": 4018,
+        "timestampMs": 3809,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 4567,
-        "endMs": 4995,
-        "timestampMs": 4781,
+        "startMs": 4018,
+        "endMs": 4332,
+        "timestampMs": 4175,
         "confidence": null
       },
       {
         "text": " steady.",
-        "startMs": 4995,
-        "endMs": 5851,
-        "timestampMs": 5423,
+        "startMs": 4332,
+        "endMs": 4960,
+        "timestampMs": 4646,
         "confidence": null
       },
       {
         "text": " You",
-        "startMs": 5851,
-        "endMs": 6279,
-        "timestampMs": 6065,
+        "startMs": 5380,
+        "endMs": 5704,
+        "timestampMs": 5542,
         "confidence": null
       },
       {
         "text": " are",
-        "startMs": 6279,
-        "endMs": 6707,
-        "timestampMs": 6493,
+        "startMs": 5704,
+        "endMs": 6028,
+        "timestampMs": 5866,
         "confidence": null
       },
       {
         "text": " warm.",
-        "startMs": 6707,
-        "endMs": 7278,
-        "timestampMs": 6993,
+        "startMs": 6028,
+        "endMs": 6460,
+        "timestampMs": 6244,
         "confidence": null
       },
       {
         "text": " Jesus",
-        "startMs": 7278,
-        "endMs": 7992,
-        "timestampMs": 7635,
+        "startMs": 6760,
+        "endMs": 7387,
+        "timestampMs": 7074,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 7992,
-        "endMs": 8277,
-        "timestampMs": 8135,
+        "startMs": 7387,
+        "endMs": 7638,
+        "timestampMs": 7513,
         "confidence": null
       },
       {
         "text": " near.",
-        "startMs": 8277,
-        "endMs": 8850,
-        "timestampMs": 8564,
+        "startMs": 7638,
+        "endMs": 8140,
+        "timestampMs": 7889,
         "confidence": null
       }
     ],
     "storyPart1-04": [
       {
         "text": "Then",
-        "startMs": 0,
-        "endMs": 460,
-        "timestampMs": 230,
+        "startMs": 360,
+        "endMs": 783,
+        "timestampMs": 572,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 460,
-        "endMs": 575,
-        "timestampMs": 518,
+        "startMs": 783,
+        "endMs": 889,
+        "timestampMs": 836,
         "confidence": null
       },
       {
         "text": " strong",
-        "startMs": 575,
-        "endMs": 1265,
-        "timestampMs": 920,
+        "startMs": 889,
+        "endMs": 1523,
+        "timestampMs": 1206,
         "confidence": null
       },
       {
         "text": " wind",
-        "startMs": 1265,
-        "endMs": 1725,
-        "timestampMs": 1495,
+        "startMs": 1523,
+        "endMs": 1946,
+        "timestampMs": 1735,
         "confidence": null
       },
       {
         "text": " rose",
-        "startMs": 1725,
-        "endMs": 2185,
-        "timestampMs": 1955,
+        "startMs": 1946,
+        "endMs": 2369,
+        "timestampMs": 2158,
         "confidence": null
       },
       {
         "text": " up.",
-        "startMs": 2185,
-        "endMs": 2415,
-        "timestampMs": 2300,
+        "startMs": 2369,
+        "endMs": 2580,
+        "timestampMs": 2475,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 2415,
-        "endMs": 2760,
-        "timestampMs": 2588,
+        "startMs": 3220,
+        "endMs": 3465,
+        "timestampMs": 3343,
         "confidence": null
       },
       {
         "text": " waves",
-        "startMs": 2760,
-        "endMs": 3335,
-        "timestampMs": 3048,
+        "startMs": 3465,
+        "endMs": 3873,
+        "timestampMs": 3669,
         "confidence": null
       },
       {
         "text": " grew",
-        "startMs": 3335,
-        "endMs": 3795,
-        "timestampMs": 3565,
+        "startMs": 3873,
+        "endMs": 4199,
+        "timestampMs": 4036,
         "confidence": null
       },
       {
         "text": " bigger",
-        "startMs": 3795,
-        "endMs": 4485,
-        "timestampMs": 4140,
+        "startMs": 4199,
+        "endMs": 4688,
+        "timestampMs": 4444,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 4485,
-        "endMs": 4830,
-        "timestampMs": 4658,
+        "startMs": 4688,
+        "endMs": 4933,
+        "timestampMs": 4811,
         "confidence": null
       },
       {
         "text": " beat",
-        "startMs": 4830,
-        "endMs": 5290,
-        "timestampMs": 5060,
+        "startMs": 4933,
+        "endMs": 5259,
+        "timestampMs": 5096,
         "confidence": null
       },
       {
         "text": " against",
-        "startMs": 5290,
-        "endMs": 6095,
-        "timestampMs": 5693,
+        "startMs": 5259,
+        "endMs": 5830,
+        "timestampMs": 5545,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 6095,
-        "endMs": 6440,
-        "timestampMs": 6268,
+        "startMs": 5830,
+        "endMs": 6075,
+        "timestampMs": 5953,
         "confidence": null
       },
       {
         "text": " boat.",
-        "startMs": 6440,
-        "endMs": 6900,
-        "timestampMs": 6670,
+        "startMs": 6075,
+        "endMs": 6400,
+        "timestampMs": 6238,
         "confidence": null
       },
       {
         "text": " Water",
-        "startMs": 6900,
-        "endMs": 7475,
-        "timestampMs": 7188,
+        "startMs": 6960,
+        "endMs": 7434,
+        "timestampMs": 7197,
         "confidence": null
       },
       {
         "text": " came",
-        "startMs": 7475,
-        "endMs": 7935,
-        "timestampMs": 7705,
+        "startMs": 7434,
+        "endMs": 7813,
+        "timestampMs": 7624,
         "confidence": null
       },
       {
         "text": " in",
-        "startMs": 7935,
-        "endMs": 8165,
-        "timestampMs": 8050,
+        "startMs": 7813,
+        "endMs": 8003,
+        "timestampMs": 7908,
         "confidence": null
       },
       {
         "text": " over",
-        "startMs": 8165,
-        "endMs": 8625,
-        "timestampMs": 8395,
+        "startMs": 8003,
+        "endMs": 8382,
+        "timestampMs": 8193,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 8625,
-        "endMs": 8970,
-        "timestampMs": 8798,
+        "startMs": 8382,
+        "endMs": 8666,
+        "timestampMs": 8524,
         "confidence": null
       },
       {
         "text": " sides.",
-        "startMs": 8970,
-        "endMs": 9545,
-        "timestampMs": 9258,
+        "startMs": 8666,
+        "endMs": 9140,
+        "timestampMs": 8903,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 9545,
-        "endMs": 9890,
-        "timestampMs": 9718,
+        "startMs": 9580,
+        "endMs": 9827,
+        "timestampMs": 9704,
         "confidence": null
       },
       {
         "text": " boat",
-        "startMs": 9890,
-        "endMs": 10350,
-        "timestampMs": 10120,
+        "startMs": 9827,
+        "endMs": 10156,
+        "timestampMs": 9992,
         "confidence": null
       },
       {
         "text": " was",
-        "startMs": 10350,
-        "endMs": 10695,
-        "timestampMs": 10523,
+        "startMs": 10156,
+        "endMs": 10403,
+        "timestampMs": 10280,
         "confidence": null
       },
       {
         "text": " filling...",
-        "startMs": 10695,
-        "endMs": 11500,
-        "timestampMs": 11098,
+        "startMs": 10403,
+        "endMs": 10980,
+        "timestampMs": 10692,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 11500,
-        "endMs": 11845,
-        "timestampMs": 11673,
+        "startMs": 11580,
+        "endMs": 11837,
+        "timestampMs": 11709,
         "confidence": null
       },
       {
         "text": " His",
-        "startMs": 11845,
-        "endMs": 12190,
-        "timestampMs": 12018,
+        "startMs": 11837,
+        "endMs": 12094,
+        "timestampMs": 11966,
         "confidence": null
       },
       {
         "text": " friends",
-        "startMs": 12190,
-        "endMs": 12995,
-        "timestampMs": 12593,
+        "startMs": 12094,
+        "endMs": 12693,
+        "timestampMs": 12394,
         "confidence": null
       },
       {
         "text": " began",
-        "startMs": 12995,
-        "endMs": 13570,
-        "timestampMs": 13283,
+        "startMs": 12693,
+        "endMs": 13121,
+        "timestampMs": 12907,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 13570,
-        "endMs": 13800,
-        "timestampMs": 13685,
+        "startMs": 13121,
+        "endMs": 13292,
+        "timestampMs": 13207,
         "confidence": null
       },
       {
         "text": " worry.",
-        "startMs": 13800,
-        "endMs": 14375,
-        "timestampMs": 14088,
+        "startMs": 13292,
+        "endMs": 13720,
+        "timestampMs": 13506,
         "confidence": null
       }
     ],
     "storyPart1-05": [
       {
         "text": "But",
-        "startMs": 0,
-        "endMs": 325,
-        "timestampMs": 163,
+        "startMs": 300,
+        "endMs": 554,
+        "timestampMs": 427,
         "confidence": null
       },
       {
         "text": " Jesus",
-        "startMs": 325,
-        "endMs": 866,
-        "timestampMs": 596,
+        "startMs": 554,
+        "endMs": 978,
+        "timestampMs": 766,
         "confidence": null
       },
       {
         "text": " was",
-        "startMs": 866,
-        "endMs": 1191,
-        "timestampMs": 1029,
+        "startMs": 978,
+        "endMs": 1232,
+        "timestampMs": 1105,
         "confidence": null
       },
       {
         "text": " in",
-        "startMs": 1191,
-        "endMs": 1408,
-        "timestampMs": 1300,
+        "startMs": 1232,
+        "endMs": 1402,
+        "timestampMs": 1317,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 1408,
-        "endMs": 1733,
-        "timestampMs": 1571,
+        "startMs": 1402,
+        "endMs": 1656,
+        "timestampMs": 1529,
         "confidence": null
       },
       {
         "text": " back",
-        "startMs": 1733,
-        "endMs": 2166,
-        "timestampMs": 1950,
+        "startMs": 1656,
+        "endMs": 1995,
+        "timestampMs": 1826,
         "confidence": null
       },
       {
         "text": " of",
-        "startMs": 2166,
-        "endMs": 2383,
-        "timestampMs": 2275,
+        "startMs": 1995,
+        "endMs": 2165,
+        "timestampMs": 2080,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 2383,
-        "endMs": 2708,
-        "timestampMs": 2546,
+        "startMs": 2165,
+        "endMs": 2419,
+        "timestampMs": 2292,
         "confidence": null
       },
       {
         "text": " boat...",
-        "startMs": 2708,
-        "endMs": 3141,
-        "timestampMs": 2925,
+        "startMs": 2419,
+        "endMs": 2760,
+        "timestampMs": 2590,
         "confidence": null
       },
       {
         "text": " asleep",
-        "startMs": 3141,
-        "endMs": 3791,
-        "timestampMs": 3466,
+        "startMs": 3320,
+        "endMs": 3532,
+        "timestampMs": 3426,
         "confidence": null
       },
       {
         "text": " on",
-        "startMs": 3791,
-        "endMs": 4008,
-        "timestampMs": 3900,
+        "startMs": 3532,
+        "endMs": 3603,
+        "timestampMs": 3568,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 4008,
-        "endMs": 4116,
-        "timestampMs": 4062,
+        "startMs": 3603,
+        "endMs": 3643,
+        "timestampMs": 3623,
         "confidence": null
       },
       {
         "text": " pillow.",
-        "startMs": 4116,
-        "endMs": 4766,
-        "timestampMs": 4441,
+        "startMs": 3643,
+        "endMs": 3855,
+        "timestampMs": 3749,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 4766,
-        "endMs": 5091,
-        "timestampMs": 4929,
+        "startMs": 3855,
+        "endMs": 3961,
+        "timestampMs": 3908,
         "confidence": null
       },
       {
         "text": " wind",
-        "startMs": 5091,
-        "endMs": 5524,
-        "timestampMs": 5308,
+        "startMs": 3961,
+        "endMs": 4103,
+        "timestampMs": 4032,
         "confidence": null
       },
       {
         "text": " blew.",
-        "startMs": 5524,
-        "endMs": 5957,
-        "timestampMs": 5741,
+        "startMs": 4103,
+        "endMs": 4245,
+        "timestampMs": 4174,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 5957,
-        "endMs": 6282,
-        "timestampMs": 6120,
+        "startMs": 4245,
+        "endMs": 4351,
+        "timestampMs": 4298,
         "confidence": null
       },
       {
         "text": " boat",
-        "startMs": 6282,
-        "endMs": 6715,
-        "timestampMs": 6499,
+        "startMs": 4351,
+        "endMs": 4493,
+        "timestampMs": 4422,
         "confidence": null
       },
       {
         "text": " rocked.",
-        "startMs": 6715,
-        "endMs": 7365,
-        "timestampMs": 7040,
+        "startMs": 4493,
+        "endMs": 4700,
+        "timestampMs": 4597,
         "confidence": null
       },
       {
         "text": " And",
-        "startMs": 7365,
-        "endMs": 7690,
-        "timestampMs": 7528,
+        "startMs": 5240,
+        "endMs": 6068,
+        "timestampMs": 5654,
         "confidence": null
       },
       {
         "text": " still",
-        "startMs": 7690,
-        "endMs": 8231,
-        "timestampMs": 7961,
+        "startMs": 6068,
+        "endMs": 7448,
+        "timestampMs": 6758,
         "confidence": null
       },
       {
         "text": " He",
-        "startMs": 8231,
-        "endMs": 8448,
-        "timestampMs": 8340,
+        "startMs": 7448,
+        "endMs": 8000,
+        "timestampMs": 7724,
         "confidence": null
       },
       {
         "text": " slept.",
-        "startMs": 8448,
-        "endMs": 8989,
-        "timestampMs": 8719,
+        "startMs": 8000,
+        "endMs": 9380,
+        "timestampMs": 8690,
         "confidence": null
       },
       {
         "text": " His",
-        "startMs": 8989,
-        "endMs": 9314,
-        "timestampMs": 9152,
+        "startMs": 9960,
+        "endMs": 10168,
+        "timestampMs": 10064,
         "confidence": null
       },
       {
         "text": " friends",
-        "startMs": 9314,
-        "endMs": 10072,
-        "timestampMs": 9693,
+        "startMs": 10168,
+        "endMs": 10654,
+        "timestampMs": 10411,
         "confidence": null
       },
       {
         "text": " looked",
-        "startMs": 10072,
-        "endMs": 10722,
-        "timestampMs": 10397,
+        "startMs": 10654,
+        "endMs": 11070,
+        "timestampMs": 10862,
         "confidence": null
       },
       {
         "text": " at",
-        "startMs": 10722,
-        "endMs": 10939,
-        "timestampMs": 10831,
+        "startMs": 11070,
+        "endMs": 11209,
+        "timestampMs": 11140,
         "confidence": null
       },
       {
         "text": " Him",
-        "startMs": 10939,
-        "endMs": 11264,
-        "timestampMs": 11102,
+        "startMs": 11209,
+        "endMs": 11417,
+        "timestampMs": 11313,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 11264,
-        "endMs": 11589,
-        "timestampMs": 11427,
+        "startMs": 11417,
+        "endMs": 11625,
+        "timestampMs": 11521,
         "confidence": null
       },
       {
         "text": " wondered...",
-        "startMs": 11589,
-        "endMs": 12455,
-        "timestampMs": 12022,
+        "startMs": 11625,
+        "endMs": 12180,
+        "timestampMs": 11903,
         "confidence": null
       },
       {
         "text": " How",
-        "startMs": 12455,
-        "endMs": 12780,
-        "timestampMs": 12618,
+        "startMs": 12800,
+        "endMs": 13008,
+        "timestampMs": 12904,
         "confidence": null
       },
       {
         "text": " can",
-        "startMs": 12780,
-        "endMs": 13105,
-        "timestampMs": 12943,
+        "startMs": 13008,
+        "endMs": 13216,
+        "timestampMs": 13112,
         "confidence": null
       },
       {
         "text": " He",
-        "startMs": 13105,
-        "endMs": 13322,
-        "timestampMs": 13214,
+        "startMs": 13216,
+        "endMs": 13354,
+        "timestampMs": 13285,
         "confidence": null
       },
       {
         "text": " sleep",
-        "startMs": 13322,
-        "endMs": 13863,
-        "timestampMs": 13593,
+        "startMs": 13354,
+        "endMs": 13700,
+        "timestampMs": 13527,
         "confidence": null
       },
       {
         "text": " through",
-        "startMs": 13863,
-        "endMs": 14621,
-        "timestampMs": 14242,
+        "startMs": 13700,
+        "endMs": 14184,
+        "timestampMs": 13942,
         "confidence": null
       },
       {
         "text": " this?",
-        "startMs": 14621,
-        "endMs": 15050,
-        "timestampMs": 14836,
+        "startMs": 14184,
+        "endMs": 14460,
+        "timestampMs": 14322,
         "confidence": null
       }
     ],
     "storyPart1-06": [
       {
         "text": "So",
-        "startMs": 0,
-        "endMs": 220,
-        "timestampMs": 110,
+        "startMs": 320,
+        "endMs": 483,
+        "timestampMs": 402,
         "confidence": null
       },
       {
         "text": " they",
-        "startMs": 220,
-        "endMs": 661,
-        "timestampMs": 441,
+        "startMs": 483,
+        "endMs": 809,
+        "timestampMs": 646,
         "confidence": null
       },
       {
         "text": " woke",
-        "startMs": 661,
-        "endMs": 1102,
-        "timestampMs": 882,
+        "startMs": 809,
+        "endMs": 1135,
+        "timestampMs": 972,
         "confidence": null
       },
       {
         "text": " Him.",
-        "startMs": 1102,
-        "endMs": 1433,
-        "timestampMs": 1268,
+        "startMs": 1135,
+        "endMs": 1380,
+        "timestampMs": 1258,
         "confidence": null
       },
       {
         "text": " Teacher,",
-        "startMs": 1433,
-        "endMs": 2204,
-        "timestampMs": 1819,
+        "startMs": 1860,
+        "endMs": 2523,
+        "timestampMs": 2192,
         "confidence": null
       },
       {
         "text": " they",
-        "startMs": 2204,
-        "endMs": 2645,
-        "timestampMs": 2425,
+        "startMs": 2523,
+        "endMs": 2902,
+        "timestampMs": 2713,
         "confidence": null
       },
       {
         "text": " said...",
-        "startMs": 2645,
-        "endMs": 3086,
-        "timestampMs": 2866,
+        "startMs": 2902,
+        "endMs": 3280,
+        "timestampMs": 3091,
         "confidence": null
       },
       {
         "text": " do",
-        "startMs": 3086,
-        "endMs": 3306,
-        "timestampMs": 3196,
+        "startMs": 3800,
+        "endMs": 3925,
+        "timestampMs": 3863,
         "confidence": null
       },
       {
         "text": " You",
-        "startMs": 3306,
-        "endMs": 3637,
-        "timestampMs": 3472,
+        "startMs": 3925,
+        "endMs": 4113,
+        "timestampMs": 4019,
         "confidence": null
       },
       {
         "text": " not",
-        "startMs": 3637,
-        "endMs": 3968,
-        "timestampMs": 3803,
+        "startMs": 4113,
+        "endMs": 4301,
+        "timestampMs": 4207,
         "confidence": null
       },
       {
         "text": " care",
-        "startMs": 3968,
-        "endMs": 4409,
-        "timestampMs": 4189,
+        "startMs": 4301,
+        "endMs": 4551,
+        "timestampMs": 4426,
         "confidence": null
       },
       {
         "text": " that",
-        "startMs": 4409,
-        "endMs": 4850,
-        "timestampMs": 4630,
+        "startMs": 4551,
+        "endMs": 4801,
+        "timestampMs": 4676,
         "confidence": null
       },
       {
         "text": " we",
-        "startMs": 4850,
-        "endMs": 5070,
-        "timestampMs": 4960,
+        "startMs": 4801,
+        "endMs": 4926,
+        "timestampMs": 4864,
         "confidence": null
       },
       {
         "text": " are",
-        "startMs": 5070,
-        "endMs": 5401,
-        "timestampMs": 5236,
+        "startMs": 4926,
+        "endMs": 5114,
+        "timestampMs": 5020,
         "confidence": null
       },
       {
         "text": " going",
-        "startMs": 5401,
-        "endMs": 5952,
-        "timestampMs": 5677,
+        "startMs": 5114,
+        "endMs": 5427,
+        "timestampMs": 5271,
         "confidence": null
       },
       {
         "text": " under?",
-        "startMs": 5952,
-        "endMs": 6503,
-        "timestampMs": 6228,
+        "startMs": 5427,
+        "endMs": 5740,
+        "timestampMs": 5584,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 6503,
-        "endMs": 6834,
-        "timestampMs": 6669,
+        "startMs": 6180,
+        "endMs": 6476,
+        "timestampMs": 6328,
         "confidence": null
       },
       {
         "text": " water",
-        "startMs": 6834,
-        "endMs": 7385,
-        "timestampMs": 7110,
+        "startMs": 6476,
+        "endMs": 6969,
+        "timestampMs": 6723,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 7385,
-        "endMs": 7605,
-        "timestampMs": 7495,
+        "startMs": 6969,
+        "endMs": 7166,
+        "timestampMs": 7068,
         "confidence": null
       },
       {
         "text": " coming",
-        "startMs": 7605,
-        "endMs": 8266,
-        "timestampMs": 7936,
+        "startMs": 7166,
+        "endMs": 7757,
+        "timestampMs": 7462,
         "confidence": null
       },
       {
         "text": " in.",
-        "startMs": 8266,
-        "endMs": 8486,
-        "timestampMs": 8376,
+        "startMs": 7757,
+        "endMs": 7954,
+        "timestampMs": 7856,
         "confidence": null
       },
       {
         "text": " We",
-        "startMs": 8486,
-        "endMs": 8706,
-        "timestampMs": 8596,
+        "startMs": 7954,
+        "endMs": 8151,
+        "timestampMs": 8053,
         "confidence": null
       },
       {
         "text": " need",
-        "startMs": 8706,
-        "endMs": 9147,
-        "timestampMs": 8927,
+        "startMs": 8151,
+        "endMs": 8545,
+        "timestampMs": 8348,
         "confidence": null
       },
       {
         "text": " You.",
-        "startMs": 9147,
-        "endMs": 9475,
-        "timestampMs": 9311,
+        "startMs": 8545,
+        "endMs": 8840,
+        "timestampMs": 8693,
         "confidence": null
       }
     ],
     "midStoryCue": [
       {
         "text": "Here",
-        "startMs": 0,
-        "endMs": 562,
-        "timestampMs": 281,
+        "startMs": 360,
+        "endMs": 726,
+        "timestampMs": 543,
         "confidence": null
       },
       {
         "text": " in",
-        "startMs": 562,
-        "endMs": 843,
-        "timestampMs": 703,
+        "startMs": 726,
+        "endMs": 909,
+        "timestampMs": 818,
         "confidence": null
       },
       {
         "text": " this",
-        "startMs": 843,
-        "endMs": 1405,
-        "timestampMs": 1124,
+        "startMs": 909,
+        "endMs": 1275,
+        "timestampMs": 1092,
         "confidence": null
       },
       {
         "text": " quiet",
-        "startMs": 1405,
-        "endMs": 2108,
-        "timestampMs": 1757,
+        "startMs": 1275,
+        "endMs": 1733,
+        "timestampMs": 1504,
         "confidence": null
       },
       {
         "text": " room...",
-        "startMs": 2108,
-        "endMs": 2670,
-        "timestampMs": 2389,
+        "startMs": 1733,
+        "endMs": 2100,
+        "timestampMs": 1917,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 2670,
-        "endMs": 3092,
-        "timestampMs": 2881,
+        "startMs": 2700,
+        "endMs": 3030,
+        "timestampMs": 2865,
         "confidence": null
       },
       {
         "text": " wind",
-        "startMs": 3092,
-        "endMs": 3654,
-        "timestampMs": 3373,
+        "startMs": 3030,
+        "endMs": 3470,
+        "timestampMs": 3250,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 3654,
-        "endMs": 3935,
-        "timestampMs": 3795,
+        "startMs": 3470,
+        "endMs": 3690,
+        "timestampMs": 3580,
         "confidence": null
       },
       {
         "text": " far",
-        "startMs": 3935,
-        "endMs": 4357,
-        "timestampMs": 4146,
+        "startMs": 3690,
+        "endMs": 4020,
+        "timestampMs": 3855,
         "confidence": null
       },
       {
         "text": " away.",
-        "startMs": 4357,
-        "endMs": 4919,
-        "timestampMs": 4638,
+        "startMs": 4020,
+        "endMs": 4460,
+        "timestampMs": 4240,
         "confidence": null
       },
       {
         "text": " You",
-        "startMs": 4919,
-        "endMs": 5341,
-        "timestampMs": 5130,
+        "startMs": 4780,
+        "endMs": 5044,
+        "timestampMs": 4912,
         "confidence": null
       },
       {
         "text": " are",
-        "startMs": 5341,
-        "endMs": 5763,
-        "timestampMs": 5552,
+        "startMs": 5044,
+        "endMs": 5308,
+        "timestampMs": 5176,
         "confidence": null
       },
       {
         "text": " held.",
-        "startMs": 5763,
-        "endMs": 6325,
-        "timestampMs": 6044,
+        "startMs": 5308,
+        "endMs": 5660,
+        "timestampMs": 5484,
         "confidence": null
       },
       {
         "text": " You",
-        "startMs": 6325,
-        "endMs": 6747,
-        "timestampMs": 6536,
+        "startMs": 5940,
+        "endMs": 6240,
+        "timestampMs": 6090,
         "confidence": null
       },
       {
         "text": " are",
-        "startMs": 6747,
-        "endMs": 7169,
-        "timestampMs": 6958,
+        "startMs": 6240,
+        "endMs": 6540,
+        "timestampMs": 6390,
         "confidence": null
       },
       {
         "text": " safe.",
-        "startMs": 7169,
-        "endMs": 7731,
-        "timestampMs": 7450,
+        "startMs": 6540,
+        "endMs": 6940,
+        "timestampMs": 6740,
         "confidence": null
       },
       {
         "text": " Jesus",
-        "startMs": 7731,
-        "endMs": 8434,
-        "timestampMs": 8083,
+        "startMs": 7420,
+        "endMs": 7984,
+        "timestampMs": 7702,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 8434,
-        "endMs": 8715,
-        "timestampMs": 8575,
+        "startMs": 7984,
+        "endMs": 8210,
+        "timestampMs": 8097,
         "confidence": null
       },
       {
         "text": " with",
-        "startMs": 8715,
-        "endMs": 9277,
-        "timestampMs": 8996,
+        "startMs": 8210,
+        "endMs": 8661,
+        "timestampMs": 8436,
         "confidence": null
       },
       {
         "text": " you.",
-        "startMs": 9277,
-        "endMs": 9700,
-        "timestampMs": 9489,
+        "startMs": 8661,
+        "endMs": 9000,
+        "timestampMs": 8831,
         "confidence": null
       }
     ],
     "storyPart2-01": [
       {
         "text": "Then",
-        "startMs": 0,
-        "endMs": 517,
-        "timestampMs": 259,
+        "startMs": 320,
+        "endMs": 730,
+        "timestampMs": 525,
         "confidence": null
       },
       {
         "text": " Jesus",
-        "startMs": 517,
-        "endMs": 1164,
-        "timestampMs": 841,
+        "startMs": 730,
+        "endMs": 1243,
+        "timestampMs": 987,
         "confidence": null
       },
       {
         "text": " stood",
-        "startMs": 1164,
-        "endMs": 1811,
-        "timestampMs": 1488,
+        "startMs": 1243,
+        "endMs": 1756,
+        "timestampMs": 1500,
         "confidence": null
       },
       {
         "text": " up.",
-        "startMs": 1811,
-        "endMs": 2070,
-        "timestampMs": 1941,
+        "startMs": 1756,
+        "endMs": 1960,
+        "timestampMs": 1858,
         "confidence": null
       },
       {
         "text": " He",
-        "startMs": 2070,
-        "endMs": 2329,
-        "timestampMs": 2200,
+        "startMs": 2500,
+        "endMs": 2683,
+        "timestampMs": 2592,
         "confidence": null
       },
       {
         "text": " spoke",
-        "startMs": 2329,
-        "endMs": 2976,
-        "timestampMs": 2653,
+        "startMs": 2683,
+        "endMs": 3139,
+        "timestampMs": 2911,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 2976,
-        "endMs": 3235,
-        "timestampMs": 3106,
+        "startMs": 3139,
+        "endMs": 3322,
+        "timestampMs": 3231,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 3235,
-        "endMs": 3623,
-        "timestampMs": 3429,
+        "startMs": 3322,
+        "endMs": 3596,
+        "timestampMs": 3459,
         "confidence": null
       },
       {
         "text": " wind.",
-        "startMs": 3623,
-        "endMs": 4140,
-        "timestampMs": 3882,
+        "startMs": 3596,
+        "endMs": 3960,
+        "timestampMs": 3778,
         "confidence": null
       },
       {
         "text": " He",
-        "startMs": 4140,
-        "endMs": 4399,
-        "timestampMs": 4270,
+        "startMs": 4460,
+        "endMs": 4563,
+        "timestampMs": 4512,
         "confidence": null
       },
       {
         "text": " said",
-        "startMs": 4399,
-        "endMs": 4916,
-        "timestampMs": 4658,
+        "startMs": 4563,
+        "endMs": 4769,
+        "timestampMs": 4666,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 4916,
-        "endMs": 5175,
-        "timestampMs": 5046,
+        "startMs": 4769,
+        "endMs": 4872,
+        "timestampMs": 4821,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 5175,
-        "endMs": 5563,
-        "timestampMs": 5369,
+        "startMs": 4872,
+        "endMs": 5027,
+        "timestampMs": 4950,
         "confidence": null
       },
       {
         "text": " sea...",
-        "startMs": 5563,
-        "endMs": 5951,
-        "timestampMs": 5757,
+        "startMs": 5027,
+        "endMs": 5182,
+        "timestampMs": 5105,
         "confidence": null
       },
       {
         "text": " Peace,",
-        "startMs": 5951,
-        "endMs": 6598,
-        "timestampMs": 6275,
+        "startMs": 5182,
+        "endMs": 5440,
+        "timestampMs": 5311,
         "confidence": null
       },
       {
         "text": " be",
-        "startMs": 6598,
-        "endMs": 6857,
-        "timestampMs": 6728,
+        "startMs": 5440,
+        "endMs": 5543,
+        "timestampMs": 5492,
         "confidence": null
       },
       {
         "text": " still.",
-        "startMs": 6857,
-        "endMs": 7504,
-        "timestampMs": 7181,
+        "startMs": 5543,
+        "endMs": 5800,
+        "timestampMs": 5672,
         "confidence": null
       },
       {
         "text": " And",
-        "startMs": 7504,
-        "endMs": 7892,
-        "timestampMs": 7698,
+        "startMs": 6280,
+        "endMs": 6816,
+        "timestampMs": 6548,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 7892,
-        "endMs": 8280,
-        "timestampMs": 8086,
+        "startMs": 6816,
+        "endMs": 7352,
+        "timestampMs": 7084,
         "confidence": null
       },
       {
         "text": " wind",
-        "startMs": 8280,
-        "endMs": 8797,
-        "timestampMs": 8539,
+        "startMs": 7352,
+        "endMs": 8067,
+        "timestampMs": 7710,
         "confidence": null
       },
       {
         "text": " stopped.",
-        "startMs": 8797,
-        "endMs": 9702,
-        "timestampMs": 9250,
+        "startMs": 8067,
+        "endMs": 9320,
+        "timestampMs": 8694,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 9702,
-        "endMs": 10090,
-        "timestampMs": 9896,
+        "startMs": 9880,
+        "endMs": 10159,
+        "timestampMs": 10020,
         "confidence": null
       },
       {
         "text": " water",
-        "startMs": 10090,
-        "endMs": 10737,
-        "timestampMs": 10414,
+        "startMs": 10159,
+        "endMs": 10624,
+        "timestampMs": 10392,
         "confidence": null
       },
       {
         "text": " grew",
-        "startMs": 10737,
-        "endMs": 11254,
-        "timestampMs": 10996,
+        "startMs": 10624,
+        "endMs": 10996,
+        "timestampMs": 10810,
         "confidence": null
       },
       {
         "text": " quiet.",
-        "startMs": 11254,
-        "endMs": 11901,
-        "timestampMs": 11578,
+        "startMs": 10996,
+        "endMs": 11460,
+        "timestampMs": 11228,
         "confidence": null
       },
       {
         "text": " There",
-        "startMs": 11901,
-        "endMs": 12548,
-        "timestampMs": 12225,
+        "startMs": 11980,
+        "endMs": 12408,
+        "timestampMs": 12194,
         "confidence": null
       },
       {
         "text": " was",
-        "startMs": 12548,
-        "endMs": 12936,
-        "timestampMs": 12742,
+        "startMs": 12408,
+        "endMs": 12665,
+        "timestampMs": 12537,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 12936,
-        "endMs": 13065,
-        "timestampMs": 13001,
+        "startMs": 12665,
+        "endMs": 12751,
+        "timestampMs": 12708,
         "confidence": null
       },
       {
         "text": " great",
-        "startMs": 13065,
-        "endMs": 13712,
-        "timestampMs": 13389,
+        "startMs": 12751,
+        "endMs": 13179,
+        "timestampMs": 12965,
         "confidence": null
       },
       {
         "text": " calm.",
-        "startMs": 13712,
-        "endMs": 14225,
-        "timestampMs": 13969,
+        "startMs": 13179,
+        "endMs": 13520,
+        "timestampMs": 13350,
         "confidence": null
       }
     ],
     "storyPart2-02": [
       {
         "text": "Still",
-        "startMs": 0,
-        "endMs": 683,
-        "timestampMs": 342,
+        "startMs": 320,
+        "endMs": 576,
+        "timestampMs": 448,
         "confidence": null
       },
       {
         "text": " water",
-        "startMs": 683,
-        "endMs": 1366,
-        "timestampMs": 1025,
+        "startMs": 576,
+        "endMs": 832,
+        "timestampMs": 704,
         "confidence": null
       },
       {
         "text": " now...",
-        "startMs": 1366,
-        "endMs": 1776,
-        "timestampMs": 1571,
+        "startMs": 832,
+        "endMs": 985,
+        "timestampMs": 909,
         "confidence": null
       },
       {
         "text": " Quiet",
-        "startMs": 1776,
-        "endMs": 2459,
-        "timestampMs": 2118,
+        "startMs": 985,
+        "endMs": 1241,
+        "timestampMs": 1113,
         "confidence": null
       },
       {
         "text": " all",
-        "startMs": 2459,
-        "endMs": 2869,
-        "timestampMs": 2664,
+        "startMs": 1241,
+        "endMs": 1394,
+        "timestampMs": 1318,
         "confidence": null
       },
       {
         "text": " around.",
-        "startMs": 2869,
-        "endMs": 3689,
-        "timestampMs": 3279,
+        "startMs": 1394,
+        "endMs": 1700,
+        "timestampMs": 1547,
         "confidence": null
       },
       {
         "text": " Rest",
-        "startMs": 3689,
-        "endMs": 4236,
-        "timestampMs": 3963,
+        "startMs": 2260,
+        "endMs": 2980,
+        "timestampMs": 2620,
         "confidence": null
       },
       {
         "text": " here.",
-        "startMs": 4236,
-        "endMs": 4783,
-        "timestampMs": 4510,
+        "startMs": 2980,
+        "endMs": 3700,
+        "timestampMs": 3340,
         "confidence": null
       },
       {
         "text": " You",
-        "startMs": 4783,
-        "endMs": 5193,
-        "timestampMs": 4988,
+        "startMs": 3700,
+        "endMs": 4240,
+        "timestampMs": 3970,
         "confidence": null
       },
       {
         "text": " are",
-        "startMs": 5193,
-        "endMs": 5603,
-        "timestampMs": 5398,
+        "startMs": 4240,
+        "endMs": 4780,
+        "timestampMs": 4510,
         "confidence": null
       },
       {
         "text": " safe.",
-        "startMs": 5603,
-        "endMs": 6150,
-        "timestampMs": 5877,
+        "startMs": 4780,
+        "endMs": 5500,
+        "timestampMs": 5140,
         "confidence": null
       }
     ],
     "storyPart2-03": [
       {
         "text": "Jesus",
-        "startMs": 0,
-        "endMs": 598,
-        "timestampMs": 299,
+        "startMs": 320,
+        "endMs": 829,
+        "timestampMs": 575,
         "confidence": null
       },
       {
         "text": " turned",
-        "startMs": 598,
-        "endMs": 1316,
-        "timestampMs": 957,
+        "startMs": 829,
+        "endMs": 1439,
+        "timestampMs": 1134,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 1316,
-        "endMs": 1555,
-        "timestampMs": 1436,
+        "startMs": 1439,
+        "endMs": 1642,
+        "timestampMs": 1541,
         "confidence": null
       },
       {
         "text": " His",
-        "startMs": 1555,
-        "endMs": 1914,
-        "timestampMs": 1735,
+        "startMs": 1642,
+        "endMs": 1947,
+        "timestampMs": 1795,
         "confidence": null
       },
       {
         "text": " friends.",
-        "startMs": 1914,
-        "endMs": 2751,
-        "timestampMs": 2333,
+        "startMs": 1947,
+        "endMs": 2660,
+        "timestampMs": 2304,
         "confidence": null
       },
       {
         "text": " Why",
-        "startMs": 2751,
-        "endMs": 3110,
-        "timestampMs": 2931,
+        "startMs": 3280,
+        "endMs": 3567,
+        "timestampMs": 3424,
         "confidence": null
       },
       {
         "text": " are",
-        "startMs": 3110,
-        "endMs": 3469,
-        "timestampMs": 3290,
+        "startMs": 3567,
+        "endMs": 3854,
+        "timestampMs": 3711,
         "confidence": null
       },
       {
         "text": " you",
-        "startMs": 3469,
-        "endMs": 3828,
-        "timestampMs": 3649,
+        "startMs": 3854,
+        "endMs": 4141,
+        "timestampMs": 3998,
         "confidence": null
       },
       {
         "text": " so",
-        "startMs": 3828,
-        "endMs": 4067,
-        "timestampMs": 3948,
+        "startMs": 4141,
+        "endMs": 4332,
+        "timestampMs": 4237,
         "confidence": null
       },
       {
         "text": " fearful?",
-        "startMs": 4067,
-        "endMs": 4904,
-        "timestampMs": 4486,
+        "startMs": 4332,
+        "endMs": 5000,
+        "timestampMs": 4666,
         "confidence": null
       },
       {
         "text": " He",
-        "startMs": 4904,
-        "endMs": 5143,
-        "timestampMs": 5024,
+        "startMs": 5320,
+        "endMs": 5560,
+        "timestampMs": 5440,
         "confidence": null
       },
       {
         "text": " asked.",
-        "startMs": 5143,
-        "endMs": 5741,
-        "timestampMs": 5442,
+        "startMs": 5560,
+        "endMs": 6160,
+        "timestampMs": 5860,
         "confidence": null
       },
       {
         "text": " How",
-        "startMs": 5741,
-        "endMs": 6100,
-        "timestampMs": 5921,
+        "startMs": 6700,
+        "endMs": 6962,
+        "timestampMs": 6831,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 6100,
-        "endMs": 6339,
-        "timestampMs": 6220,
+        "startMs": 6962,
+        "endMs": 7136,
+        "timestampMs": 7049,
         "confidence": null
       },
       {
         "text": " it",
-        "startMs": 6339,
-        "endMs": 6578,
-        "timestampMs": 6459,
+        "startMs": 7136,
+        "endMs": 7310,
+        "timestampMs": 7223,
         "confidence": null
       },
       {
         "text": " that",
-        "startMs": 6578,
-        "endMs": 7056,
-        "timestampMs": 6817,
+        "startMs": 7310,
+        "endMs": 7659,
+        "timestampMs": 7485,
         "confidence": null
       },
       {
         "text": " you",
-        "startMs": 7056,
-        "endMs": 7415,
-        "timestampMs": 7236,
+        "startMs": 7659,
+        "endMs": 7921,
+        "timestampMs": 7790,
         "confidence": null
       },
       {
         "text": " have",
-        "startMs": 7415,
-        "endMs": 7893,
-        "timestampMs": 7654,
+        "startMs": 7921,
+        "endMs": 8270,
+        "timestampMs": 8096,
         "confidence": null
       },
       {
         "text": " no",
-        "startMs": 7893,
-        "endMs": 8132,
-        "timestampMs": 8013,
+        "startMs": 8270,
+        "endMs": 8444,
+        "timestampMs": 8357,
         "confidence": null
       },
       {
         "text": " faith?",
-        "startMs": 8132,
-        "endMs": 8730,
-        "timestampMs": 8431,
+        "startMs": 8444,
+        "endMs": 8880,
+        "timestampMs": 8662,
         "confidence": null
       },
       {
         "text": " He",
-        "startMs": 8730,
-        "endMs": 8969,
-        "timestampMs": 8850,
+        "startMs": 9680,
+        "endMs": 9832,
+        "timestampMs": 9756,
         "confidence": null
       },
       {
         "text": " had",
-        "startMs": 8969,
-        "endMs": 9328,
-        "timestampMs": 9149,
+        "startMs": 9832,
+        "endMs": 10059,
+        "timestampMs": 9946,
         "confidence": null
       },
       {
         "text": " been",
-        "startMs": 9328,
-        "endMs": 9806,
-        "timestampMs": 9567,
+        "startMs": 10059,
+        "endMs": 10362,
+        "timestampMs": 10211,
         "confidence": null
       },
       {
         "text": " with",
-        "startMs": 9806,
-        "endMs": 10284,
-        "timestampMs": 10045,
+        "startMs": 10362,
+        "endMs": 10665,
+        "timestampMs": 10514,
         "confidence": null
       },
       {
         "text": " them",
-        "startMs": 10284,
-        "endMs": 10762,
-        "timestampMs": 10523,
+        "startMs": 10665,
+        "endMs": 10968,
+        "timestampMs": 10817,
         "confidence": null
       },
       {
         "text": " in",
-        "startMs": 10762,
-        "endMs": 11001,
-        "timestampMs": 10882,
+        "startMs": 10968,
+        "endMs": 11120,
+        "timestampMs": 11044,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 11001,
-        "endMs": 11360,
-        "timestampMs": 11181,
+        "startMs": 11120,
+        "endMs": 11347,
+        "timestampMs": 11234,
         "confidence": null
       },
       {
         "text": " boat",
-        "startMs": 11360,
-        "endMs": 11838,
-        "timestampMs": 11599,
+        "startMs": 11347,
+        "endMs": 11650,
+        "timestampMs": 11499,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 11838,
-        "endMs": 12197,
-        "timestampMs": 12018,
+        "startMs": 11650,
+        "endMs": 11877,
+        "timestampMs": 11764,
         "confidence": null
       },
       {
         "text": " whole",
-        "startMs": 12197,
-        "endMs": 12795,
-        "timestampMs": 12496,
+        "startMs": 11877,
+        "endMs": 12256,
+        "timestampMs": 12067,
         "confidence": null
       },
       {
         "text": " time.",
-        "startMs": 12795,
-        "endMs": 13275,
-        "timestampMs": 13035,
+        "startMs": 12256,
+        "endMs": 12560,
+        "timestampMs": 12408,
         "confidence": null
       }
     ],
     "storyPart2-04": [
       {
         "text": "His",
-        "startMs": 0,
-        "endMs": 362,
-        "timestampMs": 181,
+        "startMs": 340,
+        "endMs": 574,
+        "timestampMs": 457,
         "confidence": null
       },
       {
         "text": " friends",
-        "startMs": 362,
-        "endMs": 1207,
-        "timestampMs": 785,
+        "startMs": 574,
+        "endMs": 1120,
+        "timestampMs": 847,
         "confidence": null
       },
       {
         "text": " were",
-        "startMs": 1207,
-        "endMs": 1690,
-        "timestampMs": 1449,
+        "startMs": 1120,
+        "endMs": 1432,
+        "timestampMs": 1276,
         "confidence": null
       },
       {
         "text": " filled",
-        "startMs": 1690,
-        "endMs": 2414,
-        "timestampMs": 2052,
+        "startMs": 1432,
+        "endMs": 1900,
+        "timestampMs": 1666,
         "confidence": null
       },
       {
         "text": " with",
-        "startMs": 2414,
-        "endMs": 2897,
-        "timestampMs": 2656,
+        "startMs": 1900,
+        "endMs": 2212,
+        "timestampMs": 2056,
         "confidence": null
       },
       {
         "text": " wonder.",
-        "startMs": 2897,
-        "endMs": 3621,
-        "timestampMs": 3259,
+        "startMs": 2212,
+        "endMs": 2680,
+        "timestampMs": 2446,
         "confidence": null
       },
       {
         "text": " Who",
-        "startMs": 3621,
-        "endMs": 3983,
-        "timestampMs": 3802,
+        "startMs": 3400,
+        "endMs": 4300,
+        "timestampMs": 3850,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 3983,
-        "endMs": 4224,
-        "timestampMs": 4104,
+        "startMs": 4300,
+        "endMs": 4900,
+        "timestampMs": 4600,
         "confidence": null
       },
       {
         "text": " this,",
-        "startMs": 4224,
-        "endMs": 4707,
-        "timestampMs": 4466,
+        "startMs": 4900,
+        "endMs": 6100,
+        "timestampMs": 5500,
         "confidence": null
       },
       {
         "text": " they",
-        "startMs": 4707,
-        "endMs": 5190,
-        "timestampMs": 4949,
+        "startMs": 6780,
+        "endMs": 7400,
+        "timestampMs": 7090,
         "confidence": null
       },
       {
         "text": " said",
-        "startMs": 5190,
-        "endMs": 5673,
-        "timestampMs": 5432,
+        "startMs": 7400,
+        "endMs": 8020,
+        "timestampMs": 7710,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 5673,
-        "endMs": 5914,
-        "timestampMs": 5794,
+        "startMs": 8020,
+        "endMs": 8330,
+        "timestampMs": 8175,
         "confidence": null
       },
       {
         "text": " one",
-        "startMs": 5914,
-        "endMs": 6276,
-        "timestampMs": 6095,
+        "startMs": 8330,
+        "endMs": 8795,
+        "timestampMs": 8563,
         "confidence": null
       },
       {
         "text": " another...",
-        "startMs": 6276,
-        "endMs": 7121,
-        "timestampMs": 6699,
+        "startMs": 8795,
+        "endMs": 9880,
+        "timestampMs": 9338,
         "confidence": null
       },
       {
         "text": " that",
-        "startMs": 7121,
-        "endMs": 7604,
-        "timestampMs": 7363,
+        "startMs": 10540,
+        "endMs": 10757,
+        "timestampMs": 10649,
         "confidence": null
       },
       {
         "text": " even",
-        "startMs": 7604,
-        "endMs": 8087,
-        "timestampMs": 7846,
+        "startMs": 10757,
+        "endMs": 10974,
+        "timestampMs": 10866,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 8087,
-        "endMs": 8449,
-        "timestampMs": 8268,
+        "startMs": 10974,
+        "endMs": 11137,
+        "timestampMs": 11056,
         "confidence": null
       },
       {
         "text": " wind",
-        "startMs": 8449,
-        "endMs": 8932,
-        "timestampMs": 8691,
+        "startMs": 11137,
+        "endMs": 11354,
+        "timestampMs": 11246,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 8932,
-        "endMs": 9294,
-        "timestampMs": 9113,
+        "startMs": 11354,
+        "endMs": 11517,
+        "timestampMs": 11436,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 9294,
-        "endMs": 9656,
-        "timestampMs": 9475,
+        "startMs": 11517,
+        "endMs": 11680,
+        "timestampMs": 11599,
         "confidence": null
       },
       {
         "text": " sea",
-        "startMs": 9656,
-        "endMs": 10018,
-        "timestampMs": 9837,
+        "startMs": 11680,
+        "endMs": 11843,
+        "timestampMs": 11762,
         "confidence": null
       },
       {
         "text": " obey",
-        "startMs": 10018,
-        "endMs": 10501,
-        "timestampMs": 10260,
+        "startMs": 11843,
+        "endMs": 12060,
+        "timestampMs": 11952,
         "confidence": null
       },
       {
         "text": " Him?",
-        "startMs": 10501,
-        "endMs": 10863,
-        "timestampMs": 10682,
+        "startMs": 12060,
+        "endMs": 12220,
+        "timestampMs": 12140,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 10863,
-        "endMs": 11225,
-        "timestampMs": 11044,
+        "startMs": 12800,
+        "endMs": 13336,
+        "timestampMs": 13068,
         "confidence": null
       },
       {
         "text": " lake",
-        "startMs": 11225,
-        "endMs": 11708,
-        "timestampMs": 11467,
+        "startMs": 13336,
+        "endMs": 14051,
+        "timestampMs": 13694,
         "confidence": null
       },
       {
         "text": " stayed",
-        "startMs": 11708,
-        "endMs": 12432,
-        "timestampMs": 12070,
+        "startMs": 14051,
+        "endMs": 15124,
+        "timestampMs": 14588,
         "confidence": null
       },
       {
         "text": " calm.",
-        "startMs": 12432,
-        "endMs": 12915,
-        "timestampMs": 12674,
+        "startMs": 15124,
+        "endMs": 15840,
+        "timestampMs": 15482,
         "confidence": null
       },
       {
         "text": " And",
-        "startMs": 12915,
-        "endMs": 13277,
-        "timestampMs": 13096,
+        "startMs": 16440,
+        "endMs": 16555,
+        "timestampMs": 16498,
         "confidence": null
       },
       {
         "text": " that",
-        "startMs": 13277,
-        "endMs": 13760,
-        "timestampMs": 13519,
+        "startMs": 16555,
+        "endMs": 16709,
+        "timestampMs": 16632,
         "confidence": null
       },
       {
         "text": " same",
-        "startMs": 13760,
-        "endMs": 14243,
-        "timestampMs": 14002,
+        "startMs": 16709,
+        "endMs": 16863,
+        "timestampMs": 16786,
         "confidence": null
       },
       {
         "text": " peace",
-        "startMs": 14243,
-        "endMs": 14846,
-        "timestampMs": 14545,
-        "confidence": null
-      },
-      {
-        "text": " can",
-        "startMs": 14846,
-        "endMs": 15208,
-        "timestampMs": 15027,
-        "confidence": null
-      },
-      {
-        "text": " stay",
-        "startMs": 15208,
-        "endMs": 15691,
-        "timestampMs": 15450,
-        "confidence": null
-      },
-      {
-        "text": " with",
-        "startMs": 15691,
-        "endMs": 16174,
-        "timestampMs": 15933,
-        "confidence": null
-      },
-      {
-        "text": " you",
-        "startMs": 16174,
-        "endMs": 16536,
-        "timestampMs": 16355,
-        "confidence": null
-      },
-      {
-        "text": " tonight.",
-        "startMs": 16536,
-        "endMs": 17381,
+        "startMs": 16863,
+        "endMs": 17055,
         "timestampMs": 16959,
         "confidence": null
       },
       {
+        "text": " can",
+        "startMs": 17055,
+        "endMs": 17170,
+        "timestampMs": 17113,
+        "confidence": null
+      },
+      {
+        "text": " stay",
+        "startMs": 17170,
+        "endMs": 17324,
+        "timestampMs": 17247,
+        "confidence": null
+      },
+      {
+        "text": " with",
+        "startMs": 17324,
+        "endMs": 17478,
+        "timestampMs": 17401,
+        "confidence": null
+      },
+      {
+        "text": " you",
+        "startMs": 17478,
+        "endMs": 17593,
+        "timestampMs": 17536,
+        "confidence": null
+      },
+      {
+        "text": " tonight.",
+        "startMs": 17593,
+        "endMs": 17860,
+        "timestampMs": 17727,
+        "confidence": null
+      },
+      {
         "text": " Rest,",
-        "startMs": 17381,
-        "endMs": 17864,
-        "timestampMs": 17623,
+        "startMs": 18340,
+        "endMs": 18538,
+        "timestampMs": 18439,
         "confidence": null
       },
       {
         "text": " little",
-        "startMs": 17864,
-        "endMs": 18588,
-        "timestampMs": 18226,
+        "startMs": 18538,
+        "endMs": 18835,
+        "timestampMs": 18687,
         "confidence": null
       },
       {
         "text": " one.",
-        "startMs": 18588,
-        "endMs": 18950,
-        "timestampMs": 18769,
+        "startMs": 18835,
+        "endMs": 18984,
+        "timestampMs": 18910,
         "confidence": null
       },
       {
         "text": " You",
-        "startMs": 18950,
-        "endMs": 19312,
-        "timestampMs": 19131,
+        "startMs": 18984,
+        "endMs": 19133,
+        "timestampMs": 19059,
         "confidence": null
       },
       {
         "text": " are",
-        "startMs": 19312,
-        "endMs": 19674,
-        "timestampMs": 19493,
+        "startMs": 19133,
+        "endMs": 19282,
+        "timestampMs": 19208,
         "confidence": null
       },
       {
         "text": " safe.",
-        "startMs": 19674,
-        "endMs": 20150,
-        "timestampMs": 19912,
+        "startMs": 19282,
+        "endMs": 19480,
+        "timestampMs": 19381,
         "confidence": null
       }
     ],
