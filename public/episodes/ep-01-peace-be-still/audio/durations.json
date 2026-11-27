@@ -15,10 +15,10 @@
     {
       "id": "story-part1-01",
       "file": "story-part1-01.wav",
-      "text": "Little one, come sit close. The day was ending, and the lake wore a soft gold blanket. Jesus looked at His friends, the ones who had walked with Him all day, and He smiled. Let us sail to the other side, He said. No rush. Just a wooden boat, an evening breeze, and a journey they would take together.",
+      "text": "Little one, come sit close. The day was ending, and the lake wore a soft gold blanket. Jesus looked at His friends, the ones who had walked with Him all day, and He smiled. Let us go over to the other side, He said. No rush. Just a wooden boat, an evening breeze, and a journey they would take together.",
       "speed": 0.75,
-      "durationSec": 24.675,
-      "durationFrames": 740
+      "durationSec": 25.15,
+      "durationFrames": 755
     },
     {
       "id": "story-part1-02",
@@ -31,43 +31,43 @@
     {
       "id": "story-part1-03",
       "file": "story-part1-03.wav",
-      "text": "Snuggle deeper, little one. Take one slow breath with me... in, and out. The little boat is waiting on the soft water. When you are ready, we will sail on together.",
+      "text": "Snuggle deeper, little one. Take one slow breath with me... in, and out. The little boat rests on soft water. You are warm. You are held.",
       "speed": 0.68,
-      "durationSec": 15.4,
-      "durationFrames": 462
+      "durationSec": 13.4,
+      "durationFrames": 402
     },
     {
       "id": "story-part1-04",
       "file": "story-part1-04.wav",
-      "text": "Then the wind changed its song. Whoosh... it pushed at the sail, and the little waves grew tall. Splash, splash, splash... water climbed over the edge and began to fill the boat. The friends held on tight. Rock, rock, rock. A great wind was on the lake, and the boat grew heavy with water.",
+      "text": "Then the wind changed its song. Whoosh... it pushed at the sail, and the little waves grew taller. Splash... splash... water tipped over the edge and wet their feet. The friends held on. Rock, rock. A great wind was on the lake, and the boat grew heavy with water.",
       "speed": 0.75,
-      "durationSec": 24.2,
-      "durationFrames": 726
+      "durationSec": 22.2,
+      "durationFrames": 666
     },
     {
       "id": "story-part1-05",
       "file": "story-part1-05.wav",
-      "text": "And where was Jesus? In the back of the boat, asleep on a pillow. The wind was loud, the boat was rocking... and He rested, peaceful as a bedtime hush. His friends stared with wide eyes. How can He sleep, they wondered, when the water is coming in?",
+      "text": "And where was Jesus? In the back of the boat, asleep on a pillow. The wind was loud, the boat was rocking... and He rested, peaceful as a bedtime hush. His friends watched with wide eyes. How can He sleep, they wondered, when the water is coming in?",
       "speed": 0.75,
-      "durationSec": 21.125,
-      "durationFrames": 634
+      "durationSec": 20.975,
+      "durationFrames": 629
     },
     {
       "id": "story-part1-06",
       "file": "story-part1-06.wav",
-      "text": "Oh, they were afraid. Hearts thumped like little drums. They reached for Jesus and woke Him, voices shaky in the wind. Teacher, they said... do You not care that we are perishing? The waves are in the boat. Lord, save us. Please be with us now.",
+      "text": "Their hearts felt wobbly. They reached for Jesus and woke Him, voices soft and shaky. Teacher, they said... do You not care that we are going under? The waves are in the boat. Lord, help us. Please be with us now.",
       "speed": 0.75,
-      "durationSec": 20.7,
-      "durationFrames": 621
+      "durationSec": 18.55,
+      "durationFrames": 557
     }
   ],
   "midStoryCue": {
     "id": "mid-story-cue",
     "file": "mid-story-cue.wav",
-    "text": "You can close your eyes. Breathe in... and breathe out. The wind is far away from this room. You are in your own bed, held and warm. In a moment, we will hear what Jesus says to the wind.",
+    "text": "You can close your eyes. Breathe in... and breathe out. The wind is far from this room. You are in your own bed, held and warm. Jesus is near.",
     "speed": 0.68,
-    "durationSec": 17.525,
-    "durationFrames": 526
+    "durationSec": 13.775,
+    "durationFrames": 413
   },
   "storyPart2": [
     {
@@ -81,10 +81,10 @@
     {
       "id": "story-part2-02",
       "file": "story-part2-02.wav",
-      "text": "Listen. No more whoosh. No more splash. Only still water, and a quiet room. Let the calm sink in, slow and soft. There is one last gentle part of the story, when you are ready.",
+      "text": "Listen. No more whoosh. No more splash. Only still water, and a quiet room. Let the calm sink in... slow and soft. You are safe here.",
       "speed": 0.68,
-      "durationSec": 17.875,
-      "durationFrames": 536
+      "durationSec": 13.35,
+      "durationFrames": 401
     },
     {
       "id": "story-part2-03",
@@ -97,28 +97,28 @@
     {
       "id": "story-part2-04",
       "file": "story-part2-04.wav",
-      "text": "The friends looked at Jesus, then at the quiet lake, then at each other. Who is this, they whispered, that even the wind and the sea obey Him? They were full of wonder. The great calm stayed on the water. And now, little one, that same peace can stay with you. Rest. You are safe.",
+      "text": "The friends looked at Jesus, then at the quiet lake, then at each other. Who is this, they whispered, that even the wind and the sea obey Him? Wonder filled them like a soft light. The great calm stayed on the water. And now, little one, that same peace can stay with you. Rest. You are safe.",
       "speed": 0.68,
-      "durationSec": 24.875,
-      "durationFrames": 746
+      "durationSec": 26,
+      "durationFrames": 780
     }
   ],
   "sceneDurationSec": {
     "intro": 90,
     "storyPart1": [
-      31.675,
+      32.15,
       31.725,
-      22.4,
-      31.2,
-      28.125,
-      27.7
+      20.4,
+      29.2,
+      27.975,
+      25.55
     ],
-    "midStoryCue": 24.525,
+    "midStoryCue": 20.775,
     "storyPart2": [
       32.85,
-      24.875,
+      20.35,
       28.175,
-      31.875
+      33
     ]
   }
 }

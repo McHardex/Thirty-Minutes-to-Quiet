@@ -35,12 +35,12 @@ const episodeModule: EpisodeModule = {
       {
         text: "Little one, come sit close. The day was ending, and the lake wore a soft gold blanket. Jesus looked at His friends, the ones who had walked with Him all day, and He smiled. Let us go over to the other side, He said. No rush. Just a wooden boat, an evening breeze, and a journey they would take together.",
         imagePath: "episodes/ep01/images/01-evening-departure.jpg",
-        durationSec: 28,
+        durationSec: 32,
       },
       {
         text: "They left the busy shore and stepped into the little boat, just as they were... no extra coats, no big bags, just themselves. Other tiny boats came along, bobbing beside them like floating lanterns. The wood said tap, tap, tap, as the water patted the sides. Off they went, toward the other side.",
         imagePath: "episodes/ep01/images/02-boats-on-water.jpg",
-        durationSec: 28,
+        durationSec: 32,
       },
       {
         kind: "interlude",
@@ -52,17 +52,17 @@ const episodeModule: EpisodeModule = {
       {
         text: "Then the wind changed its song. Whoosh... it pushed at the sail, and the little waves grew taller. Splash... splash... water tipped over the edge and wet their feet. The friends held on. Rock, rock. A great wind was on the lake, and the boat grew heavy with water.",
         imagePath: "episodes/ep01/images/03-storm-rising.jpg",
-        durationSec: 30,
+        durationSec: 29,
       },
       {
         text: "And where was Jesus? In the back of the boat, asleep on a pillow. The wind was loud, the boat was rocking... and He rested, peaceful as a bedtime hush. His friends watched with wide eyes. How can He sleep, they wondered, when the water is coming in?",
         imagePath: "episodes/ep01/images/04-jesus-asleep.jpg",
-        durationSec: 26,
+        durationSec: 28,
       },
       {
         text: "Their hearts felt wobbly. They reached for Jesus and woke Him, voices soft and shaky. Teacher, they said... do You not care that we are going under? The waves are in the boat. Lord, help us. Please be with us now.",
         imagePath: "episodes/ep01/images/06-disciples-wake-jesus.jpg",
-        durationSec: 28,
+        durationSec: 26,
       },
     ],
     midStoryCue: {
@@ -70,13 +70,13 @@ const episodeModule: EpisodeModule = {
       text: "You can close your eyes. Breathe in... and breathe out. The wind is far from this room. You are in your own bed, held and warm. Jesus is near.",
       audioPath: "episodes/ep-01-peace-be-still/audio/mid-story-cue.wav",
       imagePath: "episodes/ep01/images/05-disciples-afraid.jpg",
-      durationSec: 22,
+      durationSec: 21,
     },
     storyPart2: [
       {
         text: "Jesus stood up in the boat, kind and steady. He looked at the loud wind. He looked at the wild sea. Then He said, Peace, be still. And the wind ceased. It obeyed Him. The waves sat down, one by one, until there was a great calm... smooth as a blanket pulled up to your chin.",
         imagePath: "episodes/ep01/images/07-peace-be-still.jpg",
-        durationSec: 32,
+        durationSec: 33,
       },
       {
         kind: "interlude",
@@ -89,12 +89,12 @@ const episodeModule: EpisodeModule = {
       {
         text: "Jesus turned to His friends. His voice was warm, not angry. Why are you so fearful? He asked. How is it that you have no faith? I was here in the boat the whole time. You do not have to carry the wind alone. I am with you.",
         imagePath: "episodes/ep01/images/08-why-fearful.jpg",
-        durationSec: 26,
+        durationSec: 28,
       },
       {
         text: "The friends looked at Jesus, then at the quiet lake, then at each other. Who is this, they whispered, that even the wind and the sea obey Him? Wonder filled them like a soft light. The great calm stayed on the water. And now, little one, that same peace can stay with you. Rest. You are safe.",
         imagePath: "episodes/ep01/images/09-awe-and-wonder.jpg",
-        durationSec: 30,
+        durationSec: 33,
       },
     ],
     nl: {
