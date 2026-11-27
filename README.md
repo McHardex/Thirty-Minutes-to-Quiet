@@ -54,6 +54,7 @@ You do **not** need brand docs or Context to preview.
 | Captions + YouTube paste text | `public/episodes/<slug>/` |
 | QuietMark logo | `public/brand/quiet-mark.png` / `.svg` |
 | Liked thumb system example | `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` |
+| Channel About / banner tagline | `docs/channel/` |
 | Finished video + upload pack | `out/<slug>/` (created when you render) |
 
 `<slug>` for episode 01 is `ep-01-peace-be-still`.
