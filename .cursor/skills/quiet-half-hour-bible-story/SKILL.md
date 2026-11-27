@@ -1,5 +1,5 @@
 ---
-name: kingdom-night-bible-story
+name: quiet-half-hour-bible-story
 description: >-
   Write and revise Quiet Half-Hour (Thirty Minutes to Quiet) Bible story beats and
   quiet interludes (ages ~3–8, wonder→rest). Use when authoring or editing episode
