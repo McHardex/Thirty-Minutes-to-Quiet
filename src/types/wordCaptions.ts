@@ -6,7 +6,11 @@ import type { Caption } from "@remotion/captions";
  */
 export type WordCaptionBundle = {
   fps: number;
-  mode: "speech-aligned-words" | "char-weighted-words" | "char-weighted-lines";
+  mode:
+    | "whisper-words"
+    | "speech-aligned-words"
+    | "char-weighted-words"
+    | "char-weighted-lines";
   note: string;
   scenes: Record<string, Caption[]>;
 };

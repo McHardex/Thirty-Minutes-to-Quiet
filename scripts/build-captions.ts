@@ -37,11 +37,18 @@ import type { NarrationClip, NarrationDurations } from "../src/types/narration";
 import type { WordCaptionBundle } from "../src/types/wordCaptions";
 import { loadNarrationDurations } from "../src/utils/loadNarrationDurations";
 import { detectSpeechRegions } from "../src/utils/wavSpeechRegions";
+import { captionsFromWhisperWords } from "../src/utils/whisperWordAlign";
 import {
   buildLineCaptions,
   buildSpeechAlignedWordCaptions,
   buildWordCaptions,
 } from "../src/utils/wordTimings";
+import {
+  cachePathForClip,
+  readWhisperCache,
+  transcribeClipWords,
+  writeWhisperCache,
+} from "./whisper-transcribe-clip";
 
 type CaptionCue = {
   startFrame: number;
@@ -331,9 +338,14 @@ const main = async (): Promise<void> => {
   );
   writeFileSync(metaPath, buildYoutubeMeta(mod.episode, narration), "utf8");
 
-  // Word/line timings for Remotion karaoke (scene-local ms; not absolute SRT).
+  // Word timings for Remotion karaoke (scene-local ms; not absolute SRT).
   const wordCaptionsPath = path.join(outDir, "word-captions.json");
-  const wordCaptions = buildEpisodeWordCaptions(slug, mod.episode, narration);
+  console.log("Aligning intro/story karaoke to Whisper word timestamps…");
+  const wordCaptions = await buildEpisodeWordCaptions(
+    slug,
+    mod.episode,
+    narration,
+  );
   writeFileSync(wordCaptionsPath, JSON.stringify(wordCaptions, null, 2), "utf8");
 
   console.log(`Wrote ${enPath}`);
@@ -342,12 +354,12 @@ const main = async (): Promise<void> => {
   console.log(`Wrote ${wordCaptionsPath}`);
 };
 
-const clipCaptions = (
+const clipCaptions = async (
   slug: string,
   clip: NarrationClip | undefined,
   fallbackText: string,
   fallbackSec: number,
-): Caption[] => {
+): Promise<Caption[]> => {
   const text = clip?.text ?? fallbackText;
   const ms = (clip?.durationSec ?? fallbackSec) * 1000;
   if (!clip) {
@@ -364,26 +376,46 @@ const clipCaptions = (
   if (!existsSync(wavPath)) {
     return buildWordCaptions(text, ms);
   }
+
+  let regions = [] as ReturnType<typeof detectSpeechRegions>;
   try {
-    const regions = detectSpeechRegions(wavPath);
-    return buildSpeechAlignedWordCaptions(text, regions, ms);
+    regions = detectSpeechRegions(wavPath);
+  } catch {
+    regions = [];
+  }
+
+  try {
+    const cacheFile = cachePathForClip(slug, clip.file);
+    mkdirSync(path.dirname(cacheFile), { recursive: true });
+    let chunks = readWhisperCache(cacheFile);
+    if (!chunks) {
+      console.log(`  → Whisper ${clip.file}`);
+      chunks = await transcribeClipWords(wavPath);
+      writeWhisperCache(cacheFile, chunks);
+    } else {
+      console.log(`  · cache hit ${clip.file}`);
+    }
+    return captionsFromWhisperWords(text, chunks, regions, ms);
   } catch (error) {
     console.warn(
-      `  ! speech align failed for ${clip.file}; falling back to char-weight`,
+      `  ! Whisper align failed for ${clip.file}; using speech-region fallback`,
       error,
     );
+    if (regions.length > 0) {
+      return buildSpeechAlignedWordCaptions(text, regions, ms);
+    }
     return buildWordCaptions(text, ms);
   }
 };
 
-const buildEpisodeWordCaptions = (
+const buildEpisodeWordCaptions = async (
   slug: string,
   episode: EpisodeConfig,
   narration: NarrationDurations | null,
-): WordCaptionBundle => {
+): Promise<WordCaptionBundle> => {
   const scenes: Record<string, Caption[]> = {};
 
-  scenes.introVerse = clipCaptions(
+  scenes.introVerse = await clipCaptions(
     slug,
     narration?.verse,
     `${episode.verse.reference}. ${episode.verse.text}`,
@@ -391,16 +423,13 @@ const buildEpisodeWordCaptions = (
   );
 
   const part1 = narration?.storyPart1;
-  episode.storyPart1.forEach((beat, index) => {
-    scenes[`storyPart1-${String(index + 1).padStart(2, "0")}`] = clipCaptions(
-      slug,
-      part1?.[index],
-      beat.text,
-      beat.durationSec,
-    );
-  });
+  for (let index = 0; index < episode.storyPart1.length; index++) {
+    const beat = episode.storyPart1[index]!;
+    scenes[`storyPart1-${String(index + 1).padStart(2, "0")}`] =
+      await clipCaptions(slug, part1?.[index], beat.text, beat.durationSec);
+  }
 
-  scenes.midStoryCue = clipCaptions(
+  scenes.midStoryCue = await clipCaptions(
     slug,
     narration?.midStoryCue,
     episode.midStoryCue.text,
@@ -408,14 +437,11 @@ const buildEpisodeWordCaptions = (
   );
 
   const part2 = narration?.storyPart2;
-  episode.storyPart2.forEach((beat, index) => {
-    scenes[`storyPart2-${String(index + 1).padStart(2, "0")}`] = clipCaptions(
-      slug,
-      part2?.[index],
-      beat.text,
-      beat.durationSec,
-    );
-  });
+  for (let index = 0; index < episode.storyPart2.length; index++) {
+    const beat = episode.storyPart2[index]!;
+    scenes[`storyPart2-${String(index + 1).padStart(2, "0")}`] =
+      await clipCaptions(slug, part2?.[index], beat.text, beat.durationSec);
+  }
 
   // Prayer timings kept for inspection only — Remotion PrayerCard is static.
   scenes.prayer = buildLineCaptions(
@@ -425,10 +451,10 @@ const buildEpisodeWordCaptions = (
 
   return {
     fps: FPS,
-    mode: "speech-aligned-words",
+    mode: "whisper-words",
     note:
-      "Intro/story: speech-region-aligned word captions from Kokoro WAVs " +
-      "(skips lead/trail silence and mid-breath pauses). " +
+      "Intro/story: Whisper word timestamps force-aligned to Kokoro script " +
+      "(Xenova/whisper-base.en), clamped to voiced regions. " +
       "Prayer: line-level timings stored for reference only — UI has no karaoke.",
     scenes,
   };

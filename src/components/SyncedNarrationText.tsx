@@ -1,12 +1,8 @@
 import React, { useMemo } from "react";
 import type { Caption } from "@remotion/captions";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { CREAM_TEXT } from "../constants/timeline";
-import {
-  buildWordCaptions,
-  captionsActiveIndex,
-  captionsSpokenThroughIndex,
-} from "../utils/wordTimings";
+import { buildWordCaptions } from "../utils/wordTimings";
 
 export type SyncedNarrationTextProps = {
   /** Spoken prose to highlight word-by-word. */
@@ -30,14 +26,18 @@ export type SyncedNarrationTextProps = {
 
 const ACTIVE = "#FFF8EE";
 const SPOKEN = CREAM_TEXT;
-const UPCOMING_OPACITY = 0.34;
-const SPOKEN_OPACITY = 0.88;
+const UPCOMING_OPACITY = 0.36;
+const SPOKEN_OPACITY = 0.86;
 const ACTIVE_OPACITY = 1;
+/** Soft rise into the spoken word (~200ms at 30fps). */
+const FADE_IN_FRAMES = 6;
+/** Soft settle into the spoken-rest state (~270ms). */
+const FADE_OUT_FRAMES = 8;
 
 /**
- * Karaoke-style narration highlight: upcoming words are soft, the active word
- * brightens, spoken words stay readable. Timing from VO duration + char weights
- * (or supplied Caption[]).
+ * Karaoke-style narration highlight for bedtime reading: upcoming words stay
+ * soft, the reading word eases bright, spoken words ease back to readable.
+ * Timing from Whisper-aligned Caption[] when provided.
  */
 export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
   text,
@@ -63,8 +63,6 @@ export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
   }, [captionsProp, text, narrationDurationFrames, fps]);
 
   const timeMs = ((frame - fromFrame) / fps) * 1000;
-  const activeIndex = captionsActiveIndex(captions, timeMs);
-  const spokenThrough = captionsSpokenThroughIndex(captions, timeMs);
   const settled =
     captions.length > 0 &&
     timeMs >= captions[captions.length - 1]!.endMs;
@@ -103,48 +101,63 @@ export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
       }}
     >
       {captions.map((caption, index) => {
-        const isActive = !settled && index === activeIndex;
-        // During pause gaps activeIndex is -1; keep finished words spoken.
-        const spokenOrPast =
-          settled || (index <= spokenThrough && index !== activeIndex);
+        const startFrame = fromFrame + (caption.startMs / 1000) * fps;
+        const endFrame = fromFrame + (caption.endMs / 1000) * fps;
+        const ease = Easing.inOut(Easing.sin);
 
-        let opacity = UPCOMING_OPACITY;
-        let color = CREAM_TEXT;
-        if (isActive) {
-          opacity = ACTIVE_OPACITY;
-          color = ACTIVE;
-        } else if (spokenOrPast) {
-          opacity = SPOKEN_OPACITY;
-          color = SPOKEN;
-        }
+        // Fade up from the word's start (no early light), hold, then ease to spoken.
+        const peakFrame = Math.min(
+          endFrame,
+          startFrame + FADE_IN_FRAMES,
+        );
+        const holdEnd = Math.max(peakFrame + 1, endFrame);
+        const opacity = settled
+          ? SPOKEN_OPACITY
+          : interpolate(
+              frame,
+              [startFrame, peakFrame, holdEnd, endFrame + FADE_OUT_FRAMES],
+              [
+                UPCOMING_OPACITY,
+                ACTIVE_OPACITY,
+                ACTIVE_OPACITY,
+                SPOKEN_OPACITY,
+              ],
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: ease,
+              },
+            );
+
+        const colorMix = settled
+          ? 0
+          : interpolate(
+              frame,
+              [startFrame, peakFrame, holdEnd, endFrame + FADE_OUT_FRAMES],
+              [0, 1, 1, 0],
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: ease,
+              },
+            );
+
+        const color = mixHex(SPOKEN, ACTIVE, colorMix);
+        const glow = interpolate(colorMix, [0, 1], [0, 0.22], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
 
         return (
           <span
             key={`${caption.startMs}-${index}`}
             style={{
-              display: "inline-block",
               color,
               opacity,
-              scale:
-                isActive && caption.endMs - caption.startMs > 100
-                  ? interpolate(
-                      frame,
-                      [
-                        fromFrame + (caption.startMs / 1000) * fps,
-                        fromFrame + ((caption.startMs + 80) / 1000) * fps,
-                        fromFrame + (caption.endMs / 1000) * fps,
-                      ],
-                      [1, 1.04, 1],
-                      {
-                        extrapolateLeft: "clamp",
-                        extrapolateRight: "clamp",
-                      },
-                    )
-                  : 1,
-              transformOrigin: "center bottom",
-              textShadow: isActive
-                ? "0 0 18px rgba(245, 239, 230, 0.35), 0 2px 24px rgba(0, 0, 0, 0.45)"
-                : "0 2px 24px rgba(0, 0, 0, 0.45)",
+              textShadow:
+                glow > 0.02
+                  ? `0 0 ${12 + glow * 10}px rgba(245, 239, 230, ${glow}), 0 2px 24px rgba(0, 0, 0, 0.45)`
+                  : "0 2px 24px rgba(0, 0, 0, 0.45)",
             }}
           >
             {caption.text}
@@ -153,4 +166,31 @@ export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
       })}
     </p>
   );
+};
+
+const mixHex = (from: string, to: string, amount: number): string => {
+  const t = Math.max(0, Math.min(1, amount));
+  const a = hexToRgb(from);
+  const b = hexToRgb(to);
+  if (!a || !b) {
+    return t > 0.5 ? to : from;
+  }
+  const r = Math.round(a.r + (b.r - a.r) * t);
+  const g = Math.round(a.g + (b.g - a.g) * t);
+  const bl = Math.round(a.b + (b.b - a.b) * t);
+  return `rgb(${r}, ${g}, ${bl})`;
+};
+
+const hexToRgb = (
+  hex: string,
+): { r: number; g: number; b: number } | null => {
+  const cleaned = hex.replace("#", "").trim();
+  if (cleaned.length !== 6) {
+    return null;
+  }
+  return {
+    r: Number.parseInt(cleaned.slice(0, 2), 16),
+    g: Number.parseInt(cleaned.slice(2, 4), 16),
+    b: Number.parseInt(cleaned.slice(4, 6), 16),
+  };
 };
