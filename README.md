@@ -40,8 +40,6 @@ In Remotion Studio, open:
 
 Unmute timeline audio. Scrub Intro / Story / Prayer / Lullaby.
 
-> Studio id used to be `NightDevotional-…`. It is now `QuietHalfHour-<slug>`. Render CLI still accepts the old prefix.
-
 ---
 
 ## 4. Where things live / how to regenerate

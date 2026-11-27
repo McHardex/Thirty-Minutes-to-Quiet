@@ -12,8 +12,7 @@
  *   npm run episode:render -- ep-01-peace-be-still --test
  *
  * Accepts slug (`ep-01-peace-be-still`) or composition id
- * (`QuietHalfHour-ep-01-peace-be-still`). Legacy `NightDevotional-`
- * prefix still accepted. Prefix match if unique.
+ * (`QuietHalfHour-ep-01-peace-be-still`). Prefix match if unique.
  */
 import { spawnSync } from "node:child_process";
 import {
@@ -26,7 +25,6 @@ import path from "node:path";
 import { EPISODE_MODULES, getEpisodeModuleBySlug } from "../src/episodes";
 import {
   COMPOSITION_ID_PREFIX,
-  LEGACY_COMPOSITION_ID_PREFIX,
   episodeCompositionId,
   type EpisodeModule,
 } from "../src/types/episode";
@@ -37,15 +35,8 @@ const PUBLIC_EPISODES = path.join(ROOT, "public", "episodes");
 const OUT_ROOT = path.join(ROOT, "out");
 
 const stripCompositionPrefix = (raw: string): string => {
-  for (const prefix of [
-    `${COMPOSITION_ID_PREFIX}-`,
-    `${LEGACY_COMPOSITION_ID_PREFIX}-`,
-  ]) {
-    if (raw.startsWith(prefix)) {
-      return raw.slice(prefix.length);
-    }
-  }
-  return raw;
+  const prefix = `${COMPOSITION_ID_PREFIX}-`;
+  return raw.startsWith(prefix) ? raw.slice(prefix.length) : raw;
 };
 
 const usage = (): never => {
