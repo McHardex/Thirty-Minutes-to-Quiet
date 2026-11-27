@@ -164,7 +164,11 @@ const emptyAudio = (episode: EpisodeConfig): AudioAvailability => ({
   prayer: false,
   lullaby: false,
   midStory: false,
-  interludeBeds: { "lullaby-2": false, "lullaby-3": false },
+  interludeBeds: {
+    "lullaby-1": false,
+    "lullaby-2": false,
+    "lullaby-3": false,
+  },
   narration: {
     verse: false,
     storyPart1: episode.storyPart1.map(() => false),

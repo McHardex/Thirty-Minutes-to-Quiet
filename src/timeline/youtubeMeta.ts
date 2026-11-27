@@ -1,5 +1,5 @@
 import { FPS, LULLABY_LYRICS_VISIBLE_SEC } from "../constants/timeline";
-import type { EpisodeConfig } from "../types/episode";
+import { LULLABY_NAMES, type EpisodeConfig } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
 import { getNightDevotionalSections } from "./sections";
 
@@ -14,12 +14,6 @@ export const frameToChapterTimestamp = (
   const minutes = Math.floor(totalSec / 60);
   const seconds = totalSec % 60;
   return `${pad2(minutes)}:${pad2(seconds)}`;
-};
-
-const LULLABY_NAMES: Record<1 | 2 | 3, string> = {
-  1: "Jesus Loves Me",
-  2: "All Through the Night",
-  3: "Be Still, My Soul",
 };
 
 /**

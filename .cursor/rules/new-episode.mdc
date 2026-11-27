@@ -30,10 +30,12 @@ export default episodeModule;
 
 Required fields on `episode`:
 
-- `episodeNumber`, `title`, `lullabyVariation` (`1 | 2 | 3`)
+- `episodeNumber`, `title`
+- `lullabyVariation`: default with `defaultLullabyVariation(episodeNumber)` — rotates `((n - 1) % 3) + 1` across Jesus Loves Me / This Little Light of Mine / Be Still, My Soul. Override only when the story needs a specific hymn. Prayer stays shared/fixed and does **not** rotate.
+- Quiet beats / `midStoryCue.bed`: use `interludeBedsForSleep(lullabyVariation)` so interludes never reuse tonight’s sleep hymn
 - `verse`: NKJV `reference` + `text`
 - `storyPart1` / `storyPart2`: warm bedtime `StoryBeat[]` (text, `imagePath` under `episodes/epXX/images/…`, `durationSec` placeholder until narrate)
-- `midStoryCue`: gentle interlude (`audioPath`, `imagePath`, `durationSec` placeholder)
+- `midStoryCue`: gentle interlude (`audioPath`, `imagePath`, `durationSec` placeholder, `bed` from `interludeBedsForSleep`)
 - `nl`: child-friendly Dutch translations of **every line** — `title`, `verse`, each `storyPart1`/`storyPart2` beat text (same array lengths), and `midStoryCue`
 
 Do not call external LLM APIs from scripts; write Dutch yourself in the module.

@@ -22,7 +22,8 @@ Composition id: `NightDevotional-<slug>` (e.g. `NightDevotional-ep-01-peace-be-s
 - **Generation:** [ACE Music](https://acemusic.ai) online (MCP `ace-music` → `https://acemusic.ai/mcp`). Local ACE-Step is **not** used on this 8GB Mac.
 - **Prompts / brief:** agent store `docs/music-brief.md`; `scripts/acestep-track-prompts.sh`.
 - **Staging:** `public/assets/master/acestep-staging/` (full exports + `demo/` / `demo-live/`).
-- **Preview in Studio:** `npm run dev` → open `NightDevotional-ep-01-peace-be-still` (lullaby‑1). Scrub Intro / Prayer / Lullaby; unmute timeline audio. Swap `lullabyVariation` in the episode module to hear lullaby‑2 (This Little Light of Mine) or lullaby‑3.
+- **Lullaby rotation:** Prayer is shared/fixed. Sleep ending rotates across the three hymn masters via `defaultLullabyVariation(episodeNumber)` → `((n - 1) % 3) + 1` (ep 1 → Jesus Loves Me, 2 → This Little Light of Mine, 3 → Be Still, My Soul, 4 → Jesus Loves Me…). Override `lullabyVariation` only when a story needs a specific hymn. Story interludes use `interludeBedsForSleep(sleep)` so they never reuse tonight’s sleep hymn.
+- **Preview in Studio:** `npm run dev` → open `NightDevotional-ep-01-peace-be-still` (lullaby‑1). Scrub Intro / Prayer / Lullaby; unmute timeline audio. Override `lullabyVariation` in the episode module to hear lullaby‑2 or lullaby‑3.
 
 ## Layout (essentials)
 

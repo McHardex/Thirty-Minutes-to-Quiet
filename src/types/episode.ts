@@ -1,13 +1,61 @@
+export type LullabyVariation = 1 | 2 | 3;
+
+/** How many sleep-ending hymn masters we ship (`lullaby-1` … `lullaby-3`). */
+export const LULLABY_VARIATION_COUNT = 3;
+
+/** Display names for the three public-domain hymn masters. */
+export const LULLABY_NAMES: Record<LullabyVariation, string> = {
+  1: "Jesus Loves Me",
+  2: "This Little Light of Mine",
+  3: "Be Still, My Soul",
+};
+
+/**
+ * Default sleep-ending hymn for an episode number.
+ * Rotates 1 → 2 → 3 → 1… via `((episodeNumber - 1) % 3) + 1`.
+ * Override with an explicit `EpisodeConfig.lullabyVariation` when a story
+ * needs a specific hymn; prayer stays shared/fixed and never rotates.
+ */
+export const defaultLullabyVariation = (
+  episodeNumber: number,
+): LullabyVariation => {
+  const n = Math.max(1, Math.floor(episodeNumber));
+  return (((n - 1) % LULLABY_VARIATION_COUNT) + 1) as LullabyVariation;
+};
+
 /**
  * Master beds that are not the story bed (`intro.mp3`).
  * Prayer stays reserved for the prayer section so that hymn is not sliced.
- * Episode lullaby-1 stays reserved for the sleep ending.
+ * Story interludes may use any lullaby master except tonight's sleep ending
+ * (see `interludeBedsForSleep`).
  */
-export type InterludeBedId = "lullaby-2" | "lullaby-3";
+export type InterludeBedId = `lullaby-${LullabyVariation}`;
 
 export const INTERLUDE_BED_PATHS: Record<InterludeBedId, string> = {
+  "lullaby-1": "assets/master/lullaby-1.mp3",
   "lullaby-2": "assets/master/lullaby-2.mp3",
   "lullaby-3": "assets/master/lullaby-3.mp3",
+};
+
+export const interludeBedId = (variation: LullabyVariation): InterludeBedId =>
+  `lullaby-${variation}`;
+
+export const lullabyVariationFromBed = (
+  bed: InterludeBedId,
+): LullabyVariation =>
+  Number(bed.slice("lullaby-".length)) as LullabyVariation;
+
+/**
+ * The two lullaby masters that are not tonight's sleep ending.
+ * Use these for mid-story / quiet beats so the sleep hymn stays fresh.
+ */
+export const interludeBedsForSleep = (
+  sleep: LullabyVariation,
+): [InterludeBedId, InterludeBedId] => {
+  const others = ([1, 2, 3] as const)
+    .filter((v) => v !== sleep)
+    .map(interludeBedId);
+  return [others[0]!, others[1]!];
 };
 
 export type StoryBeat = {
@@ -40,8 +88,6 @@ export type Verse = {
   reference: string;
   text: string;
 };
-
-export type LullabyVariation = 1 | 2 | 3;
 
 /**
  * Child-friendly Dutch (`nl`) translations for every spoken/on-screen line

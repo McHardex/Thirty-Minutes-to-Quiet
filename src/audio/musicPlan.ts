@@ -29,6 +29,7 @@ import {
 import type { DevotionalSection } from "../timeline/sections";
 import {
   interludeBedPublicPath,
+  lullabyVariationFromBed,
   MASTER_AUDIO_PATHS,
   type EpisodeConfig,
   type InterludeBedId,
@@ -112,7 +113,7 @@ const interludeBed = (
   trimSec: number,
   available: boolean,
 ): BedSpec => {
-  const variation = bed === "lullaby-2" ? 2 : 3;
+  const variation = lullabyVariationFromBed(bed);
   return {
     mergeKey: `interlude:${bed}:${trimSec}`,
     kind: "interlude",
