@@ -1,6 +1,6 @@
 # Thirty Minutes to Quiet
 
-A Remotion project that builds **the Quiet Half-Hour** — a **30-minute Christian bedtime routine** for YouTube (Bible story → prayer → night song → soft fade). Exact template: **1920×1080 @ 30fps**, **30:00**.
+Builds **the Quiet Half-Hour** — a **30-minute Christian bedtime routine** for YouTube (Bible story → prayer → night song → soft fade). Video size: **1920×1080 @ 30fps**, exactly **30:00**.
 
 ---
 
@@ -11,9 +11,12 @@ A Remotion project that builds **the Quiet Half-Hour** — a **30-minute Christi
 | **Channel** | Thirty Minutes to Quiet |
 | **Ritual** | the Quiet Half-Hour |
 | **Category** | 30-minute Christian bedtime *routine* (not “Bible bedtime stories”) |
-| **Promise** | A complete bedtime routine — Bible story, prayer, and a familiar night song — so the room can go quiet |
+| **Promise** | Bible story, prayer, and a familiar night song — so the room can go quiet |
 
-Do **not** claim “ready to sleep in 30 minutes” or guaranteed sleep.
+Do **not** claim “ready to sleep in 30 minutes.”
+
+**YouTube title formula:** `[Story hook] | 30-Minute Christian Bedtime Routine`  
+Ep-01 example: `Peace, Be Still | 30-Minute Christian Bedtime Routine`
 
 ---
 
@@ -23,86 +26,71 @@ Do **not** claim “ready to sleep in 30 minutes” or guaranteed sleep.
 ~/Desktop/workstation/thirty-minutes-to-quiet
 ```
 
-Open Cursor (and any Desktop Agent chat that needs ACE Music MCP) from **this** folder.
+Open Cursor from **this** folder (needed for ACE Music MCP too).
 
 ---
 
-## 3. Install and preview episode 01
+## 3. Preview episode 01
 
 ```bash
 npm i
 npm run dev
 ```
 
-In Remotion Studio, open:
+In Remotion Studio, open **`QuietHalfHour-ep-01-peace-be-still`**.  
+Unmute audio. Scrub Intro / Story / Prayer / Lullaby.
 
-**`QuietHalfHour-ep-01-peace-be-still`**
-
-Unmute timeline audio. Scrub Intro / Story / Prayer / Lullaby.
+You do **not** need brand docs or Context to preview.
 
 ---
 
-## 4. Where things live / how to regenerate
+## 4. Where files live
 
-| What | Where |
+| What | Folder |
 | --- | --- |
-| Story + episode config | `src/episodes/` (e.g. `ep-01-peace-be-still`) |
-| Narration audio | `public/episodes/<slug>/audio/` |
-| Music beds (live) | `public/assets/master/` |
-| Captions + YouTube text pack | `public/episodes/<slug>/` |
+| Story text / episode settings | `src/episodes/` |
+| Spoken voice files | `public/episodes/<slug>/audio/` |
+| Music | `public/assets/master/` |
+| Captions + YouTube paste text | `public/episodes/<slug>/` |
+| Finished video + upload pack | `out/<slug>/` (created when you render) |
+
+`<slug>` for episode 01 is `ep-01-peace-be-still`.
+
+---
+
+## 5. Commands (when to use which)
 
 ```bash
-# New episode (agent workflow)
-npm run episode:new -- "Generate Episode N: Title"
-
-# Rebuild Kokoro narration for a slug
+# Only if you changed the story/spoken text — rebuilds the voiceover
 npm run episode:narrate -- ep-01-peace-be-still
 
-# Rebuild captions + youtube-meta + thumbnail brief
+# After content or timing changes — rebuilds captions, YouTube paste text
+# (title / description / chapters / tags), and the thumbnail brief
 npm run captions:build -- ep-01-peace-be-still
 
-# Full render → out/<slug>/ upload pack (--test ≈ 30s smoke)
+# When you’re ready to upload — exports the MP4 + full upload pack to out/<slug>/
 npm run episode:render -- ep-01-peace-be-still
+
+# Short smoke test only (~30s) — not a full episode
+npm run episode:render -- ep-01-peace-be-still --test
 ```
+
+New episode (agent): `npm run episode:new -- "Generate Episode N: Title"`
 
 ---
 
-## 5. YouTube upload pack
+## 6. What you get for YouTube
 
-**Text pack** (after `captions:build`) lands in:
+After `captions:build`, paste-ready text is in `public/episodes/<slug>/`:
 
-```
-public/episodes/<slug>/
-  en.srt
-  nl.srt
-  youtube-meta.txt
-  thumbnail-brief.txt
-```
+- `en.srt` / `nl.srt` — captions  
+- `youtube-meta.txt` — title, description, chapters, tags (paste as-is)  
+- `thumbnail-brief.txt` — thumbnail instructions  
 
-**Full pack** (after `episode:render`) lands in `out/<slug>/` (gitignored): MP4 + the files above + `thumbnail.png`.
-
-Title formula: `[Story hook] | 30-Minute Christian Bedtime Routine`  
-Ep-01: `Peace, Be Still | 30-Minute Christian Bedtime Routine`
-
-Chapters in `youtube-meta.txt` come from the Remotion timeline — paste as-is. Regenerate after any VO or section timing change.
+After `episode:render`, `out/<slug>/` has those files plus the MP4 and `thumbnail.png`.
 
 ---
 
-## 6. Brand names (locked)
+## 7. Extra packaging notes (optional)
 
-- **Channel:** Thirty Minutes to Quiet  
-- **Ritual:** the Quiet Half-Hour  
-- **Title suffix:** `30-Minute Christian Bedtime Routine`  
-- **Studio composition id:** `QuietHalfHour-<slug>`
-
----
-
-## 7. Brand docs (Project store)
-
-Source of truth (not in this repo):
-
-- `docs/youtube-brand-lock.md` — channel packaging, title formula, upload pack  
-- `docs/figma-make-brand-kit.md` — logo / banner / thumbnail Make prompts  
-- `preferences.md` — production north star + workflow prefs  
-
-In Cursor Projects these live under this project’s Agent Store Context (`docs/` + `preferences.md`).
+Day-to-day Studio work does not need these. They’re packaging notes in this Cursor Project’s Context under `docs/` (channel packaging, Figma Make prompts, preferences) if you want deeper YouTube/brand detail later.
