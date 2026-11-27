@@ -9,8 +9,9 @@ Ritual: the Quiet Half-Hour
 
 Pattern (Daniel-bold lock):
 - Soft night atmosphere; story art plate + type overlay (not full-frame AI text-in-image)
-- On-image text: story hook only ("Peace, Be Still") — not the full YouTube title
-- Optional subline (one line max): "Quiet Half-Hour" or "30 min"
+- On-image text: story hook ("Peace, Be Still") — not the full YouTube title
+- Fixed age subline (every episode): Christian bedtime for kids
+- Ritual label: Quiet Half-Hour
 - No pill clusters, no fake LIVE, no scare imagery
 - Mood: quiet, trusted parent, dimming the room
 
