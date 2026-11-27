@@ -17,19 +17,19 @@ English audio with English and Dutch captions.
 Chapters:
 00:00 Opening Scripture
 01:26 Bedtime Story
-02:21 Quiet Moment 1
-03:49 Quiet Moment 2
-04:34 Quiet Moment 3
-05:44 The Lord's Prayer
-08:37 10-Minute Sing-Along Lullaby
-18:37 Instrumental Sleep
+02:00 Quiet Moment 1
+03:00 Quiet Moment 2
+03:30 Quiet Moment 3
+04:18 The Lord's Prayer
+07:12 10-Minute Sing-Along Lullaby
+17:12 Instrumental Sleep
 
 === CHAPTERS (paste under description) ===
 00:00 Opening Scripture
 01:26 Bedtime Story
-02:21 Quiet Moment 1
-03:49 Quiet Moment 2
-04:34 Quiet Moment 3
-05:44 The Lord's Prayer
-08:37 10-Minute Sing-Along Lullaby
-18:37 Instrumental Sleep
+02:00 Quiet Moment 1
+03:00 Quiet Moment 2
+03:30 Quiet Moment 3
+04:18 The Lord's Prayer
+07:12 10-Minute Sing-Along Lullaby
+17:12 Instrumental Sleep
