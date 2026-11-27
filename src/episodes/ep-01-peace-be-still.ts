@@ -13,6 +13,11 @@ const episodeModule: EpisodeModule = {
     episodeNumber: 1,
     title: "Peace, Be Still",
     lullabyVariation: 1,
+    atmosphere: {
+      twilight: "episodes/ep01/images/atmosphere-twilight.jpg",
+      candlelight: "episodes/ep01/images/atmosphere-candlelight.jpg",
+      sleep: "episodes/ep01/images/atmosphere-sleep.jpg",
+    },
     verse: {
       reference: "Mark 4:39 (NKJV)",
       text: 'Then He arose and rebuked the wind, and said to the sea, "Peace, be still!" And the wind ceased and there was a great calm.',

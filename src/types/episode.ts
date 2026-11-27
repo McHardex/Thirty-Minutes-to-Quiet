@@ -55,10 +55,22 @@ export type EpisodeNlContent = {
   storyPart2: string[];
 };
 
+/**
+ * Ken Burns stills for non-story scenes (intro / prayer / lullaby).
+ * Paths are episode-scoped under public/; prayer audio stays master-shared.
+ */
+export type EpisodeAtmosphere = {
+  twilight: string;
+  candlelight: string;
+  sleep: string;
+};
+
 export type EpisodeConfig = {
   episodeNumber: number;
   title: string;
   lullabyVariation: LullabyVariation;
+  /** Atmosphere stills for intro (twilight), prayer (candlelight), lullaby (sleep). */
+  atmosphere: EpisodeAtmosphere;
   verse: Verse;
   storyPart1: StoryBeat[];
   midStoryCue: MidStoryCue;

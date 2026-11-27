@@ -54,13 +54,6 @@ export type NightDevotionalProps = {
   narration: NarrationDurations | null;
 };
 
-/** Shared ep-01 atmosphere stills (Ken Burns beds for non-story scenes). */
-const ATMOSPHERE = {
-  twilight: "episodes/ep01/images/atmosphere-twilight.jpg",
-  candlelight: "episodes/ep01/images/atmosphere-candlelight.jpg",
-  sleep: "episodes/ep01/images/atmosphere-sleep.jpg",
-} as const;
-
 const FadeTiming = linearTiming({ durationInFrames: CROSSFADE_FRAMES });
 
 const emptyNarrationAvailability = (
@@ -109,7 +102,7 @@ const IntroScene: React.FC<{
     <AbsoluteFill>
       <DimBackground
         mode="twilight"
-        atmospherePath={ATMOSPHERE.twilight}
+        atmospherePath={episode.atmosphere.twilight}
         kenBurnsDirection="zoom-in"
         sequenceDurationInFrames={durationInFrames}
       />
@@ -296,13 +289,14 @@ const MidStoryScene: React.FC<{
 };
 
 const PrayerScene: React.FC<{
+  episode: EpisodeConfig;
   durationInFrames: number;
-}> = ({ durationInFrames }) => {
+}> = ({ episode, durationInFrames }) => {
   return (
     <AbsoluteFill>
       <DimBackground mode="candlelight" />
       <PrayerCard
-        atmospherePath={ATMOSPHERE.candlelight}
+        atmospherePath={episode.atmosphere.candlelight}
         durationInFrames={durationInFrames}
       />
     </AbsoluteFill>
@@ -321,7 +315,7 @@ const LullabyScene: React.FC<{
         mode="sleep"
         lyrics={lyrics}
         sequenceDurationInFrames={durationInFrames}
-        atmospherePath={ATMOSPHERE.sleep}
+        atmospherePath={episode.atmosphere.sleep}
         kenBurnsDirection="drift"
       />
     </AbsoluteFill>
@@ -455,7 +449,7 @@ export const NightDevotional: React.FC<NightDevotionalProps> = ({
   pushScene(
     "Prayer",
     prayerFrames,
-    <PrayerScene durationInFrames={prayerFrames} />,
+    <PrayerScene episode={episode} durationInFrames={prayerFrames} />,
   );
 
   pushScene(
