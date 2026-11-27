@@ -12,6 +12,7 @@ import { DimBackground } from "./components/DimBackground";
 import { MusicBedTrack } from "./components/MusicBedTrack";
 import { NarrationCue } from "./components/NarrationCue";
 import { PrayerCard } from "./components/PrayerCard";
+import { QuietMark } from "./components/QuietMark";
 import { StoryCard } from "./components/StoryCard";
 import { SyncedNarrationText } from "./components/SyncedNarrationText";
 import {
@@ -24,6 +25,7 @@ import {
   TOTAL_DURATION_SEC,
   VO_LEAD_IN_SEC,
 } from "./constants/timeline";
+import { YOUTUBE_BRAND } from "./timeline/youtubeMeta";
 import { getLullabyLyrics } from "./data/lullabyLyrics";
 import {
   listStorySegments,
@@ -131,24 +133,35 @@ const IntroScene: React.FC<{
         }}
       >
         <div style={{ maxWidth: 1400 }}>
-          <p
+          {/* Light intro branding only — no corner watermark after this scene. */}
+          <div
             style={{
-              margin: 0,
-              color: CREAM_TEXT,
-              opacity: 0.55,
-              fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: 26,
-              letterSpacing: "0.22em",
-              textTransform: "uppercase",
-              textShadow: "0 2px 20px rgba(0, 0, 0, 0.5)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              marginBottom: 28,
             }}
           >
-            Quiet Half-Hour · Episode{" "}
-            {String(episode.episodeNumber).padStart(2, "0")}
-          </p>
+            <QuietMark size={64} opacity={0.92} />
+            <p
+              style={{
+                margin: "16px 0 0",
+                color: CREAM_TEXT,
+                opacity: 0.55,
+                fontFamily: "Georgia, 'Times New Roman', serif",
+                fontSize: 26,
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                textShadow: "0 2px 20px rgba(0, 0, 0, 0.5)",
+              }}
+            >
+              {YOUTUBE_BRAND.ritualShort} · Episode{" "}
+              {String(episode.episodeNumber).padStart(2, "0")}
+            </p>
+          </div>
           <h1
             style={{
-              margin: "28px 0 36px",
+              margin: "0 0 36px",
               color: CREAM_TEXT,
               fontFamily: "Georgia, 'Times New Roman', serif",
               fontSize: 88,
@@ -317,6 +330,52 @@ const PrayerScene: React.FC<{
   );
 };
 
+/**
+ * Soft end card during the final lullaby dim — QuietMark only, no watermark earlier.
+ * Sequence-local frames: fades in at soft-fade start, holds briefly, dissolves into black.
+ */
+const SoftEndCard: React.FC<{ durationInFrames: number }> = ({
+  durationInFrames,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const dimStart = Math.max(0, durationInFrames - LULLABY_FINAL_DIM_SEC * fps);
+  const fadeInEnd = Math.min(durationInFrames - 2, dimStart + Math.round(4 * fps));
+  const holdEnd = Math.min(durationInFrames - 2, dimStart + Math.round(50 * fps));
+  const fadeOutEnd = Math.min(
+    durationInFrames - 1,
+    holdEnd + Math.round(25 * fps),
+  );
+
+  const opacity = interpolate(
+    frame,
+    [dimStart, fadeInEnd, holdEnd, fadeOutEnd],
+    [0, 0.88, 0.88, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+
+  if (opacity <= 0.01) {
+    return null;
+  }
+
+  return (
+    <AbsoluteFill
+      style={{
+        justifyContent: "center",
+        alignItems: "center",
+        opacity,
+      }}
+    >
+      <QuietMark
+        size={96}
+        opacity={1}
+        label={YOUTUBE_BRAND.ritualShort}
+        labelFontSize={24}
+      />
+    </AbsoluteFill>
+  );
+};
+
 const LullabyScene: React.FC<{
   episode: EpisodeConfig;
   durationInFrames: number;
@@ -332,6 +391,7 @@ const LullabyScene: React.FC<{
         atmospherePath={episode.atmosphere.sleep}
         kenBurnsDirection="drift"
       />
+      <SoftEndCard durationInFrames={durationInFrames} />
     </AbsoluteFill>
   );
 };
