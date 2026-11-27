@@ -5,7 +5,7 @@ import {
   segmentGainAt,
   type MusicFileAvailability,
 } from "../audio/musicPlan";
-import { getNightDevotionalSections } from "../timeline/sections";
+import { getQuietHalfHourSections } from "../timeline/sections";
 import type { EpisodeConfig } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
 import { SafeAudio } from "./SafeAudio";
@@ -27,7 +27,7 @@ export const MusicBedTrack: React.FC<MusicBedTrackProps> = ({
 }) => {
   const { fps } = useVideoConfig();
   const sections = useMemo(
-    () => getNightDevotionalSections(episode, narration, fps),
+    () => getQuietHalfHourSections(episode, narration, fps),
     [episode, narration, fps],
   );
   const plan = useMemo(

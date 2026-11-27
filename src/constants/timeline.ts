@@ -26,7 +26,7 @@ export const PRAYER_END_PAD_SEC = 8;
 export const PRAYER_DURATION_SEC =
   PRAYER_TRACK_DURATION_SEC + PRAYER_END_PAD_SEC;
 /**
- * Every NightDevotional composition is exactly this long (template length).
+ * Every QuietHalfHour composition is exactly this long (template length).
  * Intro + story + prayer take what they need; lullaby fills the remainder and
  * fades out over LULLABY_FINAL_DIM_SEC at the end.
  */

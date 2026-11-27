@@ -50,7 +50,7 @@ export type AudioAvailability = {
   narration: NarrationAvailability;
 };
 
-export type NightDevotionalProps = {
+export type QuietHalfHourProps = {
   slug: string;
   episode: EpisodeConfig;
   audio: AudioAvailability;
@@ -342,7 +342,7 @@ const LullabyScene: React.FC<{
  * across a picture cut, and a bed change overlaps for several seconds.
  * Spoken lines start after the dissolve has settled, with a short edge fade.
  */
-export const NightDevotional: React.FC<NightDevotionalProps> = ({
+export const QuietHalfHour: React.FC<QuietHalfHourProps> = ({
   slug,
   episode,
   audio,

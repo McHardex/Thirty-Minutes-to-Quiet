@@ -1,7 +1,7 @@
 /**
  * Build the YouTube upload-pack text artifacts for an episode module:
  * en.srt + nl.srt + youtube-meta.txt + thumbnail-brief.txt, timed to the
- * NightDevotional TransitionSeries timeline (30fps, CROSSFADE_FRAMES overlaps).
+ * QuietHalfHour TransitionSeries timeline (30fps, CROSSFADE_FRAMES overlaps).
  *
  * Brand: Thirty Minutes to Quiet / Quiet Half-Hour
  * (store docs/youtube-brand-lock.md).
@@ -31,7 +31,7 @@ import {
   LORDS_PRAYER_REFERENCE_EN,
   LORDS_PRAYER_REFERENCE_NL,
 } from "../src/data/lordsPrayer";
-import { getNightDevotionalSections } from "../src/timeline/sections";
+import { getQuietHalfHourSections } from "../src/timeline/sections";
 import {
   buildThumbnailBrief,
   buildYoutubeMeta,
@@ -167,7 +167,7 @@ const buildLanguageCues = (
   language: "en" | "nl",
   narration: NarrationDurations | null,
 ): CaptionCue[] => {
-  const sections = getNightDevotionalSections(episode, narration);
+  const sections = getQuietHalfHourSections(episode, narration);
   const cues: CaptionCue[] = [];
   const isNl = language === "nl";
 

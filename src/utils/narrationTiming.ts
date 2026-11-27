@@ -20,7 +20,7 @@ const alignBeatDurations = (secs: number[], beats: StoryBeat[]): number[] =>
   );
 
 /**
- * Effective scene durations (seconds) for NightDevotional / captions.
+ * Effective scene durations (seconds) for QuietHalfHour / captions.
  * When durations.json exists, each spoken scene is lead-in + clip + tail
  * (intro is at least the fixed twilight floor).
  */

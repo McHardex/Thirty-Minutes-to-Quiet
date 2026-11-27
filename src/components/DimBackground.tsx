@@ -186,7 +186,7 @@ const SleepLyrics: React.FC<{
 };
 
 /**
- * Progressive low-blue-light backgrounds for each night-devotional phase.
+ * Progressive low-blue-light backgrounds for each quiet-half-hour phase.
  * Animations use useCurrentFrame + interpolate only (no CSS transitions).
  */
 export const DimBackground: React.FC<DimBackgroundProps> = ({

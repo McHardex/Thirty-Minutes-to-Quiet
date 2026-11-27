@@ -152,7 +152,7 @@ export type StorySegment =
     };
 
 /**
- * Story / pause order shared by NightDevotional and the section timeline.
+ * Story / pause order shared by QuietHalfHour and the section timeline.
  * Interludes are named Interlude-1, Interlude-2, … in playback order.
  */
 export const listStorySegments = (episode: EpisodeConfig): StorySegment[] => {
@@ -214,10 +214,10 @@ export const getStoryContentDurationSec = (episode: EpisodeConfig): number => {
 export const getEpisodeDurationSec = getStoryContentDurationSec;
 
 /**
- * Count of TransitionSeries sequences in NightDevotional for a given episode.
+ * Count of TransitionSeries sequences in QuietHalfHour for a given episode.
  * intro + storyPart1 beats + midStory + storyPart2 beats + prayer + lullaby
  */
-export const getNightDevotionalSequenceCount = (
+export const getQuietHalfHourSequenceCount = (
   episode: EpisodeConfig,
 ): number => {
   return (
@@ -273,7 +273,7 @@ export const resolveLullabyDurationInFrames = (
     part2.reduce((sum, sec) => sum + Math.round(sec * fps), 0) +
     Math.round(prayerSec * fps);
 
-  const transitionCount = getNightDevotionalSequenceCount(episode) - 1;
+  const transitionCount = getQuietHalfHourSequenceCount(episode) - 1;
   const totalFrames = Math.round(totalDurationSec * fps);
   // total = other + lullaby − transitions×crossfade  →  lullaby = total − other + …
   const lullabyFrames =
@@ -294,7 +294,7 @@ export const resolveLullabyDurationInFrames = (
  * Prefer resolved scene seconds (narration-aware) when provided.
  * When building the fixed template, pass lullabySec from resolveLullabyDurationInFrames / fps.
  */
-export const getNightDevotionalDurationInFrames = (
+export const getQuietHalfHourDurationInFrames = (
   episode: EpisodeConfig,
   options: {
     fps: number;
@@ -339,7 +339,7 @@ export const getNightDevotionalDurationInFrames = (
     Math.round(prayerSec * fps) +
     lullaby;
 
-  const transitionCount = getNightDevotionalSequenceCount(episode) - 1;
+  const transitionCount = getQuietHalfHourSequenceCount(episode) - 1;
 
   return Math.max(1, sequenceFrames - transitionCount * crossfadeFrames);
 };

@@ -5,7 +5,7 @@ import {
 } from "../constants/timeline";
 import { LULLABY_NAMES, type EpisodeConfig } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
-import { getNightDevotionalSections } from "./sections";
+import { getQuietHalfHourSections } from "./sections";
 
 /** Locked YouTube channel packaging (see store docs/youtube-brand-lock.md). */
 export const YOUTUBE_BRAND = {
@@ -71,7 +71,7 @@ export type YoutubeUploadMeta = {
 };
 
 /**
- * Build chapter markers from NightDevotional section offsets (authoritative).
+ * Build chapter markers from QuietHalfHour section offsets (authoritative).
  * Liturgy: Quiet begins → Story — [hook] → Prayer → Night song — [hymn] → Soft fade.
  * Timestamps are Remotion composition frames → M:SS; never scrub-estimated.
  * Soft fade = TOTAL_DURATION_SEC − LULLABY_FINAL_DIM_SEC (28:00 on the 30:00 template).
@@ -80,7 +80,7 @@ export const buildYoutubeChapters = (
   episode: EpisodeConfig,
   narration: NarrationDurations | null = null,
 ): YoutubeChapter[] => {
-  const sections = getNightDevotionalSections(episode, narration);
+  const sections = getQuietHalfHourSections(episode, narration);
   const intro = sections.find((s) => s.kind === "intro");
   const storyStart = sections.find((s) => s.kind === "story1");
   const prayer = sections.find((s) => s.kind === "prayer");

@@ -1,4 +1,4 @@
 /**
- * Legacy export kept for compatibility. Prefer NightDevotional via Root.tsx.
+ * Legacy export kept for compatibility. Prefer QuietHalfHour via Root.tsx.
  */
-export { NightDevotional as MyComposition } from "./NightDevotional";
+export { QuietHalfHour as MyComposition } from "./QuietHalfHour";

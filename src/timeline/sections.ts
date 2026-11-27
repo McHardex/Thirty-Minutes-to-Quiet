@@ -22,7 +22,7 @@ export type SectionKind =
   | "lullaby";
 
 /**
- * One TransitionSeries sequence in NightDevotional, with absolute start frame
+ * One TransitionSeries sequence in QuietHalfHour, with absolute start frame
  * on the composition timeline (accounts for CROSSFADE_FRAMES overlaps).
  */
 export type DevotionalSection = {
@@ -36,11 +36,11 @@ export type DevotionalSection = {
 type RawSection = Omit<DevotionalSection, "startFrame">;
 
 /**
- * Exact scene order + durations used by NightDevotional.
+ * Exact scene order + durations used by QuietHalfHour.
  * When narration durations exist, story/intro lengths follow VO + breathing gaps.
  * startFrame[i] = sum(durations[0..i-1]) − i × CROSSFADE_FRAMES
  */
-export const getNightDevotionalSections = (
+export const getQuietHalfHourSections = (
   episode: EpisodeConfig,
   narration: NarrationDurations | null = null,
   fps: number = FPS,

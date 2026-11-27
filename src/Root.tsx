@@ -12,12 +12,12 @@ import {
 } from "./constants/timeline";
 import { getEpisodeModuleBySlug } from "./episodes";
 import {
-  NightDevotional,
+  QuietHalfHour,
   type AudioAvailability,
-  type NightDevotionalProps,
-} from "./NightDevotional";
+  type QuietHalfHourProps,
+} from "./QuietHalfHour";
 import {
-  getNightDevotionalDurationInFrames,
+  getQuietHalfHourDurationInFrames,
   INTERLUDE_BED_PATHS,
   resolveLullabyDurationInFrames,
   type EpisodeConfig,
@@ -137,7 +137,7 @@ const resolveTemplateDuration = (
     storyPart2Sec: timing.storyPart2,
   });
   // Template is always exactly TOTAL_DURATION_SEC; lullaby fill guarantees it.
-  const durationInFrames = getNightDevotionalDurationInFrames(episode, {
+  const durationInFrames = getQuietHalfHourDurationInFrames(episode, {
     fps: FPS,
     introSec: timing.introSec,
     prayerSec: PRAYER_DURATION_SEC,
@@ -156,7 +156,7 @@ const resolveTemplateDuration = (
   return { lullabyFrames, durationInFrames };
 };
 
-const calculateMetadata: CalculateMetadataFunction<NightDevotionalProps> = async ({
+const calculateMetadata: CalculateMetadataFunction<QuietHalfHourProps> = async ({
   props,
 }) => {
   const episode = resolveEpisodeOrThrow(props.slug);
@@ -193,7 +193,7 @@ export const RemotionRoot: React.FC = () => {
     <>
       <Composition
         id="QuietHalfHour-ep-01-peace-be-still"
-        component={NightDevotional}
+        component={QuietHalfHour}
         durationInFrames={compositionDurationInFrames("ep-01-peace-be-still")}
         fps={FPS}
         width={WIDTH}
