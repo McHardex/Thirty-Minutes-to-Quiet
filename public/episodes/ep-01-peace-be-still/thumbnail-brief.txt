@@ -1,0 +1,20 @@
+Thumbnail brief — Peace, Be Still
+
+Channel: Thirty Minutes to Quiet
+Ritual: the Quiet Half-Hour
+
+Pattern:
+- Soft night atmosphere; full-bleed calm image (scripture moment), not loud kids-cartoon energy
+- On-image text: story hook only ("Peace, Be Still") — not the full YouTube title
+- Optional subline (one line max): "Quiet Half-Hour" or "30 min"
+- No pill clusters, no fake LIVE, no scare imagery
+- Mood: quiet, trusted parent, dimming the room
+
+Ep-01 specific:
+- Visual: boat / water after the storm — still water, soft night light
+- On-image text: Peace, Be Still
+- Subline (optional): Quiet Half-Hour
+- Mood: relieved calm, not the storm peak
+
+Suggested still path: out/ep-01-peace-be-still/thumbnail.png
+Export: PNG, min 1280×720 (composition still is 1920×1080).

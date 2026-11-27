@@ -6,7 +6,9 @@ import {
 
 /**
  * Episode 01 — Peace, Be Still
+ * Quiet Half-Hour (Thirty Minutes to Quiet) — 30-minute Christian bedtime routine.
  * Soft bedtime retelling for ages 3–8 (Kokoro breathing punctuation).
+ * YouTube title: Peace, Be Still | 30-Minute Christian Bedtime Routine
  * Story stills stay on the photographic 01–09 plates.
  * Quiet beats use a different bed and a slower pace. They do not announce themselves.
  * Asset paths remain under public/episodes/ep01/…

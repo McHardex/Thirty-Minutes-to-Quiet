@@ -1,9 +1,11 @@
 ---
-description: Generate a new Night Devotional episode from "Generate Episode N: Title"
+description: Generate a new Quiet Half-Hour episode from "Generate Episode N: Title"
 alwaysApply: false
 ---
 
 # Generate Episode N
+
+Brand: **Thirty Minutes to Quiet** / ritual **the Quiet Half-Hour** — a 30-minute Christian bedtime *routine* (not “Bible bedtime stories”). YouTube title formula: `[Story hook] | 30-Minute Christian Bedtime Routine`. Full lock: Project store `docs/youtube-brand-lock.md`.
 
 When the user prompt matches **Generate Episode N: \<Title\>** (any N / title):
 
@@ -67,16 +69,24 @@ In `/src/episodes/index.ts`:
 
 In `/src/Root.tsx`, add (or update) one explicit `<Composition>` for the slug — Remotion Studio requires a JSX string-literal `id` and an inline JSON-literal `defaultProps` (no `.map()`, no `id={episodeCompositionId(...)}`, no `defaultProps={variable}`). Use `id="NightDevotional-ep-XX-<slug>"`, a minimal stub `episode`/`audio` object literal, `narration: null`, and the shared `calculateMetadata` (it loads the real episode from `getEpisodeModuleBySlug`). Do not register the same slug twice.
 
-## 4. Narration + captions
+## 4. Narration + YouTube upload pack
 
 ```bash
 npm run episode:narrate -- ep-XX-<slug>
-npx tsx scripts/build-captions.ts ep-XX-<slug>
+npm run captions:build -- ep-XX-<slug>
 ```
 
-Narration writes `/public/episodes/<slug>/audio/*.wav` + `durations.json` (Kokoro local TTS, voice `af_heart` / `TTS_VOICE`). Captions write `en.srt`, `nl.srt`, `youtube-meta.txt` using those durations when present.
+Narration writes `/public/episodes/<slug>/audio/*.wav` + `durations.json` (Kokoro local TTS, voice `af_heart` / `TTS_VOICE`).
 
-Optional publish check:
+`captions:build` writes the upload-pack text artifacts (refresh whenever VO or section boundaries change):
+
+- `en.srt` / `nl.srt`
+- `youtube-meta.txt` — TITLE / DESCRIPTION (w/ chapters) / TAGS / CHAPTERS
+- `thumbnail-brief.txt`
+
+Chapter liturgy: Quiet begins → Story — [hook] → Prayer → Night song — [hymn] → Soft fade. Description always names Quiet Half-Hour, the promise line, story + night song, and EN+NL captions. Never use “Bible Bedtime Stories” as the primary category phrase.
+
+Optional full pack (MP4 + thumbnail still + copies into `out/<slug>/`):
 
 ```bash
 npm run episode:render -- ep-XX-<slug> --test
@@ -89,4 +99,5 @@ npm run episode:render -- ep-XX-<slug> --test
 - [ ] Spoken lines use breathing punctuation (`...`, commas)
 - [ ] `nl.storyPart1` / `nl.storyPart2` lengths match English beats
 - [ ] Registry upserted once
-- [ ] Narration + captions + youtube-meta generated
+- [ ] Narration + full upload-pack text generated (`youtube-meta`, SRTs, thumbnail brief)
+- [ ] Title matches `[Story hook] | 30-Minute Christian Bedtime Routine`

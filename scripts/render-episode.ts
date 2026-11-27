@@ -1,5 +1,10 @@
 /**
- * Publish helper: render episode MP4 + thumbnail, copy captions & YouTube meta.
+ * Publish helper: render episode MP4 + thumbnail, then assemble the full
+ * YouTube upload pack under out/<slug>/:
+ *   <slug>.mp4, youtube-meta.txt, en.srt, nl.srt, thumbnail.png, thumbnail-brief.txt
+ *
+ * Brand: Thirty Minutes to Quiet / Quiet Half-Hour
+ * (store docs/youtube-brand-lock.md).
  *
  * Usage:
  *   npx tsx scripts/render-episode.ts ep-01-peace-be-still
@@ -109,16 +114,24 @@ const copyIfExists = (from: string, to: string, label: string): void => {
   console.log(`Copied ${label} → ${to}`);
 };
 
-const ensureCaptions = (slug: string): void => {
+const UPLOAD_PACK_TEXT = [
+  "en.srt",
+  "nl.srt",
+  "youtube-meta.txt",
+  "thumbnail-brief.txt",
+] as const;
+
+const ensureUploadPackText = (slug: string): void => {
   const dir = path.join(PUBLIC_EPISODES, slug);
-  const needed = ["en.srt", "nl.srt", "youtube-meta.txt"];
-  const missing = needed.filter((f) => !existsSync(path.join(dir, f)));
+  const missing = UPLOAD_PACK_TEXT.filter(
+    (f) => !existsSync(path.join(dir, f)),
+  );
   if (missing.length === 0) {
     return;
   }
 
   console.log(
-    `Captions/meta missing (${missing.join(", ")}); running build-captions…`,
+    `Upload-pack text missing (${missing.join(", ")}); running build-captions…`,
   );
   const result = spawnSync(
     "npx",
@@ -144,7 +157,7 @@ const main = (): void => {
   const outDir = path.join(OUT_ROOT, slug);
   mkdirSync(outDir, { recursive: true });
 
-  ensureCaptions(slug);
+  ensureUploadPackText(slug);
 
   const mp4Path = path.join(outDir, `${slug}.mp4`);
   const thumbPath = path.join(outDir, "thumbnail.png");
@@ -172,23 +185,15 @@ const main = (): void => {
     `--frame=${titleFrame}`,
   ]);
 
-  copyIfExists(
-    path.join(PUBLIC_EPISODES, slug, "en.srt"),
-    path.join(outDir, "en.srt"),
-    "en.srt",
-  );
-  copyIfExists(
-    path.join(PUBLIC_EPISODES, slug, "nl.srt"),
-    path.join(outDir, "nl.srt"),
-    "nl.srt",
-  );
-  copyIfExists(
-    path.join(PUBLIC_EPISODES, slug, "youtube-meta.txt"),
-    path.join(outDir, "youtube-meta.txt"),
-    "youtube-meta.txt",
-  );
+  for (const name of UPLOAD_PACK_TEXT) {
+    copyIfExists(
+      path.join(PUBLIC_EPISODES, slug, name),
+      path.join(outDir, name),
+      name,
+    );
+  }
 
-  console.log("\nPublish bundle ready:");
+  console.log("\nYouTube upload pack ready:");
   for (const name of readdirSync(outDir).sort()) {
     console.log(`  ${path.join(outDir, name)}`);
   }

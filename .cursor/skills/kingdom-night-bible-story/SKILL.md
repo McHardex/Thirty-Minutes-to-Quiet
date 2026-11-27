@@ -1,19 +1,28 @@
 ---
 name: kingdom-night-bible-story
 description: >-
-  Write and revise Kingdom Night Devotional Bible story beats and quiet interludes
-  (ages ~3–8, wonder→rest). Use when authoring or editing episode storyPart1,
-  midStoryCue, storyPart2, interlude copy, NL mirrors, or ep-XX story narration.
-  Scope is story + interludes only — not prayer lyrics, not lullaby hymn music.
+  Write and revise Quiet Half-Hour (Thirty Minutes to Quiet) Bible story beats and
+  quiet interludes (ages ~3–8, wonder→rest). Use when authoring or editing episode
+  storyPart1, midStoryCue, storyPart2, interlude copy, NL mirrors, or ep-XX story
+  narration. Scope is story + interludes only — not prayer lyrics, not lullaby hymn
+  music. Category is a 30-minute Christian bedtime routine, not “Bible bedtime stories.”
 ---
 
-# Kingdom Night Bible Story
+# Quiet Half-Hour — Bible Story
+
+## Brand context
+
+- **Channel:** Thirty Minutes to Quiet
+- **Ritual:** the Quiet Half-Hour
+- **Category:** 30-minute Christian bedtime *routine* (never lead with “Bible bedtime stories”)
+- YouTube title formula (packaging, not spoken copy): `[Story hook] | 30-Minute Christian Bedtime Routine`
+- After story/VO changes, regenerate the upload pack: `npm run captions:build -- <slug>`
 
 ## Scope
 
 **In:** spoken story beats, mid-story cue, interludes, English + `nl` mirrors, image/bed fields for those beats.
 
-**Out:** prayer song / Lord’s Prayer text, lullaby hymn masters and lyrics, atmosphere music generation, Remotion visual components (except assigning existing still paths).
+**Out:** prayer song / Lord’s Prayer text, lullaby hymn masters and lyrics, atmosphere music generation, Remotion visual components (except assigning existing still paths), YouTube title/description drafting (see `src/timeline/youtubeMeta.ts`).
 
 ## North star
 
@@ -78,5 +87,5 @@ nl: { title, verse, storyPart1[], midStoryCue, storyPart2[] } // 1:1 with EN bea
 - [ ] Interludes + mid-cue: distinct beds, softer/slower tone, never named as interludes
 - [ ] `storyPart1` / `midStoryCue` / `storyPart2` schema + image paths + beds valid
 - [ ] `nl` arrays match EN lengths and meaning 1:1
-- [ ] Kokoro regenerated for changed lines; captions/word timings rebuilt
+- [ ] Kokoro regenerated for changed lines; captions/word timings + YouTube upload pack rebuilt (`npm run captions:build -- <slug>`)
 - [ ] Prayer.mp3, hymn masters, 30:00 template, atmosphere config, and no-prayer-highlight rule left intact

@@ -143,7 +143,7 @@ const IntroScene: React.FC<{
               textShadow: "0 2px 20px rgba(0, 0, 0, 0.5)",
             }}
           >
-            Kingdom Night Devotional · Episode{" "}
+            Quiet Half-Hour · Episode{" "}
             {String(episode.episodeNumber).padStart(2, "0")}
           </p>
           <h1

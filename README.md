@@ -1,6 +1,12 @@
-# Kingdom Night Devotional
+# Thirty Minutes to Quiet
 
-Remotion bedtime video — **1920×1080 @ 30fps**, fixed **30‑minute** template. Scripture → story → Lord’s Prayer → sing-along lullaby → sleep music (lullaby fills the remainder and fades out).
+Remotion generator for **the Quiet Half-Hour** — a **30-minute Christian bedtime routine** (not “Bible bedtime stories”). Scripture → story → Lord’s Prayer → sing-along night song → soft fade. Fixed template: **1920×1080 @ 30fps**, exact **30:00**.
+
+**Channel:** Thirty Minutes to Quiet  
+**Ritual:** the Quiet Half-Hour  
+**Promise:** a complete bedtime routine (Bible story, prayer, familiar night song) so the room can go quiet — no sleep-guarantee claims.
+
+Brand lock (source of truth in Project store): `docs/youtube-brand-lock.md`.
 
 ## Workflow
 
@@ -9,11 +15,33 @@ npm i
 npm run dev                          # Studio — open NightDevotional-<slug>
 npm run episode:new -- "Generate Episode N: Title"
 npm run episode:narrate -- <slug>    # Kokoro TTS → public/episodes/<slug>/audio/
-npm run captions:build -- <slug>     # en/nl.srt + youtube-meta.txt
-npm run episode:render -- <slug>     # out/<slug>/ (use --test for ~30s smoke)
+npm run captions:build -- <slug>     # upload pack text: en/nl.srt + youtube-meta.txt + thumbnail-brief.txt
+npm run episode:render -- <slug>     # out/<slug>/ full YouTube upload pack (use --test for ~30s smoke)
 ```
 
-Composition id: `NightDevotional-<slug>` (e.g. `NightDevotional-ep-01-peace-be-still`).
+Composition id: `NightDevotional-<slug>` (e.g. `NightDevotional-ep-01-peace-be-still`). Internal IDs stay stable; user-facing copy uses the channel/ritual brand above.
+
+### YouTube upload pack
+
+Every `captions:build` writes pack text under `public/episodes/<slug>/`.  
+`episode:render` assembles the full pack in `out/<slug>/`:
+
+| Artifact | Path |
+| --- | --- |
+| Video | `out/<slug>/<slug>.mp4` |
+| Meta (title / description / tags / chapters) | `youtube-meta.txt` |
+| Captions EN / NL | `en.srt`, `nl.srt` |
+| Thumbnail | `thumbnail.png` |
+| Thumbnail brief | `thumbnail-brief.txt` |
+
+Title formula: `[Story hook] | 30-Minute Christian Bedtime Routine`  
+Ep-01: `Peace, Be Still | 30-Minute Christian Bedtime Routine`
+
+**Chapters** in `youtube-meta.txt` are computed from the Remotion section timeline (narration-aware). Paste them as-is — do not scrub-estimate or re-confirm at publish. Regenerate after any VO or section timing change:
+
+```bash
+npm run captions:build -- ep-01-peace-be-still
+```
 
 ## Music
 
@@ -30,6 +58,6 @@ Composition id: `NightDevotional-<slug>` (e.g. `NightDevotional-ep-01-peace-be-s
 ```
 src/episodes/          # episode modules + index
 public/assets/master/  # live music (+ acestep-staging/)
-public/episodes/       # narration, captions, art
-out/<slug>/            # publish bundle (gitignored)
+public/episodes/       # narration, captions, youtube pack text, art
+out/<slug>/            # YouTube upload pack (gitignored)
 ```

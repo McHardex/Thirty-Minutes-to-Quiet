@@ -1,11 +1,45 @@
-import { FPS, LULLABY_LYRICS_VISIBLE_SEC } from "../constants/timeline";
+import {
+  FPS,
+  LULLABY_FINAL_DIM_SEC,
+  TOTAL_DURATION_SEC,
+} from "../constants/timeline";
 import { LULLABY_NAMES, type EpisodeConfig } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
 import { getNightDevotionalSections } from "./sections";
 
+/** Locked YouTube channel packaging (see store docs/youtube-brand-lock.md). */
+export const YOUTUBE_BRAND = {
+  channelName: "Thirty Minutes to Quiet",
+  ritualName: "the Quiet Half-Hour",
+  ritualShort: "Quiet Half-Hour",
+  category: "30-minute Christian bedtime routine",
+  titleSuffix: "30-Minute Christian Bedtime Routine",
+  promiseLine:
+    "A complete 30-minute bedtime routine: Bible story, prayer, and a familiar night song — so the room can go quiet.",
+  tagline: "A complete 30-minute Christian bedtime routine",
+  hashtags: [
+    "#ChristianBedtime",
+    "#BedtimeRoutine",
+    "#BibleStory",
+    "#KidsFaith",
+    "#Lullaby",
+  ],
+  baseTags: [
+    "Christian bedtime",
+    "bedtime routine",
+    "Bible story for kids",
+    "Christian kids",
+    "lullaby",
+    "Quiet Half-Hour",
+    "Thirty Minutes to Quiet",
+    "prayer for kids",
+    "Christian lullaby",
+  ],
+} as const;
+
 const pad2 = (n: number): string => String(n).padStart(2, "0");
 
-/** YouTube chapter timestamp MM:SS from composition frame. */
+/** YouTube chapter timestamp M:SS / MM:SS from composition frame. */
 export const frameToChapterTimestamp = (
   frame: number,
   fps: number = FPS,
@@ -13,21 +47,39 @@ export const frameToChapterTimestamp = (
   const totalSec = Math.max(0, Math.floor(frame / fps));
   const minutes = Math.floor(totalSec / 60);
   const seconds = totalSec % 60;
-  return `${pad2(minutes)}:${pad2(seconds)}`;
+  return `${minutes}:${pad2(seconds)}`;
+};
+
+/** Short book/chapter label for descriptions (drops verse + translation). */
+export const scriptureBookChapter = (reference: string): string => {
+  const cleaned = reference.replace(/\s*\(NKJV\)\s*$/i, "").trim();
+  const match = cleaned.match(/^(.+?\s+\d+)/);
+  return match?.[1]?.trim() ?? cleaned;
+};
+
+export type YoutubeChapter = {
+  timestamp: string;
+  label: string;
+};
+
+export type YoutubeUploadMeta = {
+  title: string;
+  description: string;
+  tags: string[];
+  chapters: YoutubeChapter[];
+  thumbnailBrief: string;
 };
 
 /**
- * Ready-to-paste YouTube title, warm family description, and chapter markers
- * from NightDevotional section offsets (narration-aware when provided).
- *
- * Chapters follow the 30:00 template: intro → story (with quiet interludes) →
- * prayer → sing-along lullaby → instrumental sleep. Timestamps are standard
- * YouTube description chapters (MM:SS), not Advanced-only features.
+ * Build chapter markers from NightDevotional section offsets (authoritative).
+ * Liturgy: Quiet begins → Story — [hook] → Prayer → Night song — [hymn] → Soft fade.
+ * Timestamps are Remotion composition frames → M:SS; never scrub-estimated.
+ * Soft fade = TOTAL_DURATION_SEC − LULLABY_FINAL_DIM_SEC (28:00 on the 30:00 template).
  */
-export const buildYoutubeMeta = (
+export const buildYoutubeChapters = (
   episode: EpisodeConfig,
   narration: NarrationDurations | null = null,
-): string => {
+): YoutubeChapter[] => {
   const sections = getNightDevotionalSections(episode, narration);
   const intro = sections.find((s) => s.kind === "intro");
   const storyStart = sections.find((s) => s.kind === "story1");
@@ -38,67 +90,175 @@ export const buildYoutubeMeta = (
     throw new Error("Episode timeline missing required sections for YouTube meta");
   }
 
-  const instrumentalSleepFrame =
-    lullaby.startFrame + LULLABY_LYRICS_VISIBLE_SEC * FPS;
-
-  const quietMoments = sections.filter(
-    (s) => s.kind === "midStory" || s.id.startsWith("Interlude-"),
+  const softFadeFrame = Math.round(
+    (TOTAL_DURATION_SEC - LULLABY_FINAL_DIM_SEC) * FPS,
   );
-
-  const epPad = String(episode.episodeNumber).padStart(2, "0");
-  const title = `Kingdom Night Devotional · Ep ${epPad}: ${episode.title} | Bedtime Bible Story & Lullaby`;
-
   const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
 
-  const description = [
-    `Settle in for a gentle Kingdom Night Devotional with your family.`,
-    ``,
-    `Tonight's episode: "${episode.title}"`,
-    `Scripture (NKJV): ${episode.verse.reference}`,
-    `"${episode.verse.text}"`,
-    ``,
-    `This quiet bedtime video includes a warm Bible story, soft quiet moments,`,
-    `the Lord's Prayer, a 10-minute sing-along lullaby (${lullabyName}),`,
-    `and soft instrumental music to help little ones drift into peaceful sleep.`,
-    ``,
-    `English audio with English and Dutch captions.`,
-    ``,
-    `Chapters:`,
-  ].join("\n");
+  return [
+    {
+      timestamp: frameToChapterTimestamp(intro.startFrame),
+      label: "Quiet begins",
+    },
+    {
+      timestamp: frameToChapterTimestamp(storyStart.startFrame),
+      label: `Story — ${episode.title}`,
+    },
+    {
+      timestamp: frameToChapterTimestamp(prayer.startFrame),
+      label: "Prayer",
+    },
+    {
+      timestamp: frameToChapterTimestamp(lullaby.startFrame),
+      label: `Night song — ${lullabyName}`,
+    },
+    {
+      timestamp: frameToChapterTimestamp(softFadeFrame),
+      label: "Soft fade",
+    },
+  ];
+};
 
-  const chapterLines: string[] = [
-    `${frameToChapterTimestamp(intro.startFrame)} Opening Scripture`,
-    `${frameToChapterTimestamp(storyStart.startFrame)} Bedtime Story`,
+export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
+  const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
+  const bookChapter = scriptureBookChapter(episode.verse.reference);
+  const episodeTags = [
+    lullabyName,
+    episode.title.replace(/,/g, ""),
+    bookChapter,
+  ];
+  const seen = new Set<string>();
+  const tags: string[] = [];
+  for (const tag of [...YOUTUBE_BRAND.baseTags, ...episodeTags]) {
+    const key = tag.toLowerCase();
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    tags.push(tag);
+  }
+  return tags;
+};
+
+export const buildYoutubeTitle = (episode: EpisodeConfig): string =>
+  `${episode.title} | ${YOUTUBE_BRAND.titleSuffix}`;
+
+export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
+  const lines = [
+    `Thumbnail brief — ${episode.title}`,
+    ``,
+    `Channel: ${YOUTUBE_BRAND.channelName}`,
+    `Ritual: ${YOUTUBE_BRAND.ritualName}`,
+    ``,
+    `Pattern:`,
+    `- Soft night atmosphere; full-bleed calm image (scripture moment), not loud kids-cartoon energy`,
+    `- On-image text: story hook only ("${episode.title}") — not the full YouTube title`,
+    `- Optional subline (one line max): "${YOUTUBE_BRAND.ritualShort}" or "30 min"`,
+    `- No pill clusters, no fake LIVE, no scare imagery`,
+    `- Mood: quiet, trusted parent, dimming the room`,
+    ``,
   ];
 
-  quietMoments.forEach((section, index) => {
-    const label =
-      quietMoments.length === 1
-        ? "Quiet Moment"
-        : `Quiet Moment ${index + 1}`;
-    chapterLines.push(
-      `${frameToChapterTimestamp(section.startFrame)} ${label}`,
+  if (episode.episodeNumber === 1) {
+    lines.push(
+      `Ep-01 specific:`,
+      `- Visual: boat / water after the storm — still water, soft night light`,
+      `- On-image text: Peace, Be Still`,
+      `- Subline (optional): Quiet Half-Hour`,
+      `- Mood: relieved calm, not the storm peak`,
+      ``,
     );
-  });
+  }
 
-  chapterLines.push(
-    `${frameToChapterTimestamp(prayer.startFrame)} The Lord's Prayer`,
-    `${frameToChapterTimestamp(lullaby.startFrame)} 10-Minute Sing-Along Lullaby`,
-    `${frameToChapterTimestamp(instrumentalSleepFrame)} Instrumental Sleep`,
+  lines.push(
+    `Suggested still path: out/${episodeSlugHint(episode)}/thumbnail.png`,
+    `Export: PNG, min 1280×720 (composition still is 1920×1080).`,
+    ``,
   );
 
-  const chapters = chapterLines.join("\n");
+  return lines.join("\n");
+};
+
+/** Best-effort slug hint for brief paths (composition id uses registry slug). */
+const episodeSlugHint = (episode: EpisodeConfig): string => {
+  const epPad = String(episode.episodeNumber).padStart(2, "0");
+  const slugTitle = episode.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return `ep-${epPad}-${slugTitle}`;
+};
+
+/**
+ * Structured upload-pack fields for an episode (title, description, tags, chapters).
+ */
+export const buildYoutubeUploadMeta = (
+  episode: EpisodeConfig,
+  narration: NarrationDurations | null = null,
+): YoutubeUploadMeta => {
+  const chapters = buildYoutubeChapters(episode, narration);
+  const tags = buildYoutubeTags(episode);
+  const title = buildYoutubeTitle(episode);
+  const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
+  const bookChapter = scriptureBookChapter(episode.verse.reference);
+  const chapterBlock = chapters
+    .map((c) => `${c.timestamp} ${c.label}`)
+    .join("\n");
+
+  const description = [
+    `Tonight’s ${YOUTUBE_BRAND.ritualShort} — a complete 30-minute Christian bedtime routine.`,
+    ``,
+    `Bible story, prayer, and a familiar night song, so the room can go quiet.`,
+    ``,
+    `Story: ${episode.title} (${bookChapter})`,
+    `Night song: ${lullabyName}`,
+    ``,
+    `English + Dutch captions available.`,
+    ``,
+    `This is a bedtime routine, not overnight background noise. Press play when lights go down.`,
+    ``,
+    `Chapters:`,
+    chapterBlock,
+    ``,
+    YOUTUBE_BRAND.hashtags.join(" "),
+  ].join("\n");
+
+  return {
+    title,
+    description,
+    tags,
+    chapters,
+    thumbnailBrief: buildThumbnailBrief(episode),
+  };
+};
+
+/**
+ * Ready-to-paste youtube-meta.txt for the episode public + out upload pack.
+ *
+ * Shape:
+ *   TITLE: / DESCRIPTION: / TAGS: / CHAPTERS:
+ */
+export const buildYoutubeMeta = (
+  episode: EpisodeConfig,
+  narration: NarrationDurations | null = null,
+): string => {
+  const meta = buildYoutubeUploadMeta(episode, narration);
+  const chapterLines = meta.chapters
+    .map((c) => `${c.timestamp} ${c.label}`)
+    .join("\n");
 
   return [
-    "=== YOUTUBE TITLE ===",
-    title,
+    "TITLE:",
+    meta.title,
     "",
-    "=== YOUTUBE DESCRIPTION ===",
-    description,
-    chapters,
+    "DESCRIPTION:",
+    meta.description,
     "",
-    "=== CHAPTERS (paste under description) ===",
-    chapters,
+    "TAGS:",
+    meta.tags.join(", "),
+    "",
+    "CHAPTERS:",
+    chapterLines,
     "",
   ].join("\n");
 };

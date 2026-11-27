@@ -1,8 +1,13 @@
 /**
- * Build en.srt + nl.srt + youtube-meta.txt for an episode module, timed to the
+ * Build the YouTube upload-pack text artifacts for an episode module:
+ * en.srt + nl.srt + youtube-meta.txt + thumbnail-brief.txt, timed to the
  * NightDevotional TransitionSeries timeline (30fps, CROSSFADE_FRAMES overlaps).
  *
+ * Brand: Thirty Minutes to Quiet / Quiet Half-Hour
+ * (store docs/youtube-brand-lock.md).
+ *
  * Usage: npx tsx scripts/build-captions.ts ep-01-peace-be-still
+ *    or: npm run captions:build -- ep-01-peace-be-still
  *
  * No external LLM / network calls — captions come only from episode + lyric data.
  */
@@ -27,7 +32,10 @@ import {
   LORDS_PRAYER_REFERENCE_NL,
 } from "../src/data/lordsPrayer";
 import { getNightDevotionalSections } from "../src/timeline/sections";
-import { buildYoutubeMeta } from "../src/timeline/youtubeMeta";
+import {
+  buildThumbnailBrief,
+  buildYoutubeMeta,
+} from "../src/timeline/youtubeMeta";
 import {
   assertEpisodeNlAligned,
   type EpisodeConfig,
@@ -325,6 +333,7 @@ const main = async (): Promise<void> => {
   const enPath = path.join(outDir, "en.srt");
   const nlPath = path.join(outDir, "nl.srt");
   const metaPath = path.join(outDir, "youtube-meta.txt");
+  const thumbBriefPath = path.join(outDir, "thumbnail-brief.txt");
 
   writeFileSync(
     enPath,
@@ -337,6 +346,7 @@ const main = async (): Promise<void> => {
     "utf8",
   );
   writeFileSync(metaPath, buildYoutubeMeta(mod.episode, narration), "utf8");
+  writeFileSync(thumbBriefPath, buildThumbnailBrief(mod.episode), "utf8");
 
   // Word timings for Remotion karaoke (scene-local ms; not absolute SRT).
   const wordCaptionsPath = path.join(outDir, "word-captions.json");
@@ -351,6 +361,7 @@ const main = async (): Promise<void> => {
   console.log(`Wrote ${enPath}`);
   console.log(`Wrote ${nlPath}`);
   console.log(`Wrote ${metaPath}`);
+  console.log(`Wrote ${thumbBriefPath}`);
   console.log(`Wrote ${wordCaptionsPath}`);
 };
 
