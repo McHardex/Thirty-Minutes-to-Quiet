@@ -133,35 +133,24 @@ const IntroScene: React.FC<{
         }}
       >
         <div style={{ maxWidth: 1400 }}>
-          {/* Light intro branding only — no corner watermark after this scene. */}
-          <div
+          <p
             style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              marginBottom: 28,
+              margin: 0,
+              color: CREAM_TEXT,
+              opacity: 0.55,
+              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontSize: 26,
+              letterSpacing: "0.22em",
+              textTransform: "uppercase",
+              textShadow: "0 2px 20px rgba(0, 0, 0, 0.5)",
             }}
           >
-            <QuietMark size={64} opacity={0.92} />
-            <p
-              style={{
-                margin: "16px 0 0",
-                color: CREAM_TEXT,
-                opacity: 0.55,
-                fontFamily: "Georgia, 'Times New Roman', serif",
-                fontSize: 26,
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                textShadow: "0 2px 20px rgba(0, 0, 0, 0.5)",
-              }}
-            >
-              {YOUTUBE_BRAND.ritualShort} · Episode{" "}
-              {String(episode.episodeNumber).padStart(2, "0")}
-            </p>
-          </div>
+            Quiet Half-Hour · Episode{" "}
+            {String(episode.episodeNumber).padStart(2, "0")}
+          </p>
           <h1
             style={{
-              margin: "0 0 36px",
+              margin: "28px 0 36px",
               color: CREAM_TEXT,
               fontFamily: "Georgia, 'Times New Roman', serif",
               fontSize: 88,
@@ -331,26 +320,24 @@ const PrayerScene: React.FC<{
 };
 
 /**
- * Soft end card during the final lullaby dim — QuietMark only, no watermark earlier.
- * Sequence-local frames: fades in at soft-fade start, holds briefly, dissolves into black.
+ * True end card — last ~30s of the 30:00 night only.
+ * QuietMark + channel name on near-black; no intro mark, no corner watermark.
  */
 const SoftEndCard: React.FC<{ durationInFrames: number }> = ({
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const dimStart = Math.max(0, durationInFrames - LULLABY_FINAL_DIM_SEC * fps);
-  const fadeInEnd = Math.min(durationInFrames - 2, dimStart + Math.round(4 * fps));
-  const holdEnd = Math.min(durationInFrames - 2, dimStart + Math.round(50 * fps));
-  const fadeOutEnd = Math.min(
-    durationInFrames - 1,
-    holdEnd + Math.round(25 * fps),
-  );
+  // Absolute end of the composition (~29:30–30:00), not the soft-fade chapter start.
+  const appearAt = Math.max(0, durationInFrames - Math.round(30 * fps));
+  const fadeInEnd = Math.min(durationInFrames - 2, appearAt + Math.round(5 * fps));
+  const holdEnd = Math.max(fadeInEnd + 1, durationInFrames - Math.round(5 * fps));
+  const fadeOutEnd = Math.max(holdEnd + 1, durationInFrames - 1);
 
   const opacity = interpolate(
     frame,
-    [dimStart, fadeInEnd, holdEnd, fadeOutEnd],
-    [0, 0.88, 0.88, 0],
+    [appearAt, fadeInEnd, holdEnd, fadeOutEnd],
+    [0, 0.9, 0.9, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
@@ -366,12 +353,34 @@ const SoftEndCard: React.FC<{ durationInFrames: number }> = ({
         opacity,
       }}
     >
-      <QuietMark
-        size={96}
-        opacity={1}
-        label={YOUTUBE_BRAND.ritualShort}
-        labelFontSize={24}
-      />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+        <QuietMark
+          size={104}
+          opacity={1}
+          label={YOUTUBE_BRAND.channelName}
+          labelFontSize={26}
+        />
+        <p
+          style={{
+            margin: "14px 0 0",
+            color: CREAM_TEXT,
+            opacity: 0.55,
+            fontFamily: "Georgia, 'Times New Roman', serif",
+            fontSize: 20,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            textShadow: "0 2px 16px rgba(0, 0, 0, 0.5)",
+          }}
+        >
+          {YOUTUBE_BRAND.ritualShort}
+        </p>
+      </div>
     </AbsoluteFill>
   );
 };

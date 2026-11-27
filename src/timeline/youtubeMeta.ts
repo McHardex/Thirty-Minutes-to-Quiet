@@ -270,27 +270,20 @@ export const buildYoutubeMeta = (
 export const getTitleCardFrame = (): number => Math.round(3 * FPS);
 
 /**
- * QuietMark placement windows for Studio review (absolute composition times).
- * Intro: light lockup on the title card only. Soft end: mark during final dim.
- * No persistent corner watermark during story / prayer / sleep taper.
+ * QuietMark placement for Studio review (absolute composition times).
+ * End card only — last ~30s. No intro mark, no corner watermark (use YouTube Studio
+ * video watermark if a player overlay is wanted).
  */
 export const getQuietMarkWindows = (): {
-  introVisible: { startSec: number; endSec: number; note: string };
   softEnd: { startSec: number; peakSec: number; endSec: number; note: string };
 } => {
-  const softStartSec = TOTAL_DURATION_SEC - LULLABY_FINAL_DIM_SEC;
+  const endCardStartSec = TOTAL_DURATION_SEC - 30;
   return {
-    introVisible: {
-      startSec: 0,
-      // Default intro block; narration-aware length still ends before story.
-      endSec: 90,
-      note: "Small QuietMark + Quiet Half-Hour on intro title card; fades with intro crossfade",
-    },
     softEnd: {
-      startSec: softStartSec,
-      peakSec: softStartSec + 4,
-      endSec: softStartSec + 50 + 25,
-      note: "QuietMark + Quiet Half-Hour soft end card during final lullaby dim; gone before full black",
+      startSec: endCardStartSec,
+      peakSec: endCardStartSec + 5,
+      endSec: TOTAL_DURATION_SEC,
+      note: "QuietMark + Thirty Minutes to Quiet (+ Quiet Half-Hour) at true end only",
     },
   };
 };
