@@ -19,6 +19,10 @@ export const frameToChapterTimestamp = (
 /**
  * Ready-to-paste YouTube title, warm family description, and chapter markers
  * from NightDevotional section offsets (narration-aware when provided).
+ *
+ * Chapters follow the 30:00 template: intro → story (with quiet interludes) →
+ * prayer → sing-along lullaby → instrumental sleep. Timestamps are standard
+ * YouTube description chapters (MM:SS), not Advanced-only features.
  */
 export const buildYoutubeMeta = (
   episode: EpisodeConfig,
@@ -37,6 +41,10 @@ export const buildYoutubeMeta = (
   const instrumentalSleepFrame =
     lullaby.startFrame + LULLABY_LYRICS_VISIBLE_SEC * FPS;
 
+  const quietMoments = sections.filter(
+    (s) => s.kind === "midStory" || s.id.startsWith("Interlude-"),
+  );
+
   const epPad = String(episode.episodeNumber).padStart(2, "0");
   const title = `Kingdom Night Devotional · Ep ${epPad}: ${episode.title} | Bedtime Bible Story & Lullaby`;
 
@@ -49,20 +57,37 @@ export const buildYoutubeMeta = (
     `Scripture (NKJV): ${episode.verse.reference}`,
     `"${episode.verse.text}"`,
     ``,
-    `This quiet bedtime video includes a warm Bible story, the Lord's Prayer,`,
-    `a 10-minute sing-along lullaby (${lullabyName}), and soft instrumental music`,
-    `to help little ones drift into peaceful sleep.`,
+    `This quiet bedtime video includes a warm Bible story, soft quiet moments,`,
+    `the Lord's Prayer, a 10-minute sing-along lullaby (${lullabyName}),`,
+    `and soft instrumental music to help little ones drift into peaceful sleep.`,
+    ``,
+    `English audio with English and Dutch captions.`,
     ``,
     `Chapters:`,
   ].join("\n");
 
-  const chapters = [
+  const chapterLines: string[] = [
     `${frameToChapterTimestamp(intro.startFrame)} Opening Scripture`,
     `${frameToChapterTimestamp(storyStart.startFrame)} Bedtime Story`,
+  ];
+
+  quietMoments.forEach((section, index) => {
+    const label =
+      quietMoments.length === 1
+        ? "Quiet Moment"
+        : `Quiet Moment ${index + 1}`;
+    chapterLines.push(
+      `${frameToChapterTimestamp(section.startFrame)} ${label}`,
+    );
+  });
+
+  chapterLines.push(
     `${frameToChapterTimestamp(prayer.startFrame)} The Lord's Prayer`,
     `${frameToChapterTimestamp(lullaby.startFrame)} 10-Minute Sing-Along Lullaby`,
     `${frameToChapterTimestamp(instrumentalSleepFrame)} Instrumental Sleep`,
-  ].join("\n");
+  );
+
+  const chapters = chapterLines.join("\n");
 
   return [
     "=== YOUTUBE TITLE ===",
