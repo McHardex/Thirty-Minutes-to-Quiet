@@ -91,18 +91,24 @@ Chapter liturgy: Quiet begins → Story — [hook] → Prayer → Night song —
 **ALWAYS ask the user for thumbnail art direction before generating any thumbnail image.** Do not invent scenes, characters, or compositions.
 
 - Brand logo: `public/brand/quiet-mark.png` / `public/brand/quiet-mark.svg` (QuietMark icon only — never caption “QuietMark” under the mark; no circular badge plate on thumbs)
+- Thumb overlay mark: `public/brand/quiet-mark-icon.svg`
 - Liked system reference: `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` (Daniel-bold baseline — icon only, no circle, no word; fixed age subline `Christian bedtime for kids`)
 - Template lock (Project store): `docs/thumbnail-template-lock.md`
 - `thumbnail-brief.txt` from `captions:build` is a starting note only — it does **not** authorize generating art
 - **Ep-01 known direction** (use only when the user asks to generate): Jesus on the boat with children
+- After user-directed art exists at `public/episodes/<slug>/thumbnail-art.png`, register `<Composition id="Thumbnail-ep-XX-<slug>" …>` in `Root.tsx` (same literal-id / defaultProps rules as QuietHalfHour) and compose:
 
-Optional full pack (MP4 + thumbnail still + copies into `out/<slug>/`):
+```bash
+npm run episode:thumbnail -- ep-XX-<slug>
+```
+
+Full pack (MP4 + **brand** thumb + copies into `out/<slug>/`) — `episode:render` calls `episode:thumbnail` after Remotion:
 
 ```bash
 npm run episode:render -- ep-XX-<slug> --test
 ```
 
-Do **not** treat render’s `thumbnail.png` as the production YouTube thumb unless the user already approved art direction for that episode.
+Pack `thumbnail.png` is the Daniel-bold compose, not a QuietHalfHour title-card still.
 
 ## 5. Done checklist
 

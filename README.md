@@ -52,14 +52,15 @@ You do **not** need brand docs or Context to preview.
 | Spoken voice files | `public/episodes/<slug>/audio/` |
 | Music | `public/assets/master/` |
 | Captions + YouTube paste text | `public/episodes/<slug>/` |
-| QuietMark logo | `public/brand/quiet-mark.png` / `.svg` |
+| QuietMark logo | `public/brand/quiet-mark.png` / `.svg` (thumbs use `quiet-mark-icon.svg` — icon only, no circle) |
 | Liked thumb system example | `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` |
+| Episode thumb art plate | `public/episodes/<slug>/thumbnail-art.png` (curated; ask before generating) |
 | Channel About / banner tagline | `docs/channel/` |
 | Finished video + upload pack | `out/<slug>/` (created when you render) |
 
 `<slug>` for episode 01 is `ep-01-peace-be-still`.
 
-**Thumbnails — ask first.** Never invent a thumbnail scene. Always ask the user for art direction before generating. Layout reference: the Daniel example above. Ep-01 known direction (only when asked to generate): Jesus on the boat with children.
+**Thumbnails — ask first.** Never invent a thumbnail scene. Always ask the user for art direction before generating art. Then drop the plate at `public/episodes/<slug>/thumbnail-art.png` and run `episode:thumbnail` (or `episode:render`, which calls it). Layout: Daniel-bold lock (QuietMark icon only; fixed subline `Christian bedtime for kids`). Ep-01 known direction: Jesus on the boat with children.
 
 ---
 
@@ -73,10 +74,13 @@ npm run episode:narrate -- ep-01-peace-be-still
 # (title / description / chapters / tags), and the thumbnail brief
 npm run captions:build -- ep-01-peace-be-still
 
-# When you’re ready to upload — exports the MP4 + full upload pack to out/<slug>/
+# Brand YouTube thumb (Daniel-bold) — needs thumbnail-art.png already in place
+npm run episode:thumbnail -- ep-01-peace-be-still
+
+# When you’re ready to upload — MP4 + brand thumb + full pack → out/<slug>/
 npm run episode:render -- ep-01-peace-be-still
 
-# Short smoke test only (~30s) — not a full episode
+# Short smoke test only (~30s) — not a full episode (still composes brand thumb)
 npm run episode:render -- ep-01-peace-be-still --test
 ```
 
@@ -92,7 +96,7 @@ After `captions:build`, paste-ready text is in `public/episodes/<slug>/`:
 - `youtube-meta.txt` — title, description, chapters, tags (paste as-is)  
 - `thumbnail-brief.txt` — thumbnail instructions  
 
-After `episode:render`, `out/<slug>/` has those files plus the MP4 and `thumbnail.png`.
+After `episode:thumbnail` or `episode:render`, brand `thumbnail.png` (1920×1080) is in both `out/<slug>/` and `public/episodes/<slug>/`. Render also adds the MP4. The pack thumb is the Daniel-bold compose (template + art + StoryHook), not a Remotion title-card still.
 
 ---
 

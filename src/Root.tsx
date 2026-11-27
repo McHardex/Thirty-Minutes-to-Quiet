@@ -1,6 +1,14 @@
 import React from "react";
 import { CalculateMetadataFunction, Composition } from "remotion";
 import {
+  EpisodeThumbnail,
+  type EpisodeThumbnailProps,
+} from "./components/EpisodeThumbnail";
+import {
+  THUMBNAIL_HEIGHT,
+  THUMBNAIL_WIDTH,
+} from "./constants/thumbnail";
+import {
   CROSSFADE_FRAMES,
   FPS,
   HEIGHT,
@@ -188,6 +196,24 @@ const compositionDurationInFrames = (slug: string): number => {
   return resolveTemplateDuration(episode, timing).durationInFrames;
 };
 
+const thumbnailCalculateMetadata: CalculateMetadataFunction<
+  EpisodeThumbnailProps
+> = async ({ props }) => {
+  const episode = resolveEpisodeOrThrow(props.slug);
+  const storyHook =
+    props.storyHook.trim().length > 0 ? props.storyHook : episode.title;
+  return {
+    durationInFrames: 1,
+    fps: FPS,
+    width: THUMBNAIL_WIDTH,
+    height: THUMBNAIL_HEIGHT,
+    props: {
+      ...props,
+      storyHook,
+    },
+  };
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -254,6 +280,25 @@ export const RemotionRoot: React.FC = () => {
           wordCaptions: null,
         }}
         calculateMetadata={calculateMetadata}
+      />
+      {/*
+        Daniel-bold brand thumb — still only (1 frame).
+        Art must already live under public/episodes/<slug>/thumbnail-art.*
+        (ask user for direction before generating new art).
+      */}
+      <Composition
+        id="Thumbnail-ep-01-peace-be-still"
+        component={EpisodeThumbnail}
+        durationInFrames={1}
+        fps={FPS}
+        width={THUMBNAIL_WIDTH}
+        height={THUMBNAIL_HEIGHT}
+        defaultProps={{
+          slug: "ep-01-peace-be-still",
+          artPath: "episodes/ep-01-peace-be-still/thumbnail-art.png",
+          storyHook: "Peace, Be Still",
+        }}
+        calculateMetadata={thumbnailCalculateMetadata}
       />
     </>
   );

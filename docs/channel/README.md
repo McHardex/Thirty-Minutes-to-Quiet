@@ -15,6 +15,7 @@ Paste-ready YouTube channel packaging. Lives in this Remotion repo for easy find
 | --- | --- |
 | QuietMark logo | `public/brand/quiet-mark.png` / `.svg` |
 | Liked thumb example (Daniel-bold, icon-only mark) | `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` |
+| Brand thumb compose | `npm run episode:thumbnail -- <slug>` (also from `episode:render`) |
 | Brand folder notes | `public/brand/README.md` |
 
 Canonical packaging lock (Project store): `docs/youtube-brand-lock.md`  

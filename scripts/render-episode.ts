@@ -1,10 +1,13 @@
 /**
- * Publish helper: render episode MP4 + thumbnail, then assemble the full
- * YouTube upload pack under out/<slug>/:
+ * Publish helper: render episode MP4, then compose the Daniel-bold brand
+ * thumbnail and assemble the full YouTube upload pack under out/<slug>/:
  *   <slug>.mp4, youtube-meta.txt, en.srt, nl.srt, thumbnail.png, thumbnail-brief.txt
  *
+ * Brand thumb replaces any Remotion title-card still — pack always ships the
+ * template + art + StoryHook compose (see scripts/compose-thumbnail.ts).
+ *
  * Brand: Thirty Minutes to Quiet / Quiet Half-Hour
- * (store docs/youtube-brand-lock.md).
+ * (store docs/youtube-brand-lock.md, docs/thumbnail-template-lock.md).
  *
  * Usage:
  *   npx tsx scripts/render-episode.ts ep-01-peace-be-still
@@ -28,7 +31,6 @@ import {
   episodeCompositionId,
   type EpisodeModule,
 } from "../src/types/episode";
-import { getTitleCardFrame } from "../src/timeline/youtubeMeta";
 
 const ROOT = process.cwd();
 const PUBLIC_EPISODES = path.join(ROOT, "public", "episodes");
@@ -147,6 +149,24 @@ const ensureUploadPackText = (slug: string): void => {
   }
 };
 
+const composeBrandThumbnail = (slug: string): void => {
+  console.log("\nComposing Daniel-bold brand thumbnail…");
+  const result = spawnSync(
+    "npx",
+    ["tsx", "scripts/compose-thumbnail.ts", slug],
+    { cwd: ROOT, stdio: "inherit", env: process.env },
+  );
+  if (result.error) {
+    throw result.error;
+  }
+  if (result.status !== 0) {
+    throw new Error(
+      `episode:thumbnail failed for ${slug} (exit ${result.status ?? "unknown"}). ` +
+        `Ensure public/episodes/${slug}/thumbnail-art.png exists after user art direction.`,
+    );
+  }
+};
+
 const main = (): void => {
   const args = process.argv.slice(2).filter((a) => a.length > 0);
   const testMode = args.includes("--test");
@@ -164,8 +184,6 @@ const main = (): void => {
   ensureUploadPackText(slug);
 
   const mp4Path = path.join(outDir, `${slug}.mp4`);
-  const thumbPath = path.join(outDir, "thumbnail.png");
-  const titleFrame = getTitleCardFrame();
 
   const renderArgs = [
     "render",
@@ -182,12 +200,8 @@ const main = (): void => {
 
   runRemotion(renderArgs);
 
-  runRemotion([
-    "still",
-    compositionId,
-    thumbPath,
-    `--frame=${titleFrame}`,
-  ]);
+  // Brand thumb (template + art + StoryHook) — not a QuietHalfHour title still.
+  composeBrandThumbnail(slug);
 
   for (const name of UPLOAD_PACK_TEXT) {
     copyIfExists(
