@@ -282,8 +282,12 @@ export type YoutubeMetaAssetPaths = {
 /**
  * Ready-to-paste youtube-meta.txt for the episode public + out upload pack.
  *
- * Sections are labeled for wholesale copy into YouTube Studio. Description
- * already includes chapter timestamps (no separate CHAPTERS block).
+ * Default for every episode via `captions:build` / `episode:render`.
+ * Sections are labeled for wholesale copy into YouTube Studio.
+ *
+ * - Description already includes chapter timestamps (no separate CHAPTERS block).
+ * - Tags belong in Studio → Details → Show more → Tags — never in Description.
+ *   If Made for kids hides the Tags field, skip the TAGS block.
  */
 export const buildYoutubeMeta = (
   episode: EpisodeConfig,
@@ -302,7 +306,7 @@ export const buildYoutubeMeta = (
     "=== DESCRIPTION (paste into Description — includes chapters) ===",
     meta.description,
     "",
-    "=== TAGS (paste into Tags / Show more) ===",
+    "=== TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===",
     meta.tags.join(", "),
     "",
     "=== SUBTITLES ===",

@@ -20,6 +20,8 @@ out/<slug>/
     youtube-meta.txt
 ```
 
+Paste packs use `=== TITLE / DESCRIPTION / TAGS / … ===` sections. **Tags** go in Studio → Details → **Show more** → Tags (not the description). If Made for kids hides Tags, skip that block.
+
 ---
 
 ## Terminal

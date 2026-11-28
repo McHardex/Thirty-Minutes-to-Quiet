@@ -274,7 +274,7 @@ export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
     "=== DESCRIPTION (paste into Description) ===",
     description,
     "",
-    "=== TAGS (paste into Tags / Show more) ===",
+    "=== TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===",
     args.tags.join(", "),
     "",
     "=== PINNED COMMENT (paste as first comment) ===",

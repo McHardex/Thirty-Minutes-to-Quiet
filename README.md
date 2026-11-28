@@ -174,6 +174,13 @@ out/<slug>/
     youtube-meta.txt
 ```
 
+`youtube-meta.txt` (main + Shorts) uses labeled paste blocks built by `buildYoutubeMeta` / Shorts meta — default for every episode via `captions:build` and `episode:render`:
+
+- **TITLE** → Title
+- **DESCRIPTION** → Description (includes chapters + hashtags)
+- **TAGS** *(optional)* → Studio **Details → Show more → Tags** — never paste into Description. If the video is **Made for kids**, Tags may be hidden; skip that block.
+- **SUBTITLES** / **THUMBNAIL** → paths next to the meta file
+
 Full `episode:render` builds **both** folders (Shorts meta is written with the Short — no separate meta command).  
 `shorts:render` alone is for existing episodes when you only want the Short again.
 
