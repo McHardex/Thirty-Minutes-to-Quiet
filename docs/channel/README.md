@@ -20,3 +20,16 @@ Paste-ready YouTube channel packaging. Lives in this Remotion repo for easy find
 
 Canonical packaging lock (Project store): `docs/youtube-brand-lock.md`  
 Thumbnail system lock (Project store): `docs/thumbnail-template-lock.md`
+
+## Upload-ready assets (in this folder)
+
+Channel setup images live here for easy find (same pack as Desktop `thirty-minutes-to-quiet-youtube-assets`):
+
+| File | Use |
+| --- | --- |
+| `01-channel-avatar-800.png` | YouTube channel avatar |
+| `02-channel-banner-2560x1440.png` | Channel banner |
+| `03-quiet-mark-logo.svg` | QuietMark logo |
+| `00-channel-about.txt` | About text (also see `about.txt`) |
+| `thumb-*.png` / `thumb-TEMPLATE-*.png` | Thumbnail references |
+
