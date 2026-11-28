@@ -33,6 +33,7 @@ import {
   SHORTS_HEIGHT,
   SHORTS_WIDTH,
   resolveStoryShortWindow,
+  storyShortDurationInFrames,
 } from "./timeline/shortsMeta";
 import {
   getQuietHalfHourDurationInFrames,
@@ -234,14 +235,10 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
     typeof props.ctaSec === "number" && props.ctaSec > 0
       ? props.ctaSec
       : SHORTS_CTA_SEC_DEFAULT;
-  const storyFrames = Math.max(
-    1,
-    Math.round((window.endSec - window.startSec) * FPS),
-  );
-  const ctaFrames = Math.max(1, Math.round(ctaSec * FPS));
+  const storySec = Math.max(0.5, window.endSec - window.startSec);
 
   return {
-    durationInFrames: storyFrames + ctaFrames,
+    durationInFrames: storyShortDurationInFrames(storySec, ctaSec, FPS),
     fps: FPS,
     width: SHORTS_WIDTH,
     height: SHORTS_HEIGHT,
@@ -250,7 +247,7 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
       hook: props.hook.trim().length > 0 ? props.hook : episode.title,
       window,
       ctaSec,
-      // Absolute path supplied by scripts/render-short.ts (--props).
+      // Path supplied by scripts/render-short.ts (--props).
       sourceVideoPath: props.sourceVideoPath,
     },
   };
@@ -437,8 +434,8 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           slug: "ep-01-peace-be-still",
           hook: "Peace, Be Still",
-          window: { startSec: 193.13, endSec: 233.13 },
-          ctaSec: 4,
+          window: { startSec: 196, endSec: 236 },
+          ctaSec: 5,
           sourceVideoPath: "",
           sourceTrimmed: true,
         }}
@@ -455,7 +452,7 @@ export const RemotionRoot: React.FC = () => {
           slug: "ep-02-david-and-goliath",
           hook: "David and Goliath",
           window: { startSec: 0, endSec: 40 },
-          ctaSec: 4,
+          ctaSec: 5,
           sourceVideoPath: "",
           sourceTrimmed: true,
         }}

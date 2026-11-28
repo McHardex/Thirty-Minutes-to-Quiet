@@ -21,9 +21,28 @@ export type ShortsWindow = {
 };
 
 export const SHORTS_COMPOSITION_ID_PREFIX = "StoryShort";
-export const SHORTS_CTA_SEC_DEFAULT = 4;
+/** QuietMark end card hold (overlaps a soft dissolve out of story). */
+export const SHORTS_CTA_SEC_DEFAULT = 5;
+/** Soft dissolve story → CTA (shared by composition duration math). */
+export const SHORTS_CTA_FADE_SEC = 1.8;
 export const SHORTS_WIDTH = 1080;
 export const SHORTS_HEIGHT = 1920;
+
+/** Total Short length in frames: story + CTA − dissolve overlap. */
+export const storyShortDurationInFrames = (
+  storySec: number,
+  ctaSec: number = SHORTS_CTA_SEC_DEFAULT,
+  fps: number = FPS,
+  fadeSec: number = SHORTS_CTA_FADE_SEC,
+): number => {
+  const storyFrames = Math.max(1, Math.round(storySec * fps));
+  const ctaFrames = Math.max(1, Math.round(ctaSec * fps));
+  const fadeFrames = Math.min(
+    storyFrames - 1,
+    Math.max(1, Math.round(fadeSec * fps)),
+  );
+  return storyFrames + ctaFrames - fadeFrames;
+};
 
 export const storyShortCompositionId = (slug: string): string =>
   `${SHORTS_COMPOSITION_ID_PREFIX}-${slug}`;

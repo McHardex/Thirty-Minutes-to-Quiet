@@ -35,11 +35,12 @@ const episodeModule: EpisodeModule = {
     },
     /**
      * Story Short: “Peace, be still” → great calm (not storm peak / not wonder only).
-     * Seconds on the long-form QuietHalfHour timeline (narration-aware).
+     * Starts a few seconds into the resolve beat so the open is the calm Jesus
+     * plate (not the midStory crossfade). ~40s of story before CTA.
      */
     shorts: {
-      startSec: 193.13,
-      endSec: 233.13,
+      startSec: 196,
+      endSec: 236,
     },
     storyPart1: [
       {
