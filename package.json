@@ -37,7 +37,9 @@
     "episode:new": "sh -c 'agent -p --force --trust \"$*\"' _",
     "episode:narrate": "tsx scripts/generate-narration.ts",
     "episode:thumbnail": "tsx scripts/compose-thumbnail.ts",
-    "episode:render": "tsx scripts/render-episode.ts"
+    "episode:render": "tsx scripts/render-episode.ts",
+    "shorts:meta": "tsx scripts/build-captions.ts",
+    "shorts:render": "tsx scripts/render-short.ts"
   },
   "allowScripts": {
     "esbuild": false

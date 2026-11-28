@@ -68,7 +68,7 @@ Thumb art: Daniel calm among soft lions, warm moonlight, QuietMark icon only.
 
 That pass should produce the module, EN+NL story, narrate, captions/YouTube meta, atmosphere stills, thumb (after your art direction), and `episode:thumbnail` — **not** a full 30-min MP4 unless you ask.
 
-### Full render (30:00 MP4 + upload pack)
+### Full render (30:00 MP4 + upload pack + Short)
 
 After you like the episode (or anytime you want the file):
 
@@ -82,9 +82,19 @@ or:
 Full render QuietHalfHour-ep-02-david-and-goliath
 ```
 
-Agent runs `npm run episode:render -- <slug>` (MP4 + Daniel-bold thumb + copies into `out/<slug>/`). Takes a while; leave the chat running.
+Agent runs `npm run episode:render -- <slug>` (MP4 + Daniel-bold thumb + story Short + copies into `out/<slug>/`). Takes a while; leave the chat running.
 
-Smoke test only (~30s, still composes brand thumb):
+### Story Short only (review without re-encoding 30:00)
+
+Needs an existing `out/<slug>/<slug>.mp4`.
+
+```
+Render short for episode ep-01-peace-be-still
+```
+
+Agent runs `npm run shorts:render -- <slug>` → `out/<slug>/shorts/`.
+
+Smoke test only (~30s long-form, still composes brand thumb; skips Short):
 
 ```
 Test render ep-02-david-and-goliath
@@ -95,7 +105,9 @@ Test render ep-02-david-and-goliath
 | Say in chat | What it runs |
 | --- | --- |
 | Re-narrate ep-02… | `npm run episode:narrate -- <slug>` |
-| Rebuild captions for ep-02… | `npm run captions:build -- <slug>` |
+| Rebuild captions for ep-02… | `npm run captions:build -- <slug>` (includes shorts-meta) |
+| Build shorts meta for ep-01… | `npm run shorts:meta -- <slug>` (same as captions:build) |
+| Render short for episode ep-01… | `npm run shorts:render -- <slug>` |
 | Compose thumbnail for ep-02… | `npm run episode:thumbnail -- <slug>` (needs `thumbnail-art.png`) |
 
 ---
@@ -125,16 +137,26 @@ Test render ep-02-david-and-goliath
 npm run episode:narrate -- ep-02-david-and-goliath
 
 # After content or timing changes — rebuilds captions, YouTube paste text
-# (title / description / chapters / tags), and the thumbnail brief
+# (title / description / chapters / tags), thumbnail brief, and shorts-meta
 npm run captions:build -- ep-02-david-and-goliath
 
 # Brand YouTube thumb (Daniel-bold) — needs thumbnail-art.png already in place
 npm run episode:thumbnail -- ep-02-david-and-goliath
 
-# When you’re ready to upload — MP4 + brand thumb + full pack → out/<slug>/
+# Story Short only (9:16) — needs out/<slug>/<slug>.mp4 already rendered
+npm run shorts:render -- ep-01-peace-be-still
+
+# After ep-01 Short review — same for ep-02:
+npm run captions:build -- ep-02-david-and-goliath
+npm run shorts:render -- ep-02-david-and-goliath
+
+# When you’re ready to upload — MP4 + brand thumb + Short + full pack → out/<slug>/
 npm run episode:render -- ep-02-david-and-goliath
 
-# Short smoke test only (~30s) — not a full episode (still composes brand thumb)
+# Emergency: long-form without Short
+npm run episode:render -- ep-02-david-and-goliath --skip-shorts
+
+# Short smoke test only (~30s) — not a full episode (still composes brand thumb; skips Short)
 npm run episode:render -- ep-02-david-and-goliath --test
 ```
 
@@ -149,8 +171,19 @@ After `captions:build`, paste-ready text is in `public/episodes/<slug>/`:
 - `en.srt` / `nl.srt` — captions  
 - `youtube-meta.txt` — title, description, chapters, tags (paste as-is)  
 - `thumbnail-brief.txt` — thumbnail instructions  
+- `shorts-meta.txt` / `shorts-window.json` — Shorts title, description, pinned comment, cut window  
 
 After `episode:thumbnail` or `episode:render`, brand `thumbnail.png` (1920×1080) is in both `out/<slug>/` and `public/episodes/<slug>/`. Render also adds the MP4. The pack thumb is the Daniel-bold compose (template + art + StoryHook), not a Remotion title-card still.
+
+After `shorts:render` or a full `episode:render` (without `--skip-shorts`):
+
+```
+out/<slug>/shorts/
+  <slug>-story-short.mp4
+  shorts-meta.txt
+```
+
+V1 Short = last ~40s of Story (resolve → calm) + QuietMark CTA. No new thumb art — story frames + overlay text.
 
 ---
 

@@ -5,6 +5,10 @@ import {
   type EpisodeThumbnailProps,
 } from "./components/EpisodeThumbnail";
 import {
+  StoryShort,
+  type StoryShortProps,
+} from "./compositions/StoryShort";
+import {
   THUMBNAIL_HEIGHT,
   THUMBNAIL_WIDTH,
 } from "./constants/thumbnail";
@@ -24,6 +28,12 @@ import {
   type AudioAvailability,
   type QuietHalfHourProps,
 } from "./QuietHalfHour";
+import {
+  SHORTS_CTA_SEC_DEFAULT,
+  SHORTS_HEIGHT,
+  SHORTS_WIDTH,
+  resolveStoryShortWindow,
+} from "./timeline/shortsMeta";
 import {
   getQuietHalfHourDurationInFrames,
   INTERLUDE_BED_PATHS,
@@ -214,6 +224,38 @@ const thumbnailCalculateMetadata: CalculateMetadataFunction<
   };
 };
 
+const storyShortCalculateMetadata: CalculateMetadataFunction<
+  StoryShortProps
+> = async ({ props }) => {
+  const episode = resolveEpisodeOrThrow(props.slug);
+  const narration = await fetchNarrationDurations(props.slug);
+  const window = resolveStoryShortWindow(episode, narration);
+  const ctaSec =
+    typeof props.ctaSec === "number" && props.ctaSec > 0
+      ? props.ctaSec
+      : SHORTS_CTA_SEC_DEFAULT;
+  const storyFrames = Math.max(
+    1,
+    Math.round((window.endSec - window.startSec) * FPS),
+  );
+  const ctaFrames = Math.max(1, Math.round(ctaSec * FPS));
+
+  return {
+    durationInFrames: storyFrames + ctaFrames,
+    fps: FPS,
+    width: SHORTS_WIDTH,
+    height: SHORTS_HEIGHT,
+    props: {
+      ...props,
+      hook: props.hook.trim().length > 0 ? props.hook : episode.title,
+      window,
+      ctaSec,
+      // Absolute path supplied by scripts/render-short.ts (--props).
+      sourceVideoPath: props.sourceVideoPath,
+    },
+  };
+};
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -380,6 +422,44 @@ export const RemotionRoot: React.FC = () => {
           storyHook: "David and Goliath",
         }}
         calculateMetadata={thumbnailCalculateMetadata}
+      />
+      {/*
+        Story Short (9:16) — last ~40s of Story + QuietMark CTA.
+        Needs out/<slug>/<slug>.mp4; render via npm run shorts:render.
+      */}
+      <Composition
+        id="StoryShort-ep-01-peace-be-still"
+        component={StoryShort}
+        durationInFrames={Math.round(44 * FPS)}
+        fps={FPS}
+        width={SHORTS_WIDTH}
+        height={SHORTS_HEIGHT}
+        defaultProps={{
+          slug: "ep-01-peace-be-still",
+          hook: "Peace, Be Still",
+          window: { startSec: 193.13, endSec: 233.13 },
+          ctaSec: 4,
+          sourceVideoPath: "",
+          sourceTrimmed: true,
+        }}
+        calculateMetadata={storyShortCalculateMetadata}
+      />
+      <Composition
+        id="StoryShort-ep-02-david-and-goliath"
+        component={StoryShort}
+        durationInFrames={Math.round(44 * FPS)}
+        fps={FPS}
+        width={SHORTS_WIDTH}
+        height={SHORTS_HEIGHT}
+        defaultProps={{
+          slug: "ep-02-david-and-goliath",
+          hook: "David and Goliath",
+          window: { startSec: 0, endSec: 40 },
+          ctaSec: 4,
+          sourceVideoPath: "",
+          sourceTrimmed: true,
+        }}
+        calculateMetadata={storyShortCalculateMetadata}
       />
     </>
   );

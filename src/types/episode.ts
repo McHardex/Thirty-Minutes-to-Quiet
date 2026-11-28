@@ -111,6 +111,15 @@ export type EpisodeAtmosphere = {
   sleep: string;
 };
 
+/**
+ * Optional Shorts cut override (seconds on the long-form timeline).
+ * When omitted, render uses last ~40s of Story (see shortsMeta.defaultStoryShortWindow).
+ */
+export type EpisodeShortsConfig = {
+  startSec?: number;
+  endSec?: number;
+};
+
 export type EpisodeConfig = {
   episodeNumber: number;
   title: string;
@@ -122,6 +131,8 @@ export type EpisodeConfig = {
   midStoryCue: MidStoryCue;
   storyPart2: StoryBeat[];
   nl: EpisodeNlContent;
+  /** Optional story-resolve Shorts window override. */
+  shorts?: EpisodeShortsConfig;
 };
 
 /**

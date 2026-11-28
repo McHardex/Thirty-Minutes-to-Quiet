@@ -2,9 +2,11 @@
  * Publish helper: render episode MP4, then compose the Daniel-bold brand
  * thumbnail and assemble the full YouTube upload pack under out/<slug>/:
  *   <slug>.mp4, youtube-meta.txt, en.srt, nl.srt, thumbnail.png, thumbnail-brief.txt
+ *   shorts/<slug>-story-short.mp4, shorts/shorts-meta.txt
  *
  * Brand thumb replaces any Remotion title-card still — pack always ships the
  * template + art + StoryHook compose (see scripts/compose-thumbnail.ts).
+ * Story Short renders by default after the long-form (use --skip-shorts to omit).
  *
  * Brand: Thirty Minutes to Quiet / Quiet Half-Hour
  * (store docs/youtube-brand-lock.md, docs/thumbnail-template-lock.md).
@@ -12,6 +14,7 @@
  * Usage:
  *   npx tsx scripts/render-episode.ts ep-01-peace-be-still
  *   npx tsx scripts/render-episode.ts ep-01-peace-be-still --test
+ *   npx tsx scripts/render-episode.ts ep-01-peace-be-still --skip-shorts
  *   npm run episode:render -- ep-01-peace-be-still --test
  *
  * Accepts slug (`ep-01-peace-be-still`) or composition id
@@ -44,11 +47,12 @@ const stripCompositionPrefix = (raw: string): string => {
 const usage = (): never => {
   console.error(
     [
-      "Usage: npx tsx scripts/render-episode.ts <slug|CompositionId> [--test]",
+      "Usage: npx tsx scripts/render-episode.ts <slug|CompositionId> [--test] [--skip-shorts]",
       "",
       "Examples:",
       "  npm run episode:render -- ep-01-peace-be-still",
       "  npm run episode:render -- ep-01-peace-be-still --test",
+      "  npm run episode:render -- ep-01-peace-be-still --skip-shorts",
       `  npm run episode:render -- ${COMPOSITION_ID_PREFIX}-ep-01-peace-be-still`,
       "",
       "Registered slugs:",
@@ -167,10 +171,30 @@ const composeBrandThumbnail = (slug: string): void => {
   }
 };
 
+const renderStoryShort = (slug: string): void => {
+  console.log("\nRendering story Short (9:16)…");
+  const result = spawnSync(
+    "npx",
+    ["tsx", "scripts/render-short.ts", slug],
+    { cwd: ROOT, stdio: "inherit", env: process.env },
+  );
+  if (result.error) {
+    throw result.error;
+  }
+  if (result.status !== 0) {
+    throw new Error(
+      `shorts:render failed for ${slug} (exit ${result.status ?? "unknown"})`,
+    );
+  }
+};
+
 const main = (): void => {
   const args = process.argv.slice(2).filter((a) => a.length > 0);
   const testMode = args.includes("--test");
-  const positional = args.filter((a) => a !== "--test");
+  const skipShorts = args.includes("--skip-shorts");
+  const positional = args.filter(
+    (a) => a !== "--test" && a !== "--skip-shorts",
+  );
   if (positional.length !== 1) {
     usage();
   }
@@ -209,6 +233,17 @@ const main = (): void => {
       path.join(outDir, name),
       name,
     );
+  }
+
+  // Default: also emit the story Short into out/<slug>/shorts/
+  if (skipShorts) {
+    console.log("\nSkipping story Short (--skip-shorts).");
+  } else if (testMode) {
+    console.log(
+      "\nSkipping story Short in --test mode (long-form clip is incomplete).",
+    );
+  } else {
+    renderStoryShort(slug);
   }
 
   console.log("\nYouTube upload pack ready:");

@@ -7,6 +7,36 @@ import { LULLABY_NAMES, type EpisodeConfig } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
 import { getQuietHalfHourSections } from "./sections";
 
+/**
+ * Story section start/end (seconds) for Shorts windows — same chapter math as
+ * buildYoutubeChapters. Shorts resolve cut lives in `./shortsMeta`.
+ */
+export const getStorySectionBoundsSec = (
+  episode: EpisodeConfig,
+  narration: NarrationDurations | null = null,
+): { startSec: number; endSec: number } => {
+  const sections = getQuietHalfHourSections(episode, narration);
+  const storyStart = sections.find((s) => s.kind === "story1");
+  const prayer = sections.find((s) => s.kind === "prayer");
+  if (!storyStart || !prayer) {
+    throw new Error("Episode timeline missing story/prayer for Shorts window");
+  }
+  return {
+    startSec: storyStart.startFrame / FPS,
+    endSec: prayer.startFrame / FPS,
+  };
+};
+
+/** Default V1 Short cut: last ~40s of Story (resolve → calm). */
+export const defaultStoryShortWindow = (
+  storyStartSec: number,
+  storyEndSec: number,
+): { startSec: number; endSec: number } => {
+  const endSec = storyEndSec;
+  const startSec = Math.max(storyStartSec, endSec - 40);
+  return { startSec, endSec };
+};
+
 /** Locked YouTube channel packaging (see store docs/youtube-brand-lock.md). */
 export const YOUTUBE_BRAND = {
   channelName: "Thirty Minutes to Quiet",
