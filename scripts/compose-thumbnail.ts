@@ -8,7 +8,7 @@
  *   - Remotion composition Thumbnail-<slug> (template + QuietMark + kids subline)
  *
  * Writes:
- *   - out/<slug>/thumbnail.png
+ *   - out/<slug>/main/thumbnail.png
  *   - public/episodes/<slug>/thumbnail.png
  *
  * Does NOT generate story art. Ask the user for art direction before creating
@@ -192,12 +192,12 @@ const composeEpisodeThumbnail = (slugInput: string): {
 
   ensureThumbnailBrief(slug);
 
-  const outDir = path.join(OUT_ROOT, slug);
+  const mainDir = path.join(OUT_ROOT, slug, "main");
   const publicDir = path.join(PUBLIC_EPISODES, slug);
-  mkdirSync(outDir, { recursive: true });
+  mkdirSync(mainDir, { recursive: true });
   mkdirSync(publicDir, { recursive: true });
 
-  const outThumb = path.join(outDir, "thumbnail.png");
+  const outThumb = path.join(mainDir, "thumbnail.png");
   const publicThumb = path.join(publicDir, "thumbnail.png");
 
   runRemotionStill(compositionId, outThumb, {
@@ -211,14 +211,14 @@ const composeEpisodeThumbnail = (slugInput: string): {
 
   // Keep brief alongside pack outputs.
   const briefSrc = path.join(publicDir, "thumbnail-brief.txt");
-  const briefDst = path.join(outDir, "thumbnail-brief.txt");
+  const briefDst = path.join(mainDir, "thumbnail-brief.txt");
   if (existsSync(briefSrc)) {
     copyFileSync(briefSrc, briefDst);
   }
 
   // Tiny stamp so pack readers know this is the brand compose, not a title still.
   writeFileSync(
-    path.join(outDir, "thumbnail-source.txt"),
+    path.join(mainDir, "thumbnail-source.txt"),
     [
       `source: brand-daniel-bold`,
       `composition: ${compositionId}`,

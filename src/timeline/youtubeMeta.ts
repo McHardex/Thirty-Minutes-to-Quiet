@@ -211,7 +211,7 @@ export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
     `Compose (after curated art at public/episodes/<slug>/thumbnail-art.png):`,
     `  npm run episode:thumbnail -- ${episodeSlugHint(episode)}`,
     `Also runs automatically at the end of episode:render.`,
-    `Output: out/${episodeSlugHint(episode)}/thumbnail.png (+ public/episodes/…/thumbnail.png)`,
+    `Output: out/${episodeSlugHint(episode)}/main/thumbnail.png (+ public/episodes/…/thumbnail.png)`,
     `Export: PNG 1920×1080 (Daniel-bold Remotion still — not a title-card frame).`,
     ``,
   );

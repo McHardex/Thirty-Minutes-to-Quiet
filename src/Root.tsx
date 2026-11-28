@@ -425,7 +425,7 @@ export const RemotionRoot: React.FC = () => {
       />
       {/*
         Story Short (9:16) — last ~40s of Story + QuietMark CTA.
-        Needs out/<slug>/<slug>.mp4; render via npm run shorts:render.
+        Needs out/<slug>/main/quiet-half-hour.mp4; render via npm run shorts:render.
       */}
       <Composition
         id="StoryShort-ep-01-peace-be-still"

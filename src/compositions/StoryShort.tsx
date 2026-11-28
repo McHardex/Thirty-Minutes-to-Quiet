@@ -234,7 +234,7 @@ const QuietMarkCta: React.FC = () => {
 
 /**
  * V1 story Short: 9:16 crop of the long-form resolve window + QuietMark CTA.
- * Interim path uses OffthreadVideo of out/<slug>/<slug>.mp4 (patch plan OK).
+ * Interim path uses OffthreadVideo of a trimmed clip from main/quiet-half-hour.mp4.
  */
 export const StoryShort: React.FC<StoryShortProps> = ({
   hook,

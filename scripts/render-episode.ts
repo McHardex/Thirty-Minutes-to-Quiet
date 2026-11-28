@@ -1,24 +1,19 @@
 /**
- * Publish helper: render episode MP4, then compose the Daniel-bold brand
- * thumbnail and assemble the full YouTube upload pack under out/<slug>/:
- *   <slug>.mp4, youtube-meta.txt, en.srt, nl.srt, thumbnail.png, thumbnail-brief.txt
- *   shorts/<slug>-story-short.mp4, shorts/shorts-meta.txt
+ * Publish helper: render the Quiet Half-Hour + story Short into out/<slug>/:
+ *
+ *   main/   — quiet-half-hour.mp4 + long-form YouTube pack
+ *   shorts/ — story-short.mp4 + youtube-meta.txt (Shorts paste pack)
  *
  * Brand thumb replaces any Remotion title-card still — pack always ships the
  * template + art + StoryHook compose (see scripts/compose-thumbnail.ts).
- * Story Short renders by default after the long-form (use --skip-shorts to omit).
+ * Story Short + Shorts meta render by default (use --skip-shorts to omit).
  *
  * Brand: Thirty Minutes to Quiet / Quiet Half-Hour
- * (store docs/youtube-brand-lock.md, docs/thumbnail-template-lock.md).
  *
  * Usage:
- *   npx tsx scripts/render-episode.ts ep-01-peace-be-still
- *   npx tsx scripts/render-episode.ts ep-01-peace-be-still --test
- *   npx tsx scripts/render-episode.ts ep-01-peace-be-still --skip-shorts
+ *   npm run episode:render -- ep-01-peace-be-still
  *   npm run episode:render -- ep-01-peace-be-still --test
- *
- * Accepts slug (`ep-01-peace-be-still`) or composition id
- * (`QuietHalfHour-ep-01-peace-be-still`). Prefix match if unique.
+ *   npm run episode:render -- ep-01-peace-be-still --skip-shorts
  */
 import { spawnSync } from "node:child_process";
 import {
@@ -34,6 +29,7 @@ import {
   episodeCompositionId,
   type EpisodeModule,
 } from "../src/types/episode";
+import { outPackPaths } from "../src/utils/outPackPaths";
 
 const ROOT = process.cwd();
 const PUBLIC_EPISODES = path.join(ROOT, "public", "episodes");
@@ -172,7 +168,7 @@ const composeBrandThumbnail = (slug: string): void => {
 };
 
 const renderStoryShort = (slug: string): void => {
-  console.log("\nRendering story Short (9:16)…");
+  console.log("\nRendering story Short (9:16) + Shorts meta…");
   const result = spawnSync(
     "npx",
     ["tsx", "scripts/render-short.ts", slug],
@@ -185,6 +181,16 @@ const renderStoryShort = (slug: string): void => {
     throw new Error(
       `shorts:render failed for ${slug} (exit ${result.status ?? "unknown"})`,
     );
+  }
+};
+
+const listPack = (dir: string, label: string): void => {
+  if (!existsSync(dir)) {
+    return;
+  }
+  console.log(`\n${label}:`);
+  for (const name of readdirSync(dir).sort()) {
+    console.log(`  ${path.join(dir, name)}`);
   }
 };
 
@@ -202,17 +208,15 @@ const main = (): void => {
   const mod = resolveModule(positional[0]!);
   const slug = mod.slug;
   const compositionId = episodeCompositionId(slug);
-  const outDir = path.join(OUT_ROOT, slug);
-  mkdirSync(outDir, { recursive: true });
+  const pack = outPackPaths(OUT_ROOT, slug);
+  mkdirSync(pack.mainDir, { recursive: true });
 
   ensureUploadPackText(slug);
-
-  const mp4Path = path.join(outDir, `${slug}.mp4`);
 
   const renderArgs = [
     "render",
     compositionId,
-    mp4Path,
+    pack.mainVideo,
     "--codec=h264",
     "--audio-codec=aac",
     "--audio-bitrate=192k",
@@ -224,18 +228,17 @@ const main = (): void => {
 
   runRemotion(renderArgs);
 
-  // Brand thumb (template + art + StoryHook) — not a QuietHalfHour title still.
+  // Brand thumb lands in main/ (compose-thumbnail writes there).
   composeBrandThumbnail(slug);
 
   for (const name of UPLOAD_PACK_TEXT) {
     copyIfExists(
       path.join(PUBLIC_EPISODES, slug, name),
-      path.join(outDir, name),
+      path.join(pack.mainDir, name),
       name,
     );
   }
 
-  // Default: also emit the story Short into out/<slug>/shorts/
   if (skipShorts) {
     console.log("\nSkipping story Short (--skip-shorts).");
   } else if (testMode) {
@@ -247,9 +250,8 @@ const main = (): void => {
   }
 
   console.log("\nYouTube upload pack ready:");
-  for (const name of readdirSync(outDir).sort()) {
-    console.log(`  ${path.join(outDir, name)}`);
-  }
+  listPack(pack.mainDir, "main/");
+  listPack(pack.shortsDir, "shorts/");
 };
 
 main();
