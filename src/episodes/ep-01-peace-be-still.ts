@@ -33,15 +33,6 @@ const episodeModule: EpisodeModule = {
       reference: "Mark 4:39 (NKJV)",
       text: 'Then He arose and rebuked the wind, and said to the sea, "Peace, be still!" And the wind ceased and there was a great calm.',
     },
-    /**
-     * Story Short: “Peace, be still” → great calm (not storm peak / not wonder only).
-     * Starts a few seconds into the resolve beat so the open is the calm Jesus
-     * plate (not the midStory crossfade). ~40s of story before CTA.
-     */
-    shorts: {
-      startSec: 196,
-      endSec: 236,
-    },
     storyPart1: [
       {
         text: "It was evening by the water. Jesus had been with the people all day. Now He said to His friends... Let us go over to the other side. So they got ready to cross the lake in a boat.",

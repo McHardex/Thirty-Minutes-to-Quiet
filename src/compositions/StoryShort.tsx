@@ -1,160 +1,64 @@
 import React from "react";
+import type { Caption } from "@remotion/captions";
 import {
   AbsoluteFill,
-  OffthreadVideo,
+  Easing,
   Sequence,
   interpolate,
-  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { TransitionSeries, linearTiming } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
+import { KenBurnsImage, kenBurnsForBeatIndex } from "../components/KenBurnsImage";
+import { NarrationCue } from "../components/NarrationCue";
 import { QuietMark } from "../components/QuietMark";
-import { CREAM_TEXT } from "../constants/timeline";
+import { SafeAudio } from "../components/SafeAudio";
+import { SyncedNarrationText } from "../components/SyncedNarrationText";
 import {
+  CREAM_TEXT,
+  FPS,
+  MUSIC_DUCKED,
+  VO_LEAD_IN_SEC,
+} from "../constants/timeline";
+import {
+  SHORTS_CROSSFADE_FRAMES,
   SHORTS_CTA_FADE_SEC,
   SHORTS_CTA_SEC_DEFAULT,
-  SHORTS_HEIGHT,
-  SHORTS_WIDTH,
+  shortsStoryFramesAfterCrossfades,
+  type ShortsBeat,
   type ShortsWindow,
 } from "../timeline/shortsMeta";
 import { YOUTUBE_BRAND } from "../timeline/youtubeMeta";
-
-/** Long-form source is always 1920×1080 QuietHalfHour. */
-const SOURCE_WIDTH = 1920;
-const SOURCE_HEIGHT = 1080;
+import { MASTER_AUDIO_PATHS } from "../types/episode";
+import { narrationAudioPublicPath } from "../types/narration";
 
 /** First seconds: big hook on calm picture — scroll-stop window. */
 export const SHORTS_HOOK_SEC = 5;
 
+const FadeTiming = linearTiming({
+  durationInFrames: SHORTS_CROSSFADE_FRAMES,
+  easing: Easing.inOut(Easing.cubic),
+});
+
 export type StoryShortProps = {
   slug: string;
   hook: string;
+  /** Kept for Studio/meta; beats drive the picture. */
   window: ShortsWindow;
-  /** QuietMark CTA length after the story cut. */
   ctaSec: number;
-  /**
-   * Public-relative path under public/ (e.g. episodes/<slug>/_short-source.mp4).
-   * render-short ffmpeg-extracts the resolve window into this file.
-   */
-  sourceVideoPath: string;
-  /**
-   * When true, sourceVideoPath is already trimmed to the story window —
-   * OffthreadVideo starts at frame 0 (default for shorts:render).
-   */
-  sourceTrimmed: boolean;
+  /** Native vertical beats (filled by calculateMetadata). */
+  beats: ShortsBeat[];
+  /** Soft bed under VO (master lullaby path relative to public/). */
+  bedPath: string;
+  bedAvailable: boolean;
 };
 
-/** Resolve Remotion media src: public/ relative → staticFile. */
-const resolveVideoSrc = (sourceVideoPath: string): string => {
-  if (!sourceVideoPath) {
-    return "";
-  }
-  if (
-    sourceVideoPath.startsWith("http://") ||
-    sourceVideoPath.startsWith("https://") ||
-    sourceVideoPath.startsWith("file://") ||
-    sourceVideoPath.startsWith("data:")
-  ) {
-    return sourceVideoPath;
-  }
-  if (sourceVideoPath.startsWith("/")) {
-    return sourceVideoPath;
-  }
-  return staticFile(sourceVideoPath);
-};
-
-/**
- * Fit the full 16:9 frame inside 9:16 (nothing cropped).
- * Blurred fill behind so the phone frame still feels full-bleed.
- */
-const VerticalStoryFit: React.FC<{
-  sourceVideoPath: string;
-  startFromFrame: number;
-  durationInFrames: number;
-  volume: number;
-}> = ({ sourceVideoPath, startFromFrame, durationInFrames, volume }) => {
-  const src = resolveVideoSrc(sourceVideoPath);
-  // Fit WIDTH into 1080 → full picture visible; letterbox top/bottom.
-  const fitScale = SHORTS_WIDTH / SOURCE_WIDTH;
-  const fittedHeight = SOURCE_HEIGHT * fitScale;
-  const fittedTop = (SHORTS_HEIGHT - fittedHeight) / 2;
-  // Blur fill: scale to cover 9:16, then blur + dim.
-  const coverScale = Math.max(
-    SHORTS_WIDTH / SOURCE_WIDTH,
-    SHORTS_HEIGHT / SOURCE_HEIGHT,
-  );
-  const coverW = SOURCE_WIDTH * coverScale;
-  const coverH = SOURCE_HEIGHT * coverScale;
-  const coverLeft = (SHORTS_WIDTH - coverW) / 2;
-  const coverTop = (SHORTS_HEIGHT - coverH) / 2;
-
-  const videoProps = {
-    src,
-    startFrom: startFromFrame,
-    endAt: startFromFrame + durationInFrames,
-  } as const;
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#05080C", overflow: "hidden" }}>
-      {/* Atmosphere fill — same picture, cropped + blurred */}
-      <div
-        style={{
-          position: "absolute",
-          left: coverLeft,
-          top: coverTop,
-          width: coverW,
-          height: coverH,
-          filter: "blur(28px)",
-          transform: "scale(1.08)",
-          opacity: 0.55,
-        }}
-      >
-        <OffthreadVideo
-          {...videoProps}
-          muted
-          style={{
-            width: SOURCE_WIDTH,
-            height: SOURCE_HEIGHT,
-            transform: `scale(${coverScale})`,
-            transformOrigin: "top left",
-          }}
-        />
-      </div>
-      {/* Sharp full 16:9 — every caption + plate stays in frame */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: fittedTop,
-          width: SHORTS_WIDTH,
-          height: fittedHeight,
-          boxShadow: "0 0 48px rgba(0,0,0,0.45)",
-        }}
-      >
-        <OffthreadVideo
-          {...videoProps}
-          volume={volume}
-          style={{
-            width: SOURCE_WIDTH,
-            height: SOURCE_HEIGHT,
-            transform: `scale(${fitScale})`,
-            transformOrigin: "top left",
-          }}
-        />
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-/**
- * Scroll-stop open: first ~5s — big hook on a dimmed calm frame.
- * Must read before anyone scrolls past.
- */
 const HookOverlay: React.FC<{ hook: string }> = ({ hook }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const fadeIn = Math.round(0.4 * fps);
-  const holdEnd = Math.round(SHORTS_HOOK_SEC * fps) - Math.round(0.7 * fps);
+  const holdEnd = Math.round(SHORTS_HOOK_SEC * fps) - Math.round(0.75 * fps);
   const fadeOut = Math.round(SHORTS_HOOK_SEC * fps);
 
   const opacity = interpolate(
@@ -163,10 +67,12 @@ const HookOverlay: React.FC<{ hook: string }> = ({ hook }) => {
     [0, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
-  const veil = interpolate(frame, [0, fadeIn, holdEnd, fadeOut], [0.55, 0.45, 0.35, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const veil = interpolate(
+    frame,
+    [0, fadeIn, holdEnd, fadeOut],
+    [0.5, 0.42, 0.28, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
 
   if (opacity <= 0.01 && veil <= 0.01) {
     return null;
@@ -174,55 +80,51 @@ const HookOverlay: React.FC<{ hook: string }> = ({ hook }) => {
 
   return (
     <AbsoluteFill>
-      <AbsoluteFill
-        style={{
-          backgroundColor: `rgba(8, 12, 18, ${veil})`,
-        }}
-      />
+      <AbsoluteFill style={{ backgroundColor: `rgba(8, 12, 18, ${veil})` }} />
       <AbsoluteFill
         style={{
           justifyContent: "center",
           alignItems: "center",
-          paddingLeft: 40,
-          paddingRight: 40,
+          paddingLeft: 48,
+          paddingRight: 48,
           opacity,
         }}
       >
-        <div style={{ maxWidth: 960, textAlign: "center" }}>
+        <div style={{ maxWidth: 920, textAlign: "center" }}>
           <p
             style={{
               margin: 0,
               color: CREAM_TEXT,
-              opacity: 0.65,
+              opacity: 0.7,
               fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: 26,
-              letterSpacing: "0.2em",
+              fontSize: 28,
+              letterSpacing: "0.22em",
               textTransform: "uppercase",
-              textShadow: "0 2px 16px rgba(0, 0, 0, 0.6)",
+              textShadow: "0 2px 18px rgba(0, 0, 0, 0.65)",
             }}
           >
             Quiet Half-Hour
           </p>
           <h1
             style={{
-              margin: "22px 0 0",
+              margin: "26px 0 0",
               color: CREAM_TEXT,
               fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: 96,
+              fontSize: 104,
               fontWeight: 400,
-              lineHeight: 1.05,
-              textShadow: "0 4px 32px rgba(0, 0, 0, 0.7)",
+              lineHeight: 1.04,
+              textShadow: "0 6px 36px rgba(0, 0, 0, 0.75)",
             }}
           >
             {hook}
           </h1>
           <p
             style={{
-              margin: "28px 0 0",
+              margin: "30px 0 0",
               color: CREAM_TEXT,
-              opacity: 0.75,
+              opacity: 0.78,
               fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: 30,
+              fontSize: 32,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
               textShadow: "0 2px 16px rgba(0, 0, 0, 0.55)",
@@ -232,6 +134,122 @@ const HookOverlay: React.FC<{ hook: string }> = ({ hook }) => {
           </p>
         </div>
       </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+const VerticalBeat: React.FC<{
+  slug: string;
+  beat: ShortsBeat;
+  durationInFrames: number;
+  showHook: boolean;
+  /** First beat — no enter-from-dark (hook owns the open). */
+  isFirst: boolean;
+  hook: string;
+}> = ({ slug, beat, durationInFrames, showHook, isFirst, hook }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const voiceFrom = Math.round(VO_LEAD_IN_SEC * fps);
+  const hasNarration =
+    Boolean(beat.narrationFile) &&
+    typeof beat.narrationDurationFrames === "number" &&
+    beat.narrationDurationFrames > 1;
+  const captions = (beat.captions ?? []) as Caption[];
+  // Opening beat: hold karaoke until the hook clears. Later beats: soft in.
+  const enter = showHook
+    ? interpolate(
+        frame,
+        [
+          Math.round((SHORTS_HOOK_SEC - 1.1) * fps),
+          Math.round(SHORTS_HOOK_SEC * fps),
+        ],
+        [0, 1],
+        { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+      )
+    : interpolate(
+        frame,
+        [Math.round(0.6 * fps), Math.round(1.6 * fps)],
+        [0, 1],
+        { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+      );
+  // Clear text for the whole picture dissolve — no dual karaoke layers.
+  const exitStart = Math.max(
+    voiceFrom + 1,
+    durationInFrames - SHORTS_CROSSFADE_FRAMES,
+  );
+  const exit = interpolate(frame, [exitStart, durationInFrames], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const textOpacity = enter * exit;
+
+  // Dissolve through dark so dissimilar plates do not ghost faces.
+  const exitDark = interpolate(
+    frame,
+    [
+      Math.max(0, durationInFrames - SHORTS_CROSSFADE_FRAMES),
+      durationInFrames,
+    ],
+    [0, 0.92],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+  );
+  const enterDark = isFirst
+    ? 0
+    : interpolate(frame, [0, SHORTS_CROSSFADE_FRAMES], [0.92, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      });
+  const bridgeDark = Math.max(exitDark, enterDark);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#05080C" }}>
+      <KenBurnsImage
+        srcPath={beat.imagePath}
+        direction={
+          beat.isInterlude ? "drift" : kenBurnsForBeatIndex(beat.beatIndex)
+        }
+        durationInFrames={durationInFrames}
+        vignette={beat.isInterlude ? 0.7 : 0.58}
+        dim={beat.isInterlude ? 0.4 : 0.32}
+        motionAmount={beat.isInterlude ? 0.35 : 0.55}
+        motionEase="decelerate"
+      />
+      {bridgeDark > 0.01 ? (
+        <AbsoluteFill
+          style={{ backgroundColor: `rgba(5, 8, 12, ${bridgeDark})` }}
+        />
+      ) : null}
+      {hasNarration ? (
+        <NarrationCue
+          name={`Short-${beat.id}`}
+          srcPath={narrationAudioPublicPath(slug, beat.narrationFile!)}
+          from={voiceFrom}
+          durationInFrames={beat.narrationDurationFrames!}
+        />
+      ) : null}
+      <AbsoluteFill
+        style={{
+          justifyContent: "flex-end",
+          alignItems: "center",
+          paddingLeft: 48,
+          paddingRight: 48,
+          paddingBottom: 150,
+          opacity: textOpacity,
+        }}
+      >
+        <SyncedNarrationText
+          text={beat.text}
+          narrationDurationFrames={
+            hasNarration ? beat.narrationDurationFrames : null
+          }
+          fromFrame={voiceFrom}
+          captions={captions.length > 0 ? captions : undefined}
+          fontSize={44}
+          lineHeight={1.45}
+          style={{ maxWidth: 960, textAlign: "center" }}
+        />
+      </AbsoluteFill>
+      {showHook ? <HookOverlay hook={hook} /> : null}
     </AbsoluteFill>
   );
 };
@@ -301,52 +319,49 @@ const QuietMarkCta: React.FC<{ fadeInFrames: number }> = ({ fadeInFrames }) => {
 };
 
 /**
- * V1 story Short: full 16:9 fit in 9:16 (no side crop) + captivating hook +
- * soft dissolve into QuietMark CTA.
+ * Native 9:16 story Short — soft beat dissolves + karaoke narration.
  */
 export const StoryShort: React.FC<StoryShortProps> = ({
+  slug,
   hook,
-  window,
   ctaSec = SHORTS_CTA_SEC_DEFAULT,
-  sourceVideoPath,
-  sourceTrimmed = true,
+  beats,
+  bedPath,
+  bedAvailable,
 }) => {
   const { fps } = useVideoConfig();
-  const storyFrames = Math.max(
-    1,
-    Math.round((window.endSec - window.startSec) * fps),
+  const frame = useCurrentFrame();
+
+  const storyFrames = shortsStoryFramesAfterCrossfades(
+    beats.map((b) => b.durationSec),
+    fps,
   );
   const ctaFrames = Math.max(1, Math.round(ctaSec * fps));
   const fadeFrames = Math.min(
     storyFrames - 1,
     Math.max(1, Math.round(SHORTS_CTA_FADE_SEC * fps)),
   );
-  const startFromFrame = sourceTrimmed
-    ? 0
-    : Math.round(window.startSec * fps);
+  const ctaFrom = Math.max(0, storyFrames - fadeFrames);
 
-  const frame = useCurrentFrame();
-  // Soft exit: story dims through the last fadeFrames; CTA overlaps that window.
   const storyOpacity = interpolate(
     frame,
     [Math.max(0, storyFrames - fadeFrames), storyFrames],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
-  // Gentle audio rise under the hook, soft duck into CTA.
-  const volume = interpolate(
+  const bedVolume = interpolate(
     frame,
     [
       0,
-      Math.round(1.2 * fps),
+      Math.round(1.5 * fps),
       Math.max(0, storyFrames - fadeFrames),
       storyFrames,
     ],
-    [0.35, 1, 1, 0],
+    [0.2, MUSIC_DUCKED, MUSIC_DUCKED, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
-  if (!sourceVideoPath) {
+  if (beats.length === 0) {
     return (
       <AbsoluteFill
         style={{
@@ -360,30 +375,76 @@ export const StoryShort: React.FC<StoryShortProps> = ({
           textAlign: "center",
         }}
       >
-        Missing short source. Run npm run shorts:render after the long-form MP4 exists.
+        No Shorts beats for this episode.
       </AbsoluteFill>
     );
   }
 
-  // CTA starts during the story fade so the join is a dissolve, not a hard cut.
-  const ctaFrom = Math.max(0, storyFrames - fadeFrames);
+  const seriesChildren: React.ReactNode[] = [];
+  beats.forEach((beat, index) => {
+    const durationInFrames = Math.max(1, Math.round(beat.durationSec * fps));
+    if (index > 0) {
+      seriesChildren.push(
+        <TransitionSeries.Transition
+          key={`fade-${beat.id}`}
+          presentation={fade()}
+          timing={FadeTiming}
+        />,
+      );
+    }
+    seriesChildren.push(
+      <TransitionSeries.Sequence
+        key={beat.id}
+        name={beat.id}
+        durationInFrames={durationInFrames}
+      >
+        <VerticalBeat
+          slug={slug}
+          beat={beat}
+          durationInFrames={durationInFrames}
+          showHook={index === 0}
+          isFirst={index === 0}
+          hook={hook}
+        />
+      </TransitionSeries.Sequence>,
+    );
+  });
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#05080C" }}>
-      <Sequence durationInFrames={storyFrames} name="StoryResolve">
-        <AbsoluteFill style={{ opacity: storyOpacity }}>
-          <VerticalStoryFit
-            sourceVideoPath={sourceVideoPath}
-            startFromFrame={startFromFrame}
-            durationInFrames={storyFrames}
-            volume={volume}
-          />
-          <HookOverlay hook={hook} />
-        </AbsoluteFill>
-      </Sequence>
+      <AbsoluteFill style={{ opacity: storyOpacity }}>
+        <TransitionSeries>{seriesChildren}</TransitionSeries>
+        <SafeAudio
+          name="ShortsBed"
+          srcPath={bedPath || MASTER_AUDIO_PATHS.intro}
+          available={bedAvailable}
+          volume={bedVolume}
+        />
+      </AbsoluteFill>
       <Sequence from={ctaFrom} durationInFrames={ctaFrames} name="QuietMarkCta">
         <QuietMarkCta fadeInFrames={fadeFrames} />
       </Sequence>
     </AbsoluteFill>
   );
 };
+
+/** Stub beat for Remotion defaultProps (Studio extractable). */
+export const emptyShortsBeat = (): ShortsBeat => ({
+  id: "stub",
+  beatIndex: 0,
+  imagePath: "episodes/ep01/images/07-peace-be-still.jpg",
+  text: "",
+  durationSec: 1,
+  narrationFile: null,
+  narrationDurationFrames: null,
+  isInterlude: false,
+  captions: [],
+});
+
+export const shortsStorySec = (beats: ShortsBeat[]): number =>
+  Math.max(
+    1,
+    beats.reduce((sum, b) => sum + b.durationSec, 0),
+  );
+
+export { FPS };

@@ -38,6 +38,7 @@ const FADE_OUT_FRAMES = 8;
  * Karaoke-style narration highlight for bedtime reading: upcoming words stay
  * soft, the reading word eases bright, spoken words ease back to readable.
  * Timing from Whisper-aligned Caption[] when provided.
+ * Layout-stable: opacity/color/glow only — no weight or underline changes.
  */
 export const SyncedNarrationText: React.FC<SyncedNarrationTextProps> = ({
   text,

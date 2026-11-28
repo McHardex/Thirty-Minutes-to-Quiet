@@ -1,8 +1,7 @@
 /**
- * Render the 9:16 story Short for an episode (no full 30:00 re-encode).
+ * Render the native 9:16 story Short for an episode (no long-form re-encode).
  *
- * Requires an existing long-form MP4 at out/<slug>/main/quiet-half-hour.mp4
- * (legacy flat out/<slug>/<slug>.mp4 still accepted). Writes:
+ * Builds full-bleed vertical plates + VO + QuietMark CTA. Writes:
  *   out/<slug>/shorts/story-short.mp4
  *   out/<slug>/shorts/youtube-meta.txt
  *
@@ -23,18 +22,16 @@ import { EPISODE_MODULES, getEpisodeModuleBySlug } from "../src/episodes";
 import {
   SHORTS_CTA_SEC_DEFAULT,
   buildEpisodeShortsPack,
+  listShortsBeats,
   storyShortCompositionId,
+  windowFromShortsBeats,
 } from "../src/timeline/shortsMeta";
 import {
   COMPOSITION_ID_PREFIX,
   type EpisodeModule,
 } from "../src/types/episode";
 import { loadNarrationDurations } from "../src/utils/loadNarrationDurations";
-import {
-  OUT_MAIN_VIDEO,
-  outPackPaths,
-  resolveLongFormMp4,
-} from "../src/utils/outPackPaths";
+import { outPackPaths } from "../src/utils/outPackPaths";
 
 const ROOT = process.cwd();
 const PUBLIC_EPISODES = path.join(ROOT, "public", "episodes");
@@ -62,7 +59,7 @@ const usage = (): never => {
       "  npm run shorts:render -- ep-01-peace-be-still",
       "  npm run shorts:render -- StoryShort-ep-01-peace-be-still",
       "",
-      `Requires: out/<slug>/main/${OUT_MAIN_VIDEO}`,
+      "Native 9:16 Short from story plates + VO (no long-form MP4 required).",
       "",
       "Registered slugs:",
       ...EPISODE_MODULES.map((m) => `  - ${m.slug}`),
@@ -123,7 +120,6 @@ const runRemotion = (args: string[]): void => {
   }
 };
 
-/** Always regenerate Shorts meta + window from live episode timing. */
 const writeShortsMeta = (
   mod: EpisodeModule,
 ): { window: { startSec: number; endSec: number }; metaText: string } => {
@@ -132,21 +128,25 @@ const writeShortsMeta = (
   mkdirSync(publicDir, { recursive: true });
 
   const narration = loadNarrationDurations(slug);
+  const beats = listShortsBeats(mod.episode, narration);
   const pack = buildEpisodeShortsPack(
     mod.episode,
     narration,
     SHORTS_CTA_SEC_DEFAULT,
   );
+  const window =
+    windowFromShortsBeats(mod.episode, narration, beats) ?? pack.window;
 
   writeFileSync(path.join(publicDir, "shorts-meta.txt"), pack.metaText, "utf8");
   writeFileSync(
     path.join(publicDir, "shorts-window.json"),
     JSON.stringify(
       {
-        startSec: pack.window.startSec,
-        endSec: pack.window.endSec,
+        startSec: window.startSec,
+        endSec: window.endSec,
         ctaSec: SHORTS_CTA_SEC_DEFAULT,
-        note: "Story resolve window (seconds on long-form timeline)",
+        beats: beats.map((b) => b.id),
+        note: "Native vertical Short — resolve beats (not a long-form crop)",
       },
       null,
       2,
@@ -154,7 +154,7 @@ const writeShortsMeta = (
     "utf8",
   );
 
-  return { window: pack.window, metaText: pack.metaText };
+  return { window, metaText: pack.metaText };
 };
 
 const main = (): void => {
@@ -167,81 +167,31 @@ const main = (): void => {
   const slug = mod.slug;
   const compositionId = storyShortCompositionId(slug);
   const pack = outPackPaths(OUT_ROOT, slug);
-  const longFormMp4 = resolveLongFormMp4(OUT_ROOT, slug);
-
-  if (!longFormMp4) {
-    console.error(
-      [
-        `Missing long-form MP4 for ${slug}.`,
-        `Expected: ${pack.mainVideo}`,
-        `Render the episode first: npm run episode:render -- ${slug}`,
-      ].join("\n"),
-    );
-    process.exit(1);
-  }
 
   const { window, metaText } = writeShortsMeta(mod);
   mkdirSync(pack.shortsDir, { recursive: true });
-
   writeFileSync(pack.shortsMeta, metaText, "utf8");
 
-  // Remotion serves public/ into the bundle — extract a real trim so
-  // OffthreadVideo can read it (gitignore: _short-source.mp4).
-  const publicDir = path.join(PUBLIC_EPISODES, slug);
-  mkdirSync(publicDir, { recursive: true });
-  const sourceName = "_short-source.mp4";
-  const sourceAbs = path.join(publicDir, sourceName);
-  const sourcePublicRel = `episodes/${slug}/${sourceName}`;
-  const storyDur = Math.max(0.5, window.endSec - window.startSec);
-
-  if (existsSync(sourceAbs)) {
-    unlinkSync(sourceAbs);
-  }
-
-  console.log(
-    `Extracting story window ${window.startSec.toFixed(2)}s → ${window.endSec.toFixed(2)}s…`,
+  // Drop legacy extract staging if present.
+  const legacySource = path.join(
+    PUBLIC_EPISODES,
+    slug,
+    "_short-source.mp4",
   );
-  const ffmpeg = spawnSync(
-    "ffmpeg",
-    [
-      "-y",
-      "-ss",
-      String(window.startSec),
-      "-i",
-      longFormMp4,
-      "-t",
-      String(storyDur),
-      "-c:v",
-      "libx264",
-      "-preset",
-      "veryfast",
-      "-crf",
-      "18",
-      "-c:a",
-      "aac",
-      "-b:a",
-      "192k",
-      "-movflags",
-      "+faststart",
-      sourceAbs,
-    ],
-    { cwd: ROOT, stdio: "inherit" },
-  );
-  if (ffmpeg.status !== 0 || !existsSync(sourceAbs)) {
-    throw new Error(
-      `ffmpeg extract failed for ${slug} (exit ${ffmpeg.status ?? "unknown"})`,
-    );
+  if (existsSync(legacySource)) {
+    unlinkSync(legacySource);
   }
-  console.log(`Staged short source → ${sourcePublicRel}`);
 
   const props = {
     slug,
     hook: mod.episode.title,
     window,
     ctaSec: SHORTS_CTA_SEC_DEFAULT,
-    sourceVideoPath: sourcePublicRel,
-    sourceTrimmed: true,
   };
+
+  console.log(
+    `Rendering native vertical Short (${window.startSec.toFixed(1)}s → ${window.endSec.toFixed(1)}s resolve beats)…`,
+  );
 
   runRemotion([
     "render",
@@ -253,12 +203,15 @@ const main = (): void => {
     `--props=${JSON.stringify(props)}`,
   ]);
 
-  // Drop legacy Shorts filenames if present.
   for (const legacy of [
     path.join(pack.shortsDir, `${slug}-story-short.mp4`),
     path.join(pack.shortsDir, "shorts-meta.txt"),
   ]) {
-    if (existsSync(legacy) && legacy !== pack.shortsVideo && legacy !== pack.shortsMeta) {
+    if (
+      existsSync(legacy) &&
+      legacy !== pack.shortsVideo &&
+      legacy !== pack.shortsMeta
+    ) {
       unlinkSync(legacy);
     }
   }

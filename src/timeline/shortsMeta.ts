@@ -43,8 +43,8 @@ export const SHORTS_COMPOSITION_ID_PREFIX = "StoryShort";
 export const SHORTS_CTA_SEC_DEFAULT = 5;
 /** Soft dissolve story → CTA (shared by composition duration math). */
 export const SHORTS_CTA_FADE_SEC = 1.8;
-/** Picture dissolve between Shorts beats (a touch shorter than long-form 4s). */
-export const SHORTS_CROSSFADE_SEC = 2.8;
+/** Picture dissolve between Shorts beats (near long-form 4s so the cut reads soft). */
+export const SHORTS_CROSSFADE_SEC = 3.5;
 export const SHORTS_CROSSFADE_FRAMES = SHORTS_CROSSFADE_SEC * FPS;
 export const SHORTS_WIDTH = 1080;
 export const SHORTS_HEIGHT = 1920;

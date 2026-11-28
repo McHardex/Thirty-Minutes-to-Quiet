@@ -6,6 +6,7 @@ import {
 } from "./components/EpisodeThumbnail";
 import {
   StoryShort,
+  emptyShortsBeat,
   type StoryShortProps,
 } from "./compositions/StoryShort";
 import {
@@ -32,10 +33,15 @@ import {
   SHORTS_CTA_SEC_DEFAULT,
   SHORTS_HEIGHT,
   SHORTS_WIDTH,
+  listShortsBeats,
   resolveStoryShortWindow,
+  shortsStoryFramesAfterCrossfades,
   storyShortDurationInFrames,
+  windowFromShortsBeats,
 } from "./timeline/shortsMeta";
+import { storyPartCaptionKey } from "./types/wordCaptions";
 import {
+  MASTER_AUDIO_PATHS,
   getQuietHalfHourDurationInFrames,
   INTERLUDE_BED_PATHS,
   resolveLullabyDurationInFrames,
@@ -229,16 +235,31 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
   StoryShortProps
 > = async ({ props }) => {
   const episode = resolveEpisodeOrThrow(props.slug);
-  const narration = await fetchNarrationDurations(props.slug);
-  const window = resolveStoryShortWindow(episode, narration);
+  const [narration, wordCaptions] = await Promise.all([
+    fetchNarrationDurations(props.slug),
+    fetchWordCaptions(props.slug),
+  ]);
+  const scenes = wordCaptions?.scenes ?? null;
+  const beats = listShortsBeats(episode, narration).map((beat) => ({
+    ...beat,
+    captions: scenes?.[storyPartCaptionKey(2, beat.beatIndex)] ?? [],
+  }));
+  const fromBeats = windowFromShortsBeats(episode, narration, beats);
+  const window =
+    fromBeats ?? resolveStoryShortWindow(episode, narration);
   const ctaSec =
     typeof props.ctaSec === "number" && props.ctaSec > 0
       ? props.ctaSec
       : SHORTS_CTA_SEC_DEFAULT;
-  const storySec = Math.max(0.5, window.endSec - window.startSec);
+  const storyFrames = shortsStoryFramesAfterCrossfades(
+    beats.map((b) => b.durationSec),
+    FPS,
+  );
+  const bedPath = MASTER_AUDIO_PATHS.lullaby(episode.lullabyVariation);
+  const bedAvailable = publicMediaExists(bedPath);
 
   return {
-    durationInFrames: storyShortDurationInFrames(storySec, ctaSec, FPS),
+    durationInFrames: storyShortDurationInFrames(storyFrames, ctaSec, FPS),
     fps: FPS,
     width: SHORTS_WIDTH,
     height: SHORTS_HEIGHT,
@@ -247,8 +268,9 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
       hook: props.hook.trim().length > 0 ? props.hook : episode.title,
       window,
       ctaSec,
-      // Path supplied by scripts/render-short.ts (--props).
-      sourceVideoPath: props.sourceVideoPath,
+      beats,
+      bedPath,
+      bedAvailable,
     },
   };
 };
@@ -421,8 +443,8 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={thumbnailCalculateMetadata}
       />
       {/*
-        Story Short (9:16) — last ~40s of Story + QuietMark CTA.
-        Needs out/<slug>/main/quiet-half-hour.mp4; render via npm run shorts:render.
+        Native 9:16 story Short — full-bleed plates + VO (not a long-form crop).
+        Render: npm run shorts:render -- <slug>
       */}
       <Composition
         id="StoryShort-ep-01-peace-be-still"
@@ -434,10 +456,11 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           slug: "ep-01-peace-be-still",
           hook: "Peace, Be Still",
-          window: { startSec: 196, endSec: 236 },
+          window: { startSec: 193, endSec: 224 },
           ctaSec: 5,
-          sourceVideoPath: "",
-          sourceTrimmed: true,
+          beats: [emptyShortsBeat()],
+          bedPath: "assets/master/lullaby-1.mp3",
+          bedAvailable: false,
         }}
         calculateMetadata={storyShortCalculateMetadata}
       />
@@ -453,8 +476,9 @@ export const RemotionRoot: React.FC = () => {
           hook: "David and Goliath",
           window: { startSec: 0, endSec: 40 },
           ctaSec: 5,
-          sourceVideoPath: "",
-          sourceTrimmed: true,
+          beats: [emptyShortsBeat()],
+          bedPath: "assets/master/lullaby-2.mp3",
+          bedAvailable: false,
         }}
         calculateMetadata={storyShortCalculateMetadata}
       />
