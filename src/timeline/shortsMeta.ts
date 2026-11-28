@@ -248,13 +248,16 @@ export type BuildShortsMetaArgs = {
 export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
   const ctaSec = args.ctaSec ?? SHORTS_CTA_SEC_DEFAULT;
   const hookTag = `#${args.hook.replace(/[^a-zA-Z0-9]+/g, "")}`;
+  const longFormUrlPlaceholder =
+    "[paste full Quiet Half-Hour video URL here — https://…]";
+
   const description = [
     `${args.hook} — from tonight’s ${YOUTUBE_BRAND.ritualShort}.`,
     ``,
     `A calm Bible moment for kids. The full 30-minute Christian bedtime routine is on the channel: story, prayer, and a familiar night song.`,
     ``,
-    `▶ Watch the full ${YOUTUBE_BRAND.ritualShort}:`,
-    args.longFormTitle,
+    `▶ Watch the full ${YOUTUBE_BRAND.ritualShort} (${args.longFormTitle}):`,
+    longFormUrlPlaceholder,
     ``,
     `Press play when lights go down.`,
     ``,
@@ -262,7 +265,7 @@ export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
   ].join("\n");
 
   const pinned = [
-    `Full ${YOUTUBE_BRAND.ritualShort} (30 min) → [paste long-form video URL here]`,
+    `Full ${YOUTUBE_BRAND.ritualShort} (30 min) → ${longFormUrlPlaceholder}`,
     ``,
     `Tonight: ${args.hook} — Bible story, prayer, and ${args.nightSong}. Press play when lights go down.`,
   ].join("\n");
@@ -280,7 +283,7 @@ export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
     "=== PINNED COMMENT (paste as first comment) ===",
     pinned,
     "",
-    "=== RELATED VIDEO ===",
+    "=== RELATED VIDEO (Studio: add related video — pick the long-form episode; not a paste field) ===",
     args.longFormTitle,
     "",
     "=== CUT WINDOW ===",

@@ -22,6 +22,8 @@ out/<slug>/
 
 Paste packs use `=== TITLE / DESCRIPTION / TAGS / … ===` sections. **Tags** go in Studio → Details → **Show more** → Tags (not the description). If Made for kids hides Tags, skip that block.
 
+Description + pinned comment include `[paste full Quiet Half-Hour video URL here — https://…]` — replace with the long-form watch link (unlisted or public). **Related video** is set in Studio (pick the episode), not pasted as text.
+
 ---
 
 ## Terminal
