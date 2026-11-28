@@ -36,6 +36,7 @@ import {
   listShortsBeats,
   resolveStoryShortWindow,
   shortsStoryFramesAfterCrossfades,
+  shortsVerticalPlatePath,
   storyShortDurationInFrames,
   windowFromShortsBeats,
 } from "./timeline/shortsMeta";
@@ -240,13 +241,15 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
     fetchWordCaptions(props.slug),
   ]);
   const scenes = wordCaptions?.scenes ?? null;
-  const heroImagePath = `episodes/${props.slug}/thumbnail-art.png`;
-  const beats = listShortsBeats(episode, narration, {
-    heroImagePath: publicMediaExists(heroImagePath) ? heroImagePath : null,
-  }).map((beat) => ({
-    ...beat,
-    captions: scenes?.[storyPartCaptionKey(2, beat.beatIndex)] ?? [],
-  }));
+  const beats = listShortsBeats(episode, narration).map((beat) => {
+    const vertical = shortsVerticalPlatePath(beat.imagePath);
+    return {
+      ...beat,
+      // Prefer true 9:16 Shorts plates when present — full-bleed like long-form.
+      imagePath: publicMediaExists(vertical) ? vertical : beat.imagePath,
+      captions: scenes?.[storyPartCaptionKey(2, beat.beatIndex)] ?? [],
+    };
+  });
   const fromBeats = windowFromShortsBeats(episode, narration, beats);
   const window =
     fromBeats ?? resolveStoryShortWindow(episode, narration);

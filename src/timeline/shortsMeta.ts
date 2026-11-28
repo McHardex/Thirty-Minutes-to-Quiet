@@ -118,6 +118,23 @@ const isAtmospherePlate = (imagePath: string): boolean =>
   /(?:^|\/)atmosphere-/i.test(imagePath);
 
 /**
+ * Companion 9:16 plate for Shorts, when authored beside the long-form still:
+ * `episodes/ep02/images/06-david-speaks.jpg`
+ * → `episodes/ep02/images/shorts/06-david-speaks.jpg`
+ */
+export const shortsVerticalPlatePath = (imagePath: string): string => {
+  const trimmed = imagePath.trim();
+  const slash = trimmed.lastIndexOf("/");
+  if (slash < 0) {
+    return `shorts/${trimmed}`;
+  }
+  return `${trimmed.slice(0, slash)}/shorts/${trimmed.slice(slash + 1)}`;
+};
+
+export const isShortsVerticalPlate = (imagePath: string): boolean =>
+  /\/images\/shorts\//i.test(imagePath);
+
+/**
  * Resolve beats for a native vertical Short: first spoken storyPart2 beat
  * (the resolve) + following *story* beats until ~SHORTS_STORY_TARGET_SEC.
  * Skips atmosphere interludes so we keep David/Goliath (or Jesus) plates,

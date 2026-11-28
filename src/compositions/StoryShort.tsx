@@ -25,6 +25,7 @@ import {
   SHORTS_CROSSFADE_FRAMES,
   SHORTS_CTA_FADE_SEC,
   SHORTS_CTA_SEC_DEFAULT,
+  isShortsVerticalPlate,
   shortsStoryFramesAfterCrossfades,
   type ShortsBeat,
   type ShortsWindow,
@@ -33,8 +34,8 @@ import { YOUTUBE_BRAND } from "../timeline/youtubeMeta";
 import { MASTER_AUDIO_PATHS } from "../types/episode";
 import { narrationAudioPublicPath } from "../types/narration";
 
-/** First seconds: big hook on calm picture — scroll-stop window. */
-export const SHORTS_HOOK_SEC = 5;
+/** First seconds: big hook on full-bleed story art — scroll-stop, then VO. */
+export const SHORTS_HOOK_SEC = 2.8;
 
 const FadeTiming = linearTiming({
   durationInFrames: SHORTS_CROSSFADE_FRAMES,
@@ -209,9 +210,9 @@ const VerticalBeat: React.FC<{
           beat.isInterlude ? "drift" : kenBurnsForBeatIndex(beat.beatIndex)
         }
         durationInFrames={durationInFrames}
-        // 16:9 story plates → show the full scene on a blurred fill (not a
-        // center crop that drops edge subjects like David / Goliath).
-        fit="blur-fill"
+        // True 9:16 Shorts plates → full-bleed cover (same feel as long-form).
+        // Landscape-only fallback → blur-fill so edge subjects are not cropped out.
+        fit={isShortsVerticalPlate(beat.imagePath) ? "cover" : "blur-fill"}
         vignette={beat.isInterlude ? 0.62 : 0.5}
         dim={beat.isInterlude ? 0.36 : 0.28}
         motionAmount={beat.isInterlude ? 0.3 : 0.45}
@@ -293,28 +294,28 @@ const QuietMarkCta: React.FC<{ fadeInFrames: number }> = ({ fadeInFrames }) => {
           style={{
             margin: 0,
             color: CREAM_TEXT,
-            opacity: 0.88,
+            opacity: 0.92,
             fontFamily: "Georgia, 'Times New Roman', serif",
-            fontSize: 42,
-            lineHeight: 1.25,
+            fontSize: 44,
+            lineHeight: 1.22,
             textAlign: "center",
             textShadow: "0 2px 20px rgba(0, 0, 0, 0.5)",
           }}
         >
-          Full 30-min Quiet Half-Hour on the channel
+          Watch the full Quiet Half-Hour tonight
         </p>
         <p
           style={{
             margin: 0,
             color: CREAM_TEXT,
-            opacity: 0.5,
+            opacity: 0.55,
             fontFamily: "Georgia, 'Times New Roman', serif",
-            fontSize: 22,
-            letterSpacing: "0.16em",
+            fontSize: 24,
+            letterSpacing: "0.14em",
             textTransform: "uppercase",
           }}
         >
-          {YOUTUBE_BRAND.ritualShort}
+          30 minutes · story, prayer, night song
         </p>
       </div>
     </AbsoluteFill>
@@ -322,7 +323,9 @@ const QuietMarkCta: React.FC<{ fadeInFrames: number }> = ({ fadeInFrames }) => {
 };
 
 /**
- * Native 9:16 story Short — soft beat dissolves + karaoke narration.
+ * Native Remotion 9:16 story Short (not a crop of the long-form MP4).
+ * Job: stop the scroll → feel the resolve → send parents to the full
+ * Quiet Half-Hour. Prefers `images/shorts/` 9:16 plates when present.
  */
 export const StoryShort: React.FC<StoryShortProps> = ({
   slug,

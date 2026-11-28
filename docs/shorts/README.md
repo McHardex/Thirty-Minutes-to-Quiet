@@ -20,9 +20,15 @@ out/<slug>/
     youtube-meta.txt
 ```
 
+## What a Short is
+
+**Not** a cut/crop of the 30-min MP4. A separate Remotion composition (`StoryShort`) at 1080×1920: same calm karaoke + soft dissolves as long-form, directed as a **scroll-stop ad** whose job is: pause → watch the resolve → open the full Quiet Half-Hour.
+
+**Art:** prefer true **9:16** plates under `public/episodes/epXX/images/shorts/` (full-bleed cover). Landscape-only stills are a fallback. Long-form keeps 16:9 plates.
+
 Paste packs use `=== TITLE / DESCRIPTION / TAGS / … ===` sections. **Tags** go in Studio → Details → **Show more** → Tags (not the description). If Made for kids hides Tags, skip that block.
 
-Description + pinned comment include `[paste full Quiet Half-Hour video URL here — https://…]` — replace with the long-form watch link (unlisted or public). **Related video** is set in Studio (pick the episode), not pasted as text.
+Description + pinned comment include `[paste full Quiet Half-Hour video URL here — https://…]` — replace with the long-form watch link (unlisted or public). **Related video** is disabled for Made for kids — use the URL instead.
 
 ---
 

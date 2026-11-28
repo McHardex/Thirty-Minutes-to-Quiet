@@ -35,4 +35,16 @@ Curated art (ask-first direction: small David with sling/catapult, very big Goli
 
 `public/episodes/ep-02-david-and-goliath/thumbnail-art.png`
 
-Motion is applied in Remotion via `KenBurnsImage` plus `TransitionSeries` fades. Story plates are 1280×720 (16:9).
+Motion is applied in Remotion via `KenBurnsImage` plus `TransitionSeries` fades. Long-form story plates are 1280×720 (16:9).
+
+## Shorts plates (9:16)
+
+True vertical stills for `StoryShort` (full-bleed — not a crop of the long-form). Prefer these when present:
+
+| File | Scene |
+| --- | --- |
+| `shorts/01-david-goliath.jpg` | David with sling facing Goliath (hero / scroll-stop) |
+| `shorts/06-david-speaks.jpg` | Same confrontation beat (maps to storyPart2-01) |
+| `shorts/07-lord-helps.jpg` | David after faith / soft light (payoff beat) |
+
+Path pattern the renderer looks for: `episodes/epXX/images/shorts/<same-filename-as-long-form>`.

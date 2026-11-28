@@ -23,6 +23,7 @@ import {
   SHORTS_CTA_SEC_DEFAULT,
   buildEpisodeShortsPack,
   listShortsBeats,
+  shortsVerticalPlatePath,
   storyShortCompositionId,
   windowFromShortsBeats,
 } from "../src/timeline/shortsMeta";
@@ -128,11 +129,10 @@ const writeShortsMeta = (
   mkdirSync(publicDir, { recursive: true });
 
   const narration = loadNarrationDurations(slug);
-  const heroImagePath = `episodes/${slug}/thumbnail-art.png`;
-  const beats = listShortsBeats(mod.episode, narration, {
-    heroImagePath: existsSync(path.join(ROOT, "public", heroImagePath))
-      ? heroImagePath
-      : null,
+  const beats = listShortsBeats(mod.episode, narration).map((beat) => {
+    const vertical = shortsVerticalPlatePath(beat.imagePath);
+    const abs = path.join(ROOT, "public", vertical);
+    return existsSync(abs) ? { ...beat, imagePath: vertical } : beat;
   });
   const pack = buildEpisodeShortsPack(
     mod.episode,
