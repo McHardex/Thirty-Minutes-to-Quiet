@@ -272,33 +272,45 @@ export const buildYoutubeUploadMeta = (
   };
 };
 
+/** Paths next to youtube-meta.txt in the upload pack (public or out/main). */
+export type YoutubeMetaAssetPaths = {
+  enSrt?: string;
+  nlSrt?: string;
+  thumbnail?: string;
+};
+
 /**
  * Ready-to-paste youtube-meta.txt for the episode public + out upload pack.
  *
- * Shape:
- *   TITLE: / DESCRIPTION: / TAGS: / CHAPTERS:
+ * Sections are labeled for wholesale copy into YouTube Studio. Description
+ * already includes chapter timestamps (no separate CHAPTERS block).
  */
 export const buildYoutubeMeta = (
   episode: EpisodeConfig,
   narration: NarrationDurations | null = null,
+  assetPaths: YoutubeMetaAssetPaths = {},
 ): string => {
   const meta = buildYoutubeUploadMeta(episode, narration);
-  const chapterLines = meta.chapters
-    .map((c) => `${c.timestamp} ${c.label}`)
-    .join("\n");
+  const enSrt = assetPaths.enSrt ?? "en.srt";
+  const nlSrt = assetPaths.nlSrt ?? "nl.srt";
+  const thumbnail = assetPaths.thumbnail ?? "thumbnail.png";
 
   return [
-    "TITLE:",
+    "=== TITLE (paste into Title) ===",
     meta.title,
     "",
-    "DESCRIPTION:",
+    "=== DESCRIPTION (paste into Description — includes chapters) ===",
     meta.description,
     "",
-    "TAGS:",
+    "=== TAGS (paste into Tags / Show more) ===",
     meta.tags.join(", "),
     "",
-    "CHAPTERS:",
-    chapterLines,
+    "=== SUBTITLES ===",
+    `EN: ${enSrt}`,
+    `NL: ${nlSrt}`,
+    "",
+    "=== THUMBNAIL ===",
+    thumbnail,
     "",
   ].join("\n");
 };

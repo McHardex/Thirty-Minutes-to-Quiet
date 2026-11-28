@@ -4,6 +4,7 @@ import {
   type EpisodeConfig,
 } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
+import { resolveSceneDurations } from "../utils/narrationTiming";
 import { getQuietHalfHourSections } from "./sections";
 import {
   buildYoutubeTitle,
@@ -13,6 +14,23 @@ import {
   scriptureBookChapter,
   YOUTUBE_BRAND,
 } from "./youtubeMeta";
+
+/** One vertical Short scene (native 9:16 — not a crop of the long-form). */
+export type ShortsBeat = {
+  id: string;
+  beatIndex: number;
+  imagePath: string;
+  text: string;
+  durationSec: number;
+  narrationFile: string | null;
+  narrationDurationFrames: number | null;
+  isInterlude: boolean;
+  /** Whisper-aligned karaoke captions (scene-local ms), optional. */
+  captions?: { text: string; startMs: number; endMs: number }[];
+};
+
+/** Target story length before CTA (seconds). */
+export const SHORTS_STORY_TARGET_SEC = 38;
 
 /** Story-resolve window only (seconds on the long-form timeline). */
 export type ShortsWindow = {
@@ -25,17 +43,33 @@ export const SHORTS_COMPOSITION_ID_PREFIX = "StoryShort";
 export const SHORTS_CTA_SEC_DEFAULT = 5;
 /** Soft dissolve story → CTA (shared by composition duration math). */
 export const SHORTS_CTA_FADE_SEC = 1.8;
+/** Picture dissolve between Shorts beats (a touch shorter than long-form 4s). */
+export const SHORTS_CROSSFADE_SEC = 2.8;
+export const SHORTS_CROSSFADE_FRAMES = SHORTS_CROSSFADE_SEC * FPS;
 export const SHORTS_WIDTH = 1080;
 export const SHORTS_HEIGHT = 1920;
 
+/** Story timeline frames after beat crossfades. */
+export const shortsStoryFramesAfterCrossfades = (
+  beatDurationSecs: number[],
+  fps: number = FPS,
+  crossfadeFrames: number = SHORTS_CROSSFADE_FRAMES,
+): number => {
+  const beatFrames = beatDurationSecs.map((sec) =>
+    Math.max(1, Math.round(sec * fps)),
+  );
+  const raw = beatFrames.reduce((sum, n) => sum + n, 0);
+  const overlaps = Math.max(0, beatFrames.length - 1) * crossfadeFrames;
+  return Math.max(1, raw - overlaps);
+};
+
 /** Total Short length in frames: story + CTA − dissolve overlap. */
 export const storyShortDurationInFrames = (
-  storySec: number,
+  storyFrames: number,
   ctaSec: number = SHORTS_CTA_SEC_DEFAULT,
   fps: number = FPS,
   fadeSec: number = SHORTS_CTA_FADE_SEC,
 ): number => {
-  const storyFrames = Math.max(1, Math.round(storySec * fps));
   const ctaFrames = Math.max(1, Math.round(ctaSec * fps));
   const fadeFrames = Math.min(
     storyFrames - 1,
@@ -80,8 +114,85 @@ const resolveWindowFromStoryPayoff = (
 };
 
 /**
- * Resolve Shorts window: episode.shorts override → story resolve payoff →
- * else last 40s of Story.
+ * Resolve beats for a native vertical Short: first spoken storyPart2 beat
+ * (the resolve) + following beats until ~SHORTS_STORY_TARGET_SEC.
+ */
+export const listShortsBeats = (
+  episode: EpisodeConfig,
+  narration: NarrationDurations | null = null,
+): ShortsBeat[] => {
+  const timing = resolveSceneDurations(episode, narration);
+  const beats: ShortsBeat[] = [];
+  let started = false;
+  let totalSec = 0;
+
+  for (let i = 0; i < episode.storyPart2.length; i++) {
+    const beat = episode.storyPart2[i]!;
+    const isInterlude = beat.kind === "interlude";
+    if (!started) {
+      if (isInterlude) {
+        continue;
+      }
+      started = true;
+    }
+    const durationSec = timing.storyPart2[i] ?? beat.durationSec;
+    const clip = narration?.storyPart2[i];
+    beats.push({
+      id: `story2-${String(i + 1).padStart(2, "0")}`,
+      beatIndex: i,
+      imagePath: beat.imagePath,
+      text: beat.text,
+      durationSec,
+      narrationFile: clip?.file ?? null,
+      narrationDurationFrames: clip?.durationFrames ?? null,
+      isInterlude,
+    });
+    totalSec += durationSec;
+    const hasCalm = beats.some((b) => b.isInterlude);
+    // Prefer resolve + calm interlude as a complete micro-story; only keep
+    // going if still short of the target.
+    if (hasCalm && beats.length >= 2 && totalSec >= 28) {
+      break;
+    }
+    if (totalSec >= SHORTS_STORY_TARGET_SEC) {
+      break;
+    }
+  }
+
+  return beats;
+};
+
+/** Absolute long-form window covering the selected Shorts beats (for meta). */
+export const windowFromShortsBeats = (
+  episode: EpisodeConfig,
+  narration: NarrationDurations | null,
+  beats: ShortsBeat[],
+): ShortsWindow | null => {
+  if (beats.length === 0) {
+    return null;
+  }
+  const sections = getQuietHalfHourSections(episode, narration);
+  const first = beats[0]!;
+  const last = beats[beats.length - 1]!;
+  const startSection = sections.find(
+    (s) => s.kind === "story2" && s.beatIndex === first.beatIndex,
+  );
+  const endSection = sections.find(
+    (s) => s.kind === "story2" && s.beatIndex === last.beatIndex,
+  );
+  if (!startSection || !endSection) {
+    return null;
+  }
+  return {
+    startSec: startSection.startFrame / FPS,
+    endSec:
+      (endSection.startFrame + endSection.durationInFrames) / FPS,
+  };
+};
+
+/**
+ * Resolve Shorts window: episode.shorts override → beats-derived window →
+ * story resolve payoff → else last 40s of Story.
  */
 export const resolveStoryShortWindow = (
   episode: EpisodeConfig,
@@ -99,6 +210,11 @@ export const resolveStoryShortWindow = (
       startSec: Math.max(bounds.startSec, override.startSec),
       endSec: Math.min(bounds.endSec, override.endSec),
     };
+  }
+  const beats = listShortsBeats(episode, narration);
+  const fromBeats = windowFromShortsBeats(episode, narration, beats);
+  if (fromBeats) {
+    return fromBeats;
   }
   return (
     resolveWindowFromStoryPayoff(episode, narration) ??
@@ -152,22 +268,22 @@ export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
   ].join("\n");
 
   return [
-    "TITLE:",
+    "=== TITLE (paste into Title) ===",
     `${args.hook} — Christian bedtime for kids`,
     "",
-    "DESCRIPTION:",
+    "=== DESCRIPTION (paste into Description) ===",
     description,
     "",
-    "TAGS:",
+    "=== TAGS (paste into Tags / Show more) ===",
     args.tags.join(", "),
     "",
-    "PINNED_COMMENT:",
+    "=== PINNED COMMENT (paste as first comment) ===",
     pinned,
     "",
-    "RELATED_VIDEO:",
+    "=== RELATED VIDEO ===",
     args.longFormTitle,
     "",
-    "CUT_WINDOW:",
+    "=== CUT WINDOW ===",
     formatCutWindow(args.window, ctaSec),
     "",
   ].join("\n");
