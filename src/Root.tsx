@@ -240,7 +240,10 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
     fetchWordCaptions(props.slug),
   ]);
   const scenes = wordCaptions?.scenes ?? null;
-  const beats = listShortsBeats(episode, narration).map((beat) => ({
+  const heroImagePath = `episodes/${props.slug}/thumbnail-art.png`;
+  const beats = listShortsBeats(episode, narration, {
+    heroImagePath: publicMediaExists(heroImagePath) ? heroImagePath : null,
+  }).map((beat) => ({
     ...beat,
     captions: scenes?.[storyPartCaptionKey(2, beat.beatIndex)] ?? [],
   }));

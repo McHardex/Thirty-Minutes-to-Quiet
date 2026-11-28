@@ -209,9 +209,12 @@ const VerticalBeat: React.FC<{
           beat.isInterlude ? "drift" : kenBurnsForBeatIndex(beat.beatIndex)
         }
         durationInFrames={durationInFrames}
-        vignette={beat.isInterlude ? 0.7 : 0.58}
-        dim={beat.isInterlude ? 0.4 : 0.32}
-        motionAmount={beat.isInterlude ? 0.35 : 0.55}
+        // 16:9 story plates → show the full scene on a blurred fill (not a
+        // center crop that drops edge subjects like David / Goliath).
+        fit="blur-fill"
+        vignette={beat.isInterlude ? 0.62 : 0.5}
+        dim={beat.isInterlude ? 0.36 : 0.28}
+        motionAmount={beat.isInterlude ? 0.3 : 0.45}
         motionEase="decelerate"
       />
       {bridgeDark > 0.01 ? (

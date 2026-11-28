@@ -113,13 +113,29 @@ const resolveWindowFromStoryPayoff = (
   return { startSec, endSec };
 };
 
+/** Atmosphere beds are fine in long-form; Shorts need story pictures on screen. */
+const isAtmospherePlate = (imagePath: string): boolean =>
+  /(?:^|\/)atmosphere-/i.test(imagePath);
+
 /**
  * Resolve beats for a native vertical Short: first spoken storyPart2 beat
- * (the resolve) + following beats until ~SHORTS_STORY_TARGET_SEC.
+ * (the resolve) + following *story* beats until ~SHORTS_STORY_TARGET_SEC.
+ * Skips atmosphere interludes so we keep David/Goliath (or Jesus) plates,
+ * not a sleep bed that crops badly in 9:16.
  */
+export type ListShortsBeatsOptions = {
+  /**
+   * Optional hero still for beat 0 (usually `episodes/<slug>/thumbnail-art.png`).
+   * Thumb art is composed to read the story at a glance — better Shorts open
+   * than a wide landscape plate cropped or letterboxed in 9:16.
+   */
+  heroImagePath?: string | null;
+};
+
 export const listShortsBeats = (
   episode: EpisodeConfig,
   narration: NarrationDurations | null = null,
+  options: ListShortsBeatsOptions = {},
 ): ShortsBeat[] => {
   const timing = resolveSceneDurations(episode, narration);
   const beats: ShortsBeat[] = [];
@@ -134,6 +150,8 @@ export const listShortsBeats = (
         continue;
       }
       started = true;
+    } else if (isAtmospherePlate(beat.imagePath)) {
+      continue;
     }
     const durationSec = timing.storyPart2[i] ?? beat.durationSec;
     const clip = narration?.storyPart2[i];
@@ -148,15 +166,17 @@ export const listShortsBeats = (
       isInterlude,
     });
     totalSec += durationSec;
-    const hasCalm = beats.some((b) => b.isInterlude);
-    // Prefer resolve + calm interlude as a complete micro-story; only keep
-    // going if still short of the target.
-    if (hasCalm && beats.length >= 2 && totalSec >= 28) {
+    if (beats.length >= 2 && totalSec >= SHORTS_STORY_TARGET_SEC) {
       break;
     }
-    if (totalSec >= SHORTS_STORY_TARGET_SEC) {
+    if (totalSec >= SHORTS_STORY_TARGET_SEC + 12) {
       break;
     }
+  }
+
+  const hero = options.heroImagePath?.trim();
+  if (hero && beats.length > 0) {
+    beats[0] = { ...beats[0]!, imagePath: hero };
   }
 
   return beats;

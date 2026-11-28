@@ -18,6 +18,8 @@ export type KenBurnsDirection =
 
 export type KenBurnsMotionEase = "linear" | "decelerate";
 
+export type KenBurnsFit = "cover" | "blur-fill";
+
 export type KenBurnsImageProps = {
   /** Path relative to `public/`. */
   srcPath: string;
@@ -42,6 +44,12 @@ export type KenBurnsImageProps = {
    * parent dimming the room, not a steady sightseeing pan.
    */
   motionEase?: KenBurnsMotionEase;
+  /**
+   * `cover` — fill the frame (16:9 → 9:16 crops sides; long-form default).
+   * `blur-fill` — show the full plate letterboxed on a blurred cover of itself
+   * (Shorts: keeps edge subjects like David + Goliath in view).
+   */
+  fit?: KenBurnsFit;
 };
 
 /**
@@ -56,6 +64,7 @@ export const KenBurnsImage: React.FC<KenBurnsImageProps> = ({
   dim = 0.35,
   motionAmount = 1,
   motionEase = "linear",
+  fit = "cover",
 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames: compositionDuration } = useVideoConfig();
@@ -70,13 +79,16 @@ export const KenBurnsImage: React.FC<KenBurnsImageProps> = ({
       ? 1 - Math.pow(1 - linearT, 3)
       : linearT;
   const amount = Math.max(0, Math.min(1, motionAmount));
+  // Blur-fill already shows the whole plate — keep motion as a soft zoom only.
+  const motionScale =
+    fit === "blur-fill" ? Math.min(1, amount) * 0.45 : amount;
 
   let scale = 1.08;
   let translateX = 0;
   let translateY = 0;
 
   const mix = (from: number, to: number): number =>
-    from + (to - from) * t * amount;
+    from + (to - from) * t * motionScale;
 
   switch (direction) {
     case "zoom-in":
@@ -87,15 +99,15 @@ export const KenBurnsImage: React.FC<KenBurnsImageProps> = ({
       scale = mix(1.14, 1.05);
       break;
     case "pan-left":
-      scale = 1.08 + 0.06 * amount;
+      scale = 1.08 + 0.06 * motionScale;
       translateX = mix(2.5, -2.5);
       break;
     case "pan-right":
-      scale = 1.08 + 0.06 * amount;
+      scale = 1.08 + 0.06 * motionScale;
       translateX = mix(-2.5, 2.5);
       break;
     case "pan-up":
-      scale = 1.08 + 0.04 * amount;
+      scale = 1.08 + 0.04 * motionScale;
       translateY = mix(2, -2);
       break;
     case "drift":
@@ -107,23 +119,71 @@ export const KenBurnsImage: React.FC<KenBurnsImageProps> = ({
       break;
   }
 
+  const src = staticFile(srcPath);
+
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0A0C12" }}>
-      <AbsoluteFill
-        style={{
-          transform: `scale(${scale}) translate(${translateX}%, ${translateY}%)`,
-          transformOrigin: "center center",
-        }}
-      >
-        <Img
-          src={staticFile(srcPath)}
+      {fit === "blur-fill" ? (
+        <>
+          <AbsoluteFill
+            style={{
+              transform: `scale(${1.25 + (scale - 1) * 0.5})`,
+              transformOrigin: "center center",
+              filter: "blur(28px)",
+            }}
+          >
+            <Img
+              src={src}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+              }}
+            />
+          </AbsoluteFill>
+          <AbsoluteFill
+            style={{
+              backgroundColor: "rgba(5, 8, 12, 0.35)",
+            }}
+          />
+          <AbsoluteFill
+            style={{
+              // Punch the landscape plate larger in 9:16 so characters read
+              // big (soft side crop OK — better than a thin letterbox band).
+              transform: `scale(${scale * 1.52}) translate(${translateX * 0.2}%, ${translateY * 0.2}%)`,
+              transformOrigin: "center center",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Img
+              src={src}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+              }}
+            />
+          </AbsoluteFill>
+        </>
+      ) : (
+        <AbsoluteFill
           style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
+            transform: `scale(${scale}) translate(${translateX}%, ${translateY}%)`,
+            transformOrigin: "center center",
           }}
-        />
-      </AbsoluteFill>
+        >
+          <Img
+            src={src}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
+        </AbsoluteFill>
+      )}
 
       {dim > 0 ? (
         <AbsoluteFill

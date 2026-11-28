@@ -128,7 +128,12 @@ const writeShortsMeta = (
   mkdirSync(publicDir, { recursive: true });
 
   const narration = loadNarrationDurations(slug);
-  const beats = listShortsBeats(mod.episode, narration);
+  const heroImagePath = `episodes/${slug}/thumbnail-art.png`;
+  const beats = listShortsBeats(mod.episode, narration, {
+    heroImagePath: existsSync(path.join(ROOT, "public", heroImagePath))
+      ? heroImagePath
+      : null,
+  });
   const pack = buildEpisodeShortsPack(
     mod.episode,
     narration,
