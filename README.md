@@ -144,9 +144,6 @@ npm run episode:thumbnail -- ep-02-david-and-goliath
 # Story Short only (9:16) + Shorts meta
 npm run shorts:render -- ep-01-peace-be-still
 
-# Channel trailer (9:16, ~32s) → out/channel-trailer/
-npm run trailer:render
-
 # Full pack: main/ (30:00) + shorts/ (story Short + meta)
 npm run episode:render -- ep-02-david-and-goliath
 

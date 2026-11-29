@@ -485,10 +485,6 @@ export const RemotionRoot: React.FC = () => {
         Native 9:16 story Short — full-bleed plates + VO (not a long-form crop).
         Render: npm run shorts:render -- <slug>
       */}
-      {/*
-        Channel trailer — native 9:16 Remotion (not a cut of any episode).
-        Render: npm run trailer:render
-      */}
       <Composition
         id="ChannelTrailer"
         component={ChannelTrailer}
