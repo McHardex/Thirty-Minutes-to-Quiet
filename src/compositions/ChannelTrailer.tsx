@@ -69,6 +69,7 @@ const AbstractField: React.FC<{ mood?: AtmosphereMood }> = ({
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
+  const isLandscape = width > height;
 
   const breath = 0.5 + 0.5 * Math.sin(t * 0.65);
   const driftX = Math.sin(t * 0.28) * 48;
@@ -126,10 +127,13 @@ const AbstractField: React.FC<{ mood?: AtmosphereMood }> = ({
       <div
         style={{
           position: "absolute",
-          width: width * 0.85,
-          height: width * 0.85,
-          left: width / 2 - width * 0.425 + driftX,
-          top: height * 0.22 + driftY,
+          width: width * (isLandscape ? 0.42 : 0.85),
+          height: width * (isLandscape ? 0.42 : 0.85),
+          left:
+            (isLandscape ? width * 0.6 : width / 2) -
+            width * (isLandscape ? 0.21 : 0.425) +
+            driftX,
+          top: height * (isLandscape ? 0.16 : 0.22) + driftY,
           borderRadius: "50%",
           background:
             "radial-gradient(circle, rgba(242,210,150,0.42) 0%, rgba(210,150,80,0.18) 32%, transparent 66%)",
@@ -143,10 +147,10 @@ const AbstractField: React.FC<{ mood?: AtmosphereMood }> = ({
       <div
         style={{
           position: "absolute",
-          width: width * 0.58,
-          height: width * 0.58,
+          width: width * (isLandscape ? 0.28 : 0.58),
+          height: width * (isLandscape ? 0.28 : 0.58),
           left: width * 0.02 - driftX * 0.7,
-          top: height * 0.52 - driftY * 0.55,
+          top: height * (isLandscape ? 0.58 : 0.52) - driftY * 0.55,
           borderRadius: "50%",
           background:
             "radial-gradient(circle, rgba(130,165,200,0.28) 0%, transparent 68%)",
@@ -159,12 +163,12 @@ const AbstractField: React.FC<{ mood?: AtmosphereMood }> = ({
       <div
         style={{
           position: "absolute",
-          width: width * 0.78,
-          height: width * 0.78,
-          left: "50%",
-          top: "40%",
-          marginLeft: `-${width * 0.39}px`,
-          marginTop: `-${width * 0.39}px`,
+          width: width * (isLandscape ? 0.42 : 0.78),
+          height: width * (isLandscape ? 0.42 : 0.78),
+          left: isLandscape ? "60%" : "50%",
+          top: isLandscape ? "38%" : "40%",
+          marginLeft: `-${width * (isLandscape ? 0.21 : 0.39)}px`,
+          marginTop: `-${width * (isLandscape ? 0.21 : 0.39)}px`,
           borderRadius: "50%",
           background:
             "conic-gradient(from 0deg, transparent 0deg, rgba(232,200,140,0.2) 40deg, transparent 90deg, rgba(150,175,205,0.14) 160deg, transparent 210deg, rgba(232,200,140,0.12) 280deg, transparent 360deg)",
@@ -176,12 +180,12 @@ const AbstractField: React.FC<{ mood?: AtmosphereMood }> = ({
       <div
         style={{
           position: "absolute",
-          width: width * 0.55,
-          height: width * 0.55,
-          left: "50%",
-          top: "40%",
-          marginLeft: `-${width * 0.275}px`,
-          marginTop: `-${width * 0.275}px`,
+          width: width * (isLandscape ? 0.3 : 0.55),
+          height: width * (isLandscape ? 0.3 : 0.55),
+          left: isLandscape ? "60%" : "50%",
+          top: isLandscape ? "38%" : "40%",
+          marginLeft: `-${width * (isLandscape ? 0.15 : 0.275)}px`,
+          marginTop: `-${width * (isLandscape ? 0.15 : 0.275)}px`,
           borderRadius: "50%",
           border: "1.5px solid rgba(232,210,170,0.22)",
           boxShadow:
@@ -193,12 +197,12 @@ const AbstractField: React.FC<{ mood?: AtmosphereMood }> = ({
       <div
         style={{
           position: "absolute",
-          width: width * (0.38 + breath * 0.1),
-          height: width * (0.38 + breath * 0.1),
-          left: "50%",
-          top: "40%",
-          marginLeft: `-${(width * (0.38 + breath * 0.1)) / 2}px`,
-          marginTop: `-${(width * (0.38 + breath * 0.1)) / 2}px`,
+          width: width * ((isLandscape ? 0.2 : 0.38) + breath * 0.1),
+          height: width * ((isLandscape ? 0.2 : 0.38) + breath * 0.1),
+          left: isLandscape ? "60%" : "50%",
+          top: isLandscape ? "38%" : "40%",
+          marginLeft: `-${(width * ((isLandscape ? 0.2 : 0.38) + breath * 0.1)) / 2}px`,
+          marginTop: `-${(width * ((isLandscape ? 0.2 : 0.38) + breath * 0.1)) / 2}px`,
           borderRadius: "50%",
           border: "1px solid rgba(232,210,170,0.28)",
           opacity: 0.45 + orbPulse * 0.25,
@@ -208,9 +212,9 @@ const AbstractField: React.FC<{ mood?: AtmosphereMood }> = ({
       {/* Floating light beads on orbit */}
       {[0, 1, 2, 3, 4].map((i) => {
         const ang = ((t * 0.35 + i / 5) * Math.PI * 2) % (Math.PI * 2);
-        const radius = width * 0.28;
-        const cx = width / 2 + Math.cos(ang) * radius;
-        const cy = height * 0.4 + Math.sin(ang) * radius * 0.72;
+        const radius = width * (isLandscape ? 0.16 : 0.28);
+        const cx = width * (isLandscape ? 0.6 : 0.5) + Math.cos(ang) * radius;
+        const cy = height * (isLandscape ? 0.38 : 0.4) + Math.sin(ang) * radius * 0.72;
         return (
           <div
             key={`bead-${i}`}
@@ -270,7 +274,8 @@ const BrandOpen: React.FC<{ durationInFrames: number }> = ({
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
   const gate = useGate(durationInFrames, 0.95);
   const markIn = Math.round(0.4 * fps);
   const markOpacity =
@@ -299,17 +304,17 @@ const BrandOpen: React.FC<{ durationInFrames: number }> = ({
       <AbsoluteFill
         style={{
           justifyContent: "center",
-          alignItems: "center",
-          padding: "0 56px",
+          alignItems: isLandscape ? "flex-start" : "center",
+          padding: isLandscape ? "0 0 0 140px" : "0 56px",
           opacity: markOpacity,
           transform: `translateY(${rise}px)`,
         }}
       >
         <QuietMark
-          size={176}
+          size={isLandscape ? 164 : 176}
           opacity={1}
           label={YOUTUBE_BRAND.channelName}
-          labelFontSize={26}
+          labelFontSize={isLandscape ? 24 : 26}
         />
         <p
           style={{
@@ -320,7 +325,7 @@ const BrandOpen: React.FC<{ durationInFrames: number }> = ({
             fontSize: 30,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            textAlign: "center",
+            textAlign: isLandscape ? "left" : "center",
             textShadow: "0 2px 18px rgba(0, 0, 0, 0.55)",
           }}
         >
@@ -335,7 +340,8 @@ const PrayerTaste: React.FC<{ durationInFrames: number }> = ({
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
   const gate = useGate(durationInFrames, 1.0);
   const textHold = interpolate(
     frame,
@@ -353,12 +359,12 @@ const PrayerTaste: React.FC<{ durationInFrames: number }> = ({
       <AbsoluteFill
         style={{
           justifyContent: "center",
-          alignItems: "center",
-          padding: "0 64px",
+          alignItems: isLandscape ? "flex-start" : "center",
+          padding: isLandscape ? "0 0 0 140px" : "0 64px",
           opacity: textHold,
         }}
       >
-        <div style={{ maxWidth: 900, textAlign: "center" }}>
+        <div style={{ maxWidth: isLandscape ? 720 : 900, textAlign: isLandscape ? "left" : "center" }}>
           <p
             style={{
               margin: 0,
@@ -423,7 +429,8 @@ const RitualBeat: React.FC<{
   durationInFrames: number;
 }> = ({ label, line, mood, durationInFrames }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
   const gate = useGate(durationInFrames, 0.85);
   const textIn = interpolate(
     frame,
@@ -457,13 +464,13 @@ const RitualBeat: React.FC<{
       <AbsoluteFill
         style={{
           justifyContent: "center",
-          alignItems: "center",
-          padding: "0 56px",
+          alignItems: isLandscape ? "flex-start" : "center",
+          padding: isLandscape ? "0 0 0 140px" : "0 56px",
           opacity: textIn * textOut,
           transform: `translateY(${rise}px)`,
         }}
       >
-        <div style={{ maxWidth: 920, textAlign: "center" }}>
+        <div style={{ maxWidth: isLandscape ? 760 : 920, textAlign: isLandscape ? "left" : "center" }}>
           <p
             style={{
               margin: 0,
@@ -501,7 +508,8 @@ const TrailerCta: React.FC<{ durationInFrames: number }> = ({
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
   const fadeIn = interpolate(frame, [0, Math.round(1.1 * fps)], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -527,12 +535,12 @@ const TrailerCta: React.FC<{ durationInFrames: number }> = ({
       <AbsoluteFill
         style={{
           justifyContent: "center",
-          alignItems: "center",
-          padding: "0 56px",
+          alignItems: isLandscape ? "flex-start" : "center",
+          padding: isLandscape ? "0 0 0 140px" : "0 56px",
           transform: `translateY(${rise}px)`,
         }}
       >
-        <QuietMark size={140} opacity={1} />
+        <QuietMark size={isLandscape ? 132 : 140} opacity={1} />
         <h1
           style={{
             margin: "32px 0 0",
@@ -541,7 +549,7 @@ const TrailerCta: React.FC<{ durationInFrames: number }> = ({
             fontSize: 58,
             fontWeight: 400,
             lineHeight: 1.15,
-            textAlign: "center",
+            textAlign: isLandscape ? "left" : "center",
             textShadow: "0 4px 32px rgba(0, 0, 0, 0.7)",
           }}
         >
@@ -556,7 +564,7 @@ const TrailerCta: React.FC<{ durationInFrames: number }> = ({
             fontSize: 28,
             letterSpacing: "0.16em",
             textTransform: "uppercase",
-            textAlign: "center",
+            textAlign: isLandscape ? "left" : "center",
             textShadow: "0 2px 18px rgba(0, 0, 0, 0.55)",
           }}
         >
@@ -569,7 +577,7 @@ const TrailerCta: React.FC<{ durationInFrames: number }> = ({
             opacity: 0.5,
             fontFamily: "Georgia, 'Times New Roman', serif",
             fontSize: 24,
-            textAlign: "center",
+            textAlign: isLandscape ? "left" : "center",
             textShadow: "0 2px 16px rgba(0, 0, 0, 0.5)",
           }}
         >

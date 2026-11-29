@@ -5,6 +5,14 @@ import {
   type EpisodeThumbnailProps,
 } from "./components/EpisodeThumbnail";
 import {
+  TrailerThumbnail,
+  type TrailerThumbnailProps,
+} from "./components/TrailerThumbnail";
+import {
+  TrailerCoverVertical,
+  type TrailerCoverVerticalProps,
+} from "./components/TrailerCoverVertical";
+import {
   ChannelTrailer,
   channelTrailerDefaultProps,
   type ChannelTrailerProps,
@@ -484,6 +492,30 @@ export const RemotionRoot: React.FC = () => {
         height={CHANNEL_TRAILER_HEIGHT}
         defaultProps={channelTrailerDefaultProps()}
         calculateMetadata={channelTrailerCalculateMetadata}
+      />
+      <Composition
+        id="TrailerThumbnail"
+        component={TrailerThumbnail}
+        durationInFrames={1}
+        fps={FPS}
+        width={THUMBNAIL_WIDTH}
+        height={THUMBNAIL_HEIGHT}
+        defaultProps={{
+          titleLine1: "A Quiet Half-Hour",
+          titleLine2: "Tonight",
+        } satisfies TrailerThumbnailProps}
+      />
+      <Composition
+        id="TrailerCoverVertical"
+        component={TrailerCoverVertical}
+        durationInFrames={1}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          titleLine1: "A Quiet Half-Hour",
+          titleLine2: "Tonight",
+        } satisfies TrailerCoverVerticalProps}
       />
       <Composition
         id="StoryShort-ep-01-peace-be-still"

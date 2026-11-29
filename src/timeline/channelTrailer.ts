@@ -1,12 +1,11 @@
-import { FPS } from "../constants/timeline";
-import { SHORTS_HEIGHT, SHORTS_WIDTH } from "./shortsMeta";
+import { FPS, HEIGHT, WIDTH } from "../constants/timeline";
 import { YOUTUBE_BRAND } from "./youtubeMeta";
 
-/** Channel trailer — native Remotion 9:16 (not a cut of any episode). */
+/** Channel trailer — native Remotion 16:9 brand trailer. */
 export const CHANNEL_TRAILER_ID = "ChannelTrailer";
 
-export const CHANNEL_TRAILER_WIDTH = SHORTS_WIDTH;
-export const CHANNEL_TRAILER_HEIGHT = SHORTS_HEIGHT;
+export const CHANNEL_TRAILER_WIDTH = WIDTH;
+export const CHANNEL_TRAILER_HEIGHT = HEIGHT;
 
 /** Trailer length — prayer bed continues underneath; soft fade at end. */
 export const CHANNEL_TRAILER_SEC = 40;
@@ -52,7 +51,7 @@ export const buildChannelTrailerMeta = (): string => {
     ),
     "",
     "=== NOTES ===",
-    "9:16 channel trailer (~40s). Prayer bed + abstract motion (no photo plates).",
+    "16:9 channel trailer (~40s). Prayer bed + abstract motion (no photo plates).",
     "Made for kids: Related video disabled — pin/subscribe CTA is enough.",
     "Altered or synthetic content: disclose in Studio.",
     "",
