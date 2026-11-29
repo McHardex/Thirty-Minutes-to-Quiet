@@ -39,7 +39,8 @@
     "episode:thumbnail": "tsx scripts/compose-thumbnail.ts",
     "episode:render": "tsx scripts/render-episode.ts",
     "shorts:meta": "tsx scripts/build-captions.ts",
-    "shorts:render": "tsx scripts/render-short.ts"
+    "shorts:render": "tsx scripts/render-short.ts",
+    "trailer:render": "tsx scripts/render-channel-trailer.ts"
   },
   "allowScripts": {
     "esbuild": false

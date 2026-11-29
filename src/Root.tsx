@@ -5,10 +5,21 @@ import {
   type EpisodeThumbnailProps,
 } from "./components/EpisodeThumbnail";
 import {
+  ChannelTrailer,
+  channelTrailerDefaultProps,
+  type ChannelTrailerProps,
+} from "./compositions/ChannelTrailer";
+import {
   StoryShort,
   emptyShortsBeat,
   type StoryShortProps,
 } from "./compositions/StoryShort";
+import {
+  CHANNEL_TRAILER_FRAMES,
+  CHANNEL_TRAILER_HEIGHT,
+  CHANNEL_TRAILER_WIDTH,
+  TRAILER_PLATES,
+} from "./timeline/channelTrailer";
 import {
   THUMBNAIL_HEIGHT,
   THUMBNAIL_WIDTH,
@@ -228,6 +239,28 @@ const thumbnailCalculateMetadata: CalculateMetadataFunction<
     props: {
       ...props,
       storyHook,
+    },
+  };
+};
+
+const channelTrailerCalculateMetadata: CalculateMetadataFunction<
+  ChannelTrailerProps
+> = async ({ props }) => {
+  const storyPlate = publicMediaExists(TRAILER_PLATES.story)
+    ? TRAILER_PLATES.story
+    : TRAILER_PLATES.storyFallback;
+  return {
+    durationInFrames: CHANNEL_TRAILER_FRAMES,
+    fps: FPS,
+    width: CHANNEL_TRAILER_WIDTH,
+    height: CHANNEL_TRAILER_HEIGHT,
+    props: {
+      ...props,
+      prayerAvailable: publicMediaExists(MASTER_AUDIO_PATHS.prayer),
+      storyPlate,
+      prayerPlate: TRAILER_PLATES.prayer,
+      lullabyPlate: TRAILER_PLATES.lullaby,
+      brandPlate: TRAILER_PLATES.brand,
     },
   };
 };
@@ -452,6 +485,20 @@ export const RemotionRoot: React.FC = () => {
         Native 9:16 story Short — full-bleed plates + VO (not a long-form crop).
         Render: npm run shorts:render -- <slug>
       */}
+      {/*
+        Channel trailer — native 9:16 Remotion (not a cut of any episode).
+        Render: npm run trailer:render
+      */}
+      <Composition
+        id="ChannelTrailer"
+        component={ChannelTrailer}
+        durationInFrames={CHANNEL_TRAILER_FRAMES}
+        fps={FPS}
+        width={CHANNEL_TRAILER_WIDTH}
+        height={CHANNEL_TRAILER_HEIGHT}
+        defaultProps={channelTrailerDefaultProps()}
+        calculateMetadata={channelTrailerCalculateMetadata}
+      />
       <Composition
         id="StoryShort-ep-01-peace-be-still"
         component={StoryShort}
