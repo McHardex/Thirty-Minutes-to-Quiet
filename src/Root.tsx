@@ -18,7 +18,6 @@ import {
   CHANNEL_TRAILER_FRAMES,
   CHANNEL_TRAILER_HEIGHT,
   CHANNEL_TRAILER_WIDTH,
-  TRAILER_PLATES,
 } from "./timeline/channelTrailer";
 import {
   THUMBNAIL_HEIGHT,
@@ -245,25 +244,16 @@ const thumbnailCalculateMetadata: CalculateMetadataFunction<
 
 const channelTrailerCalculateMetadata: CalculateMetadataFunction<
   ChannelTrailerProps
-> = async ({ props }) => {
-  const storyPlate = publicMediaExists(TRAILER_PLATES.story)
-    ? TRAILER_PLATES.story
-    : TRAILER_PLATES.storyFallback;
-  return {
-    durationInFrames: CHANNEL_TRAILER_FRAMES,
-    fps: FPS,
-    width: CHANNEL_TRAILER_WIDTH,
-    height: CHANNEL_TRAILER_HEIGHT,
-    props: {
-      ...props,
-      prayerAvailable: publicMediaExists(MASTER_AUDIO_PATHS.prayer),
-      storyPlate,
-      prayerPlate: TRAILER_PLATES.prayer,
-      lullabyPlate: TRAILER_PLATES.lullaby,
-      brandPlate: TRAILER_PLATES.brand,
-    },
-  };
-};
+> = async ({ props }) => ({
+  durationInFrames: CHANNEL_TRAILER_FRAMES,
+  fps: FPS,
+  width: CHANNEL_TRAILER_WIDTH,
+  height: CHANNEL_TRAILER_HEIGHT,
+  props: {
+    ...props,
+    prayerAvailable: publicMediaExists(MASTER_AUDIO_PATHS.prayer),
+  },
+});
 
 const storyShortCalculateMetadata: CalculateMetadataFunction<
   StoryShortProps

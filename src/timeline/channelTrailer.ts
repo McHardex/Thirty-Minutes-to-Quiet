@@ -8,28 +8,18 @@ export const CHANNEL_TRAILER_ID = "ChannelTrailer";
 export const CHANNEL_TRAILER_WIDTH = SHORTS_WIDTH;
 export const CHANNEL_TRAILER_HEIGHT = SHORTS_HEIGHT;
 
-/** Total length (~32s — inside 25–35s). */
-export const CHANNEL_TRAILER_SEC = 32;
+/** Trailer length — prayer bed continues underneath; soft fade at end. */
+export const CHANNEL_TRAILER_SEC = 40;
 export const CHANNEL_TRAILER_FRAMES = CHANNEL_TRAILER_SEC * FPS;
 
 /** Section ends (seconds on trailer timeline). */
-export const TRAILER_BRAND_END_SEC = 4;
-export const TRAILER_PRAYER_END_SEC = 12;
-export const TRAILER_RITUAL_END_SEC = 22;
+export const TRAILER_BRAND_END_SEC = 5;
+export const TRAILER_PRAYER_END_SEC = 14;
+export const TRAILER_RITUAL_END_SEC = 28;
 
 /** Soft picture dissolves between trailer beats. */
 export const TRAILER_CROSSFADE_SEC = 1.1;
 export const TRAILER_CROSSFADE_FRAMES = Math.round(TRAILER_CROSSFADE_SEC * FPS);
-
-/** Calm plates (public/ relative). No storm / battle peaks. */
-export const TRAILER_PLATES = {
-  brand: "episodes/ep01/images/atmosphere-twilight.jpg",
-  prayer: "episodes/ep01/images/atmosphere-candlelight.jpg",
-  /** Vertical peaceful story beat when present; fullscreen cover. */
-  story: "episodes/ep02/images/shorts/07-lord-helps.jpg",
-  storyFallback: "episodes/ep01/images/07-peace-be-still.jpg",
-  lullaby: "episodes/ep01/images/atmosphere-sleep.jpg",
-} as const;
 
 /** Lord's Prayer taste — opening lines only (not the full prayer). */
 export const TRAILER_PRAYER_TASTE = [
@@ -62,7 +52,7 @@ export const buildChannelTrailerMeta = (): string => {
     ),
     "",
     "=== NOTES ===",
-    "9:16 channel trailer (~32s). Set as YouTube channel trailer; also works as a Short.",
+    "9:16 channel trailer (~40s). Prayer bed + abstract motion (no photo plates).",
     "Made for kids: Related video disabled — pin/subscribe CTA is enough.",
     "Altered or synthetic content: disclose in Studio.",
     "",

@@ -7,7 +7,6 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { KenBurnsImage } from "../components/KenBurnsImage";
 import { QuietMark } from "../components/QuietMark";
 import { SafeAudio } from "../components/SafeAudio";
 import { CREAM_TEXT, MUSIC_PRAYER } from "../constants/timeline";
@@ -16,46 +15,18 @@ import {
   CHANNEL_TRAILER_SEC,
   TRAILER_BRAND_END_SEC,
   TRAILER_CROSSFADE_SEC,
-  TRAILER_PLATES,
   TRAILER_PRAYER_END_SEC,
   TRAILER_PRAYER_TASTE,
   TRAILER_RITUAL_END_SEC,
 } from "../timeline/channelTrailer";
-import { isShortsVerticalPlate } from "../timeline/shortsMeta";
 import { YOUTUBE_BRAND } from "../timeline/youtubeMeta";
 import { MASTER_AUDIO_PATHS } from "../types/episode";
 
 export type ChannelTrailerProps = {
   prayerAvailable: boolean;
-  storyPlate: string;
-  prayerPlate: string;
-  lullabyPlate: string;
-  brandPlate: string;
 };
 
-const Plate: React.FC<{
-  srcPath: string;
-  durationInFrames: number;
-  dim?: number;
-  vignette?: number;
-}> = ({ srcPath, durationInFrames, dim = 0.34, vignette = 0.55 }) => (
-  <KenBurnsImage
-    srcPath={srcPath}
-    direction="drift"
-    durationInFrames={durationInFrames}
-    fit={isShortsVerticalPlate(srcPath) ? "cover" : "blur-fill"}
-    motionAmount={0.35}
-    motionEase="decelerate"
-    dim={dim}
-    vignette={vignette}
-  />
-);
-
-/**
- * Soft enter/exit using the Sequence's own length.
- * Remotion's useVideoConfig().durationInFrames is the composition length —
- * never use it for per-beat fades inside a Sequence.
- */
+/** Soft enter/exit using the Sequence's own length (not composition length). */
 const useGate = (
   sequenceFrames: number,
   fadeSec: number = TRAILER_CROSSFADE_SEC,
@@ -78,14 +49,230 @@ const useGate = (
   );
 };
 
-const BrandOpen: React.FC<{ plate: string; durationInFrames: number }> = ({
-  plate,
+type AtmosphereMood = "night" | "amber" | "ember" | "dawn";
+
+const moodWash: Record<AtmosphereMood, string> = {
+  night:
+    "radial-gradient(ellipse 90% 70% at 50% 42%, #1a2840 0%, #0a1018 55%, #05080C 100%)",
+  amber:
+    "radial-gradient(ellipse 85% 65% at 50% 48%, #2a2218 0%, #12100e 50%, #05080C 100%)",
+  ember:
+    "radial-gradient(ellipse 80% 60% at 48% 45%, #2c1c14 0%, #140e0c 52%, #05080C 100%)",
+  dawn:
+    "radial-gradient(ellipse 95% 70% at 50% 40%, #243044 0%, #101820 50%, #05080C 100%)",
+};
+
+/** Full-bleed abstract night field — ribbons, orbs, rotating arcs, star dust. */
+const AbstractField: React.FC<{ mood?: AtmosphereMood }> = ({
+  mood = "night",
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const t = frame / fps;
+
+  const breath = 0.5 + 0.5 * Math.sin(t * 0.65);
+  const driftX = Math.sin(t * 0.28) * 48;
+  const driftY = Math.cos(t * 0.22) * 40;
+  const orbPulse = 0.55 + 0.45 * Math.sin(t * 0.85);
+  const spin = t * 12;
+  const spinSlow = t * -7;
+
+  const stars = React.useMemo(
+    () =>
+      Array.from({ length: 42 }, (_, i) => {
+        const seed = i * 17.13;
+        return {
+          x: ((seed * 73) % 1000) / 10,
+          y: ((seed * 41) % 1000) / 10,
+          size: 1.4 + (i % 5) * 0.85,
+          speed: 0.12 + (i % 6) * 0.04,
+          phase: i * 0.7,
+        };
+      }),
+    [],
+  );
+
+  const ribbons = [
+    { top: 22, rot: -12, hue: "rgba(220,170,100,0.22)", delay: 0 },
+    { top: 48, rot: 8, hue: "rgba(160,180,210,0.16)", delay: 0.4 },
+    { top: 68, rot: -6, hue: "rgba(232,196,140,0.18)", delay: 0.8 },
+  ];
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#05080C", overflow: "hidden" }}>
+      <AbsoluteFill style={{ background: moodWash[mood] }} />
+
+      {ribbons.map((r, i) => {
+        const wave = Math.sin(t * 0.7 + r.delay) * 18;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: "-30%",
+              width: "160%",
+              top: `${r.top + breath * 3}%`,
+              height: "22%",
+              background: `linear-gradient(90deg, transparent 0%, ${r.hue} 40%, ${r.hue} 60%, transparent 100%)`,
+              filter: "blur(34px)",
+              transform: `translateY(${wave + driftY * 0.25}px) rotate(${r.rot + breath * 2}deg)`,
+              opacity: 0.75 + breath * 0.2,
+            }}
+          />
+        );
+      })}
+
+      {/* Primary warm orb */}
+      <div
+        style={{
+          position: "absolute",
+          width: width * 0.85,
+          height: width * 0.85,
+          left: width / 2 - width * 0.425 + driftX,
+          top: height * 0.22 + driftY,
+          borderRadius: "50%",
+          background:
+            "radial-gradient(circle, rgba(242,210,150,0.42) 0%, rgba(210,150,80,0.18) 32%, transparent 66%)",
+          filter: "blur(6px)",
+          opacity: 0.7 + orbPulse * 0.3,
+          transform: `scale(${0.9 + orbPulse * 0.16})`,
+        }}
+      />
+
+      {/* Secondary cool orb */}
+      <div
+        style={{
+          position: "absolute",
+          width: width * 0.58,
+          height: width * 0.58,
+          left: width * 0.02 - driftX * 0.7,
+          top: height * 0.52 - driftY * 0.55,
+          borderRadius: "50%",
+          background:
+            "radial-gradient(circle, rgba(130,165,200,0.28) 0%, transparent 68%)",
+          filter: "blur(10px)",
+          opacity: 0.65 + breath * 0.25,
+        }}
+      />
+
+      {/* Soft rotating arcs */}
+      <div
+        style={{
+          position: "absolute",
+          width: width * 0.78,
+          height: width * 0.78,
+          left: "50%",
+          top: "40%",
+          marginLeft: `-${width * 0.39}px`,
+          marginTop: `-${width * 0.39}px`,
+          borderRadius: "50%",
+          background:
+            "conic-gradient(from 0deg, transparent 0deg, rgba(232,200,140,0.2) 40deg, transparent 90deg, rgba(150,175,205,0.14) 160deg, transparent 210deg, rgba(232,200,140,0.12) 280deg, transparent 360deg)",
+          filter: "blur(2px)",
+          opacity: 0.55 + breath * 0.2,
+          transform: `rotate(${spin}deg) scale(${0.94 + breath * 0.08})`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          width: width * 0.55,
+          height: width * 0.55,
+          left: "50%",
+          top: "40%",
+          marginLeft: `-${width * 0.275}px`,
+          marginTop: `-${width * 0.275}px`,
+          borderRadius: "50%",
+          border: "1.5px solid rgba(232,210,170,0.22)",
+          boxShadow:
+            "0 0 50px rgba(232,196,140,0.12), inset 0 0 40px rgba(232,196,140,0.05)",
+          opacity: 0.5 + breath * 0.3,
+          transform: `rotate(${spinSlow}deg)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          width: width * (0.38 + breath * 0.1),
+          height: width * (0.38 + breath * 0.1),
+          left: "50%",
+          top: "40%",
+          marginLeft: `-${(width * (0.38 + breath * 0.1)) / 2}px`,
+          marginTop: `-${(width * (0.38 + breath * 0.1)) / 2}px`,
+          borderRadius: "50%",
+          border: "1px solid rgba(232,210,170,0.28)",
+          opacity: 0.45 + orbPulse * 0.25,
+        }}
+      />
+
+      {/* Floating light beads on orbit */}
+      {[0, 1, 2, 3, 4].map((i) => {
+        const ang = ((t * 0.35 + i / 5) * Math.PI * 2) % (Math.PI * 2);
+        const radius = width * 0.28;
+        const cx = width / 2 + Math.cos(ang) * radius;
+        const cy = height * 0.4 + Math.sin(ang) * radius * 0.72;
+        return (
+          <div
+            key={`bead-${i}`}
+            style={{
+              position: "absolute",
+              left: cx,
+              top: cy,
+              width: 10 + (i % 3) * 4,
+              height: 10 + (i % 3) * 4,
+              marginLeft: -7,
+              marginTop: -7,
+              borderRadius: "50%",
+              background:
+                "radial-gradient(circle, rgba(255,235,200,0.95) 0%, rgba(232,180,100,0.35) 45%, transparent 70%)",
+              filter: "blur(1px)",
+              opacity: 0.55 + 0.35 * Math.sin(t * 2 + i),
+            }}
+          />
+        );
+      })}
+
+      {/* Star dust */}
+      {stars.map((s, i) => {
+        const twinkle =
+          0.3 +
+          0.7 * (0.5 + 0.5 * Math.sin(t * s.speed * 7 + s.phase));
+        const y = (s.y + t * s.speed * 5.5) % 112;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: `${s.x}%`,
+              top: `${y}%`,
+              width: s.size,
+              height: s.size,
+              borderRadius: "50%",
+              backgroundColor: CREAM_TEXT,
+              opacity: twinkle * 0.7,
+              boxShadow: `0 0 ${s.size * 4}px rgba(245,230,200,0.45)`,
+            }}
+          />
+        );
+      })}
+
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse 72% 58% at 50% 42%, transparent 25%, rgba(5,8,12,0.5) 100%)",
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+const BrandOpen: React.FC<{ durationInFrames: number }> = ({
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const gate = useGate(durationInFrames, 0.9);
-  const markIn = Math.round(0.35 * fps);
+  const gate = useGate(durationInFrames, 0.95);
+  const markIn = Math.round(0.4 * fps);
   const markOpacity =
     interpolate(frame, [0, markIn], [0, 1], {
       extrapolateLeft: "clamp",
@@ -94,26 +281,32 @@ const BrandOpen: React.FC<{ plate: string; durationInFrames: number }> = ({
     interpolate(
       frame,
       [
-        durationInFrames - Math.round(1.15 * fps),
-        durationInFrames - Math.round(0.4 * fps),
+        durationInFrames - Math.round(1.2 * fps),
+        durationInFrames - Math.round(0.35 * fps),
       ],
       [1, 0],
       { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
     );
+  const rise = interpolate(frame, [0, markIn], [18, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
 
   return (
     <AbsoluteFill style={{ opacity: gate }}>
-      <Plate srcPath={plate} durationInFrames={durationInFrames} dim={0.42} />
+      <AbstractField mood="night" />
       <AbsoluteFill
         style={{
           justifyContent: "center",
           alignItems: "center",
           padding: "0 56px",
           opacity: markOpacity,
+          transform: `translateY(${rise}px)`,
         }}
       >
         <QuietMark
-          size={168}
+          size={176}
           opacity={1}
           label={YOUTUBE_BRAND.channelName}
           labelFontSize={26}
@@ -138,19 +331,17 @@ const BrandOpen: React.FC<{ plate: string; durationInFrames: number }> = ({
   );
 };
 
-const PrayerTaste: React.FC<{ plate: string; durationInFrames: number }> = ({
-  plate,
+const PrayerTaste: React.FC<{ durationInFrames: number }> = ({
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const gate = useGate(durationInFrames, 1.0);
-  /** Pull prayer copy off before the next beat's label rises. */
   const textHold = interpolate(
     frame,
     [
       durationInFrames - Math.round(1.35 * fps),
-      durationInFrames - Math.round(0.55 * fps),
+      durationInFrames - Math.round(0.5 * fps),
     ],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
@@ -158,7 +349,7 @@ const PrayerTaste: React.FC<{ plate: string; durationInFrames: number }> = ({
 
   return (
     <AbsoluteFill style={{ opacity: gate }}>
-      <Plate srcPath={plate} durationInFrames={durationInFrames} dim={0.48} />
+      <AbstractField mood="amber" />
       <AbsoluteFill
         style={{
           justifyContent: "center",
@@ -183,12 +374,22 @@ const PrayerTaste: React.FC<{ plate: string; durationInFrames: number }> = ({
             Prayer
           </p>
           {TRAILER_PRAYER_TASTE.map((line, index) => {
-            const lineStart = Math.round((0.55 + index * 1.55) * fps);
+            const lineStart = Math.round((0.5 + index * 1.45) * fps);
             const lineOpacity = interpolate(
               frame,
-              [lineStart, lineStart + Math.round(0.5 * fps)],
+              [lineStart, lineStart + Math.round(0.45 * fps)],
               [0, 1],
               { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+            );
+            const lineY = interpolate(
+              frame,
+              [lineStart, lineStart + Math.round(0.55 * fps)],
+              [14, 0],
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: Easing.out(Easing.cubic),
+              },
             );
             return (
               <p
@@ -202,6 +403,7 @@ const PrayerTaste: React.FC<{ plate: string; durationInFrames: number }> = ({
                   lineHeight: 1.35,
                   fontWeight: 400,
                   textShadow: "0 3px 28px rgba(0, 0, 0, 0.65)",
+                  transform: `translateY(${lineY}px)`,
                 }}
               >
                 {line}
@@ -215,41 +417,50 @@ const PrayerTaste: React.FC<{ plate: string; durationInFrames: number }> = ({
 };
 
 const RitualBeat: React.FC<{
-  plate: string;
   label: string;
   line: string;
+  mood: AtmosphereMood;
   durationInFrames: number;
-}> = ({ plate, label, line, durationInFrames }) => {
+}> = ({ label, line, mood, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const gate = useGate(durationInFrames, 0.85);
   const textIn = interpolate(
     frame,
-    [Math.round(0.45 * fps), Math.round(1.0 * fps)],
+    [Math.round(0.4 * fps), Math.round(0.95 * fps)],
     [0, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const textOut = interpolate(
     frame,
     [
-      durationInFrames - Math.round(1.2 * fps),
-      durationInFrames - Math.round(0.45 * fps),
+      durationInFrames - Math.round(1.15 * fps),
+      durationInFrames - Math.round(0.4 * fps),
     ],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
+  const rise = interpolate(
+    frame,
+    [Math.round(0.35 * fps), Math.round(1.0 * fps)],
+    [20, 0],
+    {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: Easing.out(Easing.cubic),
+    },
+  );
 
   return (
     <AbsoluteFill style={{ opacity: gate }}>
-      <Plate srcPath={plate} durationInFrames={durationInFrames} dim={0.38} />
+      <AbstractField mood={mood} />
       <AbsoluteFill
         style={{
-          justifyContent: "flex-end",
+          justifyContent: "center",
           alignItems: "center",
-          paddingLeft: 56,
-          paddingRight: 56,
-          paddingBottom: 160,
+          padding: "0 56px",
           opacity: textIn * textOut,
+          transform: `translateY(${rise}px)`,
         }}
       >
         <div style={{ maxWidth: 920, textAlign: "center" }}>
@@ -269,11 +480,11 @@ const RitualBeat: React.FC<{
           </p>
           <p
             style={{
-              margin: "18px 0 0",
+              margin: "22px 0 0",
               color: CREAM_TEXT,
-              opacity: 0.92,
+              opacity: 0.94,
               fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: 44,
+              fontSize: 48,
               lineHeight: 1.28,
               textShadow: "0 3px 26px rgba(0, 0, 0, 0.65)",
             }}
@@ -286,37 +497,42 @@ const RitualBeat: React.FC<{
   );
 };
 
-const TrailerCta: React.FC<{ plate: string; durationInFrames: number }> = ({
-  plate,
+const TrailerCta: React.FC<{ durationInFrames: number }> = ({
   durationInFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const fadeIn = interpolate(frame, [0, Math.round(1.15 * fps)], [0, 1], {
+  const fadeIn = interpolate(frame, [0, Math.round(1.1 * fps)], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   const fadeOut = interpolate(
     frame,
     [
-      durationInFrames - Math.round(2.4 * fps),
-      durationInFrames - Math.round(0.15 * fps),
+      durationInFrames - Math.round(2.6 * fps),
+      durationInFrames - Math.round(0.12 * fps),
     ],
     [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
+  const rise = interpolate(frame, [0, Math.round(1.0 * fps)], [16, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
 
   return (
     <AbsoluteFill style={{ opacity: fadeIn * fadeOut }}>
-      <Plate srcPath={plate} durationInFrames={durationInFrames} dim={0.55} />
+      <AbstractField mood="dawn" />
       <AbsoluteFill
         style={{
           justifyContent: "center",
           alignItems: "center",
           padding: "0 56px",
+          transform: `translateY(${rise}px)`,
         }}
       >
-        <QuietMark size={132} opacity={1} />
+        <QuietMark size={140} opacity={1} />
         <h1
           style={{
             margin: "32px 0 0",
@@ -365,15 +581,11 @@ const TrailerCta: React.FC<{ plate: string; durationInFrames: number }> = ({
 };
 
 /**
- * Channel trailer — scroll-stop 9:16 Remotion piece that names the ritual
- * and invites parents into a Quiet Half-Hour. Not a cut of any episode.
+ * Channel trailer — abstract motion + prayer bed.
+ * No photo plates; full-bleed 9:16 atmosphere.
  */
 export const ChannelTrailer: React.FC<ChannelTrailerProps> = ({
   prayerAvailable,
-  storyPlate,
-  prayerPlate,
-  lullabyPlate,
-  brandPlate,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -388,9 +600,11 @@ export const ChannelTrailer: React.FC<ChannelTrailerProps> = ({
   const ritualSpan = TRAILER_RITUAL_END_SEC - TRAILER_PRAYER_END_SEC;
   const beat = ritualSpan / 3;
   const overlap = 0.55;
-  const storyFrom = Math.round((TRAILER_PRAYER_END_SEC - 0.45) * fps);
+  const storyFrom = Math.round((TRAILER_PRAYER_END_SEC - 0.4) * fps);
   const storyDur = Math.round((beat + overlap * 2) * fps);
-  const prayerBeatFrom = Math.round((TRAILER_PRAYER_END_SEC + beat - overlap) * fps);
+  const prayerBeatFrom = Math.round(
+    (TRAILER_PRAYER_END_SEC + beat - overlap) * fps,
+  );
   const prayerBeatDur = Math.round((beat + overlap * 2) * fps);
   const lullabyFrom = Math.round(
     (TRAILER_PRAYER_END_SEC + beat * 2 - overlap) * fps,
@@ -403,11 +617,11 @@ export const ChannelTrailer: React.FC<ChannelTrailerProps> = ({
     frame,
     [
       0,
-      Math.round(1.4 * fps),
-      durationInFrames - Math.round(2.4 * fps),
+      Math.round(1.5 * fps),
+      durationInFrames - Math.round(2.8 * fps),
       durationInFrames,
     ],
-    [0, MUSIC_PRAYER * 0.62, MUSIC_PRAYER * 0.55, 0],
+    [0, MUSIC_PRAYER * 0.72, MUSIC_PRAYER * 0.62, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
@@ -421,18 +635,18 @@ export const ChannelTrailer: React.FC<ChannelTrailerProps> = ({
       />
 
       <Sequence from={brandFrom} durationInFrames={brandDur} name="Brand">
-        <BrandOpen plate={brandPlate} durationInFrames={brandDur} />
+        <BrandOpen durationInFrames={brandDur} />
       </Sequence>
 
       <Sequence from={prayerFrom} durationInFrames={prayerDur} name="PrayerTaste">
-        <PrayerTaste plate={prayerPlate} durationInFrames={prayerDur} />
+        <PrayerTaste durationInFrames={prayerDur} />
       </Sequence>
 
       <Sequence from={storyFrom} durationInFrames={storyDur} name="RitualStory">
         <RitualBeat
-          plate={storyPlate}
           label="Story"
           line="A calm Bible moment"
+          mood="dawn"
           durationInFrames={storyDur}
         />
       </Sequence>
@@ -443,9 +657,9 @@ export const ChannelTrailer: React.FC<ChannelTrailerProps> = ({
         name="RitualPrayer"
       >
         <RitualBeat
-          plate={prayerPlate}
           label="Prayer"
           line="A quiet word with God"
+          mood="amber"
           durationInFrames={prayerBeatDur}
         />
       </Sequence>
@@ -456,15 +670,15 @@ export const ChannelTrailer: React.FC<ChannelTrailerProps> = ({
         name="RitualLullaby"
       >
         <RitualBeat
-          plate={lullabyPlate}
           label="Night song"
           line="A familiar lullaby"
+          mood="ember"
           durationInFrames={lullabyDur}
         />
       </Sequence>
 
       <Sequence from={ctaFrom} durationInFrames={ctaDur} name="CTA">
-        <TrailerCta plate={lullabyPlate} durationInFrames={ctaDur} />
+        <TrailerCta durationInFrames={ctaDur} />
       </Sequence>
     </AbsoluteFill>
   );
@@ -472,10 +686,6 @@ export const ChannelTrailer: React.FC<ChannelTrailerProps> = ({
 
 export const channelTrailerDefaultProps = (): ChannelTrailerProps => ({
   prayerAvailable: false,
-  storyPlate: TRAILER_PLATES.story,
-  prayerPlate: TRAILER_PLATES.prayer,
-  lullabyPlate: TRAILER_PLATES.lullaby,
-  brandPlate: TRAILER_PLATES.brand,
 });
 
 export { CHANNEL_TRAILER_FRAMES, CHANNEL_TRAILER_SEC };
