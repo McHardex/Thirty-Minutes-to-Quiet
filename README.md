@@ -43,6 +43,7 @@ In Remotion Studio, open a composition (unmute audio; scrub Intro / Story / Pray
 | --- | --- | --- |
 | 01 Peace, Be Still | `QuietHalfHour-ep-01-peace-be-still` | `ep-01-peace-be-still` |
 | 02 David and Goliath | `QuietHalfHour-ep-02-david-and-goliath` | `ep-02-david-and-goliath` |
+| 03 Jonah and the Big Fish | `QuietHalfHour-ep-03-jonah-and-the-big-fish` | `ep-03-jonah-and-the-big-fish` |
 
 You do **not** need brand docs or Context to preview.
 

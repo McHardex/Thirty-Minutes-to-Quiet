@@ -446,6 +446,73 @@ export const RemotionRoot: React.FC = () => {
         }}
         calculateMetadata={calculateMetadata}
       />
+      <Composition
+        id="QuietHalfHour-ep-03-jonah-and-the-big-fish"
+        component={QuietHalfHour}
+        durationInFrames={compositionDurationInFrames(
+          "ep-03-jonah-and-the-big-fish",
+        )}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          slug: "ep-03-jonah-and-the-big-fish",
+          episode: {
+            episodeNumber: 3,
+            title: "Jonah and the Big Fish",
+            lullabyVariation: 3,
+            atmosphere: {
+              twilight: "episodes/ep03/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep03/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep03/images/atmosphere-sleep.jpg",
+            },
+            verse: {
+              reference: "Jonah 2:9 (NKJV)",
+              text: "But I will sacrifice to You With the voice of thanksgiving; I will pay what I have vowed. Salvation is of the Lord.",
+            },
+            storyPart1: [],
+            midStoryCue: {
+              bed: "lullaby-2",
+              text: "",
+              audioPath:
+                "episodes/ep-03-jonah-and-the-big-fish/audio/mid-story-cue.wav",
+              imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
+              durationSec: 1,
+            },
+            storyPart2: [],
+            nl: {
+              title: "Jona en de grote vis",
+              verse: {
+                reference: "Jona 2:9",
+                text: "",
+              },
+              storyPart1: [],
+              midStoryCue: "",
+              storyPart2: [],
+            },
+          },
+          audio: {
+            intro: false,
+            prayer: false,
+            lullaby: false,
+            midStory: false,
+            interludeBeds: {
+              "lullaby-1": false,
+              "lullaby-2": false,
+              "lullaby-3": false,
+            },
+            narration: {
+              verse: false,
+              storyPart1: [],
+              midStoryCue: false,
+              storyPart2: [],
+            },
+          },
+          narration: null,
+          wordCaptions: null,
+        }}
+        calculateMetadata={calculateMetadata}
+      />
       {/*
         Daniel-bold brand thumb — still only (1 frame).
         Art must already live under public/episodes/<slug>/thumbnail-art.*
@@ -476,6 +543,20 @@ export const RemotionRoot: React.FC = () => {
           slug: "ep-02-david-and-goliath",
           artPath: "episodes/ep-02-david-and-goliath/thumbnail-art.png",
           storyHook: "David and Goliath",
+        }}
+        calculateMetadata={thumbnailCalculateMetadata}
+      />
+      <Composition
+        id="Thumbnail-ep-03-jonah-and-the-big-fish"
+        component={EpisodeThumbnail}
+        durationInFrames={1}
+        fps={FPS}
+        width={THUMBNAIL_WIDTH}
+        height={THUMBNAIL_HEIGHT}
+        defaultProps={{
+          slug: "ep-03-jonah-and-the-big-fish",
+          artPath: "episodes/ep-03-jonah-and-the-big-fish/thumbnail-art.png",
+          storyHook: "Jonah and the Big Fish",
         }}
         calculateMetadata={thumbnailCalculateMetadata}
       />
@@ -549,6 +630,24 @@ export const RemotionRoot: React.FC = () => {
           ctaSec: 5,
           beats: [emptyShortsBeat()],
           bedPath: "assets/master/lullaby-2.mp3",
+          bedAvailable: false,
+        }}
+        calculateMetadata={storyShortCalculateMetadata}
+      />
+      <Composition
+        id="StoryShort-ep-03-jonah-and-the-big-fish"
+        component={StoryShort}
+        durationInFrames={Math.round(44 * FPS)}
+        fps={FPS}
+        width={SHORTS_WIDTH}
+        height={SHORTS_HEIGHT}
+        defaultProps={{
+          slug: "ep-03-jonah-and-the-big-fish",
+          hook: "Jonah and the Big Fish",
+          window: { startSec: 0, endSec: 40 },
+          ctaSec: 5,
+          beats: [emptyShortsBeat()],
+          bedPath: "assets/master/lullaby-3.mp3",
           bedAvailable: false,
         }}
         calculateMetadata={storyShortCalculateMetadata}
