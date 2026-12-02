@@ -48,9 +48,10 @@ const episodeModule: EpisodeModule = {
       {
         kind: "interlude",
         bed: interludeJesus,
-        text: "Soft waves... Soft sky. You are warm. God is near.",
+        // Silent quiet beat — distinguish by bed + twilight ambience only.
+        text: "",
         imagePath: "episodes/ep03/images/atmosphere-twilight.jpg",
-        durationSec: 16,
+        durationSec: 22,
       },
       {
         text: "Then the wind grew stronger. The waves rose higher and tapped the ship. The sailors held on... and began to worry. Jonah knew God had sent the wind. He told them the truth... I am running from the Lord.",
@@ -70,10 +71,12 @@ const episodeModule: EpisodeModule = {
     ],
     midStoryCue: {
       bed: interludeLight,
-      text: "Here in this quiet room... take a slow, cozy breath. Snuggle deeper. God is near. You are safe.",
+      // Silent mid quiet — candlelight bed + ambience, no spoken cue.
+      text: "",
       audioPath: "episodes/ep-03-jonah-and-the-big-fish/audio/mid-story-cue.wav",
       imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
-      durationSec: 18,
+      durationSec: 20,
+      trimBeforeSec: 40,
     },
     storyPart2: [
       {
@@ -85,9 +88,10 @@ const episodeModule: EpisodeModule = {
         kind: "interlude",
         bed: interludeJesus,
         trimBeforeSec: 80,
-        text: "Still water now... Quiet all around. Rest here. You are held.",
-        imagePath: "episodes/ep03/images/atmosphere-sleep.jpg",
-        durationSec: 16,
+        // Silent late quiet — warmer candlelight (not sleep) so story2 stays distinct.
+        text: "",
+        imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
+        durationSec: 22,
       },
       {
         text: "Then God spoke to the fish. Softly, gently... the fish brought Jonah to the shore. Jonah stepped onto warm sand. Dry land. Fresh air. A brand-new chance.",
@@ -109,16 +113,15 @@ const episodeModule: EpisodeModule = {
       storyPart1: [
         "Lang geleden sprak God tot een man die Jona heette. Ga naar de grote stad Ninevé, zei God... en zeg hun dat Ik van hen houd, en dat Ik wil dat zij naar Mij terugkeren. Zacht ochtendlicht. Een stille roep. Een grote stad ver weg.",
         "Maar Jona voelde zich ongerust. Hij wilde niet gaan. Dus rende hij de andere kant op. Hij vond een schip bij de zee... en voer naar een verre plaats die Tarsis heette. Het water was wijd. De hemel was zacht. En Jona probeerde zich te verbergen.",
-        "Zachte golven... Zachte hemel. Jij bent warm. God is dichtbij.",
+        "",
         "Toen werd de wind sterker. De golven werden hoger en tikten tegen het schip. De zeelieden hielden zich vast... en begonnen zich zorgen te maken. Jona wist dat God de wind had gestuurd. Hij vertelde hun de waarheid... Ik ren weg van de Heer.",
         "Jona zei: Leg mij in de zee... en het water zal voor jullie stil worden. Dus lieten ze hem zachtjes in het water zakken. De wind werd stil rond het schip. En God bleef over Jona waken.",
         "Toen bereidde God een grote vis. Zacht en diep, als een stille grot in het water. De vis slikte Jona in... en hield hem veilig binnenin. Drie dagen. Drie nachten. Jona was niet alleen.",
       ],
-      midStoryCue:
-        "Hier in deze stille kamer... neem een langzame, warme ademhaling. Krul je dieper in. God is dichtbij. Jij bent veilig.",
+      midStoryCue: "",
       storyPart2: [
         "Vanuit de vis bad Jona. Heer, zei hij... U hebt mij gehoord. U bent goed. Het heil is van U. En God hoorde Jona's stille gebed.",
-        "Stil water nu... Rust overal. Rust hier. Jij wordt vastgehouden.",
+        "",
         "Toen sprak God tot de vis. Zachtjes, voorzichtig... bracht de vis Jona naar de oever. Jona stapte op warm zand. Droog land. Frisse lucht. Een heel nieuwe kans.",
         "God sprak opnieuw tot Jona. Ga naar Ninevé, zei God... en Jona ging. De mensen luisterden. En God toonde barmhartigheid... zacht, wijd, en wonderlijk. Diezelfde barmhartige God waakt vannacht over jou. Rust, kleintje. Jij bent veilig. De Heer is dichtbij.",
       ],

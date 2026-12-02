@@ -404,6 +404,10 @@ const clipCaptions = async (
 ): Promise<Caption[]> => {
   const text = clip?.text ?? fallbackText;
   const ms = (clip?.durationSec ?? fallbackSec) * 1000;
+  /** Silent quiet beats — no karaoke / no Whisper. */
+  if (!text.trim() || (clip && !clip.file)) {
+    return [];
+  }
   if (!clip) {
     return buildWordCaptions(text, ms);
   }

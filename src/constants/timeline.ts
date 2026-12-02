@@ -144,16 +144,25 @@ export const LULLABY_LEAD_SILENCE_SEC: Record<1 | 2 | 3, number> = {
 export const LULLABY_TAIL_SILENCE_SEC: Record<1 | 2 | 3, number> = {
   1: 0.833,
   2: 2.224,
-  3: 0,
+  /**
+   * lullaby-3 (Be Still, My Soul) has no EOF silence — the usable seam is the
+   * mid-track breath (~188.55–192.58s). Loop only through that gap so the
+   * hard vocal restart after ~192.6s never mid-phrase overlaps the next loop.
+   */
+  3: 4.021,
 };
 /**
  * Measured durations (ffprobe) for public/assets/master/lullaby-*.mp3.
  * Used to place overlapping loop segments; keep in sync if masters change.
+ *
+ * Variation 3 is intentionally shorter than the file: stop at the mid-track
+ * silence end so loop joins fade through quiet instead of singing-into-singing.
+ * The mp3 on disk remains full-length; playback simply never enters the coda.
  */
 export const LULLABY_TRACK_DURATION_SEC: Record<1 | 2 | 3, number> = {
   1: 239.038667,
   2: 239.278667,
-  3: 239.998667,
+  3: 192.576,
 };
 
 export const CREAM_TEXT = "#F5EFE6";

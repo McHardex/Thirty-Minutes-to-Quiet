@@ -10,7 +10,7 @@
  *   public/episodes/<slug>/audio/durations.json
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { KokoroTTS } from "kokoro-js";
@@ -101,6 +101,29 @@ const generateClip = async (
     previous?: NarrationClip;
   },
 ): Promise<NarrationClip> => {
+  /** Empty text = silent quiet beat (ambience / bed only). No wav. */
+  if (!opts.text.trim()) {
+    const absolutePath = path.join(opts.outDir, opts.file);
+    if (existsSync(absolutePath)) {
+      try {
+        // Drop stale spoken clips so Remotion does not play leftover VO.
+        unlinkSync(absolutePath);
+        console.log(`  · ${opts.file} removed (silent beat)`);
+      } catch {
+        console.log(`  · ${opts.file} silent (could not remove stale wav)`);
+      }
+    } else {
+      console.log(`  · ${opts.id} silent (no VO)`);
+    }
+    return {
+      id: opts.id,
+      file: "",
+      text: "",
+      speed: opts.speed,
+      durationSec: 0,
+      durationFrames: 0,
+    };
+  }
   const absolutePath = path.join(opts.outDir, opts.file);
   if (clipMatches(opts.previous, opts, absolutePath)) {
     console.log(`  · ${opts.file} unchanged`);
@@ -269,9 +292,23 @@ const main = async (): Promise<void> => {
     storyPart2,
     sceneDurationSec: {
       intro: introSceneSec(verse.durationSec),
-      storyPart1: storyPart1.map((c) => withBreath(c.durationSec)),
-      midStoryCue: withBreath(midStoryCue.durationSec),
-      storyPart2: storyPart2.map((c) => withBreath(c.durationSec)),
+      storyPart1: storyPart1.map((c, i) => {
+        const beat = episode.storyPart1[i]!;
+        if (!c.text.trim() || (beat.kind === "interlude" && !beat.text.trim())) {
+          return beat.durationSec;
+        }
+        return withBreath(c.durationSec);
+      }),
+      midStoryCue: !episode.midStoryCue.text.trim()
+        ? episode.midStoryCue.durationSec
+        : withBreath(midStoryCue.durationSec),
+      storyPart2: storyPart2.map((c, i) => {
+        const beat = episode.storyPart2[i]!;
+        if (!c.text.trim() || (beat.kind === "interlude" && !beat.text.trim())) {
+          return beat.durationSec;
+        }
+        return withBreath(c.durationSec);
+      }),
     },
   };
 

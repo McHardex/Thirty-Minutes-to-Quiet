@@ -30,11 +30,11 @@
     },
     {
       "id": "story-part1-03",
-      "file": "story-part1-03.wav",
-      "text": "Soft waves... Soft sky. You are warm. God is near.",
+      "file": "",
+      "text": "",
       "speed": 0.68,
-      "durationSec": 6.15,
-      "durationFrames": 185
+      "durationSec": 0,
+      "durationFrames": 0
     },
     {
       "id": "story-part1-04",
@@ -63,11 +63,11 @@
   ],
   "midStoryCue": {
     "id": "mid-story-cue",
-    "file": "mid-story-cue.wav",
-    "text": "Here in this quiet room... take a slow, cozy breath. Snuggle deeper. God is near. You are safe.",
+    "file": "",
+    "text": "",
     "speed": 0.68,
-    "durationSec": 10.2,
-    "durationFrames": 306
+    "durationSec": 0,
+    "durationFrames": 0
   },
   "storyPart2": [
     {
@@ -80,11 +80,11 @@
     },
     {
       "id": "story-part2-02",
-      "file": "story-part2-02.wav",
-      "text": "Still water now... Quiet all around. Rest here. You are held.",
+      "file": "",
+      "text": "",
       "speed": 0.68,
-      "durationSec": 6.2,
-      "durationFrames": 186
+      "durationSec": 0,
+      "durationFrames": 0
     },
     {
       "id": "story-part2-03",
@@ -108,15 +108,15 @@
     "storyPart1": [
       25.95,
       25.65,
-      13.15,
+      22,
       24.525,
       22.85,
       23.5
     ],
-    "midStoryCue": 17.2,
+    "midStoryCue": 20,
     "storyPart2": [
       21.825,
-      13.2,
+      22,
       23.2,
       31.725
     ]

@@ -214,15 +214,45 @@ const StoryBeatScene: React.FC<{
   settleTowardSleep = false,
 }) => {
   const isInterlude = beat.kind === "interlude";
+  const silentQuiet = isInterlude && !beat.text.trim();
   const late = settleTowardSleep;
   const kenBurnsDirection = isInterlude
     ? "drift"
     : late
       ? "zoom-out"
       : undefined;
-  const vignette = isInterlude ? (late ? 0.86 : 0.78) : late ? 0.74 : undefined;
-  const dim = isInterlude ? (late ? 0.64 : 0.55) : late ? 0.5 : undefined;
-  const motionAmount = late ? (isInterlude ? 0.45 : 0.62) : 1;
+  // Silent quiet beats: deeper dim + slower drift so they read as ambience, not story.
+  const vignette = isInterlude
+    ? late
+      ? silentQuiet
+        ? 0.9
+        : 0.86
+      : silentQuiet
+        ? 0.84
+        : 0.78
+    : late
+      ? 0.74
+      : undefined;
+  const dim = isInterlude
+    ? late
+      ? silentQuiet
+        ? 0.72
+        : 0.64
+      : silentQuiet
+        ? 0.62
+        : 0.55
+    : late
+      ? 0.5
+      : undefined;
+  const motionAmount = late
+    ? isInterlude
+      ? silentQuiet
+        ? 0.32
+        : 0.45
+      : 0.62
+    : isInterlude && silentQuiet
+      ? 0.55
+      : 1;
 
   return (
     <AbsoluteFill>
@@ -275,6 +305,7 @@ const MidStoryScene: React.FC<{
   durationInFrames,
 }) => {
   const cue = episode.midStoryCue;
+  const silentQuiet = !cue.text.trim();
 
   return (
     <AbsoluteFill>
@@ -293,9 +324,9 @@ const MidStoryScene: React.FC<{
         durationInFrames={durationInFrames}
         beatIndex={4}
         kenBurnsDirection="drift"
-        vignette={0.84}
-        dim={0.6}
-        motionAmount={0.5}
+        vignette={silentQuiet ? 0.9 : 0.84}
+        dim={silentQuiet ? 0.7 : 0.6}
+        motionAmount={silentQuiet ? 0.35 : 0.5}
         narrationDurationFrames={
           narrationAvailable ? narrationDurationFrames : null
         }
