@@ -64,6 +64,7 @@ import {
   getQuietHalfHourDurationInFrames,
   INTERLUDE_BED_PATHS,
   resolveLullabyDurationInFrames,
+  resolveSleepLullabyPath,
   type EpisodeConfig,
   type InterludeBedId,
 } from "./types/episode";
@@ -130,7 +131,7 @@ const resolveAudioAvailability = (
   episode: EpisodeConfig,
   narration: NarrationDurations | null,
 ): AudioAvailability => {
-  const lullabyPath = `assets/master/lullaby-${episode.lullabyVariation}.mp3`;
+  const lullabyPath = resolveSleepLullabyPath(episode);
   const narrationFiles = narration
     ? {
         verse: narration.verse.file,
@@ -292,7 +293,7 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
     beats.map((b) => b.durationSec),
     FPS,
   );
-  const bedPath = MASTER_AUDIO_PATHS.lullaby(episode.lullabyVariation);
+  const bedPath = resolveSleepLullabyPath(episode);
   const bedAvailable = publicMediaExists(bedPath);
 
   return {

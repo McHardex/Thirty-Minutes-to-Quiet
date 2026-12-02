@@ -3,7 +3,10 @@ import {
   LULLABY_FINAL_DIM_SEC,
   TOTAL_DURATION_SEC,
 } from "../constants/timeline";
-import { LULLABY_NAMES, type EpisodeConfig } from "../types/episode";
+import {
+  resolveSleepLullabyTitle,
+  type EpisodeConfig,
+} from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
 import { getQuietHalfHourSections } from "./sections";
 
@@ -132,7 +135,7 @@ export const buildYoutubeChapters = (
   const softFadeFrame = Math.round(
     (TOTAL_DURATION_SEC - LULLABY_FINAL_DIM_SEC) * FPS,
   );
-  const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
+  const lullabyName = resolveSleepLullabyTitle(episode);
 
   return [
     {
@@ -159,7 +162,7 @@ export const buildYoutubeChapters = (
 };
 
 export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
-  const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
+  const lullabyName = resolveSleepLullabyTitle(episode);
   const bookChapter = scriptureBookChapter(episode.verse.reference);
   const episodeTags = [
     lullabyName,
@@ -250,7 +253,7 @@ export const buildYoutubeUploadMeta = (
   const chapters = buildYoutubeChapters(episode, narration);
   const tags = buildYoutubeTags(episode);
   const title = buildYoutubeTitle(episode);
-  const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
+  const lullabyName = resolveSleepLullabyTitle(episode);
   const bookChapter = scriptureBookChapter(episode.verse.reference);
   const chapterBlock = chapters
     .map((c) => `${c.timestamp} ${c.label}`)

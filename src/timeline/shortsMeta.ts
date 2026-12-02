@@ -1,6 +1,6 @@
 import { FPS } from "../constants/timeline";
 import {
-  LULLABY_NAMES,
+  resolveSleepLullabyTitle,
   type EpisodeConfig,
 } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
@@ -339,7 +339,7 @@ export const buildEpisodeShortsPack = (
 ): { window: ShortsWindow; metaText: string; tags: string[] } => {
   const window = resolveStoryShortWindow(episode, narration);
   const longFormTitle = buildYoutubeTitle(episode);
-  const nightSong = LULLABY_NAMES[episode.lullabyVariation];
+  const nightSong = resolveSleepLullabyTitle(episode);
   const bookChapter = scriptureBookChapter(episode.verse.reference);
   const tags = [
     "Christian bedtime",

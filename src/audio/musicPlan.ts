@@ -31,9 +31,9 @@ import {
   interludeBedPublicPath,
   lullabyVariationFromBed,
   MASTER_AUDIO_PATHS,
+  resolveSleepLullabyPath,
   type EpisodeConfig,
   type InterludeBedId,
-  type LullabyVariation,
 } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
 import {
@@ -142,20 +142,29 @@ const prayerBed = (available: boolean): BedSpec => ({
 });
 
 const lullabyBed = (
-  variation: LullabyVariation,
+  episode: EpisodeConfig,
   available: boolean,
-): BedSpec => ({
-  mergeKey: `lullaby:${variation}`,
-  kind: "lullaby",
-  src: MASTER_AUDIO_PATHS.lullaby(variation),
-  available,
-  trimSec: 0,
-  fileSec: LULLABY_TRACK_DURATION_SEC[variation],
-  leadSilenceSec: LULLABY_LEAD_SILENCE_SEC[variation],
-  tailSilenceSec: LULLABY_TAIL_SILENCE_SEC[variation],
-  canLoop: true,
-  level: MUSIC_LULLABY,
-});
+): BedSpec => {
+  const variation = episode.lullabyVariation;
+  const override = episode.sleepLullaby;
+  const src = resolveSleepLullabyPath(episode);
+  return {
+    mergeKey: override
+      ? `lullaby:episode:${override.audioPath}`
+      : `lullaby:${variation}`,
+    kind: "lullaby",
+    src,
+    available,
+    trimSec: 0,
+    fileSec: override?.trackDurationSec ?? LULLABY_TRACK_DURATION_SEC[variation],
+    leadSilenceSec:
+      override?.leadSilenceSec ?? LULLABY_LEAD_SILENCE_SEC[variation],
+    tailSilenceSec:
+      override?.tailSilenceSec ?? LULLABY_TAIL_SILENCE_SEC[variation],
+    canLoop: true,
+    level: MUSIC_LULLABY,
+  };
+};
 
 const bedForSection = (
   section: DevotionalSection,
@@ -169,7 +178,7 @@ const bedForSection = (
     return prayerBed(audio.prayer);
   }
   if (section.kind === "lullaby") {
-    return lullabyBed(episode.lullabyVariation, audio.lullaby);
+    return lullabyBed(episode, audio.lullaby);
   }
   if (section.kind === "midStory") {
     return interludeBed(

@@ -9,15 +9,23 @@ import {
  * Quiet Half-Hour (Thirty Minutes to Quiet) — 30-minute Christian bedtime routine.
  * Soft bedtime retelling for ages 3–8 (Kokoro breathing punctuation).
  * YouTube title: Quiet Half-Hour · Jonah and the Big Fish · Christian bedtime for kids
- * Sleep hymn: Be Still, My Soul (lullabyVariation 3).
- * Story stills under public/episodes/ep03/images/…
+ * Sleep ending (this episode only): ACE "Kingdom Night — Lullaby 3 Main"
+ *   → public/episodes/ep-03-jonah-and-the-big-fish/audio/kingdom-night-lullaby-3-main.mp3
+ * Shared assets/master/lullaby-3.mp3 stays Be Still, My Soul for ep-01/02 hush beds.
  * Quiet beats use a different bed and a slower pace. They do not announce themselves.
  * Story heart: God’s mercy — second chances, gentle rescue, calm rest.
  */
 const episodeNumber = 3;
 const lullabyVariation = defaultLullabyVariation(episodeNumber);
-/** Non-sleep hymns for quiet beats (keeps Be Still, My Soul fresh for the ending). */
+/** Non-sleep hymns for quiet beats (keeps tonight's sleep track fresh). */
 const [interludeJesus, interludeLight] = interludeBedsForSleep(lullabyVariation);
+
+/**
+ * Episode-scoped sleep file timing — remeasure after the ACE mp3 lands.
+ * Placeholders keep the plan compiling; overwrite with ffprobe silencedetect values.
+ */
+const sleepLullabyPath =
+  "episodes/ep-03-jonah-and-the-big-fish/audio/kingdom-night-lullaby-3-main.mp3";
 
 const episodeModule: EpisodeModule = {
   slug: "ep-03-jonah-and-the-big-fish",
@@ -25,6 +33,16 @@ const episodeModule: EpisodeModule = {
     episodeNumber,
     title: "Jonah and the Big Fish",
     lullabyVariation,
+    sleepLullaby: {
+      audioPath: sleepLullabyPath,
+      title: "Kingdom Night — Lullaby 3 Main",
+      // On-screen lines follow the ACE track once lyrics are known; empty until then
+      // (LullabyLyrics hides when there are no lines — title alone is not enough).
+      lines: [],
+      trackDurationSec: 240,
+      leadSilenceSec: 0.1,
+      tailSilenceSec: 0.8,
+    },
     atmosphere: {
       twilight: "episodes/ep03/images/atmosphere-twilight.jpg",
       candlelight: "episodes/ep03/images/atmosphere-candlelight.jpg",
@@ -48,8 +66,7 @@ const episodeModule: EpisodeModule = {
       {
         kind: "interlude",
         bed: interludeJesus,
-        // Silent quiet beat — distinguish by bed + twilight ambience only.
-        text: "",
+        text: "The water is wide... Soft and steady. You are warm. God is near.",
         imagePath: "episodes/ep03/images/atmosphere-twilight.jpg",
         durationSec: 22,
       },
@@ -71,8 +88,7 @@ const episodeModule: EpisodeModule = {
     ],
     midStoryCue: {
       bed: interludeLight,
-      // Silent mid quiet — candlelight bed + ambience, no spoken cue.
-      text: "",
+      text: "Here in this quiet room... the sea is far away. You are held. You are safe. God is near.",
       audioPath: "episodes/ep-03-jonah-and-the-big-fish/audio/mid-story-cue.wav",
       imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
       durationSec: 20,
@@ -88,8 +104,7 @@ const episodeModule: EpisodeModule = {
         kind: "interlude",
         bed: interludeJesus,
         trimBeforeSec: 80,
-        // Silent late quiet — warmer candlelight (not sleep) so story2 stays distinct.
-        text: "",
+        text: "Still and deep... Quiet all around. Rest here. You are warm. God is near.",
         imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
         durationSec: 22,
       },
@@ -113,15 +128,16 @@ const episodeModule: EpisodeModule = {
       storyPart1: [
         "Lang geleden sprak God tot een man die Jona heette. Ga naar de grote stad Ninevé, zei God... en zeg hun dat Ik van hen houd, en dat Ik wil dat zij naar Mij terugkeren. Zacht ochtendlicht. Een stille roep. Een grote stad ver weg.",
         "Maar Jona voelde zich ongerust. Hij wilde niet gaan. Dus rende hij de andere kant op. Hij vond een schip bij de zee... en voer naar een verre plaats die Tarsis heette. Het water was wijd. De hemel was zacht. En Jona probeerde zich te verbergen.",
-        "",
+        "Het water is wijd... Stil en rustig. Jij bent warm. God is dichtbij.",
         "Toen werd de wind sterker. De golven werden hoger en tikten tegen het schip. De zeelieden hielden zich vast... en begonnen zich zorgen te maken. Jona wist dat God de wind had gestuurd. Hij vertelde hun de waarheid... Ik ren weg van de Heer.",
         "Jona zei: Leg mij in de zee... en het water zal voor jullie stil worden. Dus lieten ze hem zachtjes in het water zakken. De wind werd stil rond het schip. En God bleef over Jona waken.",
         "Toen bereidde God een grote vis. Zacht en diep, als een stille grot in het water. De vis slikte Jona in... en hield hem veilig binnenin. Drie dagen. Drie nachten. Jona was niet alleen.",
       ],
-      midStoryCue: "",
+      midStoryCue:
+        "Hier in deze stille kamer... is de zee ver weg. Jij wordt vastgehouden. Jij bent veilig. God is dichtbij.",
       storyPart2: [
         "Vanuit de vis bad Jona. Heer, zei hij... U hebt mij gehoord. U bent goed. Het heil is van U. En God hoorde Jona's stille gebed.",
-        "",
+        "Stil en diep... Rust overal. Rust hier. Jij bent warm. God is dichtbij.",
         "Toen sprak God tot de vis. Zachtjes, voorzichtig... bracht de vis Jona naar de oever. Jona stapte op warm zand. Droog land. Frisse lucht. Een heel nieuwe kans.",
         "God sprak opnieuw tot Jona. Ga naar Ninevé, zei God... en Jona ging. De mensen luisterden. En God toonde barmhartigheid... zacht, wijd, en wonderlijk. Diezelfde barmhartige God waakt vannacht over jou. Rust, kleintje. Jij bent veilig. De Heer is dichtbij.",
       ],

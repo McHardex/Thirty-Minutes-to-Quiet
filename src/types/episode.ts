@@ -120,10 +120,36 @@ export type EpisodeShortsConfig = {
   endSec?: number;
 };
 
+/**
+ * Episode-only sleep ending (does not replace shared `lullaby-N.mp3` masters).
+ * Use when tonight's ACE track must not mutate the rotation masters that other
+ * episodes use for interlude beds.
+ */
+export type EpisodeSleepLullaby = {
+  /** public/ relative path to the episode-scoped mp3. */
+  audioPath: string;
+  /** Night-song display name (YouTube chapters / on-screen title). */
+  title: string;
+  /** Sing-along lines for LullabyLyrics (empty → no overlay). */
+  lines: string[];
+  linesNl?: string[];
+  /** Usable loop length in seconds (may be shorter than file EOF). */
+  trackDurationSec: number;
+  leadSilenceSec: number;
+  tailSilenceSec: number;
+};
+
 export type EpisodeConfig = {
   episodeNumber: number;
   title: string;
   lullabyVariation: LullabyVariation;
+  /**
+   * Optional sleep-ending override for this episode only.
+   * When set, music + lyrics + Night song meta use these fields instead of
+   * `assets/master/lullaby-${lullabyVariation}.mp3` / LULLABY_NAMES / shared lyrics.
+   * Interlude beds still follow `lullabyVariation` via `interludeBedsForSleep`.
+   */
+  sleepLullaby?: EpisodeSleepLullaby;
   /** Atmosphere stills for intro (twilight), prayer (candlelight), lullaby (sleep). */
   atmosphere: EpisodeAtmosphere;
   verse: Verse;
@@ -208,6 +234,15 @@ export const MASTER_AUDIO_PATHS = {
   lullaby: (variation: LullabyVariation): string =>
     `assets/master/lullaby-${variation}.mp3`,
 } as const;
+
+/** public/ path for tonight's sleep bed (episode override or shared master). */
+export const resolveSleepLullabyPath = (episode: EpisodeConfig): string =>
+  episode.sleepLullaby?.audioPath ??
+  MASTER_AUDIO_PATHS.lullaby(episode.lullabyVariation);
+
+/** Display name for Night song chapters / lyrics title. */
+export const resolveSleepLullabyTitle = (episode: EpisodeConfig): string =>
+  episode.sleepLullaby?.title ?? LULLABY_NAMES[episode.lullabyVariation];
 
 export const getStoryContentDurationSec = (episode: EpisodeConfig): number => {
   const part1 = episode.storyPart1.reduce(

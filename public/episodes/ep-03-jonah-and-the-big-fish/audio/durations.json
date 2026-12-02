@@ -30,11 +30,11 @@
     },
     {
       "id": "story-part1-03",
-      "file": "",
-      "text": "",
+      "file": "story-part1-03.wav",
+      "text": "The water is wide... Soft and steady. You are warm. God is near.",
       "speed": 0.68,
-      "durationSec": 0,
-      "durationFrames": 0
+      "durationSec": 6.875,
+      "durationFrames": 206
     },
     {
       "id": "story-part1-04",
@@ -63,11 +63,11 @@
   ],
   "midStoryCue": {
     "id": "mid-story-cue",
-    "file": "",
-    "text": "",
+    "file": "mid-story-cue.wav",
+    "text": "Here in this quiet room... the sea is far away. You are held. You are safe. God is near.",
     "speed": 0.68,
-    "durationSec": 0,
-    "durationFrames": 0
+    "durationSec": 8.8,
+    "durationFrames": 264
   },
   "storyPart2": [
     {
@@ -80,11 +80,11 @@
     },
     {
       "id": "story-part2-02",
-      "file": "",
-      "text": "",
+      "file": "story-part2-02.wav",
+      "text": "Still and deep... Quiet all around. Rest here. You are warm. God is near.",
       "speed": 0.68,
-      "durationSec": 0,
-      "durationFrames": 0
+      "durationSec": 7.3,
+      "durationFrames": 219
     },
     {
       "id": "story-part2-03",
@@ -108,15 +108,15 @@
     "storyPart1": [
       25.95,
       25.65,
-      22,
+      13.875,
       24.525,
       22.85,
       23.5
     ],
-    "midStoryCue": 20,
+    "midStoryCue": 15.8,
     "storyPart2": [
       21.825,
-      22,
+      14.3,
       23.2,
       31.725
     ]

@@ -29,9 +29,9 @@ import {
 import { YOUTUBE_BRAND } from "./timeline/youtubeMeta";
 import { getLullabyLyrics } from "./data/lullabyLyrics";
 import {
-  LULLABY_NAMES,
   listStorySegments,
   resolveLullabyDurationInFrames,
+  resolveSleepLullabyTitle,
   type EpisodeConfig,
   type InterludeBedId,
   type StoryBeat,
@@ -422,7 +422,9 @@ const LullabyScene: React.FC<{
   episode: EpisodeConfig;
   durationInFrames: number;
 }> = ({ episode, durationInFrames }) => {
-  const variation = episode.lullabyVariation;
+  const title = resolveSleepLullabyTitle(episode);
+  const lines =
+    episode.sleepLullaby?.lines ?? getLullabyLyrics(episode.lullabyVariation);
 
   return (
     <AbsoluteFill>
@@ -433,8 +435,8 @@ const LullabyScene: React.FC<{
         kenBurnsDirection="drift"
       />
       <LullabyLyrics
-        title={LULLABY_NAMES[variation]}
-        lines={getLullabyLyrics(variation)}
+        title={title}
+        lines={lines}
         sequenceDurationInFrames={durationInFrames}
       />
       <SoftEndCard durationInFrames={durationInFrames} />
