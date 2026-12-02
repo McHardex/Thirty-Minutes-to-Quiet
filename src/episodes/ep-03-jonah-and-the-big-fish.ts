@@ -36,11 +36,19 @@ const episodeModule: EpisodeModule = {
     sleepLullaby: {
       audioPath: sleepLullabyPath,
       title: "Kingdom Night — Lullaby 3 Main",
-      // On-screen lines follow the ACE track once lyrics are known; empty until then
-      // (LullabyLyrics hides when there are no lines — title alone is not enough).
-      lines: [],
-      trackDurationSec: 240,
-      leadSilenceSec: 0.1,
+      // ACE take so_7f2909f006254bd480ec6cd3 — Be Still, My Soul Finlandia melody.
+      // Episode-scoped so shared LULLABY_LYRICS[3] / lullaby-3.mp3 stay for other eps.
+      lines: [
+        "Be still, my soul: the Lord is on thy side;",
+        "Bear patiently the cross of grief or pain;",
+        "Leave to thy God to order and provide;",
+        "In every change He faithful will remain.",
+        "Be still, my soul: thy best, thy heavenly Friend",
+        "Through thorny ways leads to a joyful end.",
+      ],
+      // ffprobe 239.359s; leading silence ~0.733s @ -45dB; no usable EOF silence.
+      trackDurationSec: 239.359,
+      leadSilenceSec: 0.733,
       tailSilenceSec: 0.8,
     },
     atmosphere: {
