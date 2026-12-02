@@ -1,6 +1,6 @@
 # Episode 03 visual assets
 
-Generated 2026-12-02 for Thirty Minutes to Quiet — `ep-03-jonah-and-the-big-fish`.
+Generated 2026-12-02 for Thirty Minutes to Quiet (fish realism pass later same day) — `ep-03-jonah-and-the-big-fish`.
 
 ## Provenance
 
