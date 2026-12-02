@@ -45,7 +45,14 @@ export const YOUTUBE_BRAND = {
   /** Banner / channel secondary line (age signal lives here, not in the channel name). */
   bannerTagline: "Quiet Half-Hour · Christian bedtime routine for kids",
   category: "30-minute Christian bedtime routine for kids",
-  titleSuffix: "30-Minute Christian Bedtime Routine",
+  /**
+   * Long-form YouTube title age/job signal (after the story hook).
+   * Full title: `Quiet Half-Hour · {hook} · Christian bedtime for kids`
+   * (replaces the older `{hook} | 30-Minute Christian Bedtime Routine` form).
+   */
+  titleAgeSubline: "Christian bedtime for kids",
+  /** @deprecated Use buildYoutubeTitle — kept for any older callers. */
+  titleSuffix: "Christian bedtime for kids",
   promiseLine:
     "A complete 30-minute bedtime routine for kids: Bible story, prayer, and a familiar night song — so the room can go quiet.",
   tagline: "Quiet Half-Hour · Christian bedtime routine for kids",
@@ -172,8 +179,12 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
   return tags;
 };
 
+/**
+ * Locked long-form YouTube title for every Quiet Half-Hour episode.
+ * Example: `Quiet Half-Hour · Jonah and the Big Fish · Christian bedtime for kids`
+ */
 export const buildYoutubeTitle = (episode: EpisodeConfig): string =>
-  `${episode.title} | ${YOUTUBE_BRAND.titleSuffix}`;
+  `${YOUTUBE_BRAND.ritualShort} · ${episode.title} · ${YOUTUBE_BRAND.titleAgeSubline}`;
 
 export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
   const lines = [
@@ -299,14 +310,15 @@ export const buildYoutubeMeta = (
   const nlSrt = assetPaths.nlSrt ?? "nl.srt";
   const thumbnail = assetPaths.thumbnail ?? "thumbnail.png";
 
+  // Paste blocks — keep labels short and identical across every episode pack.
   return [
-    "=== TITLE (paste into Title) ===",
+    "=== TITLE ===",
     meta.title,
     "",
-    "=== DESCRIPTION (paste into Description — includes chapters) ===",
+    "=== DESCRIPTION ===",
     meta.description,
     "",
-    "=== TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===",
+    "=== TAGS ===",
     meta.tags.join(", "),
     "",
     "=== SUBTITLES ===",

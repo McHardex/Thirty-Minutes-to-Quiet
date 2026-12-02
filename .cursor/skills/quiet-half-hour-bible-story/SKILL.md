@@ -15,7 +15,7 @@ description: >-
 - **Channel:** Thirty Minutes to Quiet
 - **Ritual:** the Quiet Half-Hour
 - **Category:** 30-minute Christian bedtime *routine* (never lead with “Bible bedtime stories”)
-- YouTube title formula (packaging, not spoken copy): `[Story hook] | 30-Minute Christian Bedtime Routine`
+- YouTube title formula (packaging, not spoken copy): `Quiet Half-Hour · [Story hook] · Christian bedtime for kids`
 - After story/VO changes, regenerate the upload pack: `npm run captions:build -- <slug>`
 
 ## Scope

@@ -8,7 +8,7 @@ import {
  * Episode 03 — Jonah and the Big Fish
  * Quiet Half-Hour (Thirty Minutes to Quiet) — 30-minute Christian bedtime routine.
  * Soft bedtime retelling for ages 3–8 (Kokoro breathing punctuation).
- * YouTube title (locked): Quiet Half-Hour · Jonah and the Big Fish · Christian bedtime for kids
+ * YouTube title: Quiet Half-Hour · Jonah and the Big Fish · Christian bedtime for kids
  * Sleep hymn: Be Still, My Soul (lullabyVariation 3).
  * Story stills under public/episodes/ep03/images/…
  * Quiet beats use a different bed and a slower pace. They do not announce themselves.

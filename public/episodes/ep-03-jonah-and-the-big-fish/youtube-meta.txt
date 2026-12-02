@@ -1,7 +1,7 @@
-=== TITLE (paste into Title) ===
+=== TITLE ===
 Quiet Half-Hour · Jonah and the Big Fish · Christian bedtime for kids
 
-=== DESCRIPTION (paste into Description — includes chapters) ===
+=== DESCRIPTION ===
 Tonight’s Quiet Half-Hour — a complete 30-minute Christian bedtime routine for kids.
 
 Bible story, prayer, and a familiar night song, so the room can go quiet.
@@ -22,7 +22,7 @@ Chapters:
 
 #ChristianBedtime #BedtimeRoutine #BibleStory #KidsFaith #Lullaby
 
-=== TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===
+=== TAGS ===
 Christian bedtime, bedtime routine, Bible story for kids, Christian kids, lullaby, Quiet Half-Hour, Thirty Minutes to Quiet, prayer for kids, Christian lullaby, Be Still, My Soul, Jonah and the Big Fish, Jonah 2
 
 === SUBTITLES ===
