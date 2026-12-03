@@ -28,12 +28,18 @@ import { loadNarrationDurations } from "../src/utils/loadNarrationDurations";
 
 /** Bedtime pace (was 0.95 / 0.88 — ~21% slower for calmer reading). */
 const SPEED_VERSE_STORY1 = 0.75;
-/** Quieter half, and every interlude, so the quieter pace is the distinction. */
+/** Later story, still the narrator. */
 const SPEED_MID_STORY2 = 0.68;
+/**
+ * Aside only: slower than both story paces (0.75, then 0.68) so the line
+ * is a whisper to the child, not the next plot beat. Playback is also
+ * quieter (ASIDE_VO_VOLUME). Kokoro has no separate whisper timbre.
+ */
+const SPEED_HUSH = 0.5;
 
 const speedForBeat = (beat: StoryBeat, part: 1 | 2): number => {
   if (beat.kind === "interlude") {
-    return SPEED_MID_STORY2;
+    return SPEED_HUSH;
   }
   return part === 1 ? SPEED_VERSE_STORY1 : SPEED_MID_STORY2;
 };
@@ -200,7 +206,7 @@ const main = async (): Promise<void> => {
       id: "mid-story-cue",
       file: "mid-story-cue.wav",
       text: episode.midStoryCue.text,
-      speed: SPEED_MID_STORY2,
+      speed: SPEED_HUSH,
     },
     ...episode.storyPart2.map((beat, i) => ({
       id: `story-part2-${String(i + 1).padStart(2, "0")}`,
@@ -258,7 +264,7 @@ const main = async (): Promise<void> => {
     id: "mid-story-cue",
     file: "mid-story-cue.wav",
     text: episode.midStoryCue.text,
-    speed: SPEED_MID_STORY2,
+    speed: SPEED_HUSH,
     voice,
     outDir,
     previous: priorById.get("mid-story-cue"),

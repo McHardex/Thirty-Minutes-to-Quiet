@@ -24,6 +24,7 @@ import {
   OPENING_VO_DELAY_SEC,
   PRAYER_DURATION_SEC,
   TOTAL_DURATION_SEC,
+  ASIDE_VO_VOLUME,
   VO_LEAD_IN_SEC,
 } from "./constants/timeline";
 import { YOUTUBE_BRAND } from "./timeline/youtubeMeta";
@@ -196,6 +197,8 @@ const StoryBeatScene: React.FC<{
   narrationDurationFrames: number | null;
   narrationFromFrame: number;
   narrationCaptions?: Caption[];
+  /** Aside cues are quieter than the story voice. */
+  narrationLevel?: number;
   durationInFrames: number;
   beatIndex?: number;
   /** Story part 2 (and late quiet beats) settle darker/slower before prayer. */
@@ -209,6 +212,7 @@ const StoryBeatScene: React.FC<{
   narrationDurationFrames,
   narrationFromFrame,
   narrationCaptions,
+  narrationLevel,
   durationInFrames,
   beatIndex = 0,
   settleTowardSleep = false,
@@ -263,6 +267,7 @@ const StoryBeatScene: React.FC<{
           srcPath={narrationAudioPublicPath(slug, narrationFile)}
           from={narrationFromFrame}
           durationInFrames={narrationDurationFrames}
+          level={narrationLevel}
         />
       ) : null}
       <StoryCard
@@ -293,6 +298,7 @@ const MidStoryScene: React.FC<{
   narrationDurationFrames: number | null;
   narrationFromFrame: number;
   narrationCaptions?: Caption[];
+  narrationLevel?: number;
   durationInFrames: number;
 }> = ({
   slug,
@@ -302,6 +308,7 @@ const MidStoryScene: React.FC<{
   narrationDurationFrames,
   narrationFromFrame,
   narrationCaptions,
+  narrationLevel,
   durationInFrames,
 }) => {
   const cue = episode.midStoryCue;
@@ -316,6 +323,7 @@ const MidStoryScene: React.FC<{
           srcPath={narrationAudioPublicPath(slug, narrationFile)}
           from={narrationFromFrame}
           durationInFrames={narrationDurationFrames}
+          level={narrationLevel}
         />
       ) : null}
       <StoryCard
@@ -535,6 +543,7 @@ export const QuietHalfHour: React.FC<QuietHalfHourProps> = ({
           }
           narrationFromFrame={voiceFrom}
           narrationCaptions={sceneCaptions?.midStoryCue}
+          narrationLevel={ASIDE_VO_VOLUME}
           durationInFrames={frames}
         />,
       );
@@ -566,6 +575,9 @@ export const QuietHalfHour: React.FC<QuietHalfHourProps> = ({
           clips?.[segment.beatIndex]?.durationFrames ?? null
         }
         narrationFromFrame={voiceFrom}
+        narrationLevel={
+          segment.beat.kind === "interlude" ? ASIDE_VO_VOLUME : undefined
+        }
         narrationCaptions={
           sceneCaptions?.[
             storyPartCaptionKey(captionPart, segment.beatIndex)

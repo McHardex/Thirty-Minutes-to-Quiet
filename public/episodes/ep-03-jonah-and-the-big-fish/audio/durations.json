@@ -15,26 +15,26 @@
     {
       "id": "story-part1-01",
       "file": "story-part1-01.wav",
-      "text": "Long ago, God spoke to a man named Jonah. Go to the great city of Nineveh, God said... and tell them I love them, and I want them to turn back to Me. Soft morning light. A quiet call. A big city far away.",
+      "text": "Long ago, God spoke to a man named Jonah. Go to the great city of Nineveh, God said... and tell them I love them, and I want them to turn back to Me.",
       "speed": 0.75,
-      "durationSec": 18.95,
-      "durationFrames": 569
+      "durationSec": 13.225,
+      "durationFrames": 397
     },
     {
       "id": "story-part1-02",
       "file": "story-part1-02.wav",
-      "text": "But Jonah felt worried. He did not want to go. So he ran the other way. He found a ship by the sea... and sailed toward a far place called Tarshish. The water was wide. The sky was soft. And Jonah tried to hide.",
+      "text": "But Jonah felt worried. He did not want to go. So he ran the other way. He found a ship by the sea, where the water was wide and the sky was soft... and sailed toward a far place called Tarshish, trying to hide.",
       "speed": 0.75,
-      "durationSec": 18.65,
-      "durationFrames": 560
+      "durationSec": 17.575,
+      "durationFrames": 527
     },
     {
       "id": "story-part1-03",
       "file": "story-part1-03.wav",
-      "text": "The water is wide... Soft and steady. You are warm. God is near.",
-      "speed": 0.68,
-      "durationSec": 6.875,
-      "durationFrames": 206
+      "text": "You are warm. God is near.",
+      "speed": 0.5,
+      "durationSec": 4.975,
+      "durationFrames": 149
     },
     {
       "id": "story-part1-04",
@@ -64,10 +64,10 @@
   "midStoryCue": {
     "id": "mid-story-cue",
     "file": "mid-story-cue.wav",
-    "text": "Here in this quiet room... the sea is far away. You are held. You are safe. God is near.",
-    "speed": 0.68,
-    "durationSec": 8.8,
-    "durationFrames": 264
+    "text": "You are held. You are safe.",
+    "speed": 0.5,
+    "durationSec": 4.375,
+    "durationFrames": 131
   },
   "storyPart2": [
     {
@@ -81,10 +81,10 @@
     {
       "id": "story-part2-02",
       "file": "story-part2-02.wav",
-      "text": "Still and deep... Quiet all around. Rest here. You are warm. God is near.",
-      "speed": 0.68,
-      "durationSec": 7.3,
-      "durationFrames": 219
+      "text": "Rest now. God is near.",
+      "speed": 0.5,
+      "durationSec": 4.575,
+      "durationFrames": 137
     },
     {
       "id": "story-part2-03",
@@ -97,28 +97,28 @@
     {
       "id": "story-part2-04",
       "file": "story-part2-04.wav",
-      "text": "God spoke to Jonah again. Go to Nineveh, God said... and Jonah went. The people listened. And God showed mercy... soft, wide, and wonderful. That same merciful God watches over you tonight. Rest, little one. You are safe. The Lord is near.",
+      "text": "God spoke to Jonah again. Go to Nineveh, God said... and Jonah went. The people listened. And God showed mercy... soft, wide, and wonderful. That same merciful God watches over you tonight, little one.",
       "speed": 0.68,
-      "durationSec": 24.725,
-      "durationFrames": 742
+      "durationSec": 20.875,
+      "durationFrames": 626
     }
   ],
   "sceneDurationSec": {
     "intro": 90,
     "storyPart1": [
-      25.95,
-      25.65,
-      13.875,
+      20.225,
+      24.575,
+      11.975,
       24.525,
       22.85,
       23.5
     ],
-    "midStoryCue": 15.8,
+    "midStoryCue": 11.375,
     "storyPart2": [
       21.825,
-      14.3,
+      11.575,
       23.2,
-      31.725
+      27.875
     ]
   }
 }

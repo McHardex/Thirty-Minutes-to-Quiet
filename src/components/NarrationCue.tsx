@@ -11,6 +11,8 @@ type NarrationCueProps = {
   from: number;
   /** Spoken length in frames. The short edge fade lives inside this window. */
   durationInFrames: number;
+  /** Linear gain. Story stays at VO_VOLUME. Asides pass ASIDE_VO_VOLUME. */
+  level?: number;
 };
 
 /**
@@ -22,6 +24,7 @@ export const NarrationCue: React.FC<NarrationCueProps> = ({
   srcPath,
   from,
   durationInFrames,
+  level = VO_VOLUME,
 }) => {
   if (durationInFrames <= 1) {
     return null;
@@ -36,7 +39,7 @@ export const NarrationCue: React.FC<NarrationCueProps> = ({
       durationInFrames={durationInFrames}
       loopVolumeCurveBehavior="extend"
       volume={(localFrame) =>
-        voEdgeGain(localFrame, durationInFrames) * VO_VOLUME
+        voEdgeGain(localFrame, durationInFrames) * level
       }
     />
   );

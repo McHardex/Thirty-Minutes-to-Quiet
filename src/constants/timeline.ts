@@ -83,6 +83,11 @@ export const MUSIC_LULLABY_PRE_FADE = 0.32;
 /** Late quiet beats just before prayer (story bed under VO stays ducked). */
 export const MUSIC_INTERLUDE_LATE = 0.38;
 export const VO_VOLUME = 1;
+/**
+ * Aside playback only. Same Kokoro voice as the story, quieter so the
+ * line is a whisper to the child. Story, verse, and prayer stay at VO_VOLUME.
+ */
+export const ASIDE_VO_VOLUME = 0.4;
 /** Soft duck / unduck ramp when narration is active over a bed. */
 export const VO_DUCK_RAMP_FRAMES = 36; // 1.2s @ 30fps
 /**
