@@ -20,10 +20,7 @@ const lullabyVariation = defaultLullabyVariation(episodeNumber);
 /** Non-sleep hymns for quiet beats (keeps tonight's sleep track fresh). */
 const [interludeJesus, interludeLight] = interludeBedsForSleep(lullabyVariation);
 
-/**
- * Episode-scoped sleep file timing — remeasure after the ACE mp3 lands.
- * Placeholders keep the plan compiling; overwrite with ffprobe silencedetect values.
- */
+/** Episode-scoped ACE sleep file. Shared lullaby-3.mp3 stays Be Still. */
 const sleepLullabyPath =
   "episodes/ep-03-jonah-and-the-big-fish/audio/kingdom-night-lullaby-3-main.mp3";
 
@@ -46,10 +43,11 @@ const episodeModule: EpisodeModule = {
         "Be still, my soul: thy best, thy heavenly Friend",
         "Through thorny ways leads to a joyful end.",
       ],
-      // ffprobe 239.359s; leading silence ~0.733s @ -45dB; no usable EOF silence.
+      // ffprobe 239.359s. Lead silence 0.733s @ -45dB.
+      // Only the last ~0.4s is actually quiet (RMS below -45dB from ~238.96s).
       trackDurationSec: 239.359,
       leadSilenceSec: 0.733,
-      tailSilenceSec: 0.8,
+      tailSilenceSec: 0.4,
     },
     atmosphere: {
       twilight: "episodes/ep03/images/atmosphere-twilight.jpg",
@@ -111,7 +109,7 @@ const episodeModule: EpisodeModule = {
       {
         kind: "interlude",
         bed: interludeJesus,
-        trimBeforeSec: 80,
+        trimBeforeSec: 120.5,
         text: "Still and deep... Quiet all around. Rest here. You are warm. God is near.",
         imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
         durationSec: 22,
