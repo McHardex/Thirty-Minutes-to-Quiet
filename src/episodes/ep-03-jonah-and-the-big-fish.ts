@@ -50,7 +50,7 @@ const episodeModule: EpisodeModule = {
     atmosphere: {
       twilight: "episodes/ep03/images/atmosphere-twilight.jpg",
       candlelight: "episodes/ep03/images/atmosphere-candlelight.jpg",
-      sleep: "episodes/ep03/images/atmosphere-sleep.jpg",
+      sleep: "episodes/ep03/images/atmosphere-sleep-window.jpg",
     },
     verse: {
       reference: "Jonah 2:9 (NKJV)",

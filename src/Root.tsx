@@ -18,6 +18,8 @@ import {
   type ChannelTrailerProps,
 } from "./compositions/ChannelTrailer";
 import {
+  SHORTS_HOOK_SEC,
+  SHORTS_READ_GAP_SEC,
   StoryShort,
   emptyShortsBeat,
   type StoryShortProps,
@@ -39,6 +41,7 @@ import {
   PRAYER_DURATION_SEC,
   PRAYER_TRACK_DURATION_SEC,
   TOTAL_DURATION_SEC,
+  VO_LEAD_IN_SEC,
   WIDTH,
 } from "./constants/timeline";
 import { getEpisodeModuleBySlug } from "./episodes";
@@ -282,6 +285,13 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
       captions: scenes?.[storyPartCaptionKey(2, beat.beatIndex)] ?? [],
     };
   });
+  const readGapSec = SHORTS_HOOK_SEC + SHORTS_READ_GAP_SEC - VO_LEAD_IN_SEC;
+  if (beats.length > 0 && readGapSec > 0) {
+    beats[0] = {
+      ...beats[0]!,
+      durationSec: beats[0]!.durationSec + readGapSec,
+    };
+  }
   const fromBeats = windowFromShortsBeats(episode, narration, beats);
   const window =
     fromBeats ?? resolveStoryShortWindow(episode, narration);
