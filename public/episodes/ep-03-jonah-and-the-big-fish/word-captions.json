@@ -732,50 +732,6 @@
     ],
     "storyPart1-03": [
       {
-        "text": "You",
-        "startMs": 380,
-        "endMs": 760,
-        "timestampMs": 570,
-        "confidence": null
-      },
-      {
-        "text": " are",
-        "startMs": 760,
-        "endMs": 1020,
-        "timestampMs": 890,
-        "confidence": null
-      },
-      {
-        "text": " warm.",
-        "startMs": 1020,
-        "endMs": 1480,
-        "timestampMs": 1250,
-        "confidence": null
-      },
-      {
-        "text": " God",
-        "startMs": 2360,
-        "endMs": 2780,
-        "timestampMs": 2570,
-        "confidence": null
-      },
-      {
-        "text": " is",
-        "startMs": 2780,
-        "endMs": 3180,
-        "timestampMs": 2980,
-        "confidence": null
-      },
-      {
-        "text": " near.",
-        "startMs": 3180,
-        "endMs": 3980,
-        "timestampMs": 3580,
-        "confidence": null
-      }
-    ],
-    "storyPart1-04": [
-      {
         "text": "Then",
         "startMs": 360,
         "endMs": 560,
@@ -1049,7 +1005,7 @@
         "confidence": null
       }
     ],
-    "storyPart1-05": [
+    "storyPart1-04": [
       {
         "text": "Jonah",
         "startMs": 360,
@@ -1310,7 +1266,7 @@
         "confidence": null
       }
     ],
-    "storyPart1-06": [
+    "storyPart1-05": [
       {
         "text": "Then",
         "startMs": 340,
@@ -1543,50 +1499,7 @@
         "confidence": null
       }
     ],
-    "midStoryCue": [
-      {
-        "text": "You",
-        "startMs": 620,
-        "endMs": 820,
-        "timestampMs": 720,
-        "confidence": null
-      },
-      {
-        "text": " are",
-        "startMs": 820,
-        "endMs": 1040,
-        "timestampMs": 930,
-        "confidence": null
-      },
-      {
-        "text": " held.",
-        "startMs": 1040,
-        "endMs": 1400,
-        "timestampMs": 1220,
-        "confidence": null
-      },
-      {
-        "text": " You",
-        "startMs": 2240,
-        "endMs": 2330,
-        "timestampMs": 2285,
-        "confidence": null
-      },
-      {
-        "text": " are",
-        "startMs": 2330,
-        "endMs": 2500,
-        "timestampMs": 2415,
-        "confidence": null
-      },
-      {
-        "text": " safe.",
-        "startMs": 2500,
-        "endMs": 3340,
-        "timestampMs": 2920,
-        "confidence": null
-      }
-    ],
+    "midStoryCue": [],
     "storyPart2-01": [
       {
         "text": "From",
@@ -1765,43 +1678,6 @@
       }
     ],
     "storyPart2-02": [
-      {
-        "text": "Rest",
-        "startMs": 360,
-        "endMs": 840,
-        "timestampMs": 600,
-        "confidence": null
-      },
-      {
-        "text": " now.",
-        "startMs": 840,
-        "endMs": 1380,
-        "timestampMs": 1110,
-        "confidence": null
-      },
-      {
-        "text": " God",
-        "startMs": 2060,
-        "endMs": 2420,
-        "timestampMs": 2240,
-        "confidence": null
-      },
-      {
-        "text": " is",
-        "startMs": 2420,
-        "endMs": 2800,
-        "timestampMs": 2610,
-        "confidence": null
-      },
-      {
-        "text": " near.",
-        "startMs": 2800,
-        "endMs": 3580,
-        "timestampMs": 3190,
-        "confidence": null
-      }
-    ],
-    "storyPart2-03": [
       {
         "text": "Then",
         "startMs": 320,
@@ -1992,7 +1868,7 @@
         "confidence": null
       }
     ],
-    "storyPart2-04": [
+    "storyPart2-03": [
       {
         "text": "God",
         "startMs": 320,

@@ -1,6 +1,5 @@
 import {
   defaultLullabyVariation,
-  interludeBedsForSleep,
   type EpisodeModule,
 } from "../types/episode";
 
@@ -12,13 +11,12 @@ import {
  * Sleep ending (this episode only): ACE "Kingdom Night — Lullaby 3 Main"
  *   → public/episodes/ep-03-jonah-and-the-big-fish/audio/kingdom-night-lullaby-3-main.mp3
  * Shared assets/master/lullaby-3.mp3 stays Be Still, My Soul for ep-01/02 hush beds.
- * Quiet beats use a different bed and a slower pace. They do not announce themselves.
+ * This episode has no asides. The story stays on one bed until prayer, so a
+ * second hymn never plays over the reading.
  * Story heart: God’s mercy — second chances, gentle rescue, calm rest.
  */
 const episodeNumber = 3;
 const lullabyVariation = defaultLullabyVariation(episodeNumber);
-/** Non-sleep hymns for quiet beats (keeps tonight's sleep track fresh). */
-const [interludeJesus, interludeLight] = interludeBedsForSleep(lullabyVariation);
 
 /** Episode-scoped ACE sleep file. Shared lullaby-3.mp3 stays Be Still. */
 const sleepLullabyPath =
@@ -70,13 +68,6 @@ const episodeModule: EpisodeModule = {
         durationSec: 28,
       },
       {
-        kind: "interlude",
-        bed: interludeJesus,
-        text: "You are warm. God is near.",
-        imagePath: "episodes/ep03/images/atmosphere-twilight.jpg",
-        durationSec: 22,
-      },
-      {
         text: "Then the wind grew stronger. The waves rose higher and tapped the ship. The sailors held on... and began to worry. Jonah knew God had sent the wind. He told them the truth... I am running from the Lord.",
         imagePath: "episodes/ep03/images/03-wind-on-sea.jpg",
         durationSec: 28,
@@ -93,26 +84,17 @@ const episodeModule: EpisodeModule = {
       },
     ],
     midStoryCue: {
-      bed: interludeLight,
-      text: "You are held. You are safe.",
+      bed: "lullaby-2",
+      text: "",
       audioPath: "episodes/ep-03-jonah-and-the-big-fish/audio/mid-story-cue.wav",
       imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
-      durationSec: 20,
-      trimBeforeSec: 40,
+      durationSec: 0,
     },
     storyPart2: [
       {
         text: "From inside the fish, Jonah prayed. Lord, he said... You heard me. You are kind. Salvation belongs to You. And God heard Jonah's quiet prayer.",
         imagePath: "episodes/ep03/images/06-jonah-prays.jpg",
         durationSec: 26,
-      },
-      {
-        kind: "interlude",
-        bed: interludeJesus,
-        trimBeforeSec: 120.5,
-        text: "Rest now. God is near.",
-        imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
-        durationSec: 22,
       },
       {
         text: "Then God spoke to the fish. Softly, gently... the fish brought Jonah to the shore. Jonah stepped onto warm sand. Dry land. Fresh air. A brand-new chance.",
@@ -134,16 +116,13 @@ const episodeModule: EpisodeModule = {
       storyPart1: [
         "Lang geleden sprak God tot een man die Jona heette. Ga naar de grote stad Ninevé, zei God... en zeg hun dat Ik van hen houd, en dat Ik wil dat zij naar Mij terugkeren.",
         "Maar Jona voelde zich ongerust. Hij wilde niet gaan. Dus rende hij de andere kant op. Hij vond een schip bij de zee, waar het water wijd was en de hemel zacht... en voer naar een verre plaats die Tarsis heette, om zich te verbergen.",
-        "Jij bent warm. God is dichtbij.",
         "Toen werd de wind sterker. De golven werden hoger en tikten tegen het schip. De zeelieden hielden zich vast... en begonnen zich zorgen te maken. Jona wist dat God de wind had gestuurd. Hij vertelde hun de waarheid... Ik ren weg van de Heer.",
         "Jona zei: Leg mij in de zee... en het water zal voor jullie stil worden. Dus lieten ze hem zachtjes in het water zakken. De wind werd stil rond het schip. En God bleef over Jona waken.",
         "Toen bereidde God een grote vis. Zacht en diep, als een stille grot in het water. De vis slikte Jona in... en hield hem veilig binnenin. Drie dagen. Drie nachten. Jona was niet alleen.",
       ],
-      midStoryCue:
-        "Jij wordt vastgehouden. Jij bent veilig.",
+      midStoryCue: "",
       storyPart2: [
         "Vanuit de vis bad Jona. Heer, zei hij... U hebt mij gehoord. U bent goed. Het heil is van U. En God hoorde Jona's stille gebed.",
-        "Rust nu. God is dichtbij.",
         "Toen sprak God tot de vis. Zachtjes, voorzichtig... bracht de vis Jona naar de oever. Jona stapte op warm zand. Droog land. Frisse lucht. Een heel nieuwe kans.",
         "God sprak opnieuw tot Jona. Ga naar Ninevé, zei God... en Jona ging. De mensen luisterden. En God toonde barmhartigheid... zacht, wijd, en wonderlijk. Diezelfde barmhartige God waakt vannacht over jou, kleintje.",
       ],

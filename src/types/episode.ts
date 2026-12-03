@@ -188,9 +188,14 @@ export type StorySegment =
       kind: "midStory";
     };
 
+/** A blank mid cue is not a scene. Ep-03 uses that so the story does not stop. */
+export const hasSpokenMidStory = (episode: EpisodeConfig): boolean =>
+  episode.midStoryCue.text.trim().length > 0;
+
 /**
  * Story / pause order shared by QuietHalfHour and the section timeline.
  * Interludes are named Interlude-1, Interlude-2, … in playback order.
+ * An unspoken mid cue is omitted so it cannot open a second music bed.
  */
 export const listStorySegments = (episode: EpisodeConfig): StorySegment[] => {
   const segments: StorySegment[] = [];
@@ -212,7 +217,9 @@ export const listStorySegments = (episode: EpisodeConfig): StorySegment[] => {
     });
   });
 
-  segments.push({ name: interludeName(), kind: "midStory" });
+  if (hasSpokenMidStory(episode)) {
+    segments.push({ name: interludeName(), kind: "midStory" });
+  }
 
   episode.storyPart2.forEach((beat, beatIndex) => {
     const isPause = beat.kind === "interlude";
@@ -253,7 +260,7 @@ export const getStoryContentDurationSec = (episode: EpisodeConfig): number => {
     (sum, beat) => sum + beat.durationSec,
     0,
   );
-  return part1 + episode.midStoryCue.durationSec + part2;
+  return part1 + (hasSpokenMidStory(episode) ? episode.midStoryCue.durationSec : 0) + part2;
 };
 
 /** @deprecated Prefer getStoryContentDurationSec — story beats only. */
@@ -261,7 +268,7 @@ export const getEpisodeDurationSec = getStoryContentDurationSec;
 
 /**
  * Count of TransitionSeries sequences in QuietHalfHour for a given episode.
- * intro + storyPart1 beats + midStory + storyPart2 beats + prayer + lullaby
+ * intro + storyPart1 beats + spoken midStory + storyPart2 beats + prayer + lullaby
  */
 export const getQuietHalfHourSequenceCount = (
   episode: EpisodeConfig,
@@ -269,7 +276,7 @@ export const getQuietHalfHourSequenceCount = (
   return (
     1 +
     episode.storyPart1.length +
-    1 +
+    (hasSpokenMidStory(episode) ? 1 : 0) +
     episode.storyPart2.length +
     1 +
     1
@@ -310,7 +317,9 @@ export const resolveLullabyDurationInFrames = (
     storyPart1Sec ?? episode.storyPart1.map((beat) => beat.durationSec);
   const part2 =
     storyPart2Sec ?? episode.storyPart2.map((beat) => beat.durationSec);
-  const mid = midStoryCueSec ?? episode.midStoryCue.durationSec;
+  const mid = hasSpokenMidStory(episode)
+    ? (midStoryCueSec ?? episode.midStoryCue.durationSec)
+    : 0;
 
   const otherFrames =
     Math.round(introSec * fps) +
@@ -371,7 +380,9 @@ export const getQuietHalfHourDurationInFrames = (
     storyPart1Sec ?? episode.storyPart1.map((beat) => beat.durationSec);
   const part2 =
     storyPart2Sec ?? episode.storyPart2.map((beat) => beat.durationSec);
-  const mid = midStoryCueSec ?? episode.midStoryCue.durationSec;
+  const mid = hasSpokenMidStory(episode)
+    ? (midStoryCueSec ?? episode.midStoryCue.durationSec)
+    : 0;
 
   const lullaby =
     lullabyFrames ??
