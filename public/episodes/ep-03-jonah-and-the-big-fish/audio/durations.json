@@ -23,10 +23,10 @@
     {
       "id": "story-part1-02",
       "file": "story-part1-02.wav",
-      "text": "But Jonah felt worried. He did not want to go. So he ran the other way. He found a ship by the sea, where the water was wide and the sky was soft... and sailed toward a far place called Tarshish, trying to hide.",
+      "text": "But Jonah felt worried. He did not want to go. So he ran the other way. He found a ship by the sea... and sailed toward a far place called Tarshish, trying to hide.",
       "speed": 0.75,
-      "durationSec": 17.575,
-      "durationFrames": 527
+      "durationSec": 13.75,
+      "durationFrames": 413
     },
     {
       "id": "story-part1-03",
@@ -39,18 +39,18 @@
     {
       "id": "story-part1-04",
       "file": "story-part1-04.wav",
-      "text": "Jonah said, Put me into the sea... and the water will grow calm for you. So they lowered him gently into the water. The wind grew quiet around the ship. And God was still watching over Jonah.",
+      "text": "Jonah said, Put me into the sea... and the water will grow calm for you. So they lowered him into the water. The wind grew quiet around the ship.",
       "speed": 0.75,
-      "durationSec": 15.85,
-      "durationFrames": 476
+      "durationSec": 11.725,
+      "durationFrames": 352
     },
     {
       "id": "story-part1-05",
       "file": "story-part1-05.wav",
-      "text": "Then God prepared a great fish. Soft and deep, like a quiet cave in the water. The fish swallowed Jonah... and held him safe inside. Three days. Three nights. Jonah was not alone.",
+      "text": "Then God prepared a great fish. The fish swallowed Jonah. Three days. Three nights.",
       "speed": 0.75,
-      "durationSec": 16.5,
-      "durationFrames": 495
+      "durationSec": 7.7,
+      "durationFrames": 231
     }
   ],
   "midStoryCue": {
@@ -73,34 +73,34 @@
     {
       "id": "story-part2-02",
       "file": "story-part2-02.wav",
-      "text": "Then God spoke to the fish. Softly, gently... the fish brought Jonah to the shore. Jonah stepped onto warm sand. Dry land. Fresh air. A brand-new chance.",
+      "text": "Then God spoke to the fish. The fish brought Jonah to the shore. Jonah stepped onto dry land.",
       "speed": 0.68,
-      "durationSec": 16.2,
-      "durationFrames": 486
+      "durationSec": 9.175,
+      "durationFrames": 275
     },
     {
       "id": "story-part2-03",
       "file": "story-part2-03.wav",
-      "text": "God spoke to Jonah again. Go to Nineveh, God said... and Jonah went. The people listened. And God showed mercy... soft, wide, and wonderful. That same merciful God watches over you tonight, little one.",
+      "text": "God spoke to Jonah again. Go to Nineveh, God said... and Jonah went. The people listened. And God showed mercy. Rest well, little one.",
       "speed": 0.68,
-      "durationSec": 20.875,
-      "durationFrames": 626
+      "durationSec": 13.975,
+      "durationFrames": 419
     }
   ],
   "sceneDurationSec": {
     "intro": 90,
     "storyPart1": [
       20.225,
-      24.575,
+      20.75,
       24.525,
-      22.85,
-      23.5
+      18.725,
+      14.7
     ],
     "midStoryCue": 0,
     "storyPart2": [
       21.825,
-      23.2,
-      27.875
+      16.175,
+      20.975
     ]
   }
 }

@@ -430,7 +430,9 @@ const LullabyScene: React.FC<{
   episode: EpisodeConfig;
   durationInFrames: number;
 }> = ({ episode, durationInFrames }) => {
-  const title = resolveSleepLullabyTitle(episode);
+  // The lyric page already names the hymn ("Be still, my soul").
+  // Do not put the ACE track title above it.
+  const title = episode.sleepLullaby ? "" : resolveSleepLullabyTitle(episode);
   const lines =
     episode.sleepLullaby?.lines ?? getLullabyLyrics(episode.lullabyVariation);
 

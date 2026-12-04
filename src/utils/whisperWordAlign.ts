@@ -66,12 +66,41 @@ export const captionsFromWhisperWords = (
       ? Math.max(0, Math.round(regions[regions.length - 1]!.endSec * 1000))
       : aligned[aligned.length - 1]!.endMs;
 
-  // Trim leading silence Whisper often folds into the first word.
-  if (aligned[0]!.startMs < onsetMs) {
+  // Whisper often packs words tighter than Kokoro speaks them, so the
+  // highlight races ahead. Fit the whole line to the voiced region.
+  const spokenStart = aligned[0]!.startMs;
+  const spokenEnd = aligned[aligned.length - 1]!.endMs;
+  const voiceSpan = offsetMs - onsetMs;
+  const wordSpan = spokenEnd - spokenStart;
+  if (voiceSpan > 200 && wordSpan > 200) {
+    const scale = voiceSpan / wordSpan;
+    if (Math.abs(scale - 1) > 0.04) {
+      for (const word of aligned) {
+        word.startMs = Math.round(onsetMs + (word.startMs - spokenStart) * scale);
+        word.endMs = Math.round(onsetMs + (word.endMs - spokenStart) * scale);
+      }
+    }
+  }
+
+  // Only pull a first word forward when Whisper parked it in a long
+  // stretch of silence. A quiet consonant often sits just before the RMS
+  // onset; chopping that start makes the highlight race through the word.
+  if (aligned[0]!.startMs < onsetMs - 450) {
     aligned[0]!.startMs = onsetMs;
   }
   if (aligned[aligned.length - 1]!.endMs < offsetMs) {
     aligned[aligned.length - 1]!.endMs = offsetMs;
+  }
+
+  // Hold a word until the next one starts when the gap is only a breath.
+  // Whisper ends vowels early, which is what makes the light run ahead.
+  for (let i = 0; i < aligned.length - 1; i++) {
+    const cur = aligned[i]!;
+    const next = aligned[i + 1]!;
+    const gap = next.startMs - cur.endMs;
+    if (gap > 0 && gap < 420) {
+      cur.endMs = next.startMs;
+    }
   }
 
   // Enforce chronological, non-empty windows with a calm minimum dwell.

@@ -1,11 +1,11 @@
 ---
 name: quiet-half-hour-bible-story
 description: >-
-  Write and revise Quiet Half-Hour (Thirty Minutes to Quiet) Bible story beats and
-  quiet interludes (ages ~3–8, wonder→rest). Use when authoring or editing episode
-  storyPart1, midStoryCue, storyPart2, interlude copy, NL mirrors, or ep-XX story
-  narration. Scope is story + interludes only — not prayer lyrics, not lullaby hymn
-  music. Category is a 30-minute Christian bedtime routine, not “Bible bedtime stories.”
+  Write and revise Quiet Half-Hour (Thirty Minutes to Quiet) Bible story beats
+  (ages ~3–8, wonder→rest). Use when authoring or editing episode storyPart1,
+  storyPart2, NL mirrors, or ep-XX story narration. Scope is the story only —
+  not prayer lyrics, not lullaby hymn music, and not aside lines tucked into
+  the plot. Category is a 30-minute Christian bedtime routine, not “Bible bedtime stories.”
 ---
 
 # Quiet Half-Hour — Bible Story
@@ -20,7 +20,7 @@ description: >-
 
 ## Scope
 
-**In:** spoken story beats, mid-story cue, interludes, English + `nl` mirrors, image/bed fields for those beats.
+**In:** spoken story beats, English + `nl` mirrors, image paths for those beats.
 
 **Out:** prayer song / Lord’s Prayer text, lullaby hymn masters and lyrics, atmosphere music generation, Remotion visual components (except assigning existing still paths), YouTube title/description drafting (see `src/timeline/youtubeMeta.ts`).
 
@@ -37,21 +37,9 @@ Arc: **curiosity → calm → rest**. Reject choices that wake, startle, announc
 1. **Faithful public-domain retelling** — Keep every main beat of the passage (who, where, what Jesus says/does, how it ends). Soften wording; do not invent miracles, omit Jesus’ words, or add modern plot twists.
 2. **Kid-entertaining without scare spikes** — Warm sensory detail, gentle onomatopoeia, wonder. Storms, fear, and danger stay mild and brief; never linger on peril, gore, or panic. Prefer “worried / held on / needed help” over terror language.
 3. **Descending bedtime energy** — Early/mid story may have a mild climax (wind, waves). The **final third** (late mid-cue + storyPart2) must calm: shorter sentences, softer verbs, restful close. The child should feel safer at the end than in the middle.
-4. **Spoken for Kokoro** — Use `...` breath pauses. Avoid tongue-twisters, ALL CAPS, and stage directions. Address the child sparingly (“little one”) — not every beat.
-5. **No process talk** — Never say “interlude,” “pause,” “next part,” “in a moment we’ll…,” “when you are ready,” or meta “the story continues.” The room just grows quieter.
-
-## Interludes
-
-Quiet beats inside `storyPart1` / `storyPart2` (and the mid-story cue) that reset the room.
-
-| Do | Don’t |
-|----|--------|
-| Distinct bed via `interludeBedsForSleep(lullabyVariation)` (never tonight’s sleep hymn) | Reuse the story intro bed or the sleep-ending lullaby |
-| Softer, slower copy (breath, warmth, stillness) | Plot exposition or new story facts |
-| Optional `trimBeforeSec` so reused hymns don’t start on the same phrase | Announce “interlude,” “pause,” or section labels |
-| Atmosphere stills when the story plate would feel too busy | Scare imagery or loud onomatopoeia |
-
-Narration tone: parent whispering beside the bed — not a host cueing the next segment.
+4. **Spoken for Kokoro** — Use `...` breath pauses. Avoid tongue-twisters, ALL CAPS, and stage directions.
+5. **No process talk** — Never say “interlude,” “pause,” “next part,” “in a moment we’ll…,” “when you are ready,” or meta “the story continues.”
+6. **No asides inside the story** — A story sentence tells what happened. Do not tuck a whisper into the plot: no “soft, wide, and wonderful,” no “you are warm,” no “you are held,” no “little one” in the middle of a beat, no mood line that is not an event (“the sky was soft,” “a quiet cave,” “fresh air, a brand-new chance”). Do not add separate aside beats. The one line that may speak to the child is the very last sentence of the last story beat: `Rest well, little one.`
 
 ## Remotion beat schema
 
@@ -84,7 +72,7 @@ nl: { title, verse, storyPart1[], midStoryCue, storyPart2[] } // 1:1 with EN bea
 - [ ] Passage main beats present and faithful (public-domain / KJV-family sense)
 - [ ] Ages ~3–8: warm, clear, no scare spikes or process announcements
 - [ ] Energy descends; final story third lands in calm / safety / wonder-at-rest
-- [ ] Interludes + mid-cue: distinct beds, softer/slower tone, never named as interludes
+- [ ] Story sentences are only the story. No aside phrases inside them. Closing line, if any, is exactly the spirit of `Rest well, little one.`
 - [ ] `storyPart1` / `midStoryCue` / `storyPart2` schema + image paths + beds valid
 - [ ] `nl` arrays match EN lengths and meaning 1:1
 - [ ] Kokoro regenerated for changed lines; captions/word timings + YouTube upload pack rebuilt (`npm run captions:build -- <slug>`)

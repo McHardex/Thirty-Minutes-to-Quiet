@@ -110,31 +110,34 @@ export const LullabyLyrics: React.FC<LullabyLyricsProps> = ({
           translate: `0 ${settleY}px`,
         }}
       >
-        <p
-          style={{
-            margin: 0,
-            color: CREAM_TEXT,
-            opacity: TITLE_OPACITY,
-            fontFamily: "Georgia, 'Times New Roman', serif",
-            fontSize: 20,
-            letterSpacing: "0.22em",
-            textTransform: "uppercase",
-            textAlign: "center",
-            textShadow: "0 2px 18px rgba(0, 0, 0, 0.45)",
-          }}
-        >
-          {title}
-        </p>
-
-        <div
-          style={{
-            marginTop: 20,
-            marginBottom: 28,
-            width: 56,
-            height: 1,
-            backgroundColor: RULE_COLOR,
-          }}
-        />
+        {title.trim() ? (
+          <>
+            <p
+              style={{
+                margin: 0,
+                color: CREAM_TEXT,
+                opacity: TITLE_OPACITY,
+                fontFamily: "Georgia, 'Times New Roman', serif",
+                fontSize: 20,
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                textAlign: "center",
+                textShadow: "0 2px 18px rgba(0, 0, 0, 0.45)",
+              }}
+            >
+              {title}
+            </p>
+            <div
+              style={{
+                marginTop: 20,
+                marginBottom: 28,
+                width: 56,
+                height: 1,
+                backgroundColor: RULE_COLOR,
+              }}
+            />
+          </>
+        ) : null}
 
         <div
           style={{
