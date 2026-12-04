@@ -311,7 +311,7 @@ export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
   // Paste blocks — same short labels as long-form youtube-meta (+ Shorts extras).
   return [
     "=== TITLE ===",
-    `${args.hook} — Christian bedtime for kids`,
+    args.longFormTitle,
     "",
     "=== DESCRIPTION ===",
     description,
@@ -322,11 +322,15 @@ export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
     "=== PINNED COMMENT ===",
     pinned,
     "",
-    "=== RELATED VIDEO ===",
-    args.longFormTitle,
-    "",
     "=== CUT WINDOW ===",
     formatCutWindow(args.window, ctaSec),
+    "",
+    "=== STUDIO ===",
+    "Audience: Made for kids",
+    "Altered or synthetic content: Yes — AI pictures, voice, and music",
+    "Subtitles: skip. Do not upload a Shorts SRT.",
+    "Related video: off. The full-episode link is in the description.",
+    "Tags: paste the TAGS block only if Studio shows the Tags field.",
     "",
   ].join("\n");
 };

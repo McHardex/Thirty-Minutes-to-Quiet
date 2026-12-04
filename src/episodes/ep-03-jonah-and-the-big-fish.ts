@@ -7,9 +7,9 @@ import {
  * Episode 03 — Jonah and the Big Fish
  * Quiet Half-Hour (Thirty Minutes to Quiet) — 30-minute Christian bedtime routine.
  * Soft bedtime retelling for ages 3–8 (Kokoro breathing punctuation).
- * YouTube title: Quiet Half-Hour · Jonah and the Big Fish · Christian bedtime for kids
- * Sleep ending (this episode only): ACE "Kingdom Night — Lullaby 3 Main"
- *   → public/episodes/ep-03-jonah-and-the-big-fish/audio/kingdom-night-lullaby-3-main.mp3
+ * YouTube title: Jonah and the Big Fish · Christian bedtime for kids
+ * Sleep audio (this episode only): public/episodes/ep-03-jonah-and-the-big-fish/audio/kingdom-night-lullaby-3-main.mp3
+ * The hymn name on YouTube and in the lyrics is “Be still, my soul”.
  * Shared assets/master/lullaby-3.mp3 stays Be Still, My Soul for ep-01/02 hush beds.
  * This episode has no asides. The story stays on one bed until prayer, so a
  * second hymn never plays over the reading.
@@ -30,7 +30,7 @@ const episodeModule: EpisodeModule = {
     lullabyVariation,
     sleepLullaby: {
       audioPath: sleepLullabyPath,
-      title: "Kingdom Night — Lullaby 3 Main",
+      title: "Be still, my soul",
       // ACE take so_7f2909f006254bd480ec6cd3 — Be Still, My Soul Finlandia melody.
       // Episode-scoped so shared LULLABY_LYRICS[3] / lullaby-3.mp3 stay for other eps.
       lines: [

@@ -49,9 +49,9 @@ export const YOUTUBE_BRAND = {
   bannerTagline: "Quiet Half-Hour · Christian bedtime routine for kids",
   category: "30-minute Christian bedtime routine for kids",
   /**
-   * Long-form YouTube title age/job signal (after the story hook).
-   * Full title: `Quiet Half-Hour · {hook} · Christian bedtime for kids`
-   * (replaces the older `{hook} | 30-Minute Christian Bedtime Routine` form).
+   * YouTube title age/job signal, after the story hook.
+   * Full title: `{hook} · Christian bedtime for kids`
+   * No “Quiet Half-Hour ·” prefix, and not `{hook} | 30-Minute…`.
    */
   titleAgeSubline: "Christian bedtime for kids",
   /** @deprecated Use buildYoutubeTitle — kept for any older callers. */
@@ -183,11 +183,11 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
 };
 
 /**
- * Locked long-form YouTube title for every Quiet Half-Hour episode.
- * Example: `Quiet Half-Hour · Jonah and the Big Fish · Christian bedtime for kids`
+ * YouTube title for the long-form and the Short.
+ * Example: `Jonah and the Big Fish · Christian bedtime for kids`
  */
 export const buildYoutubeTitle = (episode: EpisodeConfig): string =>
-  `${YOUTUBE_BRAND.ritualShort} · ${episode.title} · ${YOUTUBE_BRAND.titleAgeSubline}`;
+  `${episode.title} · ${YOUTUBE_BRAND.titleAgeSubline}`;
 
 export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
   const lines = [
@@ -330,6 +330,11 @@ export const buildYoutubeMeta = (
     "",
     "=== THUMBNAIL ===",
     thumbnail,
+    "",
+    "=== STUDIO ===",
+    "Audience: Made for kids",
+    "Altered or synthetic content: Yes — AI pictures, voice, and music",
+    "Tags: paste the TAGS block only if Studio shows the Tags field.",
     "",
   ].join("\n");
 };

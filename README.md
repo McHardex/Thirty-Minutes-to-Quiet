@@ -15,8 +15,8 @@ Builds **the Quiet Half-Hour** — a **30-minute Christian bedtime routine** for
 
 Do **not** claim “ready to sleep in 30 minutes.”
 
-**YouTube title formula:** `Quiet Half-Hour · [Story hook] · Christian bedtime for kids`  
-Ep-03 example: `Quiet Half-Hour · Jonah and the Big Fish · Christian bedtime for kids`
+**YouTube title formula:** `[Story hook] · Christian bedtime for kids`  
+Ep-03 example: `Jonah and the Big Fish · Christian bedtime for kids`
 
 ---
 
