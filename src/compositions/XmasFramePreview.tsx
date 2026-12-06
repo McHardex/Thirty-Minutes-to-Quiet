@@ -1,109 +1,154 @@
-import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
-import { EpisodeThumbnail } from "../components/EpisodeThumbnail";
-import { ChristmasFrame, PlainBell } from "../components/ChristmasFrame";
+import React, { useEffect, useState } from "react";
+import {
+  AbsoluteFill,
+  continueRender,
+  delayRender,
+  Img,
+  staticFile,
+} from "remotion";
+import { ChristmasRoom, NightTree } from "../components/ChristmasRoom";
 import { SyncedNarrationText } from "../components/SyncedNarrationText";
+import {
+  THUMBNAIL_FONT_ITALIC,
+  THUMBNAIL_FONT_REGULAR,
+  THUMBNAIL_GOLD,
+  THUMBNAIL_KIDS_SUBLINE,
+  THUMBNAIL_NAVY,
+  THUMBNAIL_QUIET_MARK_ICON,
+  THUMBNAIL_RITUAL_LABEL,
+} from "../constants/thumbnail";
 
-const SHORE_LINE =
+const SHORE =
   "Then God spoke to the fish. The fish brought Jonah to the shore. Jonah stepped onto dry land.";
 
-const SPEAK_SEC = 13;
+const StoryLine: React.FC = () => (
+  <div
+    style={{
+      position: "absolute",
+      left: "16.7%",
+      width: "66.4%",
+      top: "78.6%",
+      display: "flex",
+      justifyContent: "center",
+    }}
+  >
+    <SyncedNarrationText
+      text={SHORE}
+      narrationDurationFrames={13 * 30}
+      fromFrame={12}
+      fontSize={44}
+      lineHeight={1.35}
+      style={{ textAlign: "center" }}
+    />
+  </div>
+);
 
-/**
- * Real Jonah shore plate, full-bleed, with the locked frame over the edges only.
- * Karaoke sits above the frame so the line stays readable.
- */
-export const XmasFrame169: React.FC = () => {
+export const XmasFrame169: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#0B1A2B" }}>
+    <Img
+      src={staticFile("episodes/ep03/images/07-safe-on-shore.jpg")}
+      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+    />
+    <ChristmasRoom variant="landscape" />
+    <StoryLine />
+  </AbsoluteFill>
+);
+
+export const XmasFrame916: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#0B1A2B" }}>
+    <Img
+      src={staticFile("episodes/ep03/images/shorts/07-safe-on-shore.jpg")}
+      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+    />
+    <ChristmasRoom variant="short" />
+    <StoryLine />
+  </AbsoluteFill>
+);
+
+const FONT = "TMQNewsreader";
+
+/** Daniel stack with no invented story title. The picture is the night tree. */
+export const XmasThumbnail: React.FC = () => {
+  const [handle] = useState(() => delayRender("thumbnail fonts"));
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      const regular = new FontFace(
+        FONT,
+        `url(${staticFile(THUMBNAIL_FONT_REGULAR)})`,
+        { weight: "400", style: "normal" },
+      );
+      const italic = new FontFace(
+        FONT,
+        `url(${staticFile(THUMBNAIL_FONT_ITALIC)})`,
+        { weight: "400", style: "italic" },
+      );
+      const faces = await Promise.all([regular.load(), italic.load()]);
+      for (const face of faces) {
+        document.fonts.add(face);
+      }
+      await document.fonts.ready;
+      if (!cancelled) {
+        setReady(true);
+        continueRender(handle);
+      }
+    };
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [handle]);
+
   return (
-    <AbsoluteFill style={{ backgroundColor: "#0B1A2B" }}>
-      <Img
-        src={staticFile("episodes/ep03/images/07-safe-on-shore.jpg")}
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-      />
-      <ChristmasFrame variant="landscape" />
+    <AbsoluteFill style={{ backgroundColor: THUMBNAIL_NAVY, opacity: ready ? 1 : 0 }}>
+      <div style={{ position: "absolute", left: "38%", top: 0, right: 0, bottom: 0, overflow: "hidden" }}>
+        <NightTree />
+      </div>
       <AbsoluteFill
         style={{
-          justifyContent: "flex-end",
-          alignItems: "center",
-          padding: "0 140px 120px",
+          background:
+            "linear-gradient(90deg, rgba(11,26,43,0.97) 0%, rgba(11,26,43,0.92) 22%, rgba(11,26,43,0.72) 38%, rgba(11,26,43,0.28) 55%, rgba(11,26,43,0) 72%)",
         }}
-      >
-        <div
+      />
+      <div style={{ position: "absolute", left: 148, top: 168 }}>
+        <p
           style={{
-            maxWidth: 1280,
-            width: "100%",
-            textAlign: "center",
-            padding: "36px 48px 28px",
-            background:
-              "linear-gradient(180deg, transparent 0%, rgba(8, 10, 16, 0.55) 28%, rgba(8, 10, 16, 0.72) 100%)",
+            margin: 0,
+            color: THUMBNAIL_GOLD,
+            fontFamily: FONT,
+            fontSize: 22,
+            letterSpacing: "0.28em",
+            textTransform: "uppercase",
           }}
         >
-          <SyncedNarrationText
-            text={SHORE_LINE}
-            narrationDurationFrames={SPEAK_SEC * 30}
-            fromFrame={12}
-            fontSize={44}
-            lineHeight={1.45}
-          />
-        </div>
-      </AbsoluteFill>
-    </AbsoluteFill>
-  );
-};
-
-/** Same shore story as a Short. Bell stays in the top-left sky. */
-export const XmasFrame916: React.FC = () => {
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#0B1A2B" }}>
+          {THUMBNAIL_RITUAL_LABEL}
+        </p>
+        <p
+          style={{
+            margin: "220px 0 0",
+            color: THUMBNAIL_GOLD,
+            fontFamily: FONT,
+            fontSize: 18,
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+          }}
+        >
+          {THUMBNAIL_KIDS_SUBLINE}
+        </p>
+      </div>
       <Img
-        src={staticFile("episodes/ep03/images/shorts/07-safe-on-shore.jpg")}
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-      />
-      <ChristmasFrame variant="short" />
-      <AbsoluteFill
-        style={{
-          justifyContent: "flex-end",
-          alignItems: "center",
-          paddingLeft: 48,
-          paddingRight: 48,
-          paddingBottom: 150,
-        }}
-      >
-        <SyncedNarrationText
-          text={SHORE_LINE}
-          narrationDurationFrames={SPEAK_SEC * 30}
-          fromFrame={12}
-          fontSize={44}
-          lineHeight={1.45}
-          style={{ maxWidth: 920, textAlign: "center" }}
-        />
-      </AbsoluteFill>
-    </AbsoluteFill>
-  );
-};
-
-/**
- * Daniel-bold still. Same plain bell, large, on the right third only.
- * Type column, QuietMark, and the duration corner stay empty.
- */
-export const XmasThumbnail: React.FC = () => {
-  return (
-    <AbsoluteFill>
-      <EpisodeThumbnail
-        slug="ep-03-jonah-and-the-big-fish"
-        artPath="episodes/ep-03-jonah-and-the-big-fish/thumbnail-art.png"
-        storyHook="Jonah and the Big Fish"
-      />
-      <div
+        src={staticFile(THUMBNAIL_QUIET_MARK_ICON)}
         style={{
           position: "absolute",
-          top: 28,
-          right: 96,
-          pointerEvents: "none",
+          left: 148,
+          bottom: 72,
+          width: 88,
+          height: 88,
+          objectFit: "contain",
         }}
-      >
-        <PlainBell height={400} />
-      </div>
+      />
     </AbsoluteFill>
   );
 };
