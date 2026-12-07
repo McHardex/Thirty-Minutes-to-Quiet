@@ -5,7 +5,7 @@ alwaysApply: false
 
 # Generate Episode N
 
-Brand: **Thirty Minutes to Quiet** / ritual **the Quiet Half-Hour** — a 30-minute Christian bedtime *routine* (not “Bible bedtime stories”). YouTube title formula: `[Story hook] | 30-Minute Christian Bedtime Routine`. Full lock: Project store `docs/youtube-brand-lock.md`.
+Brand: **Thirty Minutes to Quiet** / ritual **the Quiet Half-Hour** — a 30-minute Christian bedtime *routine* (not “Bible bedtime stories”). YouTube title formula (long video and Short): `[Story hook] · Christian bedtime for kids`. Full lock: Project store `docs/youtube-brand-lock.md`.
 
 When the user prompt matches **Generate Episode N: \<Title\>** (any N / title):
 
@@ -118,5 +118,5 @@ Pack `thumbnail.png` is the Daniel-bold compose, not a QuietHalfHour title-card 
 - [ ] `nl.storyPart1` / `nl.storyPart2` lengths match English beats
 - [ ] Registry upserted once
 - [ ] Narration + full upload-pack text generated (`youtube-meta`, SRTs, thumbnail brief)
-- [ ] Title matches `[Story hook] | 30-Minute Christian Bedtime Routine`
+- [ ] Title matches `[Story hook] · Christian bedtime for kids` on the long video and the Short
 - [ ] Thumbnail: asked user for art direction before any image gen (or skipped gen)

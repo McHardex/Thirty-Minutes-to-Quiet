@@ -15,8 +15,8 @@ Builds **the Quiet Half-Hour** — a **30-minute Christian bedtime routine** for
 
 Do **not** claim “ready to sleep in 30 minutes.”
 
-**YouTube title formula:** `[Story hook] | 30-Minute Christian Bedtime Routine`  
-Ep-01 example: `Peace, Be Still | 30-Minute Christian Bedtime Routine`
+**YouTube title formula (long video and Short):** `[Story hook] · Christian bedtime for kids`  
+Ep-01 example: `Peace, Be Still · Christian bedtime for kids`
 
 ---
 
@@ -176,10 +176,11 @@ out/<slug>/
 
 `youtube-meta.txt` (main + Shorts) uses labeled paste blocks built by `buildYoutubeMeta` / Shorts meta — default for every episode via `captions:build` and `episode:render`:
 
-- **TITLE** → Title
-- **DESCRIPTION** → Description (includes chapters + hashtags)
+- **TITLE** → Title (`[Story hook] · Christian bedtime for kids` on the long video and the Short)
+- **DESCRIPTION** → Description (story and “30-minute Christian bedtime routine for kids” in the first line, then chapters and three hashtags)
 - **TAGS** *(optional)* → Studio **Details → Show more → Tags** — never paste into Description. If the video is **Made for kids**, Tags may be hidden; skip that block.
 - **SUBTITLES** / **THUMBNAIL** → paths next to the meta file
+- **STUDIO** → language English, Made for kids, AI disclosure, captions, thumbnail, publish when 1080p is ready. Do not paste this block into the description.
 
 Full `episode:render` builds **both** folders (Shorts meta is written with the Short — no separate meta command).  
 `shorts:render` alone is for existing episodes when you only want the Short again.

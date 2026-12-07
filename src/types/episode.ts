@@ -123,6 +123,11 @@ export type EpisodeShortsConfig = {
 export type EpisodeConfig = {
   episodeNumber: number;
   title: string;
+  /**
+   * Familiar name parents type, when it is not the child title.
+   * One description sentence. Example: "Noah's Ark" for "Noah and the Big Boat".
+   */
+  alsoSearchedAs?: string;
   lullabyVariation: LullabyVariation;
   /** Atmosphere stills for intro (twilight), prayer (candlelight), lullaby (sleep). */
   atmosphere: EpisodeAtmosphere;

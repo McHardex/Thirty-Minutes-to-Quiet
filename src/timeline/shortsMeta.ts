@@ -7,11 +7,11 @@ import type { NarrationDurations } from "../types/narration";
 import { resolveSceneDurations } from "../utils/narrationTiming";
 import { getQuietHalfHourSections } from "./sections";
 import {
+  buildYoutubeTags,
   buildYoutubeTitle,
   defaultStoryShortWindow,
   frameToChapterTimestamp,
   getStorySectionBoundsSec,
-  scriptureBookChapter,
   YOUTUBE_BRAND,
 } from "./youtubeMeta";
 
@@ -276,40 +276,34 @@ export type BuildShortsMetaArgs = {
   tags: string[];
   window: ShortsWindow;
   ctaSec?: number;
+  alsoSearchedAs?: string;
 };
 
 /**
- * Paste-ready Shorts upload text (TITLE / DESCRIPTION / TAGS / PINNED_COMMENT /
- * RELATED_VIDEO / CUT_WINDOW). Tone locked to store docs/shorts pack.
+ * Paste-ready Shorts upload text. Made for Kids turns off comments and
+ * related videos, so the description link is the path to the long episode.
  */
 export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
   const ctaSec = args.ctaSec ?? SHORTS_CTA_SEC_DEFAULT;
-  const hookTag = `#${args.hook.replace(/[^a-zA-Z0-9]+/g, "")}`;
   const longFormUrlPlaceholder =
-    "[paste full Quiet Half-Hour video URL here — https://…]";
+    "[paste full episode URL here — https://…]";
+  const alsoSearched = args.alsoSearchedAs?.trim();
 
   const description = [
-    `${args.hook} — from tonight’s ${YOUTUBE_BRAND.ritualShort}.`,
+    `${args.hook}. A 30-minute Christian bedtime routine for kids.`,
     ``,
-    `A calm Bible moment for kids. The full 30-minute Christian bedtime routine is on the channel: story, prayer, and a familiar night song.`,
-    ``,
-    `▶ Watch the full ${YOUTUBE_BRAND.ritualShort} (${args.longFormTitle}):`,
+    ...(alsoSearched ? [`Also searched as ${alsoSearched}.`, ``] : []),
+    `Watch the full routine (${args.longFormTitle}):`,
     longFormUrlPlaceholder,
     ``,
-    `Press play when lights go down.`,
+    `Bible story, prayer, and ${args.nightSong}. Press play when lights go down.`,
     ``,
-    `#ChristianBedtime #KidsFaith #BibleStory #BedtimeRoutine ${hookTag} #Shorts`,
-  ].join("\n");
-
-  const pinned = [
-    `Full ${YOUTUBE_BRAND.ritualShort} (30 min) → ${longFormUrlPlaceholder}`,
-    ``,
-    `Tonight: ${args.hook} — Bible story, prayer, and ${args.nightSong}. Press play when lights go down.`,
+    YOUTUBE_BRAND.hashtags.join(" "),
   ].join("\n");
 
   return [
     "=== TITLE (paste into Title) ===",
-    `${args.hook} — Christian bedtime for kids`,
+    args.longFormTitle,
     "",
     "=== DESCRIPTION (paste into Description) ===",
     description,
@@ -317,11 +311,10 @@ export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
     "=== TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===",
     args.tags.join(", "),
     "",
-    "=== PINNED COMMENT (paste as first comment) ===",
-    pinned,
-    "",
-    "=== RELATED VIDEO (Studio: add related video — pick the long-form episode; not a paste field) ===",
-    args.longFormTitle,
+    "=== STUDIO (do not paste into the description) ===",
+    "Made for kids turns off comments and related videos. The description link is how a parent opens the full episode.",
+    "Publish the long video first, then replace the URL placeholder.",
+    "Language: English. Altered or synthetic content: yes.",
     "",
     "=== CUT WINDOW ===",
     formatCutWindow(args.window, ctaSec),
@@ -338,28 +331,7 @@ export const buildEpisodeShortsPack = (
   const window = resolveStoryShortWindow(episode, narration);
   const longFormTitle = buildYoutubeTitle(episode);
   const nightSong = LULLABY_NAMES[episode.lullabyVariation];
-  const bookChapter = scriptureBookChapter(episode.verse.reference);
-  const tags = [
-    "Christian bedtime",
-    "bedtime routine for kids",
-    "Bible story for kids",
-    episode.title.replace(/,/g, ""),
-    bookChapter,
-    YOUTUBE_BRAND.ritualShort,
-    YOUTUBE_BRAND.channelName,
-    "Christian kids",
-    "Shorts",
-  ];
-  const seen = new Set<string>();
-  const deduped: string[] = [];
-  for (const tag of tags) {
-    const key = tag.toLowerCase();
-    if (seen.has(key)) {
-      continue;
-    }
-    seen.add(key);
-    deduped.push(tag);
-  }
+  const deduped = buildYoutubeTags(episode);
 
   return {
     window,
@@ -371,6 +343,7 @@ export const buildEpisodeShortsPack = (
       tags: deduped,
       window,
       ctaSec,
+      alsoSearchedAs: episode.alsoSearchedAs,
     }),
   };
 };

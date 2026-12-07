@@ -28,7 +28,7 @@ out/<slug>/
 
 Paste packs use `=== TITLE / DESCRIPTION / TAGS / … ===` sections. **Tags** go in Studio → Details → **Show more** → Tags (not the description). If Made for kids hides Tags, skip that block.
 
-Description + pinned comment include `[paste full Quiet Half-Hour video URL here — https://…]` — replace with the long-form watch link (unlisted or public). **Related video** is disabled for Made for kids — use the URL instead.
+The Short description includes `[paste full episode URL here — https://…]`. Publish the long video first, then replace that placeholder. Made for Kids turns off comments and related videos, so that link is how a parent opens the full episode.
 
 ---
 

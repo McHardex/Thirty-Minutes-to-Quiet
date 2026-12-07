@@ -8,7 +8,7 @@ import {
  * Episode 02 — David and Goliath
  * Quiet Half-Hour (Thirty Minutes to Quiet) — 30-minute Christian bedtime routine.
  * Soft bedtime retelling for ages 3–8 (Kokoro breathing punctuation).
- * YouTube title: David and Goliath | 30-Minute Christian Bedtime Routine
+ * YouTube title: David and Goliath · Christian bedtime for kids
  * Sleep hymn: This Little Light of Mine (lullabyVariation 2).
  * Story stills under public/episodes/ep02/images/…
  * Quiet beats use a different bed and a slower pace. They do not announce themselves.

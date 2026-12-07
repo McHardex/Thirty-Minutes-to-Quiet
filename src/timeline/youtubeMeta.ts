@@ -45,27 +45,20 @@ export const YOUTUBE_BRAND = {
   /** Banner / channel secondary line (age signal lives here, not in the channel name). */
   bannerTagline: "Quiet Half-Hour · Christian bedtime routine for kids",
   category: "30-minute Christian bedtime routine for kids",
-  titleSuffix: "30-Minute Christian Bedtime Routine",
+  titleSuffix: "Christian bedtime for kids",
   promiseLine:
     "A complete 30-minute bedtime routine for kids: Bible story, prayer, and a familiar night song — so the room can go quiet.",
   tagline: "Quiet Half-Hour · Christian bedtime routine for kids",
-  hashtags: [
-    "#ChristianBedtime",
-    "#BedtimeRoutine",
-    "#BibleStory",
-    "#KidsFaith",
-    "#Lullaby",
-  ],
+  /** YouTube shows the first three above the title. Kept to bedtime-routine terms. */
+  hashtags: ["#ChristianBedtime", "#BedtimeRoutine", "#BibleStory"],
   baseTags: [
-    "Christian bedtime",
-    "bedtime routine",
+    "Christian bedtime for kids",
+    "bedtime routine for kids",
     "Bible story for kids",
-    "Christian kids",
-    "lullaby",
+    "30-minute bedtime",
+    "prayer for kids",
     "Quiet Half-Hour",
     "Thirty Minutes to Quiet",
-    "prayer for kids",
-    "Christian lullaby",
   ],
 } as const;
 
@@ -158,6 +151,9 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
     lullabyName,
     episode.title.replace(/,/g, ""),
     bookChapter,
+    ...(episode.alsoSearchedAs?.trim()
+      ? [episode.alsoSearchedAs.trim()]
+      : []),
   ];
   const seen = new Set<string>();
   const tags: string[] = [];
@@ -172,8 +168,9 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
   return tags;
 };
 
+/** Long-form and Shorts share this. Story first; search phrase at the end. */
 export const buildYoutubeTitle = (episode: EpisodeConfig): string =>
-  `${episode.title} | ${YOUTUBE_BRAND.titleSuffix}`;
+  `${episode.title} · ${YOUTUBE_BRAND.titleSuffix}`;
 
 export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
   const lines = [
@@ -245,17 +242,16 @@ export const buildYoutubeUploadMeta = (
     .map((c) => `${c.timestamp} ${c.label}`)
     .join("\n");
 
+  const alsoSearched = episode.alsoSearchedAs?.trim();
   const description = [
-    `Tonight’s ${YOUTUBE_BRAND.ritualShort} — a complete 30-minute Christian bedtime routine for kids.`,
+    `${episode.title}. A 30-minute Christian bedtime routine for kids: Bible story, prayer, and a night song (${bookChapter}).`,
     ``,
-    `Bible story, prayer, and a familiar night song, so the room can go quiet.`,
-    ``,
-    `Story: ${episode.title} (${bookChapter})`,
+    ...(alsoSearched ? [`Also searched as ${alsoSearched}.`, ``] : []),
     `Night song: ${lullabyName}`,
     ``,
-    `English + Dutch captions available.`,
+    `English and Dutch captions.`,
     ``,
-    `This is a bedtime routine for children, not overnight background noise. Press play when lights go down.`,
+    `This ${YOUTUBE_BRAND.ritualShort} is a bedtime routine for children, not overnight background noise. Press play when lights go down.`,
     ``,
     `Chapters:`,
     chapterBlock,
@@ -315,6 +311,12 @@ export const buildYoutubeMeta = (
     "",
     "=== THUMBNAIL ===",
     thumbnail,
+    "",
+    "=== STUDIO (do not paste into the description) ===",
+    "Paste the title over the file name Studio suggests.",
+    "Language: English. Made for kids: on. Altered or synthetic content: yes.",
+    "Upload en.srt and nl.srt. Set the custom thumbnail.",
+    "Publish when 1080p shows in the player Quality menu. Schedule Friday 16:00 Europe/Amsterdam.",
     "",
   ].join("\n");
 };
