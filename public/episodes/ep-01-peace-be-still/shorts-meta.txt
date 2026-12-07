@@ -1,28 +1,23 @@
 === TITLE (paste into Title) ===
-Peace, Be Still — Christian bedtime for kids
+Peace, Be Still · Christian bedtime for kids
 
 === DESCRIPTION (paste into Description) ===
-Peace, Be Still — from tonight’s Quiet Half-Hour.
+Peace, Be Still. A 30-minute Christian bedtime routine for kids.
 
-A calm Bible moment for kids. The full 30-minute Christian bedtime routine is on the channel: story, prayer, and a familiar night song.
+Watch the full routine (Peace, Be Still · Christian bedtime for kids):
+[paste full episode URL here — https://…]
 
-▶ Watch the full Quiet Half-Hour (Peace, Be Still | 30-Minute Christian Bedtime Routine):
-[paste full Quiet Half-Hour video URL here — https://…]
+Bible story, prayer, and Jesus Loves Me. Press play when lights go down.
 
-Press play when lights go down.
-
-#ChristianBedtime #KidsFaith #BibleStory #BedtimeRoutine #PeaceBeStill #Shorts
+#ChristianBedtime #BedtimeRoutine #BibleStory
 
 === TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===
-Christian bedtime, bedtime routine for kids, Bible story for kids, Peace Be Still, Mark 4, Quiet Half-Hour, Thirty Minutes to Quiet, Christian kids, Shorts
+Christian bedtime for kids, bedtime routine for kids, Bible story for kids, 30-minute bedtime, prayer for kids, Quiet Half-Hour, Thirty Minutes to Quiet, Jesus Loves Me, Peace Be Still, Mark 4
 
-=== PINNED COMMENT (paste as first comment) ===
-Full Quiet Half-Hour (30 min) → [paste full Quiet Half-Hour video URL here — https://…]
-
-Tonight: Peace, Be Still — Bible story, prayer, and Jesus Loves Me. Press play when lights go down.
-
-=== RELATED VIDEO (Studio: add related video — pick the long-form episode; not a paste field) ===
-Peace, Be Still | 30-Minute Christian Bedtime Routine
+=== STUDIO (do not paste into the description) ===
+Made for kids turns off comments and related videos. The description link is how a parent opens the full episode.
+Publish the long video first, then replace the URL placeholder.
+Language: English. Altered or synthetic content: yes.
 
 === CUT WINDOW ===
 3:13 → 3:43 story resolve (+ 5s QuietMark CTA) · 1080×1920 · ~35s

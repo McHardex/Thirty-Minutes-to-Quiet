@@ -1,28 +1,23 @@
 === TITLE (paste into Title) ===
-David and Goliath — Christian bedtime for kids
+David and Goliath · Christian bedtime for kids
 
 === DESCRIPTION (paste into Description) ===
-David and Goliath — from tonight’s Quiet Half-Hour.
+David and Goliath. A 30-minute Christian bedtime routine for kids.
 
-A calm Bible moment for kids. The full 30-minute Christian bedtime routine is on the channel: story, prayer, and a familiar night song.
+Watch the full routine (David and Goliath · Christian bedtime for kids):
+[paste full episode URL here — https://…]
 
-▶ Watch the full Quiet Half-Hour (David and Goliath | 30-Minute Christian Bedtime Routine):
-[paste full Quiet Half-Hour video URL here — https://…]
+Bible story, prayer, and This Little Light of Mine. Press play when lights go down.
 
-Press play when lights go down.
-
-#ChristianBedtime #KidsFaith #BibleStory #BedtimeRoutine #DavidandGoliath #Shorts
+#ChristianBedtime #BedtimeRoutine #BibleStory
 
 === TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===
-Christian bedtime, bedtime routine for kids, Bible story for kids, David and Goliath, 1 Samuel 17, Quiet Half-Hour, Thirty Minutes to Quiet, Christian kids, Shorts
+Christian bedtime for kids, bedtime routine for kids, Bible story for kids, 30-minute bedtime, prayer for kids, Quiet Half-Hour, Thirty Minutes to Quiet, This Little Light of Mine, David and Goliath, 1 Samuel 17
 
-=== PINNED COMMENT (paste as first comment) ===
-Full Quiet Half-Hour (30 min) → [paste full Quiet Half-Hour video URL here — https://…]
-
-Tonight: David and Goliath — Bible story, prayer, and This Little Light of Mine. Press play when lights go down.
-
-=== RELATED VIDEO (Studio: add related video — pick the long-form episode; not a paste field) ===
-David and Goliath | 30-Minute Christian Bedtime Routine
+=== STUDIO (do not paste into the description) ===
+Made for kids turns off comments and related videos. The description link is how a parent opens the full episode.
+Publish the long video first, then replace the URL placeholder.
+Language: English. Altered or synthetic content: yes.
 
 === CUT WINDOW ===
 3:29 → 4:22 story resolve (+ 5s QuietMark CTA) · 1080×1920 · ~59s

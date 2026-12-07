@@ -1,17 +1,14 @@
 === TITLE (paste into Title) ===
-David and Goliath | 30-Minute Christian Bedtime Routine
+David and Goliath · Christian bedtime for kids
 
 === DESCRIPTION (paste into Description — includes chapters) ===
-Tonight’s Quiet Half-Hour — a complete 30-minute Christian bedtime routine for kids.
+David and Goliath. A 30-minute Christian bedtime routine for kids: Bible story, prayer, and a night song (1 Samuel 17).
 
-Bible story, prayer, and a familiar night song, so the room can go quiet.
-
-Story: David and Goliath (1 Samuel 17)
 Night song: This Little Light of Mine
 
-English + Dutch captions available.
+English and Dutch captions.
 
-This is a bedtime routine for children, not overnight background noise. Press play when lights go down.
+This Quiet Half-Hour is a bedtime routine for children, not overnight background noise. Press play when lights go down.
 
 Chapters:
 0:00 Quiet begins
@@ -20,10 +17,10 @@ Chapters:
 7:31 Night song — This Little Light of Mine
 28:00 Soft fade
 
-#ChristianBedtime #BedtimeRoutine #BibleStory #KidsFaith #Lullaby
+#ChristianBedtime #BedtimeRoutine #BibleStory
 
 === TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===
-Christian bedtime, bedtime routine, Bible story for kids, Christian kids, lullaby, Quiet Half-Hour, Thirty Minutes to Quiet, prayer for kids, Christian lullaby, This Little Light of Mine, David and Goliath, 1 Samuel 17
+Christian bedtime for kids, bedtime routine for kids, Bible story for kids, 30-minute bedtime, prayer for kids, Quiet Half-Hour, Thirty Minutes to Quiet, This Little Light of Mine, David and Goliath, 1 Samuel 17
 
 === SUBTITLES ===
 EN: en.srt
@@ -31,3 +28,9 @@ NL: nl.srt
 
 === THUMBNAIL ===
 thumbnail.png
+
+=== STUDIO (do not paste into the description) ===
+Paste the title over the file name Studio suggests.
+Language: English. Made for kids: on. Altered or synthetic content: yes.
+Upload en.srt and nl.srt. Set the custom thumbnail.
+Publish when 1080p shows in the player Quality menu. Schedule Friday 16:00 Europe/Amsterdam.
