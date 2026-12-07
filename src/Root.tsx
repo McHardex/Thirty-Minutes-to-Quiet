@@ -25,6 +25,11 @@ import {
   type StoryShortProps,
 } from "./compositions/StoryShort";
 import {
+  XmasFrame169,
+  XmasFrame916,
+  XmasThumbnail,
+} from "./compositions/XmasFramePreview";
+import {
   CHANNEL_TRAILER_FRAMES,
   CHANNEL_TRAILER_HEIGHT,
   CHANNEL_TRAILER_WIDTH,
@@ -662,6 +667,31 @@ export const RemotionRoot: React.FC = () => {
           bedAvailable: false,
         }}
         calculateMetadata={storyShortCalculateMetadata}
+      />
+      {/* Locked Christmas frame demo. Not the 30-minute episode. */}
+      <Composition
+        id="XmasFrame169"
+        component={XmasFrame169}
+        durationInFrames={16 * FPS}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
+      <Composition
+        id="XmasFrame916"
+        component={XmasFrame916}
+        durationInFrames={16 * FPS}
+        fps={FPS}
+        width={SHORTS_WIDTH}
+        height={SHORTS_HEIGHT}
+      />
+      <Composition
+        id="XmasThumbnail"
+        component={XmasThumbnail}
+        durationInFrames={1}
+        fps={FPS}
+        width={THUMBNAIL_WIDTH}
+        height={THUMBNAIL_HEIGHT}
       />
     </>
   );
