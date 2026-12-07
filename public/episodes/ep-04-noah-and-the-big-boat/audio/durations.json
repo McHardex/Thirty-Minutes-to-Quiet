@@ -1,5 +1,6 @@
 {
   "fps": 30,
+  "take": 2,
   "voice": "af_heart",
   "breathingGapSec": 4.5,
   "breathingGapFrames": 135,
@@ -9,8 +10,8 @@
     "text": "Genesis 9:13 (NKJV). I set My rainbow in the cloud, and it shall be for the sign of the covenant between Me and the earth.",
     "speed": 0.75,
     "voice": "af_heart",
-    "durationSec": 12.625,
-    "durationFrames": 379
+    "durationSec": 11.81,
+    "durationFrames": 354
   },
   "storyPart1": [
     {
@@ -19,8 +20,8 @@
       "text": "Long ago, there lived a kind man named Noah. Noah walked with God. He listened. He trusted. And God knew Noah's heart.",
       "speed": 0.75,
       "voice": "af_heart",
-      "durationSec": 11.25,
-      "durationFrames": 338
+      "durationSec": 10.62,
+      "durationFrames": 319
     },
     {
       "id": "story-part1-02",
@@ -28,26 +29,26 @@
       "text": "One day, God spoke to Noah.",
       "speed": 0.75,
       "voice": "af_heart",
-      "durationSec": 3.3,
-      "durationFrames": 99
+      "durationSec": 2.465,
+      "durationFrames": 74
     },
     {
       "id": "story-part1-03",
       "file": "story-part1-03.wav",
       "text": "Noah... the earth is full of trouble. But I will keep you. Make a very big boat of wood. Make rooms inside it. Cover it well, inside and out.",
-      "speed": 0.7,
-      "voice": "am_fenrir",
-      "durationSec": 13.025,
-      "durationFrames": 391
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 11.845,
+      "durationFrames": 355
     },
     {
       "id": "story-part1-04",
       "file": "story-part1-04.wav",
       "text": "You will go into the boat... you, your wife, your sons, and their wives. Bring animals with you, two by two... of the birds, of the animals that walk, of every kind. And take food for all of you.",
-      "speed": 0.7,
-      "voice": "am_fenrir",
-      "durationSec": 17.55,
-      "durationFrames": 527
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 16.045,
+      "durationFrames": 481
     },
     {
       "id": "story-part1-05",
@@ -55,8 +56,8 @@
       "text": "Noah listened to every word. He did not run. He did not hide. He began to build.",
       "speed": 0.75,
       "voice": "af_heart",
-      "durationSec": 7.625,
-      "durationFrames": 229
+      "durationSec": 7.045,
+      "durationFrames": 211
     },
     {
       "id": "story-part1-06",
@@ -64,8 +65,8 @@
       "text": "He cut long beams of wood. He hammered. He measured. Day after day, and night after night, the boat rose from the ground... taller, longer, stronger. A big wooden home, waiting for the rain.",
       "speed": 0.75,
       "voice": "af_heart",
-      "durationSec": 16.4,
-      "durationFrames": 492
+      "durationSec": 15.82,
+      "durationFrames": 475
     },
     {
       "id": "story-part1-07",
@@ -73,8 +74,8 @@
       "text": "Inside, Noah made rooms. He made a window high up. He made a wide door in the side. At last the big boat was ready.",
       "speed": 0.75,
       "voice": "af_heart",
-      "durationSec": 10.725,
-      "durationFrames": 322
+      "durationSec": 10.22,
+      "durationFrames": 307
     },
     {
       "id": "story-part1-08",
@@ -82,8 +83,8 @@
       "text": "Then the animals came. Soft feet on the path. Elephants walking slowly. Giraffes with quiet steps. Lions side by side, gentle and calm. Sheep. Deer. Rabbits. Birds with soft wings. Two by two... they walked up to the big boat, and stepped inside.",
       "speed": 0.75,
       "voice": "af_heart",
-      "durationSec": 23.725,
-      "durationFrames": 712
+      "durationSec": 23.495,
+      "durationFrames": 705
     },
     {
       "id": "story-part1-09",
@@ -91,8 +92,8 @@
       "text": "Noah and his family went in too. They carried food. They settled in the rooms. And God shut the door... soft, and sure, and safe.",
       "speed": 0.75,
       "voice": "af_heart",
-      "durationSec": 11.275,
-      "durationFrames": 338
+      "durationSec": 10.545,
+      "durationFrames": 316
     },
     {
       "id": "story-part1-10",
@@ -100,8 +101,8 @@
       "text": "Then the rain began. First soft drops on the wood... tip, tip, tip. Then more rain. Then the streams rose. The water lifted the big boat from the ground. Slow. Steady. The boat floated on the wide water, while Noah's family and all the animals rested inside.",
       "speed": 0.75,
       "voice": "af_heart",
-      "durationSec": 23.9,
-      "durationFrames": 717
+      "durationSec": 23.15,
+      "durationFrames": 695
     }
   ],
   "midStoryCue": {
@@ -120,8 +121,8 @@
       "text": "For many days the boat floated. Outside, the water was deep and wide. Inside, it was quiet. Noah cared for the animals. His family stayed close. God had not forgotten them.",
       "speed": 0.68,
       "voice": "af_heart",
-      "durationSec": 17.8,
-      "durationFrames": 534
+      "durationSec": 17.155,
+      "durationFrames": 515
     },
     {
       "id": "story-part2-02",
@@ -129,8 +130,8 @@
       "text": "At last God sent a wind over the earth. The rain grew quiet. The water began to go down... little by little... day by day.",
       "speed": 0.68,
       "voice": "af_heart",
-      "durationSec": 12.175,
-      "durationFrames": 365
+      "durationSec": 11.78,
+      "durationFrames": 353
     },
     {
       "id": "story-part2-03",
@@ -138,8 +139,8 @@
       "text": "Noah opened the window. He sent out a raven. It flew here and there. Then Noah sent out a dove. The dove found no place to rest, and came back to him.",
       "speed": 0.68,
       "voice": "af_heart",
-      "durationSec": 14.65,
-      "durationFrames": 440
+      "durationSec": 14.125,
+      "durationFrames": 424
     },
     {
       "id": "story-part2-04",
@@ -147,8 +148,8 @@
       "text": "Noah waited seven more days. He sent the dove again. This time the dove came back with a soft green leaf in its beak... a little sign that dry land was near. Noah waited once more. He sent the dove again... and this time the dove did not return.",
       "speed": 0.68,
       "voice": "af_heart",
-      "durationSec": 23.925,
-      "durationFrames": 718
+      "durationSec": 23.23,
+      "durationFrames": 697
     },
     {
       "id": "story-part2-05",
@@ -156,17 +157,17 @@
       "text": "Then God spoke to Noah again.",
       "speed": 0.68,
       "voice": "af_heart",
-      "durationSec": 3.475,
-      "durationFrames": 104
+      "durationSec": 2.92,
+      "durationFrames": 88
     },
     {
       "id": "story-part2-06",
       "file": "story-part2-06.wav",
       "text": "Come out of the boat, Noah... you, and your family, and every living thing with you. Go out onto the dry ground.",
-      "speed": 0.7,
-      "voice": "am_fenrir",
-      "durationSec": 9.95,
-      "durationFrames": 299
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 9.58,
+      "durationFrames": 287
     },
     {
       "id": "story-part2-07",
@@ -174,17 +175,17 @@
       "text": "So Noah opened the door. Fresh air poured in. The animals stepped out onto dry land. Soft light shone on the hills. And a rainbow stretched across the sky.",
       "speed": 0.68,
       "voice": "af_heart",
-      "durationSec": 15.3,
-      "durationFrames": 459
+      "durationSec": 14.945,
+      "durationFrames": 448
     },
     {
       "id": "story-part2-08",
       "file": "story-part2-08.wav",
       "text": "I set My rainbow in the cloud. It is My promise... for you, and for every living thing. I will remember.",
-      "speed": 0.7,
-      "voice": "am_fenrir",
-      "durationSec": 9.925,
-      "durationFrames": 298
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 9.605,
+      "durationFrames": 288
     },
     {
       "id": "story-part2-09",
@@ -192,35 +193,35 @@
       "text": "God kept His promise. He kept Noah safe. He kept the animals safe. Rest well, little one.",
       "speed": 0.68,
       "voice": "af_heart",
-      "durationSec": 9.125,
-      "durationFrames": 274
+      "durationSec": 8.675,
+      "durationFrames": 260
     }
   ],
   "sceneDurationSec": {
     "intro": 90,
     "storyPart1": [
-      18.25,
-      10.3,
-      20.025,
-      24.55,
-      14.625,
-      23.4,
-      17.725,
-      30.725,
-      18.275,
-      30.9
+      17.619999999999997,
+      9.465,
+      18.845,
+      23.045,
+      14.045,
+      22.82,
+      17.22,
+      30.495,
+      17.545,
+      30.15
     ],
     "midStoryCue": 0,
     "storyPart2": [
-      24.8,
-      19.175,
-      21.65,
-      30.925,
-      10.475,
-      16.95,
-      22.3,
-      16.925,
-      16.125
+      24.155,
+      18.78,
+      21.125,
+      30.23,
+      9.92,
+      16.58,
+      21.945,
+      16.605,
+      15.675
     ]
   }
 }

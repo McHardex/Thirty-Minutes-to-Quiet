@@ -13,7 +13,9 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { RawAudio } from "@huggingface/transformers";
 import { KokoroTTS } from "kokoro-js";
+import { trimLeadIn, voicedEndSample, withLeadIn, LEAD_IN_TEXT } from "./narrationLeadIn";
 import { FPS, VO_TAIL_SEC } from "../src/constants/timeline";
 import {
   NARRATOR_VOICE,
@@ -40,21 +42,22 @@ const SPEED_MID_STORY2 = 0.68;
  * quieter (ASIDE_VO_VOLUME). Kokoro has no separate whisper timbre.
  */
 const SPEED_HUSH = 0.5;
-/** God speech: steady and deliberate, not rushed. */
-const SPEED_GOD = 0.7;
+/**
+ * Same script, new spoken render (one parent voice + lead-in trim).
+ * Clips from an older take are regenerated.
+ */
+const NARRATION_TAKE = 2;
 
 const speedForBeat = (beat: StoryBeat, part: 1 | 2): number => {
   if (beat.kind === "interlude") {
     return SPEED_HUSH;
   }
-  if (beat.voice && beat.voice !== NARRATOR_VOICE) {
-    return SPEED_GOD;
-  }
   return part === 1 ? SPEED_VERSE_STORY1 : SPEED_MID_STORY2;
 };
 
-const voiceForBeat = (beat: StoryBeat, narratorVoice: string): string =>
-  (beat.voice?.trim() || narratorVoice);
+/** One parent reading. A beat voice, if set, is ignored. */
+const voiceForBeat = (_beat: StoryBeat, narratorVoice: string): string =>
+  narratorVoice;
 
 const DEFAULT_VOICE = NARRATOR_VOICE;
 const MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
@@ -109,6 +112,27 @@ const clipMatches = (
       existsSync(absolutePath),
   );
 
+const leadVoiceEndByKey = new Map<string, number>();
+
+const leadVoiceEndFor = async (
+  tts: Awaited<ReturnType<typeof KokoroTTS.from_pretrained>>,
+  voice: string,
+  speed: number,
+): Promise<number> => {
+  const key = `${voice}:${speed}`;
+  const cached = leadVoiceEndByKey.get(key);
+  if (cached !== undefined) {
+    return cached;
+  }
+  const lead = await tts.generate(LEAD_IN_TEXT, {
+    voice: voice as "af_heart",
+    speed,
+  });
+  const end = voicedEndSample(lead.audio, lead.sampling_rate);
+  leadVoiceEndByKey.set(key, end);
+  return end;
+};
+
 const generateClip = async (
   tts: Awaited<ReturnType<typeof KokoroTTS.from_pretrained>> | null,
   opts: {
@@ -154,13 +178,31 @@ const generateClip = async (
     throw new Error(`Kokoro was not loaded, but ${opts.file} needs regeneration.`);
   }
   console.log(`  → ${opts.file} (voice ${opts.voice}, speed ${opts.speed})`);
-  const audio = await tts.generate(opts.text, {
+  const leadVoiceEnd = await leadVoiceEndFor(tts, opts.voice, opts.speed);
+  const audio = await tts.generate(withLeadIn(opts.text), {
     // Voice ids are a closed Kokoro union; allow TTS_VOICE overrides at runtime.
     voice: opts.voice as "af_heart",
     speed: opts.speed,
   });
-  await audio.save(absolutePath);
-  const durationSec = measureDurationSec(audio, opts.text, opts.speed);
+  const trimmedView = trimLeadIn(audio.audio, audio.sampling_rate, leadVoiceEnd);
+  if (trimmedView === audio.audio) {
+    console.warn(`  ! ${opts.file} lead-in trim missed; saving the raw read`);
+  }
+  const trimmed =
+    trimmedView === audio.audio
+      ? audio.audio
+      : Float32Array.from(trimmedView);
+  const spoken = new RawAudio(trimmed, audio.sampling_rate);
+  await spoken.save(absolutePath);
+  const cacheFile = path.join(
+    opts.outDir,
+    ".whisper-cache",
+    `${opts.file}.words.json`,
+  );
+  if (existsSync(cacheFile)) {
+    unlinkSync(cacheFile);
+  }
+  const durationSec = measureDurationSec(spoken, opts.text, opts.speed);
   return {
     id: opts.id,
     file: opts.file,
@@ -195,6 +237,7 @@ const main = async (): Promise<void> => {
   mkdirSync(outDir, { recursive: true });
 
   const prior = loadNarrationDurations(slug);
+  const retake = (prior?.take ?? 1) !== NARRATION_TAKE;
   const priorById = new Map<string, NarrationClip>();
   if (prior) {
     priorById.set(prior.verse.id, prior.verse);
@@ -241,8 +284,11 @@ const main = async (): Promise<void> => {
     })),
   ];
 
+  const previousClip = (id: string): NarrationClip | undefined =>
+    retake ? undefined : priorById.get(id);
+
   const needsVoice = planned.some(
-    (clip) => !clipMatches(priorById.get(clip.id), clip, path.join(outDir, clip.file)),
+    (clip) => !clipMatches(previousClip(clip.id), clip, path.join(outDir, clip.file)),
   );
 
   let tts: Awaited<ReturnType<typeof KokoroTTS.from_pretrained>> | null = null;
@@ -267,7 +313,7 @@ const main = async (): Promise<void> => {
     speed: SPEED_VERSE_STORY1,
     voice,
     outDir,
-    previous: priorById.get("verse"),
+    previous: previousClip("verse"),
   });
 
   const storyPart1: NarrationClip[] = [];
@@ -282,7 +328,7 @@ const main = async (): Promise<void> => {
         speed: speedForBeat(beat, 1),
         voice: voiceForBeat(beat, voice),
         outDir,
-        previous: priorById.get(id),
+        previous: previousClip(id),
       }),
     );
   }
@@ -294,7 +340,7 @@ const main = async (): Promise<void> => {
     speed: SPEED_HUSH,
     voice,
     outDir,
-    previous: priorById.get("mid-story-cue"),
+    previous: previousClip("mid-story-cue"),
   });
 
   const storyPart2: NarrationClip[] = [];
@@ -309,13 +355,14 @@ const main = async (): Promise<void> => {
         speed: speedForBeat(beat, 2),
         voice: voiceForBeat(beat, voice),
         outDir,
-        previous: priorById.get(id),
+        previous: previousClip(id),
       }),
     );
   }
 
   const durations: NarrationDurations = {
     fps: FPS,
+    take: NARRATION_TAKE,
     voice,
     breathingGapSec: VO_TAIL_SEC,
     breathingGapFrames: secToFrames(VO_TAIL_SEC),
