@@ -19,10 +19,17 @@ const alignBeatDurations = (secs: number[], beats: StoryBeat[]): number[] =>
     typeof secs[index] === "number" ? secs[index]! : beat.durationSec,
   );
 
+/** Silent quiet beats (empty text) use the planned ambience hold, not VO pacing. */
+const isSilentBeat = (beat: { text: string; kind?: string }): boolean =>
+  !beat.text.trim() && beat.kind === "interlude";
+
+const isSilentMidCue = (text: string): boolean => !text.trim();
+
 /**
  * Effective scene durations (seconds) for QuietHalfHour / captions.
  * When durations.json exists, each spoken scene is lead-in + clip + tail
  * (intro is at least the fixed twilight floor).
+ * Silent interludes / mid-cues keep `durationSec` so the room stays quiet.
  */
 export const resolveSceneDurations = (
   episode: EpisodeConfig,
@@ -45,12 +52,26 @@ export const resolveSceneDurations = (
   return {
     introSec: introSceneSec(narration.verse.durationSec),
     storyPart1: alignBeatDurations(
-      narration.storyPart1.map((clip) => voicedSceneSec(clip.durationSec)),
+      narration.storyPart1.map((clip, index) => {
+        const beat = episode.storyPart1[index]!;
+        if (isSilentBeat(beat) || !clip.text.trim()) {
+          return beat.durationSec;
+        }
+        return voicedSceneSec(clip.durationSec);
+      }),
       episode.storyPart1,
     ),
-    midStoryCue: voicedSceneSec(narration.midStoryCue.durationSec),
+    midStoryCue: isSilentMidCue(episode.midStoryCue.text)
+      ? episode.midStoryCue.durationSec
+      : voicedSceneSec(narration.midStoryCue.durationSec),
     storyPart2: alignBeatDurations(
-      narration.storyPart2.map((clip) => voicedSceneSec(clip.durationSec)),
+      narration.storyPart2.map((clip, index) => {
+        const beat = episode.storyPart2[index]!;
+        if (isSilentBeat(beat) || !clip.text.trim()) {
+          return beat.durationSec;
+        }
+        return voicedSceneSec(clip.durationSec);
+      }),
       episode.storyPart2,
     ),
   };

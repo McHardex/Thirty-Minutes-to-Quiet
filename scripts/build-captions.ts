@@ -168,14 +168,131 @@ const sectionEndFrame = (
   durationInFrames: number,
 ): number => startFrame + durationInFrames;
 
+const msToFrames = (ms: number): number => Math.round((ms / 1000) * FPS);
+
+/**
+ * Group Whisper words into 2-line cues that start and end with the voice.
+ * A breath of 450ms or more starts a new cue, so a line is not on screen
+ * before it is spoken.
+ */
+const wordsToSpeechCues = (
+  captions: Caption[],
+  baseFrame: number,
+): CaptionCue[] => {
+  const words = captions
+    .map((caption) => ({
+      text: caption.text.replace(/\s+/g, " ").trim(),
+      startMs: caption.startMs,
+      endMs: caption.endMs,
+    }))
+    .filter((word) => word.text.length > 0);
+  if (words.length === 0) {
+    return [];
+  }
+
+  const cues: CaptionCue[] = [];
+  let bucket: typeof words = [];
+
+  const flush = (): void => {
+    if (bucket.length === 0) {
+      return;
+    }
+    const text = bucket.map((word) => word.text).join(" ");
+    const startFrame = baseFrame + msToFrames(bucket[0]!.startMs);
+    const endFrame = baseFrame + msToFrames(bucket[bucket.length - 1]!.endMs);
+    cues.push({
+      startFrame,
+      endFrame: Math.max(startFrame + 1, endFrame),
+      lines: wrapToLines(text).slice(0, 2),
+    });
+    bucket = [];
+  };
+
+  for (const word of words) {
+    const prev = bucket[bucket.length - 1];
+    const gap = prev ? word.startMs - prev.endMs : 0;
+    const trial = [...bucket, word].map((item) => item.text).join(" ");
+    if (
+      bucket.length > 0 &&
+      (gap >= 450 || wrapToLines(trial).length > 2)
+    ) {
+      flush();
+    }
+    bucket.push(word);
+  }
+  flush();
+  return cues;
+};
+
+/** Put another language's words on the same spoken windows. */
+const retimedText = (template: CaptionCue[], text: string): CaptionCue[] => {
+  const words = text.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  if (template.length === 0 || words.length === 0) {
+    return [];
+  }
+  const weights = template.map((cue) =>
+    Math.max(1, cue.lines.join(" ").length),
+  );
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  let cursor = 0;
+  return template.map((cue, index) => {
+    const isLast = index === template.length - 1;
+    const remainingCues = template.length - index;
+    const remainingWords = words.length - cursor;
+    const share = Math.round((weights[index]! / total) * words.length);
+    const take = isLast
+      ? remainingWords
+      : Math.max(1, Math.min(share, remainingWords - (remainingCues - 1)));
+    const piece = words.slice(cursor, cursor + take).join(" ");
+    cursor += take;
+    const lines = wrapToLines(piece);
+    return {
+      startFrame: cue.startFrame,
+      endFrame: cue.endFrame,
+      lines: lines.length <= 2 ? lines : [lines[0]!, lines.slice(1).join(" ")],
+    };
+  });
+};
+
+const trimOverlaps = (cues: CaptionCue[]): CaptionCue[] => {
+  const sorted = [...cues].sort((a, b) => a.startFrame - b.startFrame);
+  for (let i = 0; i < sorted.length - 1; i++) {
+    const cue = sorted[i]!;
+    const next = sorted[i + 1]!;
+    if (cue.endFrame > next.startFrame) {
+      cue.endFrame = next.startFrame;
+    }
+    if (cue.endFrame <= cue.startFrame) {
+      cue.endFrame = cue.startFrame + 1;
+    }
+  }
+  return sorted;
+};
+
 const buildLanguageCues = (
   episode: EpisodeConfig,
   language: "en" | "nl",
   narration: NarrationDurations | null,
+  scenes?: Record<string, Caption[]>,
 ): CaptionCue[] => {
   const sections = getQuietHalfHourSections(episode, narration);
   const cues: CaptionCue[] = [];
   const isNl = language === "nl";
+  const lead = Math.round(VO_LEAD_IN_SEC * FPS);
+
+  const spokenCues = (
+    key: string,
+    text: string,
+    baseFrame: number,
+    fallbackEnd: number,
+  ): CaptionCue[] => {
+    const words = scenes?.[key];
+    if (words && words.length > 0) {
+      const english = wordsToSpeechCues(words, baseFrame);
+      return isNl ? retimedText(english, text) : english;
+    }
+    return chunkTextToCues(text, baseFrame, fallbackEnd);
+  };
 
   for (const section of sections) {
     const end = sectionEndFrame(section.startFrame, section.durationInFrames);
@@ -184,20 +301,20 @@ const buildLanguageCues = (
       case "intro": {
         const title = isNl ? episode.nl.title : episode.title;
         const verse = isNl ? episode.nl.verse : episode.verse;
-        const introSpan = end - section.startFrame;
-        const titleEnd = section.startFrame + Math.round(introSpan * 0.28);
+        const verseText = `${verse.reference} ${verse.text}`;
+        const speech = spokenCues(
+          "introVerse",
+          verseText,
+          section.startFrame + lead,
+          end,
+        );
+        const titleEnd = speech[0]?.startFrame ?? section.startFrame + lead;
         cues.push({
           startFrame: section.startFrame,
-          endFrame: titleEnd,
+          endFrame: Math.max(section.startFrame + 1, titleEnd),
           lines: [title],
         });
-        cues.push(
-          ...chunkTextToCues(
-            `${verse.reference}\n${verse.text}`,
-            titleEnd,
-            end,
-          ),
-        );
+        cues.push(...speech);
         break;
       }
       case "story1": {
@@ -205,11 +322,20 @@ const buildLanguageCues = (
         const text = isNl
           ? episode.nl.storyPart1[idx]!
           : episode.storyPart1[idx]!.text;
-        const lead = Math.round(VO_LEAD_IN_SEC * FPS);
+        if (!text.trim()) {
+          break;
+        }
         const clipFrames = narration?.storyPart1[idx]?.durationFrames;
         const start = section.startFrame + lead;
         const spokenEnd = clipFrames ? start + clipFrames : end;
-        cues.push(...chunkTextToCues(text, start, Math.min(end, spokenEnd)));
+        cues.push(
+          ...spokenCues(
+            `storyPart1-${String(idx + 1).padStart(2, "0")}`,
+            text,
+            start,
+            Math.min(end, spokenEnd),
+          ),
+        );
         break;
       }
       case "midStory": {
@@ -228,11 +354,20 @@ const buildLanguageCues = (
         const text = isNl
           ? episode.nl.storyPart2[idx]!
           : episode.storyPart2[idx]!.text;
-        const lead = Math.round(VO_LEAD_IN_SEC * FPS);
+        if (!text.trim()) {
+          break;
+        }
         const clipFrames = narration?.storyPart2[idx]?.durationFrames;
         const start = section.startFrame + lead;
         const spokenEnd = clipFrames ? start + clipFrames : end;
-        cues.push(...chunkTextToCues(text, start, Math.min(end, spokenEnd)));
+        cues.push(
+          ...spokenCues(
+            `storyPart2-${String(idx + 1).padStart(2, "0")}`,
+            text,
+            start,
+            Math.min(end, spokenEnd),
+          ),
+        );
         break;
       }
       case "prayer": {
@@ -240,37 +375,34 @@ const buildLanguageCues = (
         const reference = isNl
           ? LORDS_PRAYER_REFERENCE_NL
           : LORDS_PRAYER_REFERENCE_EN;
-        const all = [...lines, `(${reference})`];
-        // Pair prayer lines into 2-line cues with proportional timing.
-        const pairs: string[][] = [];
-        for (let i = 0; i < all.length; i += 2) {
-          pairs.push(all.slice(i, i + 2).map(String));
-        }
-        const weights = pairs.map((p) =>
-          Math.max(1, p.join(" ").length),
-        );
-        const totalWeight = weights.reduce((s, w) => s + w, 0);
-        const span = end - section.startFrame;
-        let cursor = section.startFrame;
-        pairs.forEach((pair, index) => {
-          const isLast = index === pairs.length - 1;
-          const share = Math.round((weights[index]! / totalWeight) * span);
-          const cueEnd = isLast
-            ? end
-            : Math.min(end, cursor + Math.max(1, share));
+        const timed = buildLineCaptions(lines, PRAYER_TRACK_DURATION_SEC * 1000);
+        for (let i = 0; i < timed.length; i += 2) {
+          const first = timed[i]!;
+          const second = timed[i + 1];
+          const pair = second
+            ? [first.text.trim(), second.text.trim()]
+            : [first.text.trim()];
+          const isLast = i + 2 >= timed.length;
+          if (isLast) {
+            const last = pair.length - 1;
+            pair[last] = `${pair[last]} (${reference})`;
+          }
           cues.push({
-            startFrame: cursor,
-            endFrame: Math.max(cursor + 1, cueEnd),
+            startFrame: section.startFrame + msToFrames(first.startMs),
+            endFrame:
+              section.startFrame +
+              msToFrames((second ?? first).endMs),
             lines: pair,
           });
-          cursor = cueEnd;
-        });
+        }
         break;
       }
       case "lullaby": {
         const lyrics = isNl
-          ? getLullabyLyricsNl(episode.lullabyVariation)
-          : getLullabyLyrics(episode.lullabyVariation);
+          ? (episode.sleepLullaby?.linesNl ??
+            getLullabyLyricsNl(episode.lullabyVariation))
+          : (episode.sleepLullaby?.lines ??
+            getLullabyLyrics(episode.lullabyVariation));
         const lyricsEnd = section.startFrame + LULLABY_LYRICS_VISIBLE_SEC * FPS;
         // One lyric line at a time across the 10-minute sing-along window.
         const span = Math.max(1, lyricsEnd - section.startFrame);
@@ -294,7 +426,7 @@ const buildLanguageCues = (
     }
   }
 
-  return cues;
+  return trimOverlaps(cues);
 };
 
 const loadEpisodeModule = async (slug: string): Promise<EpisodeModule> => {
@@ -341,14 +473,30 @@ const main = async (): Promise<void> => {
   const metaPath = path.join(outDir, "youtube-meta.txt");
   const thumbBriefPath = path.join(outDir, "thumbnail-brief.txt");
 
+  console.log("Aligning intro/story karaoke to Whisper word timestamps…");
+  const wordCaptions = await buildEpisodeWordCaptions(
+    slug,
+    mod.episode,
+    narration,
+  );
+  writeFileSync(
+    path.join(outDir, "word-captions.json"),
+    JSON.stringify(wordCaptions, null, 2),
+    "utf8",
+  );
+
   writeFileSync(
     enPath,
-    renderSrt(buildLanguageCues(mod.episode, "en", narration)),
+    renderSrt(
+      buildLanguageCues(mod.episode, "en", narration, wordCaptions.scenes),
+    ),
     "utf8",
   );
   writeFileSync(
     nlPath,
-    renderSrt(buildLanguageCues(mod.episode, "nl", narration)),
+    renderSrt(
+      buildLanguageCues(mod.episode, "nl", narration, wordCaptions.scenes),
+    ),
     "utf8",
   );
   writeFileSync(metaPath, buildYoutubeMeta(mod.episode, narration), "utf8");
@@ -377,15 +525,7 @@ const main = async (): Promise<void> => {
     "utf8",
   );
 
-  // Word timings for Remotion karaoke (scene-local ms; not absolute SRT).
   const wordCaptionsPath = path.join(outDir, "word-captions.json");
-  console.log("Aligning intro/story karaoke to Whisper word timestamps…");
-  const wordCaptions = await buildEpisodeWordCaptions(
-    slug,
-    mod.episode,
-    narration,
-  );
-  writeFileSync(wordCaptionsPath, JSON.stringify(wordCaptions, null, 2), "utf8");
 
   console.log(`Wrote ${enPath}`);
   console.log(`Wrote ${nlPath}`);
@@ -404,6 +544,10 @@ const clipCaptions = async (
 ): Promise<Caption[]> => {
   const text = clip?.text ?? fallbackText;
   const ms = (clip?.durationSec ?? fallbackSec) * 1000;
+  /** Silent quiet beats — no karaoke / no Whisper. */
+  if (!text.trim() || (clip && !clip.file)) {
+    return [];
+  }
   if (!clip) {
     return buildWordCaptions(text, ms);
   }

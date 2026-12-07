@@ -1,6 +1,6 @@
 import { FPS } from "../constants/timeline";
 import {
-  LULLABY_NAMES,
+  resolveSleepLullabyTitle,
   type EpisodeConfig,
 } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
@@ -301,23 +301,26 @@ export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
     YOUTUBE_BRAND.hashtags.join(" "),
   ].join("\n");
 
+  // Paste blocks — same short labels as long-form youtube-meta (+ Shorts extras).
   return [
-    "=== TITLE (paste into Title) ===",
+    "=== TITLE ===",
     args.longFormTitle,
     "",
-    "=== DESCRIPTION (paste into Description) ===",
+    "=== DESCRIPTION ===",
     description,
     "",
-    "=== TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===",
+    "=== TAGS ===",
     args.tags.join(", "),
-    "",
-    "=== STUDIO (do not paste into the description) ===",
-    "Made for kids turns off comments and related videos. The description link is how a parent opens the full episode.",
-    "Publish the long video first, then replace the URL placeholder.",
-    "Language: English. Altered or synthetic content: yes.",
     "",
     "=== CUT WINDOW ===",
     formatCutWindow(args.window, ctaSec),
+    "",
+    "=== STUDIO ===",
+    "Made for kids turns off comments and related videos. The description link is how a parent opens the full episode.",
+    "Publish the long video first, then replace the URL placeholder.",
+    "Language: English. Altered or synthetic content: Yes — AI pictures, voice, and music.",
+    "Subtitles: skip. Do not upload a Shorts SRT.",
+    "Tags: paste the TAGS block only if Studio shows the Tags field.",
     "",
   ].join("\n");
 };
@@ -330,7 +333,7 @@ export const buildEpisodeShortsPack = (
 ): { window: ShortsWindow; metaText: string; tags: string[] } => {
   const window = resolveStoryShortWindow(episode, narration);
   const longFormTitle = buildYoutubeTitle(episode);
-  const nightSong = LULLABY_NAMES[episode.lullabyVariation];
+  const nightSong = resolveSleepLullabyTitle(episode);
   const deduped = buildYoutubeTags(episode);
 
   return {

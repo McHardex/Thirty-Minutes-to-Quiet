@@ -24,14 +24,15 @@ import {
   OPENING_VO_DELAY_SEC,
   PRAYER_DURATION_SEC,
   TOTAL_DURATION_SEC,
+  ASIDE_VO_VOLUME,
   VO_LEAD_IN_SEC,
 } from "./constants/timeline";
 import { YOUTUBE_BRAND } from "./timeline/youtubeMeta";
 import { getLullabyLyrics } from "./data/lullabyLyrics";
 import {
-  LULLABY_NAMES,
   listStorySegments,
   resolveLullabyDurationInFrames,
+  resolveSleepLullabyTitle,
   type EpisodeConfig,
   type InterludeBedId,
   type StoryBeat,
@@ -196,6 +197,8 @@ const StoryBeatScene: React.FC<{
   narrationDurationFrames: number | null;
   narrationFromFrame: number;
   narrationCaptions?: Caption[];
+  /** Aside cues are quieter than the story voice. */
+  narrationLevel?: number;
   durationInFrames: number;
   beatIndex?: number;
   /** Story part 2 (and late quiet beats) settle darker/slower before prayer. */
@@ -209,20 +212,51 @@ const StoryBeatScene: React.FC<{
   narrationDurationFrames,
   narrationFromFrame,
   narrationCaptions,
+  narrationLevel,
   durationInFrames,
   beatIndex = 0,
   settleTowardSleep = false,
 }) => {
   const isInterlude = beat.kind === "interlude";
+  const silentQuiet = isInterlude && !beat.text.trim();
   const late = settleTowardSleep;
   const kenBurnsDirection = isInterlude
     ? "drift"
     : late
       ? "zoom-out"
       : undefined;
-  const vignette = isInterlude ? (late ? 0.86 : 0.78) : late ? 0.74 : undefined;
-  const dim = isInterlude ? (late ? 0.64 : 0.55) : late ? 0.5 : undefined;
-  const motionAmount = late ? (isInterlude ? 0.45 : 0.62) : 1;
+  // Silent quiet beats: deeper dim + slower drift so they read as ambience, not story.
+  const vignette = isInterlude
+    ? late
+      ? silentQuiet
+        ? 0.9
+        : 0.86
+      : silentQuiet
+        ? 0.84
+        : 0.78
+    : late
+      ? 0.74
+      : undefined;
+  const dim = isInterlude
+    ? late
+      ? silentQuiet
+        ? 0.72
+        : 0.64
+      : silentQuiet
+        ? 0.62
+        : 0.55
+    : late
+      ? 0.5
+      : undefined;
+  const motionAmount = late
+    ? isInterlude
+      ? silentQuiet
+        ? 0.32
+        : 0.45
+      : 0.62
+    : isInterlude && silentQuiet
+      ? 0.55
+      : 1;
 
   return (
     <AbsoluteFill>
@@ -233,6 +267,7 @@ const StoryBeatScene: React.FC<{
           srcPath={narrationAudioPublicPath(slug, narrationFile)}
           from={narrationFromFrame}
           durationInFrames={narrationDurationFrames}
+          level={narrationLevel}
         />
       ) : null}
       <StoryCard
@@ -263,6 +298,7 @@ const MidStoryScene: React.FC<{
   narrationDurationFrames: number | null;
   narrationFromFrame: number;
   narrationCaptions?: Caption[];
+  narrationLevel?: number;
   durationInFrames: number;
 }> = ({
   slug,
@@ -272,9 +308,11 @@ const MidStoryScene: React.FC<{
   narrationDurationFrames,
   narrationFromFrame,
   narrationCaptions,
+  narrationLevel,
   durationInFrames,
 }) => {
   const cue = episode.midStoryCue;
+  const silentQuiet = !cue.text.trim();
 
   return (
     <AbsoluteFill>
@@ -285,6 +323,7 @@ const MidStoryScene: React.FC<{
           srcPath={narrationAudioPublicPath(slug, narrationFile)}
           from={narrationFromFrame}
           durationInFrames={narrationDurationFrames}
+          level={narrationLevel}
         />
       ) : null}
       <StoryCard
@@ -293,9 +332,9 @@ const MidStoryScene: React.FC<{
         durationInFrames={durationInFrames}
         beatIndex={4}
         kenBurnsDirection="drift"
-        vignette={0.84}
-        dim={0.6}
-        motionAmount={0.5}
+        vignette={silentQuiet ? 0.9 : 0.84}
+        dim={silentQuiet ? 0.7 : 0.6}
+        motionAmount={silentQuiet ? 0.35 : 0.5}
         narrationDurationFrames={
           narrationAvailable ? narrationDurationFrames : null
         }
@@ -391,7 +430,11 @@ const LullabyScene: React.FC<{
   episode: EpisodeConfig;
   durationInFrames: number;
 }> = ({ episode, durationInFrames }) => {
-  const variation = episode.lullabyVariation;
+  // The lyric page already names the hymn ("Be still, my soul").
+  // Do not put the ACE track title above it.
+  const title = episode.sleepLullaby ? "" : resolveSleepLullabyTitle(episode);
+  const lines =
+    episode.sleepLullaby?.lines ?? getLullabyLyrics(episode.lullabyVariation);
 
   return (
     <AbsoluteFill>
@@ -402,8 +445,8 @@ const LullabyScene: React.FC<{
         kenBurnsDirection="drift"
       />
       <LullabyLyrics
-        title={LULLABY_NAMES[variation]}
-        lines={getLullabyLyrics(variation)}
+        title={title}
+        lines={lines}
         sequenceDurationInFrames={durationInFrames}
       />
       <SoftEndCard durationInFrames={durationInFrames} />
@@ -502,6 +545,7 @@ export const QuietHalfHour: React.FC<QuietHalfHourProps> = ({
           }
           narrationFromFrame={voiceFrom}
           narrationCaptions={sceneCaptions?.midStoryCue}
+          narrationLevel={ASIDE_VO_VOLUME}
           durationInFrames={frames}
         />,
       );
@@ -533,6 +577,9 @@ export const QuietHalfHour: React.FC<QuietHalfHourProps> = ({
           clips?.[segment.beatIndex]?.durationFrames ?? null
         }
         narrationFromFrame={voiceFrom}
+        narrationLevel={
+          segment.beat.kind === "interlude" ? ASIDE_VO_VOLUME : undefined
+        }
         narrationCaptions={
           sceneCaptions?.[
             storyPartCaptionKey(captionPart, segment.beatIndex)

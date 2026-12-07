@@ -36,6 +36,11 @@ import { narrationAudioPublicPath } from "../types/narration";
 
 /** First seconds: big hook on full-bleed story art — scroll-stop, then VO. */
 export const SHORTS_HOOK_SEC = 2.8;
+/**
+ * Quiet after the title clears, before the first word.
+ * The hook used to end as the voice began, so the reading had no start.
+ */
+export const SHORTS_READ_GAP_SEC = 1.6;
 
 const FadeTiming = linearTiming({
   durationInFrames: SHORTS_CROSSFADE_FRAMES,
@@ -150,7 +155,9 @@ const VerticalBeat: React.FC<{
 }> = ({ slug, beat, durationInFrames, showHook, isFirst, hook }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const voiceFrom = Math.round(VO_LEAD_IN_SEC * fps);
+  const voiceFrom = Math.round(
+    (isFirst ? SHORTS_HOOK_SEC + SHORTS_READ_GAP_SEC : VO_LEAD_IN_SEC) * fps,
+  );
   const hasNarration =
     Boolean(beat.narrationFile) &&
     typeof beat.narrationDurationFrames === "number" &&
@@ -160,10 +167,7 @@ const VerticalBeat: React.FC<{
   const enter = showHook
     ? interpolate(
         frame,
-        [
-          Math.round((SHORTS_HOOK_SEC - 1.1) * fps),
-          Math.round(SHORTS_HOOK_SEC * fps),
-        ],
+        [Math.max(0, voiceFrom - Math.round(0.45 * fps)), voiceFrom],
         [0, 1],
         { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
       )

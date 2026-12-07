@@ -3,7 +3,10 @@ import {
   LULLABY_FINAL_DIM_SEC,
   TOTAL_DURATION_SEC,
 } from "../constants/timeline";
-import { LULLABY_NAMES, type EpisodeConfig } from "../types/episode";
+import {
+  resolveSleepLullabyTitle,
+  type EpisodeConfig,
+} from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
 import { getQuietHalfHourSections } from "./sections";
 
@@ -118,7 +121,7 @@ export const buildYoutubeChapters = (
   const softFadeFrame = Math.round(
     (TOTAL_DURATION_SEC - LULLABY_FINAL_DIM_SEC) * FPS,
   );
-  const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
+  const lullabyName = resolveSleepLullabyTitle(episode);
 
   return [
     {
@@ -145,7 +148,7 @@ export const buildYoutubeChapters = (
 };
 
 export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
-  const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
+  const lullabyName = resolveSleepLullabyTitle(episode);
   const bookChapter = scriptureBookChapter(episode.verse.reference);
   const episodeTags = [
     lullabyName,
@@ -236,7 +239,7 @@ export const buildYoutubeUploadMeta = (
   const chapters = buildYoutubeChapters(episode, narration);
   const tags = buildYoutubeTags(episode);
   const title = buildYoutubeTitle(episode);
-  const lullabyName = LULLABY_NAMES[episode.lullabyVariation];
+  const lullabyName = resolveSleepLullabyTitle(episode);
   const bookChapter = scriptureBookChapter(episode.verse.reference);
   const chapterBlock = chapters
     .map((c) => `${c.timestamp} ${c.label}`)
@@ -295,14 +298,15 @@ export const buildYoutubeMeta = (
   const nlSrt = assetPaths.nlSrt ?? "nl.srt";
   const thumbnail = assetPaths.thumbnail ?? "thumbnail.png";
 
+  // Paste blocks — keep labels short and identical across every episode pack.
   return [
-    "=== TITLE (paste into Title) ===",
+    "=== TITLE ===",
     meta.title,
     "",
-    "=== DESCRIPTION (paste into Description — includes chapters) ===",
+    "=== DESCRIPTION ===",
     meta.description,
     "",
-    "=== TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===",
+    "=== TAGS ===",
     meta.tags.join(", "),
     "",
     "=== SUBTITLES ===",
@@ -312,10 +316,12 @@ export const buildYoutubeMeta = (
     "=== THUMBNAIL ===",
     thumbnail,
     "",
-    "=== STUDIO (do not paste into the description) ===",
+    "=== STUDIO ===",
     "Paste the title over the file name Studio suggests.",
-    "Language: English. Made for kids: on. Altered or synthetic content: yes.",
+    "Language: English. Made for kids: on.",
+    "Altered or synthetic content: Yes — AI pictures, voice, and music.",
     "Upload en.srt and nl.srt. Set the custom thumbnail.",
+    "Tags: paste the TAGS block only if Studio shows the Tags field.",
     "Publish when 1080p shows in the player Quality menu. Schedule Friday 16:00 Europe/Amsterdam.",
     "",
   ].join("\n");

@@ -1,7 +1,7 @@
-=== TITLE (paste into Title) ===
+=== TITLE ===
 Peace, Be Still · Christian bedtime for kids
 
-=== DESCRIPTION (paste into Description — includes chapters) ===
+=== DESCRIPTION ===
 Peace, Be Still. A 30-minute Christian bedtime routine for kids: Bible story, prayer, and a night song (Mark 4).
 
 Night song: Jesus Loves Me
@@ -19,7 +19,7 @@ Chapters:
 
 #ChristianBedtime #BedtimeRoutine #BibleStory
 
-=== TAGS (optional — Studio: Details → Show more → Tags; NOT Description; skip if Made for kids hides Tags) ===
+=== TAGS ===
 Christian bedtime for kids, bedtime routine for kids, Bible story for kids, 30-minute bedtime, prayer for kids, Quiet Half-Hour, Thirty Minutes to Quiet, Jesus Loves Me, Peace Be Still, Mark 4
 
 === SUBTITLES ===
@@ -29,8 +29,10 @@ NL: nl.srt
 === THUMBNAIL ===
 thumbnail.png
 
-=== STUDIO (do not paste into the description) ===
+=== STUDIO ===
 Paste the title over the file name Studio suggests.
-Language: English. Made for kids: on. Altered or synthetic content: yes.
+Language: English. Made for kids: on.
+Altered or synthetic content: Yes — AI pictures, voice, and music.
 Upload en.srt and nl.srt. Set the custom thumbnail.
+Tags: paste the TAGS block only if Studio shows the Tags field.
 Publish when 1080p shows in the player Quality menu. Schedule Friday 16:00 Europe/Amsterdam.

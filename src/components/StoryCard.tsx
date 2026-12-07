@@ -97,51 +97,53 @@ export const StoryCard: React.FC<StoryCardProps> = ({
         />
       ) : null}
 
-      <AbsoluteFill
-        style={{
-          justifyContent: "flex-end",
-          alignItems: "center",
-          padding: "0 140px 120px",
-          opacity: textOpacity,
-          transform: `translateY(${textRise}px)`,
-        }}
-      >
-        <div
+      {text.trim() ? (
+        <AbsoluteFill
           style={{
-            textAlign: "center",
-            maxWidth: 1280,
-            width: "100%",
-            padding: "36px 48px 28px",
-            background:
-              "linear-gradient(180deg, transparent 0%, rgba(8, 10, 16, 0.55) 28%, rgba(8, 10, 16, 0.72) 100%)",
-            borderRadius: 2,
+            justifyContent: "flex-end",
+            alignItems: "center",
+            padding: "0 140px 120px",
+            opacity: textOpacity,
+            transform: `translateY(${textRise}px)`,
           }}
         >
-          {label ? (
-            <p
-              style={{
-                margin: "0 0 18px",
-                color: CREAM_TEXT,
-                opacity: 0.55,
-                fontFamily: "Georgia, 'Times New Roman', serif",
-                fontSize: 22,
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-              }}
-            >
-              {label}
-            </p>
-          ) : null}
-          <SyncedNarrationText
-            text={text}
-            narrationDurationFrames={narrationDurationFrames}
-            fromFrame={narrationFromFrame}
-            captions={captions}
-            fontSize={44}
-            lineHeight={1.45}
-          />
-        </div>
-      </AbsoluteFill>
+          <div
+            style={{
+              textAlign: "center",
+              maxWidth: 1280,
+              width: "100%",
+              padding: "36px 48px 28px",
+              background:
+                "linear-gradient(180deg, transparent 0%, rgba(8, 10, 16, 0.55) 28%, rgba(8, 10, 16, 0.72) 100%)",
+              borderRadius: 2,
+            }}
+          >
+            {label ? (
+              <p
+                style={{
+                  margin: "0 0 18px",
+                  color: CREAM_TEXT,
+                  opacity: 0.55,
+                  fontFamily: "Georgia, 'Times New Roman', serif",
+                  fontSize: 22,
+                  letterSpacing: "0.22em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {label}
+              </p>
+            ) : null}
+            <SyncedNarrationText
+              text={text}
+              narrationDurationFrames={narrationDurationFrames}
+              fromFrame={narrationFromFrame}
+              captions={captions}
+              fontSize={44}
+              lineHeight={1.45}
+            />
+          </div>
+        </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };

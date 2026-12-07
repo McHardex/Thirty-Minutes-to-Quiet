@@ -1,0 +1,106 @@
+{
+  "fps": 30,
+  "voice": "af_heart",
+  "breathingGapSec": 4.5,
+  "breathingGapFrames": 135,
+  "verse": {
+    "id": "verse",
+    "file": "verse.wav",
+    "text": "Jonah 2:9 (NKJV). But I will sacrifice to You With the voice of thanksgiving; I will pay what I have vowed. Salvation is of the Lord.",
+    "speed": 0.75,
+    "durationSec": 13.525,
+    "durationFrames": 406
+  },
+  "storyPart1": [
+    {
+      "id": "story-part1-01",
+      "file": "story-part1-01.wav",
+      "text": "Long ago, God spoke to a man named Jonah. Go to the great city of Nineveh, God said... and tell them I love them, and I want them to turn back to Me.",
+      "speed": 0.75,
+      "durationSec": 13.225,
+      "durationFrames": 397
+    },
+    {
+      "id": "story-part1-02",
+      "file": "story-part1-02.wav",
+      "text": "But Jonah felt worried. He did not want to go. So he ran the other way. He found a ship by the sea... and sailed toward a far place called Tarshish, trying to hide.",
+      "speed": 0.75,
+      "durationSec": 13.75,
+      "durationFrames": 413
+    },
+    {
+      "id": "story-part1-03",
+      "file": "story-part1-03.wav",
+      "text": "Then the wind grew stronger. The waves rose higher and tapped the ship. The sailors held on... and began to worry. Jonah knew God had sent the wind. He told them the truth... I am running from the Lord.",
+      "speed": 0.75,
+      "durationSec": 17.525,
+      "durationFrames": 526
+    },
+    {
+      "id": "story-part1-04",
+      "file": "story-part1-04.wav",
+      "text": "Jonah said, Put me into the sea... and the water will grow calm for you. So they lowered him into the water. The wind grew quiet around the ship.",
+      "speed": 0.75,
+      "durationSec": 11.725,
+      "durationFrames": 352
+    },
+    {
+      "id": "story-part1-05",
+      "file": "story-part1-05.wav",
+      "text": "Then God prepared a great fish. The fish swallowed Jonah. Three days. Three nights.",
+      "speed": 0.75,
+      "durationSec": 7.7,
+      "durationFrames": 231
+    }
+  ],
+  "midStoryCue": {
+    "id": "mid-story-cue",
+    "file": "",
+    "text": "",
+    "speed": 0.5,
+    "durationSec": 0,
+    "durationFrames": 0
+  },
+  "storyPart2": [
+    {
+      "id": "story-part2-01",
+      "file": "story-part2-01.wav",
+      "text": "From inside the fish, Jonah prayed. Lord, he said... You heard me. You are kind. Salvation belongs to You. And God heard Jonah's quiet prayer.",
+      "speed": 0.68,
+      "durationSec": 14.825,
+      "durationFrames": 445
+    },
+    {
+      "id": "story-part2-02",
+      "file": "story-part2-02.wav",
+      "text": "Then God spoke to the fish. The fish brought Jonah to the shore. Jonah stepped onto dry land.",
+      "speed": 0.68,
+      "durationSec": 9.175,
+      "durationFrames": 275
+    },
+    {
+      "id": "story-part2-03",
+      "file": "story-part2-03.wav",
+      "text": "God spoke to Jonah again. Go to Nineveh, God said... and Jonah went. The people listened. And God showed mercy. Rest well, little one.",
+      "speed": 0.68,
+      "durationSec": 13.975,
+      "durationFrames": 419
+    }
+  ],
+  "sceneDurationSec": {
+    "intro": 90,
+    "storyPart1": [
+      20.225,
+      20.75,
+      24.525,
+      18.725,
+      14.7
+    ],
+    "midStoryCue": 0,
+    "storyPart2": [
+      21.825,
+      16.175,
+      20.975
+    ]
+  }
+}
