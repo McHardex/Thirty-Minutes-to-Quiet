@@ -524,6 +524,74 @@ export const RemotionRoot: React.FC = () => {
         }}
         calculateMetadata={calculateMetadata}
       />
+      <Composition
+        id="QuietHalfHour-ep-04-noah-and-the-big-boat"
+        component={QuietHalfHour}
+        durationInFrames={compositionDurationInFrames(
+          "ep-04-noah-and-the-big-boat",
+        )}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          slug: "ep-04-noah-and-the-big-boat",
+          episode: {
+            episodeNumber: 4,
+            title: "Noah and the Big Boat",
+            alsoSearchedAs: "Noah's Ark",
+            lullabyVariation: 1,
+            atmosphere: {
+              twilight: "episodes/ep04/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep04/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep04/images/atmosphere-sleep.jpg",
+            },
+            verse: {
+              reference: "Genesis 9:13 (NKJV)",
+              text: "I set My rainbow in the cloud, and it shall be for the sign of the covenant between Me and the earth.",
+            },
+            storyPart1: [],
+            midStoryCue: {
+              bed: "lullaby-2",
+              text: "",
+              audioPath:
+                "episodes/ep-04-noah-and-the-big-boat/audio/mid-story-cue.wav",
+              imagePath: "episodes/ep04/images/atmosphere-candlelight.jpg",
+              durationSec: 1,
+            },
+            storyPart2: [],
+            nl: {
+              title: "Noach en de grote boot",
+              verse: {
+                reference: "Genesis 9:13",
+                text: "",
+              },
+              storyPart1: [],
+              midStoryCue: "",
+              storyPart2: [],
+            },
+          },
+          audio: {
+            intro: false,
+            prayer: false,
+            lullaby: false,
+            midStory: false,
+            interludeBeds: {
+              "lullaby-1": false,
+              "lullaby-2": false,
+              "lullaby-3": false,
+            },
+            narration: {
+              verse: false,
+              storyPart1: [],
+              midStoryCue: false,
+              storyPart2: [],
+            },
+          },
+          narration: null,
+          wordCaptions: null,
+        }}
+        calculateMetadata={calculateMetadata}
+      />
       {/*
         Daniel-bold brand thumb — still only (1 frame).
         Art must already live under public/episodes/<slug>/thumbnail-art.*
@@ -568,6 +636,20 @@ export const RemotionRoot: React.FC = () => {
           slug: "ep-03-jonah-and-the-big-fish",
           artPath: "episodes/ep-03-jonah-and-the-big-fish/thumbnail-art.png",
           storyHook: "Jonah and the Big Fish",
+        }}
+        calculateMetadata={thumbnailCalculateMetadata}
+      />
+      <Composition
+        id="Thumbnail-ep-04-noah-and-the-big-boat"
+        component={EpisodeThumbnail}
+        durationInFrames={1}
+        fps={FPS}
+        width={THUMBNAIL_WIDTH}
+        height={THUMBNAIL_HEIGHT}
+        defaultProps={{
+          slug: "ep-04-noah-and-the-big-boat",
+          artPath: "episodes/ep-04-noah-and-the-big-boat/thumbnail-art.png",
+          storyHook: "Noah and the Big Boat",
         }}
         calculateMetadata={thumbnailCalculateMetadata}
       />
@@ -659,6 +741,24 @@ export const RemotionRoot: React.FC = () => {
           ctaSec: 5,
           beats: [emptyShortsBeat()],
           bedPath: "assets/master/lullaby-3.mp3",
+          bedAvailable: false,
+        }}
+        calculateMetadata={storyShortCalculateMetadata}
+      />
+      <Composition
+        id="StoryShort-ep-04-noah-and-the-big-boat"
+        component={StoryShort}
+        durationInFrames={Math.round(44 * FPS)}
+        fps={FPS}
+        width={SHORTS_WIDTH}
+        height={SHORTS_HEIGHT}
+        defaultProps={{
+          slug: "ep-04-noah-and-the-big-boat",
+          hook: "Noah and the Big Boat",
+          window: { startSec: 0, endSec: 40 },
+          ctaSec: 5,
+          beats: [emptyShortsBeat()],
+          bedPath: "assets/master/lullaby-1.mp3",
           bedAvailable: false,
         }}
         calculateMetadata={storyShortCalculateMetadata}

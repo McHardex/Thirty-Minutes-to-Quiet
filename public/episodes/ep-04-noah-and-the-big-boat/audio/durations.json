@@ -1,0 +1,106 @@
+{
+  "fps": 30,
+  "voice": "af_heart",
+  "breathingGapSec": 4.5,
+  "breathingGapFrames": 135,
+  "verse": {
+    "id": "verse",
+    "file": "verse.wav",
+    "text": "Genesis 9:13 (NKJV). I set My rainbow in the cloud, and it shall be for the sign of the covenant between Me and the earth.",
+    "speed": 0.75,
+    "durationSec": 12.625,
+    "durationFrames": 379
+  },
+  "storyPart1": [
+    {
+      "id": "story-part1-01",
+      "file": "story-part1-01.wav",
+      "text": "Long ago, God spoke to a kind man named Noah. Make a very big boat, God said... I will keep you safe. I will keep your family safe. And I will keep the animals safe too.",
+      "speed": 0.75,
+      "durationSec": 15.35,
+      "durationFrames": 461
+    },
+    {
+      "id": "story-part1-02",
+      "file": "story-part1-02.wav",
+      "text": "So Noah began to build. He cut wood. He hammered. Day after day, the boat grew taller and longer... a big wooden home, ready for the rain.",
+      "speed": 0.75,
+      "durationSec": 12.075,
+      "durationFrames": 362
+    },
+    {
+      "id": "story-part1-03",
+      "file": "story-part1-03.wav",
+      "text": "Then the animals came. Soft feet on the path. Elephants. Giraffes. Lions walking gently. Birds with quiet wings. Two by two... they stepped into the big boat.",
+      "speed": 0.75,
+      "durationSec": 15.525,
+      "durationFrames": 466
+    },
+    {
+      "id": "story-part1-04",
+      "file": "story-part1-04.wav",
+      "text": "Noah and his family went inside. God shut the door. Soft and sure. Everyone was held. Everyone was safe.",
+      "speed": 0.75,
+      "durationSec": 10.175,
+      "durationFrames": 305
+    },
+    {
+      "id": "story-part1-05",
+      "file": "story-part1-05.wav",
+      "text": "Then the rain began. Soft drops at first... then more. The water rose around the boat. And the big boat floated, slow and steady, on the wide water.",
+      "speed": 0.75,
+      "durationSec": 13.425,
+      "durationFrames": 403
+    }
+  ],
+  "midStoryCue": {
+    "id": "mid-story-cue",
+    "file": "",
+    "text": "",
+    "speed": 0.5,
+    "durationSec": 0,
+    "durationFrames": 0
+  },
+  "storyPart2": [
+    {
+      "id": "story-part2-01",
+      "file": "story-part2-01.wav",
+      "text": "At last the rain grew quiet. Noah opened a window. He sent out a dove. The dove came back with a soft green leaf... a little sign that dry land was near.",
+      "speed": 0.68,
+      "durationSec": 15.425,
+      "durationFrames": 463
+    },
+    {
+      "id": "story-part2-02",
+      "file": "story-part2-02.wav",
+      "text": "Then the boat rested on dry ground. The door opened. The animals stepped out into fresh air. Soft light shone. And a rainbow stretched across the sky.",
+      "speed": 0.68,
+      "durationSec": 14.9,
+      "durationFrames": 447
+    },
+    {
+      "id": "story-part2-03",
+      "file": "story-part2-03.wav",
+      "text": "God kept His promise. He kept Noah safe. He kept the animals safe. That same God watches over you tonight. Rest well, little one.",
+      "speed": 0.68,
+      "durationSec": 13.15,
+      "durationFrames": 395
+    }
+  ],
+  "sceneDurationSec": {
+    "intro": 90,
+    "storyPart1": [
+      22.35,
+      19.075,
+      22.525,
+      17.175,
+      20.425
+    ],
+    "midStoryCue": 0,
+    "storyPart2": [
+      22.425,
+      21.9,
+      20.15
+    ]
+  }
+}
