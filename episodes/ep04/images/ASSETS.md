@@ -20,6 +20,9 @@ Generated 2026-12-07 (Europe/Amsterdam) for Thirty Minutes to Quiet — `ep-04-n
 | `06-dove-leaf.jpg` | Dove returns with a green leaf |
 | `07-rainbow-land.jpg` | Dry land, animals out, rainbow |
 | `08-promise-rest.jpg` | Soft dusk rest; God kept His promise |
+| `09-waiting-on-water.jpg` | Quiet days floating on the wide water |
+| `10-waters-go-down.jpg` | Waters gently going down; hope of dry land |
+| `11-rainbow-promise.jpg` | Rainbow covenant / God’s promise |
 
 ## Atmosphere beds
 

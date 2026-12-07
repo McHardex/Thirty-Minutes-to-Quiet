@@ -8,6 +8,7 @@
     "file": "verse.wav",
     "text": "Genesis 9:13 (NKJV). I set My rainbow in the cloud, and it shall be for the sign of the covenant between Me and the earth.",
     "speed": 0.75,
+    "voice": "af_heart",
     "durationSec": 12.625,
     "durationFrames": 379
   },
@@ -15,42 +16,92 @@
     {
       "id": "story-part1-01",
       "file": "story-part1-01.wav",
-      "text": "Long ago, God spoke to a kind man named Noah. Make a very big boat, God said... I will keep you safe. I will keep your family safe. And I will keep the animals safe too.",
+      "text": "Long ago, there lived a kind man named Noah. Noah walked with God. He listened. He trusted. And God knew Noah's heart.",
       "speed": 0.75,
-      "durationSec": 15.35,
-      "durationFrames": 461
+      "voice": "af_heart",
+      "durationSec": 11.25,
+      "durationFrames": 338
     },
     {
       "id": "story-part1-02",
       "file": "story-part1-02.wav",
-      "text": "So Noah began to build. He cut wood. He hammered. Day after day, the boat grew taller and longer... a big wooden home, ready for the rain.",
+      "text": "One day, God spoke to Noah.",
       "speed": 0.75,
-      "durationSec": 12.075,
-      "durationFrames": 362
+      "voice": "af_heart",
+      "durationSec": 3.3,
+      "durationFrames": 99
     },
     {
       "id": "story-part1-03",
       "file": "story-part1-03.wav",
-      "text": "Then the animals came. Soft feet on the path. Elephants. Giraffes. Lions walking gently. Birds with quiet wings. Two by two... they stepped into the big boat.",
-      "speed": 0.75,
-      "durationSec": 15.525,
-      "durationFrames": 466
+      "text": "Noah... the earth is full of trouble. But I will keep you. Make a very big boat of wood. Make rooms inside it. Cover it well, inside and out.",
+      "speed": 0.7,
+      "voice": "am_fenrir",
+      "durationSec": 13.025,
+      "durationFrames": 391
     },
     {
       "id": "story-part1-04",
       "file": "story-part1-04.wav",
-      "text": "Noah and his family went inside. God shut the door. Soft and sure. Everyone was held. Everyone was safe.",
-      "speed": 0.75,
-      "durationSec": 10.175,
-      "durationFrames": 305
+      "text": "You will go into the boat... you, your wife, your sons, and their wives. Bring animals with you, two by two... of the birds, of the animals that walk, of every kind. And take food for all of you.",
+      "speed": 0.7,
+      "voice": "am_fenrir",
+      "durationSec": 17.55,
+      "durationFrames": 527
     },
     {
       "id": "story-part1-05",
       "file": "story-part1-05.wav",
-      "text": "Then the rain began. Soft drops at first... then more. The water rose around the boat. And the big boat floated, slow and steady, on the wide water.",
+      "text": "Noah listened to every word. He did not run. He did not hide. He began to build.",
       "speed": 0.75,
-      "durationSec": 13.425,
-      "durationFrames": 403
+      "voice": "af_heart",
+      "durationSec": 7.625,
+      "durationFrames": 229
+    },
+    {
+      "id": "story-part1-06",
+      "file": "story-part1-06.wav",
+      "text": "He cut long beams of wood. He hammered. He measured. Day after day, and night after night, the boat rose from the ground... taller, longer, stronger. A big wooden home, waiting for the rain.",
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 16.4,
+      "durationFrames": 492
+    },
+    {
+      "id": "story-part1-07",
+      "file": "story-part1-07.wav",
+      "text": "Inside, Noah made rooms. He made a window high up. He made a wide door in the side. At last the big boat was ready.",
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 10.725,
+      "durationFrames": 322
+    },
+    {
+      "id": "story-part1-08",
+      "file": "story-part1-08.wav",
+      "text": "Then the animals came. Soft feet on the path. Elephants walking slowly. Giraffes with quiet steps. Lions side by side, gentle and calm. Sheep. Deer. Rabbits. Birds with soft wings. Two by two... they walked up to the big boat, and stepped inside.",
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 23.725,
+      "durationFrames": 712
+    },
+    {
+      "id": "story-part1-09",
+      "file": "story-part1-09.wav",
+      "text": "Noah and his family went in too. They carried food. They settled in the rooms. And God shut the door... soft, and sure, and safe.",
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 11.275,
+      "durationFrames": 338
+    },
+    {
+      "id": "story-part1-10",
+      "file": "story-part1-10.wav",
+      "text": "Then the rain began. First soft drops on the wood... tip, tip, tip. Then more rain. Then the streams rose. The water lifted the big boat from the ground. Slow. Steady. The boat floated on the wide water, while Noah's family and all the animals rested inside.",
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 23.9,
+      "durationFrames": 717
     }
   ],
   "midStoryCue": {
@@ -58,6 +109,7 @@
     "file": "",
     "text": "",
     "speed": 0.5,
+    "voice": "af_heart",
     "durationSec": 0,
     "durationFrames": 0
   },
@@ -65,42 +117,110 @@
     {
       "id": "story-part2-01",
       "file": "story-part2-01.wav",
-      "text": "At last the rain grew quiet. Noah opened a window. He sent out a dove. The dove came back with a soft green leaf... a little sign that dry land was near.",
+      "text": "For many days the boat floated. Outside, the water was deep and wide. Inside, it was quiet. Noah cared for the animals. His family stayed close. God had not forgotten them.",
       "speed": 0.68,
-      "durationSec": 15.425,
-      "durationFrames": 463
+      "voice": "af_heart",
+      "durationSec": 17.8,
+      "durationFrames": 534
     },
     {
       "id": "story-part2-02",
       "file": "story-part2-02.wav",
-      "text": "Then the boat rested on dry ground. The door opened. The animals stepped out into fresh air. Soft light shone. And a rainbow stretched across the sky.",
+      "text": "At last God sent a wind over the earth. The rain grew quiet. The water began to go down... little by little... day by day.",
       "speed": 0.68,
-      "durationSec": 14.9,
-      "durationFrames": 447
+      "voice": "af_heart",
+      "durationSec": 12.175,
+      "durationFrames": 365
     },
     {
       "id": "story-part2-03",
       "file": "story-part2-03.wav",
-      "text": "God kept His promise. He kept Noah safe. He kept the animals safe. That same God watches over you tonight. Rest well, little one.",
+      "text": "Noah opened the window. He sent out a raven. It flew here and there. Then Noah sent out a dove. The dove found no place to rest, and came back to him.",
       "speed": 0.68,
-      "durationSec": 13.15,
-      "durationFrames": 395
+      "voice": "af_heart",
+      "durationSec": 14.65,
+      "durationFrames": 440
+    },
+    {
+      "id": "story-part2-04",
+      "file": "story-part2-04.wav",
+      "text": "Noah waited seven more days. He sent the dove again. This time the dove came back with a soft green leaf in its beak... a little sign that dry land was near. Noah waited once more. He sent the dove again... and this time the dove did not return.",
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 23.925,
+      "durationFrames": 718
+    },
+    {
+      "id": "story-part2-05",
+      "file": "story-part2-05.wav",
+      "text": "Then God spoke to Noah again.",
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 3.475,
+      "durationFrames": 104
+    },
+    {
+      "id": "story-part2-06",
+      "file": "story-part2-06.wav",
+      "text": "Come out of the boat, Noah... you, and your family, and every living thing with you. Go out onto the dry ground.",
+      "speed": 0.7,
+      "voice": "am_fenrir",
+      "durationSec": 9.95,
+      "durationFrames": 299
+    },
+    {
+      "id": "story-part2-07",
+      "file": "story-part2-07.wav",
+      "text": "So Noah opened the door. Fresh air poured in. The animals stepped out onto dry land. Soft light shone on the hills. And a rainbow stretched across the sky.",
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 15.3,
+      "durationFrames": 459
+    },
+    {
+      "id": "story-part2-08",
+      "file": "story-part2-08.wav",
+      "text": "I set My rainbow in the cloud. It is My promise... for you, and for every living thing. I will remember.",
+      "speed": 0.7,
+      "voice": "am_fenrir",
+      "durationSec": 9.925,
+      "durationFrames": 298
+    },
+    {
+      "id": "story-part2-09",
+      "file": "story-part2-09.wav",
+      "text": "God kept His promise. He kept Noah safe. He kept the animals safe. Rest well, little one.",
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 9.125,
+      "durationFrames": 274
     }
   ],
   "sceneDurationSec": {
     "intro": 90,
     "storyPart1": [
-      22.35,
-      19.075,
-      22.525,
-      17.175,
-      20.425
+      18.25,
+      10.3,
+      20.025,
+      24.55,
+      14.625,
+      23.4,
+      17.725,
+      30.725,
+      18.275,
+      30.9
     ],
     "midStoryCue": 0,
     "storyPart2": [
-      22.425,
-      21.9,
-      20.15
+      24.8,
+      19.175,
+      21.65,
+      30.925,
+      10.475,
+      16.95,
+      22.3,
+      16.925,
+      16.125
     ]
   }
 }

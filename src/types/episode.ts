@@ -58,6 +58,14 @@ export const interludeBedsForSleep = (
   return [others[0]!, others[1]!];
 };
 
+/** Default bedtime narrator (Kokoro). */
+export const NARRATOR_VOICE = "af_heart";
+/**
+ * Bold masculine voice for spoken lines of God (Kokoro).
+ * Use on dedicated beats so God is not the same timbre as the narrator.
+ */
+export const GOD_VOICE = "am_fenrir";
+
 export type StoryBeat = {
   text: string;
   imagePath: string;
@@ -68,6 +76,11 @@ export type StoryBeat = {
   bed?: InterludeBedId;
   /** Start later in a reused hymn so two pauses are not the same phrase. */
   trimBeforeSec?: number;
+  /**
+   * Kokoro voice for this beat. Omit for the narrator (`af_heart`).
+   * God speech beats should set `GOD_VOICE` (`am_fenrir`).
+   */
+  voice?: string;
 };
 
 export type MidStoryCue = {

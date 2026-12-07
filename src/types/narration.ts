@@ -5,6 +5,8 @@ export type NarrationClip = {
   file: string;
   text: string;
   speed: number;
+  /** Kokoro voice used for this clip (narrator or God). */
+  voice: string;
   durationSec: number;
   durationFrames: number;
 };
@@ -16,6 +18,7 @@ export type NarrationClip = {
  */
 export type NarrationDurations = {
   fps: number;
+  /** Default narrator voice for the episode. Per-clip voice may differ (God lines). */
   voice: string;
   breathingGapSec: number;
   breathingGapFrames: number;

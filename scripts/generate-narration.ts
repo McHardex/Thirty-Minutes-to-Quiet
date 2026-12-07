@@ -15,7 +15,11 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { KokoroTTS } from "kokoro-js";
 import { FPS, VO_TAIL_SEC } from "../src/constants/timeline";
-import type { EpisodeModule, StoryBeat } from "../src/types/episode";
+import {
+  NARRATOR_VOICE,
+  type EpisodeModule,
+  type StoryBeat,
+} from "../src/types/episode";
 import {
   introSceneSec,
   voicedSceneSec,
@@ -36,14 +40,23 @@ const SPEED_MID_STORY2 = 0.68;
  * quieter (ASIDE_VO_VOLUME). Kokoro has no separate whisper timbre.
  */
 const SPEED_HUSH = 0.5;
+/** God speech: steady and deliberate, not rushed. */
+const SPEED_GOD = 0.7;
 
 const speedForBeat = (beat: StoryBeat, part: 1 | 2): number => {
   if (beat.kind === "interlude") {
     return SPEED_HUSH;
   }
+  if (beat.voice && beat.voice !== NARRATOR_VOICE) {
+    return SPEED_GOD;
+  }
   return part === 1 ? SPEED_VERSE_STORY1 : SPEED_MID_STORY2;
 };
-const DEFAULT_VOICE = "af_heart";
+
+const voiceForBeat = (beat: StoryBeat, narratorVoice: string): string =>
+  (beat.voice?.trim() || narratorVoice);
+
+const DEFAULT_VOICE = NARRATOR_VOICE;
 const MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
 
 const loadEpisodeModule = async (slug: string): Promise<EpisodeModule> => {
@@ -84,7 +97,7 @@ const measureDurationSec = (
 
 const clipMatches = (
   previous: NarrationClip | undefined,
-  opts: { file: string; text: string; speed: number },
+  opts: { file: string; text: string; speed: number; voice: string },
   absolutePath: string,
 ): previous is NarrationClip =>
   Boolean(
@@ -92,6 +105,7 @@ const clipMatches = (
       previous.file === opts.file &&
       previous.text === opts.text &&
       previous.speed === opts.speed &&
+      previous.voice === opts.voice &&
       existsSync(absolutePath),
   );
 
@@ -126,6 +140,7 @@ const generateClip = async (
       file: "",
       text: "",
       speed: opts.speed,
+      voice: opts.voice,
       durationSec: 0,
       durationFrames: 0,
     };
@@ -138,7 +153,7 @@ const generateClip = async (
   if (!tts) {
     throw new Error(`Kokoro was not loaded, but ${opts.file} needs regeneration.`);
   }
-  console.log(`  → ${opts.file} (speed ${opts.speed})`);
+  console.log(`  → ${opts.file} (voice ${opts.voice}, speed ${opts.speed})`);
   const audio = await tts.generate(opts.text, {
     // Voice ids are a closed Kokoro union; allow TTS_VOICE overrides at runtime.
     voice: opts.voice as "af_heart",
@@ -151,6 +166,7 @@ const generateClip = async (
     file: opts.file,
     text: opts.text,
     speed: opts.speed,
+    voice: opts.voice,
     durationSec,
     durationFrames: secToFrames(durationSec),
   };
@@ -179,40 +195,49 @@ const main = async (): Promise<void> => {
   mkdirSync(outDir, { recursive: true });
 
   const prior = loadNarrationDurations(slug);
-  const priorVoice = prior?.voice === voice ? prior : null;
   const priorById = new Map<string, NarrationClip>();
-  if (priorVoice) {
-    priorById.set(priorVoice.verse.id, priorVoice.verse);
-    priorById.set(priorVoice.midStoryCue.id, priorVoice.midStoryCue);
-    for (const clip of [...priorVoice.storyPart1, ...priorVoice.storyPart2]) {
+  if (prior) {
+    priorById.set(prior.verse.id, prior.verse);
+    priorById.set(prior.midStoryCue.id, prior.midStoryCue);
+    for (const clip of [...prior.storyPart1, ...prior.storyPart2]) {
       priorById.set(clip.id, clip);
     }
   }
 
-  const planned: Array<{ id: string; file: string; text: string; speed: number }> = [
+  const planned: Array<{
+    id: string;
+    file: string;
+    text: string;
+    speed: number;
+    voice: string;
+  }> = [
     {
       id: "verse",
       file: "verse.wav",
       text: `${episode.verse.reference}. ${episode.verse.text}`,
       speed: SPEED_VERSE_STORY1,
+      voice,
     },
     ...episode.storyPart1.map((beat, i) => ({
       id: `story-part1-${String(i + 1).padStart(2, "0")}`,
       file: `story-part1-${String(i + 1).padStart(2, "0")}.wav`,
       text: beat.text,
       speed: speedForBeat(beat, 1),
+      voice: voiceForBeat(beat, voice),
     })),
     {
       id: "mid-story-cue",
       file: "mid-story-cue.wav",
       text: episode.midStoryCue.text,
       speed: SPEED_HUSH,
+      voice,
     },
     ...episode.storyPart2.map((beat, i) => ({
       id: `story-part2-${String(i + 1).padStart(2, "0")}`,
       file: `story-part2-${String(i + 1).padStart(2, "0")}.wav`,
       text: beat.text,
       speed: speedForBeat(beat, 2),
+      voice: voiceForBeat(beat, voice),
     })),
   ];
 
@@ -222,8 +247,10 @@ const main = async (): Promise<void> => {
 
   let tts: Awaited<ReturnType<typeof KokoroTTS.from_pretrained>> | null = null;
   if (needsVoice) {
+    const voicesUsed = [...new Set(planned.map((c) => c.voice))].join(", ");
     console.log(`Loading Kokoro (${MODEL_ID}) on cpu / q8…`);
-    console.log(`Voice: ${voice}`);
+    console.log(`Narrator: ${voice}`);
+    console.log(`Voices this run: ${voicesUsed}`);
     tts = await KokoroTTS.from_pretrained(MODEL_ID, {
       dtype: "q8",
       device: "cpu",
@@ -253,7 +280,7 @@ const main = async (): Promise<void> => {
         file: `${id}.wav`,
         text: beat.text,
         speed: speedForBeat(beat, 1),
-        voice,
+        voice: voiceForBeat(beat, voice),
         outDir,
         previous: priorById.get(id),
       }),
@@ -280,7 +307,7 @@ const main = async (): Promise<void> => {
         file: `${id}.wav`,
         text: beat.text,
         speed: speedForBeat(beat, 2),
-        voice,
+        voice: voiceForBeat(beat, voice),
         outDir,
         previous: priorById.get(id),
       }),
