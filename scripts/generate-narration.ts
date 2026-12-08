@@ -11,11 +11,19 @@
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { RawAudio } from "@huggingface/transformers";
 import { KokoroTTS } from "kokoro-js";
-import { trimLeadIn, voicedEndSample, withLeadIn, LEAD_IN_TEXT } from "./narrationLeadIn";
+import {
+  firstWordIsClear,
+  LEAD_IN_TEXT,
+  leadCutCandidates,
+  sliceFrom,
+  withLeadIn,
+} from "./narrationLeadIn";
+import { transcribeClipWords } from "./whisper-transcribe-clip";
 import { FPS, VO_TAIL_SEC } from "../src/constants/timeline";
 import {
   NARRATOR_VOICE,
@@ -43,10 +51,10 @@ const SPEED_MID_STORY2 = 0.68;
  */
 const SPEED_HUSH = 0.5;
 /**
- * Same script, new spoken render (one parent voice + lead-in trim).
+ * Same script, new spoken render (clear paragraph starts + breath pauses).
  * Clips from an older take are regenerated.
  */
-const NARRATION_TAKE = 2;
+const NARRATION_TAKE = 3;
 
 const speedForBeat = (beat: StoryBeat, part: 1 | 2): number => {
   if (beat.kind === "interlude") {
@@ -112,25 +120,24 @@ const clipMatches = (
       existsSync(absolutePath),
   );
 
-const leadVoiceEndByKey = new Map<string, number>();
+const soloBySpeed = new Map<string, Float32Array>();
 
-const leadVoiceEndFor = async (
+const soloLead = async (
   tts: Awaited<ReturnType<typeof KokoroTTS.from_pretrained>>,
   voice: string,
   speed: number,
-): Promise<number> => {
+): Promise<Float32Array> => {
   const key = `${voice}:${speed}`;
-  const cached = leadVoiceEndByKey.get(key);
-  if (cached !== undefined) {
+  const cached = soloBySpeed.get(key);
+  if (cached) {
     return cached;
   }
   const lead = await tts.generate(LEAD_IN_TEXT, {
     voice: voice as "af_heart",
     speed,
   });
-  const end = voicedEndSample(lead.audio, lead.sampling_rate);
-  leadVoiceEndByKey.set(key, end);
-  return end;
+  soloBySpeed.set(key, lead.audio);
+  return lead.audio;
 };
 
 const generateClip = async (
@@ -178,20 +185,45 @@ const generateClip = async (
     throw new Error(`Kokoro was not loaded, but ${opts.file} needs regeneration.`);
   }
   console.log(`  → ${opts.file} (voice ${opts.voice}, speed ${opts.speed})`);
-  const leadVoiceEnd = await leadVoiceEndFor(tts, opts.voice, opts.speed);
+  const solo = await soloLead(tts, opts.voice, opts.speed);
   const audio = await tts.generate(withLeadIn(opts.text), {
     // Voice ids are a closed Kokoro union; allow TTS_VOICE overrides at runtime.
     voice: opts.voice as "af_heart",
     speed: opts.speed,
   });
-  const trimmedView = trimLeadIn(audio.audio, audio.sampling_rate, leadVoiceEnd);
-  if (trimmedView === audio.audio) {
-    console.warn(`  ! ${opts.file} lead-in trim missed; saving the raw read`);
+  const cuts = leadCutCandidates(solo, audio.audio, audio.sampling_rate);
+  if (cuts.length === 0) {
+    throw new Error(`${opts.file}: no clean pause after the lead-in word.`);
   }
-  const trimmed =
-    trimmedView === audio.audio
-      ? audio.audio
-      : Float32Array.from(trimmedView);
+  const probePath = path.join(tmpdir(), `knd-lead-${opts.file}`);
+  let trimmed: Float32Array | null = null;
+  for (const cut of cuts) {
+    const candidate = sliceFrom(audio.audio, cut);
+    await new RawAudio(candidate, audio.sampling_rate).save(probePath);
+    const heard = await transcribeClipWords(probePath);
+    const first = heard.find((chunk) => chunk.text.trim());
+    const firstDur =
+      typeof first?.timestamp[0] === "number" &&
+      typeof first.timestamp[1] === "number"
+        ? (first.timestamp[1] - first.timestamp[0]).toFixed(2)
+        : "?";
+    if (firstWordIsClear(opts.text, heard)) {
+      trimmed = candidate;
+      console.log(`  · ${opts.file} opens on “${first?.text.trim()}”`);
+      break;
+    }
+    console.log(
+      `  · ${opts.file} reject “${first?.text.trim() ?? ""}” (${firstDur}s)`,
+    );
+  }
+  if (existsSync(probePath)) {
+    unlinkSync(probePath);
+  }
+  if (!trimmed) {
+    throw new Error(
+      `${opts.file}: first word is still clipped or glitchy. Not saving it.`,
+    );
+  }
   const spoken = new RawAudio(trimmed, audio.sampling_rate);
   await spoken.save(absolutePath);
   const cacheFile = path.join(
