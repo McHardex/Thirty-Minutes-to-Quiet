@@ -5,7 +5,7 @@ export type NarrationClip = {
   file: string;
   text: string;
   speed: number;
-  /** Kokoro voice used for this clip (narrator or God). */
+  /** Kokoro voice. Always the parent narrator. */
   voice: string;
   durationSec: number;
   durationFrames: number;
@@ -18,7 +18,12 @@ export type NarrationClip = {
  */
 export type NarrationDurations = {
   fps: number;
-  /** Default narrator voice for the episode. Per-clip voice may differ (God lines). */
+  /**
+   * Bump when the spoken render changes for the same script
+   * (lead-in trim, voice). Old takes are regenerated.
+   */
+  take?: number;
+  /** Parent narrator voice for the episode. */
   voice: string;
   breathingGapSec: number;
   breathingGapFrames: number;

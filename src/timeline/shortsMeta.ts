@@ -159,6 +159,35 @@ export const listShortsBeats = (
   let started = false;
   let totalSec = 0;
 
+  const chosen = episode.shorts?.part2BeatIndexes?.filter(
+    (index) =>
+      index >= 0 &&
+      index < episode.storyPart2.length &&
+      episode.storyPart2[index]?.kind !== "interlude" &&
+      !isAtmospherePlate(episode.storyPart2[index]!.imagePath),
+  );
+  if (chosen && chosen.length > 0) {
+    for (const i of chosen) {
+      const beat = episode.storyPart2[i]!;
+      const clip = narration?.storyPart2[i];
+      beats.push({
+        id: `story2-${String(i + 1).padStart(2, "0")}`,
+        beatIndex: i,
+        imagePath: beat.imagePath,
+        text: beat.text,
+        durationSec: timing.storyPart2[i] ?? beat.durationSec,
+        narrationFile: clip?.file ?? null,
+        narrationDurationFrames: clip?.durationFrames ?? null,
+        isInterlude: false,
+      });
+    }
+    const hero = options.heroImagePath?.trim();
+    if (hero && beats.length > 0) {
+      beats[0] = { ...beats[0]!, imagePath: hero };
+    }
+    return beats;
+  }
+
   for (let i = 0; i < episode.storyPart2.length; i++) {
     const beat = episode.storyPart2[i]!;
     const isInterlude = beat.kind === "interlude";

@@ -28,7 +28,7 @@ Generated 2026-12-07 (Europe/Amsterdam) for Thirty Minutes to Quiet — `ep-04-n
 
 | File | Used in |
 | --- | --- |
-| `atmosphere-twilight.jpg` | Intro / verse |
+| `atmosphere-twilight.jpg` | Intro / verse — 1920×1080. Large ark and a visible rainbow, so the Genesis 9:13 line is not read over an empty dusk |
 | `atmosphere-candlelight.jpg` | Prayer / mid-story cue |
 | `atmosphere-sleep.jpg` | Lullaby — Jesus resting with a child |
 

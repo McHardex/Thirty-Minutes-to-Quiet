@@ -103,6 +103,23 @@ export const captionsFromWhisperWords = (
     }
   }
 
+  // A paragraph's first word is often a short function word. Whisper
+  // stamps it as a blink, so the highlight flashes ahead of the voice.
+  if (aligned.length > 1) {
+    const first = aligned[0]!;
+    const second = aligned[1]!;
+    const minFirst = 240;
+    if (first.endMs - first.startMs < minFirst) {
+      const proposed = Math.min(first.startMs + minFirst, second.endMs - 80);
+      if (proposed > first.endMs + 30) {
+        first.endMs = proposed;
+        if (second.startMs < first.endMs) {
+          second.startMs = first.endMs;
+        }
+      }
+    }
+  }
+
   // Enforce chronological, non-empty windows with a calm minimum dwell.
   const minDwell = 90;
   for (let i = 0; i < aligned.length; i++) {

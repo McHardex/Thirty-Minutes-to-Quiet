@@ -58,13 +58,11 @@ export const interludeBedsForSleep = (
   return [others[0]!, others[1]!];
 };
 
-/** Default bedtime narrator (Kokoro). */
-export const NARRATOR_VOICE = "af_heart";
 /**
- * Bold masculine voice for spoken lines of God (Kokoro).
- * Use on dedicated beats so God is not the same timbre as the narrator.
+ * The only spoken voice. The Quiet Half-Hour is a parent reading, not a cast.
+ * God's words stay on their own beats, in this same voice.
  */
-export const GOD_VOICE = "am_fenrir";
+export const NARRATOR_VOICE = "af_heart";
 
 export type StoryBeat = {
   text: string;
@@ -77,8 +75,8 @@ export type StoryBeat = {
   /** Start later in a reused hymn so two pauses are not the same phrase. */
   trimBeforeSec?: number;
   /**
-   * Kokoro voice for this beat. Omit for the narrator (`af_heart`).
-   * God speech beats should set `GOD_VOICE` (`am_fenrir`).
+   * Unused. Every beat is read by `NARRATOR_VOICE`.
+   * Kept so older modules still type-check.
    */
   voice?: string;
 };
@@ -131,6 +129,11 @@ export type EpisodeAtmosphere = {
 export type EpisodeShortsConfig = {
   startSec?: number;
   endSec?: number;
+  /**
+   * storyPart2 indexes to speak in the Short, in order.
+   * Use this when the opening of part 2 has no 9:16 plate.
+   */
+  part2BeatIndexes?: number[];
 };
 
 /**

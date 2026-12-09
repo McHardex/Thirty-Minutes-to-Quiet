@@ -1,5 +1,4 @@
 import {
-  GOD_VOICE,
   defaultLullabyVariation,
   type EpisodeModule,
 } from "../types/episode";
@@ -8,7 +7,7 @@ import {
  * Episode 04 — Noah and the Big Boat
  * Quiet Half-Hour (Thirty Minutes to Quiet) — 30-minute Christian bedtime routine.
  * Longer, more detailed Genesis retelling (exception to shorter episode stories).
- * Multi-reader: narrator (af_heart) + God lines (am_fenrir, bold masculine).
+ * One parent voice (af_heart) reads the narrator and the words God speaks.
  * YouTube title: Noah and the Big Boat · Christian bedtime for kids
  * alsoSearchedAs: Noah's Ark (description only; title stays the child name)
  * Sleep hymn: Jesus Loves Me (lullabyVariation 1).
@@ -47,13 +46,11 @@ const episodeModule: EpisodeModule = {
         durationSec: 12,
       },
       {
-        voice: GOD_VOICE,
         text: "Noah... the earth is full of trouble. But I will keep you. Make a very big boat of wood. Make rooms inside it. Cover it well, inside and out.",
         imagePath: "episodes/ep04/images/01-god-calls-noah.jpg",
         durationSec: 36,
       },
       {
-        voice: GOD_VOICE,
         text: "You will go into the boat... you, your wife, your sons, and their wives. Bring animals with you, two by two... of the birds, of the animals that walk, of every kind. And take food for all of you.",
         imagePath: "episodes/ep04/images/01-god-calls-noah.jpg",
         durationSec: 40,
@@ -123,7 +120,6 @@ const episodeModule: EpisodeModule = {
         durationSec: 12,
       },
       {
-        voice: GOD_VOICE,
         text: "Come out of the boat, Noah... you, and your family, and every living thing with you. Go out onto the dry ground.",
         imagePath: "episodes/ep04/images/07-rainbow-land.jpg",
         durationSec: 28,
@@ -134,7 +130,6 @@ const episodeModule: EpisodeModule = {
         durationSec: 34,
       },
       {
-        voice: GOD_VOICE,
         text: "I set My rainbow in the cloud. It is My promise... for you, and for every living thing. I will remember.",
         imagePath: "episodes/ep04/images/11-rainbow-promise.jpg",
         durationSec: 28,
@@ -145,6 +140,10 @@ const episodeModule: EpisodeModule = {
         durationSec: 28,
       },
     ],
+    shorts: {
+      // Rainbow landing and the goodnight. Both already have 9:16 plates.
+      part2BeatIndexes: [6, 8],
+    },
     nl: {
       title: "Noach en de grote boot",
       verse: {
