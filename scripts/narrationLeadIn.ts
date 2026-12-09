@@ -178,6 +178,75 @@ export const sliceFrom = (
   cut: number,
 ): Float32Array => Float32Array.from(samples.subarray(cut));
 
+/**
+ * The lead-in cut can leave the tail of "Hmm." as its own sound,
+ * then a silence, then the real first word. Drop that tail.
+ * A clip that already starts clean is returned unchanged.
+ */
+export const dropOpeningHum = (
+  samples: Float32Array,
+  sampleRate: number,
+): Float32Array => {
+  const window = Math.max(1, Math.round(sampleRate * 0.01));
+  const limit = Math.min(samples.length, Math.round(sampleRate * 0.6));
+  const frames: number[] = [];
+  for (let index = 0; index < limit; index += window) {
+    frames.push(windowRms(samples, index, window));
+  }
+  if (frames.length < 8 || (frames[0] ?? 0) < 0.02) {
+    return samples;
+  }
+
+  let quietAt = -1;
+  for (let index = 1; index < frames.length; index++) {
+    const loudBefore = frames.slice(0, index).some((rms) => rms >= 0.02);
+    if (
+      loudBefore &&
+      (frames[index] ?? 1) < 0.008 &&
+      index * 0.01 <= 0.4
+    ) {
+      quietAt = index;
+      break;
+    }
+  }
+  if (quietAt < 0) {
+    return samples;
+  }
+
+  let onset = -1;
+  for (let index = quietAt; index < frames.length; index++) {
+    if ((frames[index] ?? 0) >= 0.015) {
+      onset = index;
+      break;
+    }
+  }
+  if (onset < 0) {
+    return samples;
+  }
+  const quietSec = (onset - quietAt) * 0.01;
+  const onsetSec = onset * 0.01;
+  if (quietSec < 0.03 || onsetSec > 0.55) {
+    return samples;
+  }
+
+  const quietStartSec = quietAt * 0.01;
+  let cutSec = Math.max(quietStartSec + 0.01, onsetSec - 0.05);
+  if (cutSec > onsetSec - 0.02) {
+    cutSec = onsetSec - 0.02;
+  }
+  const cut = Math.round(cutSec * sampleRate);
+  if (cut <= window || samples.length - cut < sampleRate * 0.4) {
+    return samples;
+  }
+
+  const trimmed = Float32Array.from(samples.subarray(cut));
+  const fade = Math.min(trimmed.length, Math.round(sampleRate * 0.008));
+  for (let index = 0; index < fade; index++) {
+    trimmed[index] = (trimmed[index] ?? 0) * (index / fade);
+  }
+  return trimmed;
+};
+
 const trimEdges = (samples: Float32Array, sampleRate: number): Float32Array => {
   const window = Math.max(1, Math.round(sampleRate * 0.01));
   const loud = (index: number): boolean =>

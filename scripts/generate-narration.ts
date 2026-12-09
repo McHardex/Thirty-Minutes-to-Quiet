@@ -17,6 +17,7 @@ import { pathToFileURL } from "node:url";
 import { RawAudio } from "@huggingface/transformers";
 import { KokoroTTS } from "kokoro-js";
 import {
+  dropOpeningHum,
   firstWordIsClear,
   LEAD_IN_TEXT,
   leadCutCandidates,
@@ -198,7 +199,10 @@ const generateClip = async (
   const probePath = path.join(tmpdir(), `knd-lead-${opts.file}`);
   let trimmed: Float32Array | null = null;
   for (const cut of cuts) {
-    const candidate = sliceFrom(audio.audio, cut);
+    const candidate = dropOpeningHum(
+      sliceFrom(audio.audio, cut),
+      audio.sampling_rate,
+    );
     await new RawAudio(candidate, audio.sampling_rate).save(probePath);
     const heard = await transcribeClipWords(probePath);
     const first = heard.find((chunk) => chunk.text.trim());
