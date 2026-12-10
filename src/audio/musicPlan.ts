@@ -33,6 +33,7 @@ import {
   MASTER_AUDIO_PATHS,
   resolveSleepLullabyPath,
   type EpisodeConfig,
+  type EpisodeSleepTrack,
   type InterludeBedId,
 } from "../types/episode";
 import type { NarrationDurations } from "../types/narration";
@@ -50,6 +51,8 @@ export type MusicFileAvailability = {
   prayer: boolean;
   lullaby: boolean;
   interludeBeds: Record<InterludeBedId, boolean>;
+  /** Per-file presence for an episode night-song sequence. */
+  files?: Readonly<Record<string, boolean>>;
 };
 
 export type MusicSegment = {
@@ -461,6 +464,93 @@ const displayName = (
 };
 
 /**
+ * Night song made of several ACE tracks, in order, each at its own level.
+ * The last track may continue to fill the remainder. Earlier tracks do not return.
+ * Tracks with no measured duration are skipped, so a missing file stays silent.
+ */
+const placeSleepSequence = (args: {
+  tracks: readonly EpisodeSleepTrack[];
+  from: number;
+  end: number;
+  fadeIn: number;
+  fps: number;
+  files?: Readonly<Record<string, boolean>>;
+  finalDimStart: number | null;
+  finalDimEnd: number | null;
+  segments: MusicSegment[];
+}): void => {
+  const join = MUSIC_LOOP_CROSSFADE_FRAMES;
+  const usable = args.tracks.filter((track) => track.trackDurationSec >= 1);
+  let cursor = args.from;
+  usable.forEach((track, index) => {
+    const isLast = index === usable.length - 1;
+    const lead = floorFrames(track.leadSilenceSec, args.fps);
+    const fileFrames = Math.max(1, floorFrames(track.trackDurationSec, args.fps));
+    const playable = Math.max(1, fileFrames - lead);
+    const remaining = args.end - cursor;
+    if (remaining <= 1) {
+      return;
+    }
+    const available = args.files?.[track.audioPath] === true;
+    const dim = {
+      finalDimStart: args.finalDimStart,
+      finalDimEnd: args.finalDimEnd,
+    };
+    if (!isLast) {
+      const dur = Math.max(1, Math.min(playable, remaining));
+      const fades = capFades(dur, index === 0 ? args.fadeIn : join, join);
+      args.segments.push({
+        key: `sleep-seq-${index}`,
+        name: `Night song ${index + 1}`,
+        src: track.audioPath,
+        available,
+        from: cursor,
+        durationInFrames: dur,
+        trimBefore: lead,
+        fadeInFrames: fades.fadeIn,
+        fadeOutFrames: fades.fadeOut,
+        levelKeys: [{ frame: cursor, level: track.level }],
+        duck: false,
+        ...dim,
+      });
+      cursor += Math.max(1, dur - fades.fadeOut);
+      return;
+    }
+    const pieces = sliceBed({
+      from: cursor,
+      end: args.end,
+      fadeInFrames: index === 0 ? args.fadeIn : join,
+      fadeOutFrames: 0,
+      loopFadeFrames: join,
+      firstTrim: lead,
+      firstLength: playable,
+      loopTrim: lead,
+      loopLength: playable,
+      canLoop: true,
+    });
+    pieces.forEach((piece, pieceIndex) => {
+      args.segments.push({
+        key: `sleep-seq-${index}-${pieceIndex}`,
+        name:
+          pieceIndex === 0
+            ? `Night song ${index + 1}`
+            : `Night song ${index + 1} continue`,
+        src: track.audioPath,
+        available,
+        from: piece.from,
+        durationInFrames: piece.durationInFrames,
+        trimBefore: piece.trimBefore,
+        fadeInFrames: piece.fadeInFrames,
+        fadeOutFrames: piece.fadeOutFrames,
+        levelKeys: [{ frame: piece.from, level: track.level }],
+        duck: false,
+        ...dim,
+      });
+    });
+  });
+};
+
+/**
  * Absolute-timeline music. Consecutive scenes that share a bed are one
  * playback (the file is not restarted on the picture cut). A bed change
  * overlaps by MUSIC_CROSSFADE_FRAMES. Prayer plays the supplied file once
@@ -522,6 +612,21 @@ export const buildMusicPlan = (options: {
       // Long equal-power rise; prayer's silence-tail fade covers the overlap.
       fadeIn = MUSIC_CROSSFADE_FRAMES;
       fadeOut = 0;
+      const sequence = episode.sleepLullaby?.sequence;
+      if (sequence && sequence.length > 0) {
+        placeSleepSequence({
+          tracks: sequence,
+          from,
+          end,
+          fadeIn,
+          fps,
+          files: audio.files,
+          finalDimStart,
+          finalDimEnd: totalEnd - 1,
+          segments,
+        });
+        return;
+      }
     } else if (group.spec.kind === "prayer") {
       from = naturalStart;
       // Stop at the media end — the section pad continues without Audio.

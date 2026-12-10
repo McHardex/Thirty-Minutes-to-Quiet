@@ -131,6 +131,23 @@ export type EpisodeAtmosphere = {
 export type EpisodeShortsConfig = {
   startSec?: number;
   endSec?: number;
+  /** Story-part-2 indexes to play, in order. Skips the default “start at part 2” pick. */
+  part2BeatIndexes?: number[];
+  /**
+   * public/ path for the Short’s bed only.
+   * Never used under the long video’s story or night song.
+   */
+  bedPath?: string;
+};
+
+/** One pass of an episode night song. Played in array order, each quieter than the last. */
+export type EpisodeSleepTrack = {
+  audioPath: string;
+  trackDurationSec: number;
+  leadSilenceSec: number;
+  tailSilenceSec: number;
+  /** Linear bed gain for this pass. */
+  level: number;
 };
 
 /**
@@ -150,6 +167,12 @@ export type EpisodeSleepLullaby = {
   trackDurationSec: number;
   leadSilenceSec: number;
   tailSilenceSec: number;
+  /**
+   * When set, the night song plays these files in order and does not return
+   * to the first. The last track may continue, at its own quieter level, to
+   * fill the remainder. This is not the story bed and not the Short’s bed.
+   */
+  sequence?: EpisodeSleepTrack[];
 };
 
 export type EpisodeConfig = {

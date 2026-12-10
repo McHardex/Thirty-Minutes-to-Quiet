@@ -1,0 +1,116 @@
+{
+  "fps": 30,
+  "voice": "af_heart",
+  "breathingGapSec": 4.5,
+  "breathingGapFrames": 135,
+  "verse": {
+    "id": "verse",
+    "file": "verse.wav",
+    "text": "Luke 2:7 (NKJV). And she brought forth her firstborn Son, and wrapped Him in swaddling cloths, and laid Him in a manger, because there was no room for them in the inn.",
+    "speed": 0.75,
+    "voice": "af_heart",
+    "durationSec": 14.643333333333333,
+    "durationFrames": 439
+  },
+  "storyPart1": [
+    {
+      "id": "story-part1-01",
+      "file": "story-part1-01.wav",
+      "text": "Long ago, Mary and Joseph traveled to Bethlehem. The town was full. There was no room for them at the inn. So they stayed in a quiet stable.",
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 11.698333333333334,
+      "durationFrames": 351
+    },
+    {
+      "id": "story-part1-02",
+      "file": "story-part1-02.wav",
+      "text": "That night, Mary's baby was born. She wrapped Him in soft cloths. She laid Him in a manger. His name was Jesus.",
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 9.965833333333334,
+      "durationFrames": 299
+    },
+    {
+      "id": "story-part1-03",
+      "file": "story-part1-03.wav",
+      "text": "Out in the fields, shepherds kept watch over their sheep. An angel came near and said, Do not be afraid... I bring you good news. Tonight a Savior is born.",
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 13.284166666666666,
+      "durationFrames": 399
+    },
+    {
+      "id": "story-part1-04",
+      "file": "story-part1-04.wav",
+      "text": "The shepherds went to the stable. They found the baby lying in the manger, and Mary beside Him. They looked for a long quiet moment. Then they walked back to their sheep.",
+      "speed": 0.75,
+      "voice": "af_heart",
+      "durationSec": 13.50625,
+      "durationFrames": 405
+    }
+  ],
+  "midStoryCue": {
+    "id": "mid-story-cue",
+    "file": "",
+    "text": "",
+    "speed": 0.5,
+    "voice": "af_heart",
+    "durationSec": 0,
+    "durationFrames": 0
+  },
+  "storyPart2": [
+    {
+      "id": "story-part2-01",
+      "file": "story-part2-01.wav",
+      "text": "Far away, wise men saw a bright new star. They followed it, night after night, across the dark land.",
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 9.207083333333333,
+      "durationFrames": 276
+    },
+    {
+      "id": "story-part2-02",
+      "file": "story-part2-02.wav",
+      "text": "The star stopped over the place where the child was. The wise men came in slowly. They knelt before Jesus. Mary stayed beside Him.",
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 12.965,
+      "durationFrames": 389
+    },
+    {
+      "id": "story-part2-03",
+      "file": "story-part2-03.wav",
+      "text": "They opened three gifts. Gold... a gift for a king. Frankincense... a sweet smell for prayer. Myrrh... a precious oil. They set them near the manger.",
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 15.13625,
+      "durationFrames": 454
+    },
+    {
+      "id": "story-part2-04",
+      "file": "story-part2-04.wav",
+      "text": "Then the wise men left by another road. The star kept watch over the stable. Rest well, little one.",
+      "speed": 0.68,
+      "voice": "af_heart",
+      "durationSec": 9.452916666666667,
+      "durationFrames": 284
+    }
+  ],
+  "sceneDurationSec": {
+    "intro": 90,
+    "storyPart1": [
+      18.698333333333334,
+      16.965833333333336,
+      20.284166666666664,
+      20.50625
+    ],
+    "midStoryCue": 0,
+    "storyPart2": [
+      16.207083333333333,
+      19.965,
+      22.13625,
+      16.452916666666667
+    ]
+  }
+}

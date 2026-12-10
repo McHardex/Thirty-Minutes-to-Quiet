@@ -156,6 +156,32 @@ export const listShortsBeats = (
 ): ShortsBeat[] => {
   const timing = resolveSceneDurations(episode, narration);
   const beats: ShortsBeat[] = [];
+  const picked = episode.shorts?.part2BeatIndexes;
+  if (picked && picked.length > 0) {
+    for (const i of picked) {
+      const beat = episode.storyPart2[i];
+      if (!beat || beat.kind === "interlude") {
+        continue;
+      }
+      const clip = narration?.storyPart2[i];
+      beats.push({
+        id: `story2-${String(i + 1).padStart(2, "0")}`,
+        beatIndex: i,
+        imagePath: beat.imagePath,
+        text: beat.text,
+        durationSec: timing.storyPart2[i] ?? beat.durationSec,
+        narrationFile: clip?.file ?? null,
+        narrationDurationFrames: clip?.durationFrames ?? null,
+        isInterlude: false,
+      });
+    }
+    const hero = options.heroImagePath?.trim();
+    if (hero && beats.length > 0) {
+      beats[0] = { ...beats[0]!, imagePath: hero };
+    }
+    return beats;
+  }
+
   let started = false;
   let totalSec = 0;
 

@@ -53,6 +53,8 @@ export type AudioAvailability = {
   midStory: boolean;
   interludeBeds: Record<InterludeBedId, boolean>;
   narration: NarrationAvailability;
+  /** Per-file presence for an episode night-song sequence. */
+  files?: Readonly<Record<string, boolean>>;
 };
 
 export type QuietHalfHourProps = {

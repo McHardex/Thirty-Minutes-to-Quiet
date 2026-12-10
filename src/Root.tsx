@@ -135,6 +135,13 @@ const resolveAudioAvailability = (
   narration: NarrationDurations | null,
 ): AudioAvailability => {
   const lullabyPath = resolveSleepLullabyPath(episode);
+  const files: Record<string, boolean> = {};
+  for (const track of episode.sleepLullaby?.sequence ?? []) {
+    files[track.audioPath] = publicMediaExists(track.audioPath);
+  }
+  const sequenceReady = (episode.sleepLullaby?.sequence ?? []).some(
+    (track) => files[track.audioPath],
+  );
   const narrationFiles = narration
     ? {
         verse: narration.verse.file,
@@ -157,7 +164,8 @@ const resolveAudioAvailability = (
   return {
     intro: publicMediaExists("assets/master/intro.mp3"),
     prayer: publicMediaExists("assets/master/prayer.mp3"),
-    lullaby: publicMediaExists(lullabyPath),
+    lullaby: sequenceReady || publicMediaExists(lullabyPath),
+    files,
     midStory: publicMediaExists(episode.midStoryCue.audioPath),
     interludeBeds,
     narration: resolveNarrationAvailability(slug, episode, narrationFiles),
@@ -303,7 +311,8 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
     beats.map((b) => b.durationSec),
     FPS,
   );
-  const bedPath = resolveSleepLullabyPath(episode);
+  const bedPath =
+    episode.shorts?.bedPath?.trim() || resolveSleepLullabyPath(episode);
   const bedAvailable = publicMediaExists(bedPath);
 
   return {
@@ -592,6 +601,71 @@ export const RemotionRoot: React.FC = () => {
         }}
         calculateMetadata={calculateMetadata}
       />
+      <Composition
+        id="QuietHalfHour-ep-05-baby-jesus-and-the-three-gifts"
+        component={QuietHalfHour}
+        durationInFrames={compositionDurationInFrames(
+          "ep-05-baby-jesus-and-the-three-gifts",
+        )}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          slug: "ep-05-baby-jesus-and-the-three-gifts",
+          episode: {
+            episodeNumber: 5,
+            title: "Baby Jesus and the Three Gifts",
+            alsoSearchedAs: "Christmas, the Nativity",
+            lullabyVariation: 2,
+            atmosphere: {
+              twilight: "episodes/ep05/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep05/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep05/images/atmosphere-sleep.jpg",
+            },
+            verse: {
+              reference: "Luke 2:7 (NKJV)",
+              text: "And she brought forth her firstborn Son, and wrapped Him in swaddling cloths, and laid Him in a manger, because there was no room for them in the inn.",
+            },
+            storyPart1: [],
+            midStoryCue: {
+              bed: "lullaby-1",
+              text: "",
+              audioPath:
+                "episodes/ep-05-baby-jesus-and-the-three-gifts/audio/mid-story-cue.wav",
+              imagePath: "episodes/ep05/images/atmosphere-candlelight.jpg",
+              durationSec: 0,
+            },
+            storyPart2: [],
+            nl: {
+              title: "Baby Jezus en de drie geschenken",
+              verse: { reference: "Lukas 2:7", text: "" },
+              storyPart1: [],
+              midStoryCue: "",
+              storyPart2: [],
+            },
+          },
+          audio: {
+            intro: false,
+            prayer: false,
+            lullaby: false,
+            midStory: false,
+            interludeBeds: {
+              "lullaby-1": false,
+              "lullaby-2": false,
+              "lullaby-3": false,
+            },
+            narration: {
+              verse: false,
+              storyPart1: [],
+              midStoryCue: false,
+              storyPart2: [],
+            },
+          },
+          narration: null,
+          wordCaptions: null,
+        }}
+        calculateMetadata={calculateMetadata}
+      />
       {/*
         Daniel-bold brand thumb — still only (1 frame).
         Art must already live under public/episodes/<slug>/thumbnail-art.*
@@ -650,6 +724,20 @@ export const RemotionRoot: React.FC = () => {
           slug: "ep-04-noah-and-the-big-boat",
           artPath: "episodes/ep-04-noah-and-the-big-boat/thumbnail-art.png",
           storyHook: "Noah and the Big Boat",
+        }}
+        calculateMetadata={thumbnailCalculateMetadata}
+      />
+      <Composition
+        id="Thumbnail-ep-05-baby-jesus-and-the-three-gifts"
+        component={EpisodeThumbnail}
+        durationInFrames={1}
+        fps={FPS}
+        width={THUMBNAIL_WIDTH}
+        height={THUMBNAIL_HEIGHT}
+        defaultProps={{
+          slug: "ep-05-baby-jesus-and-the-three-gifts",
+          artPath: "episodes/ep-05-baby-jesus-and-the-three-gifts/thumbnail-art.png",
+          storyHook: "Baby Jesus and the Three Gifts",
         }}
         calculateMetadata={thumbnailCalculateMetadata}
       />
@@ -759,6 +847,25 @@ export const RemotionRoot: React.FC = () => {
           ctaSec: 5,
           beats: [emptyShortsBeat()],
           bedPath: "assets/master/lullaby-1.mp3",
+          bedAvailable: false,
+        }}
+        calculateMetadata={storyShortCalculateMetadata}
+      />
+      <Composition
+        id="StoryShort-ep-05-baby-jesus-and-the-three-gifts"
+        component={StoryShort}
+        durationInFrames={Math.round(44 * FPS)}
+        fps={FPS}
+        width={SHORTS_WIDTH}
+        height={SHORTS_HEIGHT}
+        defaultProps={{
+          slug: "ep-05-baby-jesus-and-the-three-gifts",
+          hook: "Baby Jesus and the Three Gifts",
+          window: { startSec: 0, endSec: 40 },
+          ctaSec: 5,
+          beats: [emptyShortsBeat()],
+          bedPath:
+            "episodes/ep-05-baby-jesus-and-the-three-gifts/audio/mary-did-you-know-4.mp3",
           bedAvailable: false,
         }}
         calculateMetadata={storyShortCalculateMetadata}

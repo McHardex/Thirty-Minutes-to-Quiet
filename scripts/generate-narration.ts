@@ -11,9 +11,20 @@
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { RawAudio } from "@huggingface/transformers";
 import { KokoroTTS } from "kokoro-js";
+import {
+  dropOpeningHum,
+  firstWordIsClear,
+  LEAD_IN_TEXT,
+  leadCutCandidates,
+  sliceFrom,
+  withLeadIn,
+} from "./narrationLeadIn";
+import { transcribeClipWords } from "./whisper-transcribe-clip";
 import { FPS, VO_TAIL_SEC } from "../src/constants/timeline";
 import {
   NARRATOR_VOICE,
@@ -58,6 +69,26 @@ const voiceForBeat = (beat: StoryBeat, narratorVoice: string): string =>
 
 const DEFAULT_VOICE = NARRATOR_VOICE;
 const MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
+
+const soloBySpeed = new Map<string, Float32Array>();
+
+const soloLead = async (
+  tts: Awaited<ReturnType<typeof KokoroTTS.from_pretrained>>,
+  voice: string,
+  speed: number,
+): Promise<Float32Array> => {
+  const key = `${voice}:${speed}`;
+  const cached = soloBySpeed.get(key);
+  if (cached) {
+    return cached;
+  }
+  const lead = await tts.generate(LEAD_IN_TEXT, {
+    voice: voice as "af_heart",
+    speed,
+  });
+  soloBySpeed.set(key, lead.audio);
+  return lead.audio;
+};
 
 const loadEpisodeModule = async (slug: string): Promise<EpisodeModule> => {
   const modulePath = path.resolve(process.cwd(), "src", "episodes", `${slug}.ts`);
@@ -154,13 +185,59 @@ const generateClip = async (
     throw new Error(`Kokoro was not loaded, but ${opts.file} needs regeneration.`);
   }
   console.log(`  → ${opts.file} (voice ${opts.voice}, speed ${opts.speed})`);
-  const audio = await tts.generate(opts.text, {
+  const solo = await soloLead(tts, opts.voice, opts.speed);
+  const audio = await tts.generate(withLeadIn(opts.text), {
     // Voice ids are a closed Kokoro union; allow TTS_VOICE overrides at runtime.
     voice: opts.voice as "af_heart",
     speed: opts.speed,
   });
-  await audio.save(absolutePath);
-  const durationSec = measureDurationSec(audio, opts.text, opts.speed);
+  const cuts = leadCutCandidates(solo, audio.audio, audio.sampling_rate);
+  if (cuts.length === 0) {
+    throw new Error(`${opts.file}: no clean pause after the lead-in word.`);
+  }
+  const probePath = path.join(tmpdir(), `knd-lead-${opts.file}`);
+  let trimmed: Float32Array | null = null;
+  for (const cut of cuts) {
+    const candidate = dropOpeningHum(
+      sliceFrom(audio.audio, cut),
+      audio.sampling_rate,
+    );
+    await new RawAudio(candidate, audio.sampling_rate).save(probePath);
+    const heard = await transcribeClipWords(probePath);
+    const first = heard.find((chunk) => chunk.text.trim());
+    const firstDur =
+      typeof first?.timestamp[0] === "number" &&
+      typeof first.timestamp[1] === "number"
+        ? (first.timestamp[1] - first.timestamp[0]).toFixed(2)
+        : "?";
+    if (firstWordIsClear(opts.text, heard)) {
+      trimmed = candidate;
+      console.log(`  · ${opts.file} opens on “${first?.text.trim()}”`);
+      break;
+    }
+    console.log(
+      `  · ${opts.file} reject “${first?.text.trim() ?? ""}” (${firstDur}s)`,
+    );
+  }
+  if (existsSync(probePath)) {
+    unlinkSync(probePath);
+  }
+  if (!trimmed) {
+    throw new Error(
+      `${opts.file}: first word is still clipped or glitchy. Not saving it.`,
+    );
+  }
+  const spoken = new RawAudio(trimmed, audio.sampling_rate);
+  await spoken.save(absolutePath);
+  const cacheFile = path.join(
+    opts.outDir,
+    ".whisper-cache",
+    `${opts.file}.words.json`,
+  );
+  if (existsSync(cacheFile)) {
+    unlinkSync(cacheFile);
+  }
+  const durationSec = measureDurationSec(spoken, opts.text, opts.speed);
   return {
     id: opts.id,
     file: opts.file,
