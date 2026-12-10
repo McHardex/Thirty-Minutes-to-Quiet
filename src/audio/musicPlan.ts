@@ -408,12 +408,13 @@ const buildVoWindows = (
   sections: readonly DevotionalSection[],
   narration: NarrationDurations | null,
   fps: number,
+  introLeadSec: number,
 ): DuckWindow[] => {
   if (!narration) {
     return [];
   }
   const lead = roundFrames(VO_LEAD_IN_SEC, fps);
-  const opening = roundFrames(OPENING_VO_DELAY_SEC, fps);
+  const opening = roundFrames(introLeadSec, fps);
   const windows: DuckWindow[] = [];
   for (const section of sections) {
     if (section.kind === "intro") {
@@ -742,7 +743,14 @@ export const buildMusicPlan = (options: {
 
   return {
     segments,
-    voWindows: buildVoWindows(sections, options.narration, fps),
+    voWindows: buildVoWindows(
+      sections,
+      options.narration,
+      fps,
+      // Episode 5 speaks the verse at the caption lead. The bed dips with
+      // that line, not ahead of it. Other episodes keep the short opening.
+      episode.episodeNumber === 5 ? VO_LEAD_IN_SEC : OPENING_VO_DELAY_SEC,
+    ),
   };
 };
 

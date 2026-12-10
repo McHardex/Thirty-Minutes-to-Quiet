@@ -99,7 +99,14 @@ const IntroScene: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const fadeIn = Math.round(OPENING_FADE_SEC * fps);
-  const verseFrom = Math.round(OPENING_VO_DELAY_SEC * fps);
+  // Episode 5 captions place the verse at the shared 2.5s lead. The other
+  // episodes keep the shorter opening delay. Speech and the highlight share
+  // this frame so “Luke 2:7” lights with the spoken word and the srt cue.
+  const verseLeadSec =
+    slug === "ep-05-baby-jesus-and-the-three-gifts"
+      ? VO_LEAD_IN_SEC
+      : OPENING_VO_DELAY_SEC;
+  const verseFrom = Math.round(verseLeadSec * fps);
   const textOpacity = interpolate(
     frame,
     [
