@@ -9,6 +9,7 @@ import { getQuietHalfHourSections } from "./sections";
 import {
   buildYoutubeTags,
   buildYoutubeTitle,
+  CHRISTMAS_HASHTAGS,
   defaultStoryShortWindow,
   frameToChapterTimestamp,
   getStorySectionBoundsSec,
@@ -303,6 +304,7 @@ export type BuildShortsMetaArgs = {
   window: ShortsWindow;
   ctaSec?: number;
   alsoSearchedAs?: string;
+  hashtags?: readonly string[];
 };
 
 /**
@@ -324,7 +326,7 @@ export const buildShortsMetaText = (args: BuildShortsMetaArgs): string => {
     ``,
     `Bible story, prayer, and ${args.nightSong}. Press play when lights go down.`,
     ``,
-    YOUTUBE_BRAND.hashtags.join(" "),
+    (args.hashtags ?? YOUTUBE_BRAND.hashtags).join(" "),
   ].join("\n");
 
   // Paste blocks — same short labels as long-form youtube-meta (+ Shorts extras).
@@ -373,6 +375,8 @@ export const buildEpisodeShortsPack = (
       window,
       ctaSec,
       alsoSearchedAs: episode.alsoSearchedAs,
+      hashtags:
+        episode.episodeNumber === 5 ? CHRISTMAS_HASHTAGS : YOUTUBE_BRAND.hashtags,
     }),
   };
 };

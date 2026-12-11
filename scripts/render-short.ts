@@ -205,6 +205,7 @@ const main = (): void => {
     "--codec=h264",
     "--audio-codec=aac",
     "--audio-bitrate=192k",
+    "--concurrency=2",
     `--props=${JSON.stringify(props)}`,
   ]);
 

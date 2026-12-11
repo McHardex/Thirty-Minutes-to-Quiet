@@ -36,7 +36,10 @@ const FONT_FAMILY = "TMQNewsreader";
  * Fixed: left navy wash, ritual label, kids age subline, QuietMark icon only.
  * Swap: artPath + storyHook.
  */
+const CHRISTMAS_SLUG = "ep-05-baby-jesus-and-the-three-gifts";
+
 export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
+  slug,
   artPath,
   storyHook,
 }) => {
@@ -82,6 +85,83 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
   }, [handle]);
 
   const { line1, line2 } = splitStoryHook(storyHook);
+  if (slug === CHRISTMAS_SLUG) {
+    return (
+      <AbsoluteFill
+        style={{
+          width: THUMBNAIL_WIDTH,
+          height: THUMBNAIL_HEIGHT,
+          backgroundColor: "#7EC8E3",
+          overflow: "hidden",
+          opacity: fontsReady ? 1 : 0,
+        }}
+      >
+        <Img
+          src={staticFile(artPath)}
+          style={{
+            position: "absolute",
+            width: "188%",
+            height: "142%",
+            left: "-78%",
+            top: "-2%",
+            objectFit: "cover",
+            objectPosition: "right center",
+            filter: "brightness(1.32) saturate(1.16)",
+          }}
+        />
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(126,200,227,0.62) 0%, rgba(126,200,227,0.18) 18%, rgba(126,200,227,0) 40%, rgba(232,176,64,0) 62%, rgba(232,176,64,0.38) 100%)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 44,
+            left: 56,
+            backgroundColor: "#F7F3E8",
+            color: "#111111",
+            fontFamily: FONT_FAMILY,
+            fontWeight: 700,
+            fontSize: 32,
+            letterSpacing: "0.02em",
+            lineHeight: 1,
+            padding: "14px 22px",
+            borderRadius: 999,
+          }}
+        >
+          3 Wise Men • 3 Gifts
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: 56,
+            bottom: 72,
+            maxWidth: 1500,
+            backgroundColor: "#F7F3E8",
+            padding: "22px 36px 26px",
+            borderRadius: 12,
+          }}
+        >
+          <p
+            style={{
+              margin: 0,
+              color: "#111111",
+              fontFamily: FONT_FAMILY,
+              fontWeight: 700,
+              fontSize: 92,
+              letterSpacing: "0.01em",
+              lineHeight: 0.95,
+              textTransform: "uppercase",
+            }}
+          >
+            Baby Jesus is born
+          </p>
+        </div>
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill

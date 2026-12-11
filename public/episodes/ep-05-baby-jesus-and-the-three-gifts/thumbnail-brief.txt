@@ -15,6 +15,12 @@ Pattern (Daniel-bold lock):
 - No pill clusters, no fake LIVE, no scare imagery
 - Mood: quiet, trusted parent, dimming the room
 
+Christmas brief:
+- Background: bright sky-blue / warm gold. Navy is accent only, not the background.
+- Baby Jesus in the manger, centre. A large star above him.
+- Huge line in a white/cream box, black bold: BABY JESUS IS BORN
+- Small badge: 3 Wise Men • 3 Gifts
+
 Compose (after curated art at public/episodes/<slug>/thumbnail-art.png):
   npm run episode:thumbnail -- ep-05-baby-jesus-and-the-three-gifts
 Also runs automatically at the end of episode:render.

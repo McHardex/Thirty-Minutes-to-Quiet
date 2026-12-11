@@ -1,10 +1,9 @@
 /**
- * Kokoro smears the first phoneme of a clip ("You" → a clipped "yuh").
- * A sacrificial "Hmm." takes that smear. The cut stays in the silence
- * before the real line, with enough preroll that the first consonant
- * is not chopped off.
+ * Kokoro used to be given a sacrificial "Hmm." so the first real word
+ * was not smeared. That hum was cut afterwards and sometimes stayed in
+ * the file. Nothing voiced is spoken before the line now. Sentence
+ * breaths are still "...", which Kokoro keeps as a pause.
  */
-export const LEAD_IN_TEXT = "Hmm.";
 
 /**
  * Kokoro rushes a plain period. A breath ellipsis is the pause it
@@ -19,8 +18,22 @@ export const withSpokenBreaths = (text: string): string => {
     .replace(/\.{4,}/g, "...");
 };
 
-export const withLeadIn = (text: string): string =>
-  `${LEAD_IN_TEXT} ${withSpokenBreaths(text)}`;
+/** The read is the line itself. No lead-in word. */
+export const withLeadIn = (text: string): string => withSpokenBreaths(text);
+
+/** Quiet placed in front of a word that already starts at sample 0. */
+export const QUIET_PREROLL_SEC = 0.07;
+
+export const prependSilence = (
+  samples: Float32Array,
+  sampleRate: number,
+  seconds = QUIET_PREROLL_SEC,
+): Float32Array => {
+  const count = Math.max(0, Math.round(sampleRate * seconds));
+  const out = new Float32Array(count + samples.length);
+  out.set(samples, count);
+  return out;
+};
 
 const normalizeWord = (word: string): string =>
   word.toLowerCase().replace(/[^a-z']/g, "");
@@ -77,6 +90,9 @@ export const firstWordIsClear = (
 
 const SILENCE_RMS = 0.01;
 const WINDOW_SEC = 0.01;
+/** A kept clip must be quieter than this for the first 40ms (~ -40 dB). */
+const LOUD_START_RMS = 0.01;
+const LOUD_START_SEC = 0.04;
 
 const windowRms = (
   samples: Float32Array,
@@ -92,6 +108,42 @@ const windowRms = (
     n += 1;
   }
   return n === 0 ? 0 : Math.sqrt(sum / n);
+};
+
+/**
+ * Keep a short quiet opening and drop any longer silence before the word.
+ * The cut stays before the attack, so the first consonant is still there.
+ */
+export const keepQuietOpen = (
+  samples: Float32Array,
+  sampleRate: number,
+  prerollSec = QUIET_PREROLL_SEC,
+): Float32Array => {
+  if (samples.length === 0 || sampleRate <= 0) {
+    return samples;
+  }
+  const window = Math.max(1, Math.round(sampleRate * 0.01));
+  const limit = Math.min(samples.length, Math.round(sampleRate * 1.2));
+  let onset = -1;
+  for (let index = 0; index < limit; index += window) {
+    if (windowRms(samples, index, window) >= 0.015) {
+      onset = index;
+      break;
+    }
+  }
+  if (onset < 0) {
+    return samples;
+  }
+  const cut = onset - Math.round(sampleRate * prerollSec);
+  if (cut < window) {
+    return samples;
+  }
+  const trimmed = Float32Array.from(samples.subarray(cut));
+  const fade = Math.min(trimmed.length, Math.round(sampleRate * 0.008));
+  for (let index = 0; index < fade; index++) {
+    trimmed[index] = (trimmed[index] ?? 0) * (index / fade);
+  }
+  return trimmed;
 };
 
 export type LeadGap = {
@@ -179,16 +231,78 @@ export const sliceFrom = (
 ): Float32Array => Float32Array.from(samples.subarray(cut));
 
 /**
- * The lead-in cut can leave the tail of "Hmm." as its own sound,
- * then a silence, then the real first word. Drop that tail.
+ * True when the first 40ms is already as loud as speech.
+ * A finished clip has to open in silence, so a loud start is rejected.
+ */
+export const startsLoud = (
+  samples: Float32Array,
+  sampleRate: number,
+): boolean => {
+  if (samples.length === 0 || sampleRate <= 0) {
+    return true;
+  }
+  const count = Math.min(
+    samples.length,
+    Math.max(1, Math.round(sampleRate * LOUD_START_SEC)),
+  );
+  return windowRms(samples, 0, count) >= LOUD_START_RMS;
+};
+
+/**
+ * A voiced grunt, then a real pause, then the word. dropOpeningHum should
+ * already have removed this. If it is still here, the candidate is rejected
+ * instead of being padded, so the grunt is not hidden behind silence.
+ */
+export const hasUncutLeadBurst = (
+  samples: Float32Array,
+  sampleRate: number,
+): boolean => {
+  if (!startsLoud(samples, sampleRate)) {
+    return false;
+  }
+  const window = Math.max(1, Math.round(sampleRate * 0.01));
+  const limit = Math.min(samples.length, Math.round(sampleRate * 1));
+  const frames: number[] = [];
+  for (let index = 0; index < limit; index += window) {
+    frames.push(windowRms(samples, index, window));
+  }
+  let quietAt = -1;
+  for (let index = 1; index < frames.length; index++) {
+    const loudBefore = frames.slice(0, index).some((rms) => rms >= 0.02);
+    if (loudBefore && (frames[index] ?? 1) < 0.008) {
+      quietAt = index;
+      break;
+    }
+  }
+  if (quietAt < 0) {
+    return false;
+  }
+  let onset = -1;
+  for (let index = quietAt; index < frames.length; index++) {
+    if ((frames[index] ?? 0) >= 0.015) {
+      onset = index;
+      break;
+    }
+  }
+  if (onset < 0) {
+    return false;
+  }
+  const quietSec = (onset - quietAt) * 0.01;
+  const onsetSec = onset * 0.01;
+  return quietSec >= 0.03 && onsetSec <= 0.9;
+};
+
+/**
+ * If a voiced tail still sits in front of a real silence, drop it.
  * A clip that already starts clean is returned unchanged.
+ * The silence may begin as late as about 0.8s, and the word by about 0.9s.
  */
 export const dropOpeningHum = (
   samples: Float32Array,
   sampleRate: number,
 ): Float32Array => {
   const window = Math.max(1, Math.round(sampleRate * 0.01));
-  const limit = Math.min(samples.length, Math.round(sampleRate * 0.6));
+  const limit = Math.min(samples.length, Math.round(sampleRate * 1));
   const frames: number[] = [];
   for (let index = 0; index < limit; index += window) {
     frames.push(windowRms(samples, index, window));
@@ -203,7 +317,7 @@ export const dropOpeningHum = (
     if (
       loudBefore &&
       (frames[index] ?? 1) < 0.008 &&
-      index * 0.01 <= 0.4
+      index * 0.01 <= 0.8
     ) {
       quietAt = index;
       break;
@@ -225,7 +339,8 @@ export const dropOpeningHum = (
   }
   const quietSec = (onset - quietAt) * 0.01;
   const onsetSec = onset * 0.01;
-  if (quietSec < 0.03 || onsetSec > 0.55) {
+  // The real word may follow the hum by most of a second.
+  if (quietSec < 0.03 || onsetSec > 0.9) {
     return samples;
   }
 

@@ -75,8 +75,8 @@
       "text": "The star stopped over the place where the child was. The wise men came in slowly. They knelt before Jesus. Mary stayed beside Him.",
       "speed": 0.68,
       "voice": "af_heart",
-      "durationSec": 12.965,
-      "durationFrames": 389
+      "durationSec": 12.785,
+      "durationFrames": 384
     },
     {
       "id": "story-part2-03",
@@ -84,8 +84,8 @@
       "text": "They opened three gifts. Gold... a gift for a king. Frankincense... a sweet smell for prayer. Myrrh... a precious oil. They set them near the manger.",
       "speed": 0.68,
       "voice": "af_heart",
-      "durationSec": 15.13625,
-      "durationFrames": 454
+      "durationSec": 15.065,
+      "durationFrames": 452
     },
     {
       "id": "story-part2-04",
@@ -108,8 +108,8 @@
     "midStoryCue": 0,
     "storyPart2": [
       16.207083333333333,
-      19.965,
-      22.13625,
+      19.785,
+      22.064999999999998,
       16.452916666666667
     ]
   }

@@ -19,10 +19,11 @@ import { KokoroTTS } from "kokoro-js";
 import {
   dropOpeningHum,
   firstWordIsClear,
-  LEAD_IN_TEXT,
-  leadCutCandidates,
-  sliceFrom,
-  withLeadIn,
+  hasUncutLeadBurst,
+  keepQuietOpen,
+  prependSilence,
+  startsLoud,
+  withSpokenBreaths,
 } from "./narrationLeadIn";
 import { transcribeClipWords } from "./whisper-transcribe-clip";
 import { FPS, VO_TAIL_SEC } from "../src/constants/timeline";
@@ -69,26 +70,6 @@ const voiceForBeat = (beat: StoryBeat, narratorVoice: string): string =>
 
 const DEFAULT_VOICE = NARRATOR_VOICE;
 const MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
-
-const soloBySpeed = new Map<string, Float32Array>();
-
-const soloLead = async (
-  tts: Awaited<ReturnType<typeof KokoroTTS.from_pretrained>>,
-  voice: string,
-  speed: number,
-): Promise<Float32Array> => {
-  const key = `${voice}:${speed}`;
-  const cached = soloBySpeed.get(key);
-  if (cached) {
-    return cached;
-  }
-  const lead = await tts.generate(LEAD_IN_TEXT, {
-    voice: voice as "af_heart",
-    speed,
-  });
-  soloBySpeed.set(key, lead.audio);
-  return lead.audio;
-};
 
 const loadEpisodeModule = async (slug: string): Promise<EpisodeModule> => {
   const modulePath = path.resolve(process.cwd(), "src", "episodes", `${slug}.ts`);
@@ -185,36 +166,49 @@ const generateClip = async (
     throw new Error(`Kokoro was not loaded, but ${opts.file} needs regeneration.`);
   }
   console.log(`  → ${opts.file} (voice ${opts.voice}, speed ${opts.speed})`);
-  const solo = await soloLead(tts, opts.voice, opts.speed);
-  const audio = await tts.generate(withLeadIn(opts.text), {
+  const audio = await tts.generate(withSpokenBreaths(opts.text), {
     // Voice ids are a closed Kokoro union; allow TTS_VOICE overrides at runtime.
     voice: opts.voice as "af_heart",
     speed: opts.speed,
   });
-  const cuts = leadCutCandidates(solo, audio.audio, audio.sampling_rate);
-  if (cuts.length === 0) {
-    throw new Error(`${opts.file}: no clean pause after the lead-in word.`);
+  let candidate = dropOpeningHum(audio.audio, audio.sampling_rate);
+  if (hasUncutLeadBurst(candidate, audio.sampling_rate)) {
+    throw new Error(
+      `${opts.file}: a voiced lead-in is still in front of the first word.`,
+    );
   }
   const probePath = path.join(tmpdir(), `knd-lead-${opts.file}`);
-  let trimmed: Float32Array | null = null;
-  for (const cut of cuts) {
-    const candidate = dropOpeningHum(
-      sliceFrom(audio.audio, cut),
-      audio.sampling_rate,
-    );
+  if (startsLoud(candidate, audio.sampling_rate)) {
     await new RawAudio(candidate, audio.sampling_rate).save(probePath);
-    const heard = await transcribeClipWords(probePath);
-    const first = heard.find((chunk) => chunk.text.trim());
-    const firstDur =
-      typeof first?.timestamp[0] === "number" &&
-      typeof first.timestamp[1] === "number"
-        ? (first.timestamp[1] - first.timestamp[0]).toFixed(2)
-        : "?";
-    if (firstWordIsClear(opts.text, heard)) {
-      trimmed = candidate;
-      console.log(`  · ${opts.file} opens on “${first?.text.trim()}”`);
-      break;
+    const early = await transcribeClipWords(probePath);
+    const earlyWord = early.find((chunk) => chunk.text.trim());
+    const earlyStart = earlyWord?.timestamp[0];
+    if (
+      !firstWordIsClear(opts.text, early) ||
+      (typeof earlyStart === "number" && earlyStart > 0.04)
+    ) {
+      throw new Error(
+        `${opts.file}: opening is loud before “${earlyWord?.text.trim() ?? "the first word"}”.`,
+      );
     }
+    candidate = prependSilence(candidate, audio.sampling_rate);
+  }
+  candidate = keepQuietOpen(candidate, audio.sampling_rate);
+  if (startsLoud(candidate, audio.sampling_rate)) {
+    throw new Error(`${opts.file}: opening is still loud in the first 40ms.`);
+  }
+  await new RawAudio(candidate, audio.sampling_rate).save(probePath);
+  const heard = await transcribeClipWords(probePath);
+  const first = heard.find((chunk) => chunk.text.trim());
+  const firstDur =
+    typeof first?.timestamp[0] === "number" &&
+    typeof first.timestamp[1] === "number"
+      ? (first.timestamp[1] - first.timestamp[0]).toFixed(2)
+      : "?";
+  const trimmed = firstWordIsClear(opts.text, heard) ? candidate : null;
+  if (trimmed) {
+    console.log(`  · ${opts.file} opens on “${first?.text.trim()}”`);
+  } else {
     console.log(
       `  · ${opts.file} reject “${first?.text.trim() ?? ""}” (${firstDur}s)`,
     );

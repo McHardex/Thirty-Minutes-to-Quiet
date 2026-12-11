@@ -54,6 +54,7 @@ export const YOUTUBE_BRAND = {
   tagline: "Quiet Half-Hour · Christian bedtime routine for kids",
   /** YouTube shows the first three above the title. Kept to bedtime-routine terms. */
   hashtags: ["#ChristianBedtime", "#BedtimeRoutine", "#BibleStory"],
+
   baseTags: [
     "Christian bedtime for kids",
     "bedtime routine for kids",
@@ -185,6 +186,13 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
 export const CHRISTMAS_YOUTUBE_TITLE =
   "The Birth of Jesus | Baby Jesus and the Three Wise Men — Christmas Bedtime Story for Kids";
 
+/** Checklist hashtags for the Christmas upload. Three only. */
+export const CHRISTMAS_HASHTAGS = [
+  "#ChristianBedtime",
+  "#BibleStoriesForKids",
+  "#BedtimeStoryForKids",
+] as const;
+
 /** Long-form and Shorts share this. Story first; search phrase at the end. */
 export const buildYoutubeTitle = (episode: EpisodeConfig): string =>
   episode.episodeNumber === 5
@@ -211,6 +219,17 @@ export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
     `- Mood: quiet, trusted parent, dimming the room`,
     ``,
   ];
+
+  if (episode.episodeNumber === 5) {
+    lines.push(
+      `Christmas brief:`,
+      `- Background: bright sky-blue / warm gold. Navy is accent only, not the background.`,
+      `- Baby Jesus in the manger, centre. A large star above him.`,
+      `- Huge line in a white/cream box, black bold: BABY JESUS IS BORN`,
+      `- Small badge: 3 Wise Men • 3 Gifts`,
+      ``,
+    );
+  }
 
   if (episode.episodeNumber === 1) {
     lines.push(
@@ -262,15 +281,14 @@ export const buildYoutubeUploadMeta = (
     .join("\n");
 
   const alsoSearched = episode.alsoSearchedAs?.trim();
+  const inside = chapters.map((c) => `${c.timestamp} ${c.label}`).join(" • ");
   const description =
     episode.episodeNumber === 5
       ? [
-          `Mary and Joseph find a quiet stable in Bethlehem. Jesus is born, the shepherds come, and three wise men bring gold, frankincense, and myrrh. Luke 2:7. For ages 3–8.`,
+          `The birth of Jesus — a gentle Christmas bedtime story for kids (Luke 2, Matthew 2:1–12). Mary and Joseph travel to Bethlehem, Baby Jesus is born in a manger, and the Three Wise Men follow the star with three gifts: gold, frankincense and myrrh. Ages 3–8.`,
+          `Tonight's 30-minute Quiet Half-Hour includes the Bible story, a short bedtime prayer, and a Christmas lullaby to help your child fall asleep.`,
           ``,
-          `What's inside`,
-          `A Bible story, a bedtime prayer, and the night song ${lullabyName}. English and Dutch captions. About 30 minutes.`,
-          ``,
-          `For parents: you can mute the story and read it out yourself. This ${YOUTUBE_BRAND.ritualShort} is a bedtime routine for children, not overnight background noise. Press play when lights go down.`,
+          `What's inside: ${inside}. For parents: a gentle Christian devotion at night — Bible reading, story, the Lord's Prayer, and a lullaby. You can mute the story and read it out yourself.`,
           ``,
           `Chapters:`,
           chapterBlock,
@@ -281,7 +299,7 @@ export const buildYoutubeUploadMeta = (
           `Jesus Calms the Storm | Peace, Be Still — Christian Bedtime Story for Kids (30-Minute Routine)`,
           `David and Goliath | Christian Bedtime Story for Kids (1 Samuel 17) — 30-Minute Routine`,
           ``,
-          YOUTUBE_BRAND.hashtags.join(" "),
+          CHRISTMAS_HASHTAGS.join(" "),
         ].join("\n")
       : [
           `${episode.title}. A 30-minute Christian bedtime routine for kids: Bible story, prayer, and a night song (${bookChapter}).`,
