@@ -157,6 +157,13 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
     ...(episode.alsoSearchedAs?.trim()
       ? [episode.alsoSearchedAs.trim()]
       : []),
+    ...(episode.episodeNumber === 5
+      ? [
+          "The Birth of Jesus",
+          "Baby Jesus and the Three Wise Men",
+          "Christmas bedtime story",
+        ]
+      : []),
   ];
   const seen = new Set<string>();
   const tags: string[] = [];
@@ -171,9 +178,18 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
   return tags;
 };
 
+/**
+ * Christmas long-form title. Search names first. The on-screen story hook
+ * stays “Baby Jesus and the Three Gifts”.
+ */
+export const CHRISTMAS_YOUTUBE_TITLE =
+  "The Birth of Jesus | Baby Jesus and the Three Wise Men — Christmas Bedtime Story for Kids";
+
 /** Long-form and Shorts share this. Story first; search phrase at the end. */
 export const buildYoutubeTitle = (episode: EpisodeConfig): string =>
-  `${episode.title} · ${YOUTUBE_BRAND.titleSuffix}`;
+  episode.episodeNumber === 5
+    ? CHRISTMAS_YOUTUBE_TITLE
+    : `${episode.title} · ${YOUTUBE_BRAND.titleSuffix}`;
 
 export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
   const lines = [
@@ -246,21 +262,42 @@ export const buildYoutubeUploadMeta = (
     .join("\n");
 
   const alsoSearched = episode.alsoSearchedAs?.trim();
-  const description = [
-    `${episode.title}. A 30-minute Christian bedtime routine for kids: Bible story, prayer, and a night song (${bookChapter}).`,
-    ``,
-    ...(alsoSearched ? [`Also searched as ${alsoSearched}.`, ``] : []),
-    `Night song: ${lullabyName}`,
-    ``,
-    `English and Dutch captions.`,
-    ``,
-    `This ${YOUTUBE_BRAND.ritualShort} is a bedtime routine for children, not overnight background noise. Press play when lights go down.`,
-    ``,
-    `Chapters:`,
-    chapterBlock,
-    ``,
-    YOUTUBE_BRAND.hashtags.join(" "),
-  ].join("\n");
+  const description =
+    episode.episodeNumber === 5
+      ? [
+          `Mary and Joseph find a quiet stable in Bethlehem. Jesus is born, the shepherds come, and three wise men bring gold, frankincense, and myrrh. Luke 2:7. For ages 3–8.`,
+          ``,
+          `What's inside`,
+          `A Bible story, a bedtime prayer, and the night song ${lullabyName}. English and Dutch captions. About 30 minutes.`,
+          ``,
+          `For parents: you can mute the story and read it out yourself. This ${YOUTUBE_BRAND.ritualShort} is a bedtime routine for children, not overnight background noise. Press play when lights go down.`,
+          ``,
+          `Chapters:`,
+          chapterBlock,
+          ``,
+          `Watch next`,
+          `Jonah and the Big Fish | Christian Bedtime Story for Kids (Jonah 1–2) — 30-Minute Routine`,
+          `Noah's Ark | Noah and the Big Boat — Christian Bedtime Story for Kids (Genesis 6–9)`,
+          `Jesus Calms the Storm | Peace, Be Still — Christian Bedtime Story for Kids (30-Minute Routine)`,
+          `David and Goliath | Christian Bedtime Story for Kids (1 Samuel 17) — 30-Minute Routine`,
+          ``,
+          YOUTUBE_BRAND.hashtags.join(" "),
+        ].join("\n")
+      : [
+          `${episode.title}. A 30-minute Christian bedtime routine for kids: Bible story, prayer, and a night song (${bookChapter}).`,
+          ``,
+          ...(alsoSearched ? [`Also searched as ${alsoSearched}.`, ``] : []),
+          `Night song: ${lullabyName}`,
+          ``,
+          `English and Dutch captions.`,
+          ``,
+          `This ${YOUTUBE_BRAND.ritualShort} is a bedtime routine for children, not overnight background noise. Press play when lights go down.`,
+          ``,
+          `Chapters:`,
+          chapterBlock,
+          ``,
+          YOUTUBE_BRAND.hashtags.join(" "),
+        ].join("\n");
 
   return {
     title,

@@ -9,7 +9,7 @@ import {
  * Quiet Half-Hour Christmas edition. One parent voice. No asides.
  * Long-video night song: Mary Did You Know tracks 1, then 2, then 3.
  * Track 4 is the Short’s bed only. The branded intro stays the story bed.
- * YouTube title: Baby Jesus and the Three Gifts · Christian bedtime for kids
+ * YouTube title: The Birth of Jesus | Baby Jesus and the Three Wise Men — Christmas Bedtime Story for Kids
  */
 const episodeNumber = 5;
 const lullabyVariation = defaultLullabyVariation(episodeNumber);
