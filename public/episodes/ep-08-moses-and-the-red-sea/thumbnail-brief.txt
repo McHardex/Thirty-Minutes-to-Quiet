@@ -1,0 +1,22 @@
+Thumbnail brief — Moses and the Red Sea
+
+ASK FIRST: do not generate thumbnail art until the user gives art direction.
+Do not invent scenes. Layout reference: public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png
+Logo: public/brand/quiet-mark.png (QuietMark icon only — no word under the mark; no circular badge plate)
+
+Channel: Thirty Minutes to Quiet
+Ritual: the Quiet Half-Hour
+
+Pattern (Daniel-bold lock):
+- Soft night atmosphere; story art plate + type overlay (not full-frame AI text-in-image)
+- On-image text: story hook ("Moses and the Red Sea") — not the full YouTube title
+- Fixed age subline (every episode): Christian bedtime for kids
+- Ritual label: Quiet Half-Hour
+- No pill clusters, no fake LIVE, no scare imagery
+- Mood: quiet, trusted parent, dimming the room
+
+Compose (after curated art at public/episodes/<slug>/thumbnail-art.png):
+  npm run episode:thumbnail -- ep-08-moses-and-the-red-sea
+Also runs automatically at the end of episode:render.
+Output: out/ep-08-moses-and-the-red-sea/main/thumbnail.png (+ public/episodes/…/thumbnail.png)
+Export: PNG 1920×1080 (Daniel-bold Remotion still — not a title-card frame).

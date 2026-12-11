@@ -52,8 +52,12 @@ export const YOUTUBE_BRAND = {
   promiseLine:
     "A complete 30-minute bedtime routine for kids: Bible story, prayer, and a familiar night song — so the room can go quiet.",
   tagline: "Quiet Half-Hour · Christian bedtime routine for kids",
-  /** YouTube shows the first three above the title. Kept to bedtime-routine terms. */
-  hashtags: ["#ChristianBedtime", "#BedtimeRoutine", "#BibleStory"],
+  /** YouTube shows the first three above the title. */
+  hashtags: [
+    "#ChristianBedtime",
+    "#BibleStoriesForKids",
+    "#BedtimeStoryForKids",
+  ],
 
   baseTags: [
     "Christian bedtime for kids",
@@ -155,6 +159,15 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
     lullabyName,
     episode.title.replace(/,/g, ""),
     bookChapter,
+    "Christian bedtime story for kids",
+    "Bible bedtime stories for kids",
+    "Christian bedtime routine for kids",
+    "bedtime prayer for kids",
+    "Christian bedtime songs for kids",
+    "Bible stories for kids ages 3-8",
+    `${episode.title.replace(/,/g, "")} Bible story for kids`,
+    ...(episode.youtubeTags ?? []),
+    ...(episode.title.toLowerCase().includes("colour") ? ["Colorful"] : []),
     ...(episode.alsoSearchedAs?.trim()
       ? [episode.alsoSearchedAs.trim()]
       : []),
@@ -170,8 +183,12 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
   const tags: string[] = [];
   for (const tag of [...YOUTUBE_BRAND.baseTags, ...episodeTags]) {
     const key = tag.toLowerCase();
-    if (seen.has(key)) {
+    if (seen.has(key) || !tag.trim()) {
       continue;
+    }
+    const next = [...tags, tag].join(", ");
+    if (next.length > 500) {
+      break;
     }
     seen.add(key);
     tags.push(tag);
@@ -186,18 +203,63 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
 export const CHRISTMAS_YOUTUBE_TITLE =
   "The Birth of Jesus | Baby Jesus and the Three Wise Men — Christmas Bedtime Story for Kids";
 
-/** Checklist hashtags for the Christmas upload. Three only. */
+/** Three hashtags only. YouTube shows these above the title. */
 export const CHRISTMAS_HASHTAGS = [
   "#ChristianBedtime",
   "#BibleStoriesForKids",
   "#BedtimeStoryForKids",
 ] as const;
 
-/** Long-form and Shorts share this. Story first; search phrase at the end. */
-export const buildYoutubeTitle = (episode: EpisodeConfig): string =>
-  episode.episodeNumber === 5
-    ? CHRISTMAS_YOUTUBE_TITLE
-    : `${episode.title} · ${YOUTUBE_BRAND.titleSuffix}`;
+/**
+ * Search titles. Christmas is never “Baby Jesus and the 3 gifts”.
+ * The checklist’s extra “)” after Routine is a typo and is not used.
+ */
+const SEARCH_TITLES: Record<number, string> = {
+  1: "Jesus Calms the Storm | Peace, Be Still — Christian Bedtime Story for Kids (30-Minute Routine)",
+  2: "David and Goliath | Christian Bedtime Story for Kids (1 Samuel 17) — 30-Minute Routine",
+  3: "Jonah and the Big Fish | Christian Bedtime Story for Kids (Jonah 1–2) — 30-Minute Routine",
+  4: "Noah's Ark | Noah and the Big Boat — Christian Bedtime Story for Kids (Genesis 6–9)",
+  5: CHRISTMAS_YOUTUBE_TITLE,
+  6: "Daniel and the Lions' Den | Christian Bedtime Story for Kids (Daniel 6) — 30-Minute Routine",
+  7: "Joseph and the Colourful Coat | Christian Bedtime Story for Kids (Genesis 37) — 30-Minute Routine",
+  8: "Moses and the Red Sea | Christian Bedtime Story for Kids (Exodus 14) — 30-Minute Routine",
+  9: "The Lost Sheep | Christian Bedtime Story for Kids (Luke 15) — 30-Minute Routine",
+};
+
+const STORY_OPENING: Record<number, string> = {
+  1: "Jesus calms the storm — a peaceful Christian bedtime story for kids (Mark 4:39). Jesus speaks to the wind, and the sea grows still. Ages 3–8.",
+  2: "David and Goliath — a gentle Christian bedtime story for kids (1 Samuel 17). A shepherd boy trusts God, and the giant falls. Ages 3–8.",
+  3: "Jonah and the big fish — a calm Christian bedtime story for kids (Jonah 1–2). Jonah runs, a great fish carries him, and God hears his prayer. Ages 3–8.",
+  4: "Noah's ark — a gentle Christian bedtime story for kids (Genesis 6–9). Noah builds a big boat, the animals come in, and a rainbow follows the rain. Ages 3–8.",
+  6: "Daniel and the lions' den — a gentle Christian bedtime story for kids (Daniel 6). Daniel prays, and God keeps him safe with the lions. Ages 3–8.",
+  7: "Joseph and the colourful coat — a gentle Christian bedtime story for kids (Genesis 37). Joseph's brothers are unkind, and God stays with Joseph. Ages 3–8.",
+  8: "Moses and the Red Sea — a peaceful Christian bedtime story for kids (Exodus 14). God opens a path through the sea so the people can walk across. Ages 3–8.",
+  9: "The lost sheep — a gentle Christian bedtime story for kids (Luke 15). A shepherd leaves the flock to find the one sheep that wandered off. Ages 3–8.",
+};
+
+/** Drop the routine suffix first. Never cut the story name or the Bible ref. */
+export const fitYoutubeTitle = (title: string): string => {
+  if (title.length <= 100) {
+    return title;
+  }
+  const dropped = title.replace(/ — 30-Minute Routine$/, "");
+  return dropped.length <= 100 ? dropped : dropped;
+};
+
+/** Long-form search title. Version A uses the same line without the routine suffix. */
+export const buildYoutubeTitle = (episode: EpisodeConfig): string => {
+  const explicit = SEARCH_TITLES[episode.episodeNumber];
+  if (explicit) {
+    return fitYoutubeTitle(explicit);
+  }
+  const ref = scriptureBookChapter(episode.verse.reference);
+  return fitYoutubeTitle(
+    `${episode.title} | Christian Bedtime Story for Kids (${ref}) — 30-Minute Routine`,
+  );
+};
+
+export const buildVersionATitle = (episode: EpisodeConfig): string =>
+  buildYoutubeTitle(episode).replace(/ — 30-Minute Routine$/, "");
 
 export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
   const lines = [
@@ -280,42 +342,31 @@ export const buildYoutubeUploadMeta = (
     .map((c) => `${c.timestamp} ${c.label}`)
     .join("\n");
 
-  const alsoSearched = episode.alsoSearchedAs?.trim();
   const inside = chapters.map((c) => `${c.timestamp} ${c.label}`).join(" • ");
-  const description =
+  const opening =
     episode.episodeNumber === 5
-      ? [
-          `The birth of Jesus — a gentle Christmas bedtime story for kids (Luke 2, Matthew 2:1–12). Mary and Joseph travel to Bethlehem, Baby Jesus is born in a manger, and the Three Wise Men follow the star with three gifts: gold, frankincense and myrrh. Ages 3–8.`,
-          `Tonight's 30-minute Quiet Half-Hour includes the Bible story, a short bedtime prayer, and a Christmas lullaby to help your child fall asleep.`,
-          ``,
-          `What's inside: ${inside}. For parents: a gentle Christian devotion at night — Bible reading, story, the Lord's Prayer, and a lullaby. You can mute the story and read it out yourself.`,
-          ``,
-          `Chapters:`,
-          chapterBlock,
-          ``,
-          `Watch next`,
-          `Jonah and the Big Fish | Christian Bedtime Story for Kids (Jonah 1–2) — 30-Minute Routine`,
-          `Noah's Ark | Noah and the Big Boat — Christian Bedtime Story for Kids (Genesis 6–9)`,
-          `Jesus Calms the Storm | Peace, Be Still — Christian Bedtime Story for Kids (30-Minute Routine)`,
-          `David and Goliath | Christian Bedtime Story for Kids (1 Samuel 17) — 30-Minute Routine`,
-          ``,
-          CHRISTMAS_HASHTAGS.join(" "),
-        ].join("\n")
-      : [
-          `${episode.title}. A 30-minute Christian bedtime routine for kids: Bible story, prayer, and a night song (${bookChapter}).`,
-          ``,
-          ...(alsoSearched ? [`Also searched as ${alsoSearched}.`, ``] : []),
-          `Night song: ${lullabyName}`,
-          ``,
-          `English and Dutch captions.`,
-          ``,
-          `This ${YOUTUBE_BRAND.ritualShort} is a bedtime routine for children, not overnight background noise. Press play when lights go down.`,
-          ``,
-          `Chapters:`,
-          chapterBlock,
-          ``,
-          YOUTUBE_BRAND.hashtags.join(" "),
-        ].join("\n");
+      ? "The birth of Jesus — a gentle Christmas bedtime story for kids (Luke 2, Matthew 2:1–12). Mary and Joseph travel to Bethlehem, Baby Jesus is born in a manger, and the Three Wise Men follow the star with three gifts: gold, frankincense and myrrh. Ages 3–8."
+      : (STORY_OPENING[episode.episodeNumber] ??
+        `${episode.title} — a gentle Christian bedtime story for kids (${bookChapter}). A calm Bible story for the end of the day. Ages 3–8.`);
+  const tonight =
+    episode.episodeNumber === 5
+      ? "Tonight's 30-minute Quiet Half-Hour includes the Bible story, a short bedtime prayer, and a Christmas lullaby to help your child fall asleep."
+      : `Tonight's 30-minute Quiet Half-Hour is a gentle Christian bedtime routine for kids: Bible reading, story, the Lord's Prayer, and a ${lullabyName} lullaby to help your child fall asleep.`;
+  const watchNext =
+    SEARCH_TITLES[episode.episodeNumber + 1] ?? SEARCH_TITLES[1]!;
+  const description = [
+    opening,
+    tonight,
+    ``,
+    `What's inside: ${inside}. For parents: a gentle Christian devotion at night — Bible reading, story, the Lord's Prayer, and a lullaby. You can mute the story and read it out yourself.`,
+    ``,
+    `Chapters:`,
+    chapterBlock,
+    ``,
+    `Watch next: ${watchNext}`,
+    ``,
+    CHRISTMAS_HASHTAGS.join(" "),
+  ].join("\n");
 
   return {
     title,

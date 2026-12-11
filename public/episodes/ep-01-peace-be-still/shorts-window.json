@@ -1,10 +1,10 @@
 {
   "startSec": 193.13333333333333,
-  "endSec": 223.53333333333333,
+  "endSec": 239.8,
   "ctaSec": 5,
   "beats": [
     "story2-01",
     "story2-02"
   ],
-  "note": "Native vertical Short — resolve beats (not a long-form crop)"
+  "note": "Story resolve window (seconds on long-form timeline)"
 }

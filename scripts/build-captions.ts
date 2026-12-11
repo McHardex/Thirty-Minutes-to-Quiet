@@ -13,7 +13,7 @@
  *
  * No external LLM / network calls — captions come only from episode + lyric data.
  */
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Caption } from "@remotion/captions";
@@ -509,6 +509,19 @@ const main = async (): Promise<void> => {
   );
   const shortsMetaPath = path.join(outDir, "shorts-meta.txt");
   const shortsWindowPath = path.join(outDir, "shorts-window.json");
+  let keptBeats: unknown;
+  if (existsSync(shortsWindowPath)) {
+    try {
+      const previous = JSON.parse(readFileSync(shortsWindowPath, "utf8")) as {
+        beats?: unknown;
+      };
+      if (previous.beats !== undefined) {
+        keptBeats = previous.beats;
+      }
+    } catch {
+      keptBeats = undefined;
+    }
+  }
   writeFileSync(shortsMetaPath, shortsPack.metaText, "utf8");
   writeFileSync(
     shortsWindowPath,
@@ -517,6 +530,7 @@ const main = async (): Promise<void> => {
         startSec: shortsPack.window.startSec,
         endSec: shortsPack.window.endSec,
         ctaSec: SHORTS_CTA_SEC_DEFAULT,
+        ...(keptBeats !== undefined ? { beats: keptBeats } : {}),
         note: "Story resolve window (seconds on long-form timeline)",
       },
       null,

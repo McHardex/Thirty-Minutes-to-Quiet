@@ -6,9 +6,9 @@
     "introVerse": [
       {
         "text": "Mark",
-        "startMs": 380,
+        "startMs": 120,
         "endMs": 640,
-        "timestampMs": 510,
+        "timestampMs": 380,
         "confidence": null
       },
       {
@@ -204,9 +204,9 @@
     "storyPart1-01": [
       {
         "text": "It",
-        "startMs": 360,
+        "startMs": 0,
         "endMs": 480,
-        "timestampMs": 420,
+        "timestampMs": 240,
         "confidence": null
       },
       {
@@ -303,8 +303,8 @@
       {
         "text": " Now",
         "startMs": 6720,
-        "endMs": 6810,
-        "timestampMs": 6765,
+        "endMs": 6960,
+        "timestampMs": 6840,
         "confidence": null
       },
       {
@@ -479,9 +479,9 @@
     "storyPart1-02": [
       {
         "text": "They",
-        "startMs": 360,
+        "startMs": 0,
         "endMs": 500,
-        "timestampMs": 430,
+        "timestampMs": 250,
         "confidence": null
       },
       {
@@ -705,9 +705,9 @@
     "storyPart1-03": [
       {
         "text": "The",
-        "startMs": 360,
+        "startMs": 0,
         "endMs": 480,
-        "timestampMs": 420,
+        "timestampMs": 240,
         "confidence": null
       },
       {
@@ -819,9 +819,9 @@
     "storyPart1-04": [
       {
         "text": "Then",
-        "startMs": 360,
+        "startMs": 0,
         "endMs": 540,
-        "timestampMs": 450,
+        "timestampMs": 270,
         "confidence": null
       },
       {
@@ -1038,9 +1038,9 @@
     "storyPart1-05": [
       {
         "text": "But",
-        "startMs": 300,
+        "startMs": 0,
         "endMs": 480,
-        "timestampMs": 390,
+        "timestampMs": 240,
         "confidence": null
       },
       {
@@ -1292,9 +1292,9 @@
     "storyPart1-06": [
       {
         "text": "So",
-        "startMs": 320,
+        "startMs": 0,
         "endMs": 520,
-        "timestampMs": 420,
+        "timestampMs": 260,
         "confidence": null
       },
       {
@@ -1321,8 +1321,8 @@
       {
         "text": " Teacher,",
         "startMs": 2280,
-        "endMs": 2370,
-        "timestampMs": 2325,
+        "endMs": 2560,
+        "timestampMs": 2420,
         "confidence": null
       },
       {
@@ -1433,8 +1433,8 @@
       {
         "text": " in.",
         "startMs": 7300,
-        "endMs": 7660,
-        "timestampMs": 7480,
+        "endMs": 7980,
+        "timestampMs": 7640,
         "confidence": null
       },
       {
@@ -1462,9 +1462,9 @@
     "midStoryCue": [
       {
         "text": "Here",
-        "startMs": 360,
+        "startMs": 80,
         "endMs": 640,
-        "timestampMs": 500,
+        "timestampMs": 360,
         "confidence": null
       },
       {
@@ -1604,9 +1604,9 @@
     "storyPart2-01": [
       {
         "text": "Then",
-        "startMs": 320,
+        "startMs": 0,
         "endMs": 580,
-        "timestampMs": 450,
+        "timestampMs": 290,
         "confidence": null
       },
       {
@@ -1717,8 +1717,8 @@
       {
         "text": " still.",
         "startMs": 6980,
-        "endMs": 7440,
-        "timestampMs": 7210,
+        "endMs": 7740,
+        "timestampMs": 7360,
         "confidence": null
       },
       {
@@ -1816,9 +1816,9 @@
     "storyPart2-02": [
       {
         "text": "Still",
-        "startMs": 320,
+        "startMs": 80,
         "endMs": 560,
-        "timestampMs": 440,
+        "timestampMs": 320,
         "confidence": null
       },
       {
@@ -1866,8 +1866,8 @@
       {
         "text": " here.",
         "startMs": 3890,
-        "endMs": 4260,
-        "timestampMs": 4075,
+        "endMs": 4600,
+        "timestampMs": 4245,
         "confidence": null
       },
       {
@@ -2114,9 +2114,9 @@
     "storyPart2-04": [
       {
         "text": "His",
-        "startMs": 340,
+        "startMs": 0,
         "endMs": 540,
-        "timestampMs": 440,
+        "timestampMs": 270,
         "confidence": null
       },
       {
@@ -2171,8 +2171,8 @@
       {
         "text": " this,",
         "startMs": 3820,
-        "endMs": 4160,
-        "timestampMs": 3990,
+        "endMs": 4480,
+        "timestampMs": 4150,
         "confidence": null
       },
       {
@@ -2367,8 +2367,8 @@
       {
         "text": " Rest,",
         "startMs": 16480,
-        "endMs": 16700,
-        "timestampMs": 16590,
+        "endMs": 16900,
+        "timestampMs": 16690,
         "confidence": null
       },
       {

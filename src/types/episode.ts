@@ -183,6 +183,8 @@ export type EpisodeConfig = {
    * One description sentence. Example: "Noah's Ark" for "Noah and the Big Boat".
    */
   alsoSearchedAs?: string;
+  /** Extra YouTube tags for this story. Joseph includes the "Colorful" spelling. */
+  youtubeTags?: string[];
   lullabyVariation: LullabyVariation;
   /**
    * Optional sleep-ending override for this episode only.

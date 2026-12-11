@@ -1,202 +1,303 @@
 1
-00:00:00,000 --> 00:00:25,200
+00:00:00,000 --> 00:00:02,633
 Vrede, wees stil
 
 2
-00:00:25,200 --> 00:01:03,467
-Marcus 4:39 Toen stond Hij op en bestrafte
-de wind, en zei tegen de zee: "Vrede, wees
+00:00:02,633 --> 00:00:04,233
+Marcus 4:39
 
 3
-00:01:03,467 --> 00:01:30,000
-stil!" En de wind ging liggen, en er kwam
-een grote stilte.
+00:00:04,767 --> 00:00:05,633
+Toen
 
 4
-00:01:28,500 --> 00:01:34,667
-Het was avond bij het water. Jezus was de
-hele dag bij de mensen geweest. Nu zei Hij
+00:00:06,400 --> 00:00:10,000
+stond Hij op en bestrafte de wind, en zei
+tegen de zee:
 
 5
-00:01:34,667 --> 00:01:40,533
-tegen Zijn vrienden... Laten we naar de
-overkant gaan. Dus maakten ze zich klaar
+00:00:10,767 --> 00:00:11,633
+"Vrede, wees stil!" En
 
 6
-00:01:40,533 --> 00:01:43,400
-om het meer over te steken in een boot.
+00:00:12,200 --> 00:00:15,367
+de wind ging liggen, en er kwam een grote
+stilte.
 
 7
-00:01:46,400 --> 00:01:53,200
-Ze lieten de menigte achter en namen Jezus
-mee in de boot, precies zoals Hij was.
+00:01:28,500 --> 00:01:30,633
+Het was avond bij het water. Jezus
 
 8
-00:01:53,200 --> 00:01:59,400
-Andere kleine bootjes gingen mee. Daar
-gingen ze over het water... naar de
+00:01:31,533 --> 00:01:34,333
+was de hele dag bij de mensen geweest. Nu
 
 9
-00:01:59,400 --> 00:02:00,167
-overkant.
+00:01:35,233 --> 00:01:36,500
+zei Hij tegen Zijn vrienden... Laten we
 
 10
-00:02:03,167 --> 00:02:11,133
-De boot beweegt zacht over het water...
-Stil en rustig. Jij bent warm. Jezus is
+00:01:37,267 --> 00:01:39,333
+naar de overkant gaan. Dus maakten ze zich
 
 11
-00:02:11,133 --> 00:02:12,033
-dichtbij.
+00:01:39,833 --> 00:01:42,767
+klaar om het meer over te steken in een
+boot.
 
 12
-00:02:15,033 --> 00:02:21,200
-Toen stak er een harde wind op. De golven
-werden groter en sloegen tegen de boot.
+00:01:46,400 --> 00:01:52,067
+Ze lieten de menigte achter en namen Jezus
+mee in de boot, precies
 
 13
-00:02:21,200 --> 00:02:27,133
-Water kwam over de zijkanten naar binnen.
-De boot liep vol... en Zijn vrienden
+00:01:53,067 --> 00:01:55,267
+zoals Hij was. Andere kleine bootjes
+gingen
 
 14
-00:02:27,133 --> 00:02:29,400
-begonnen zich zorgen te maken.
+00:01:56,067 --> 00:01:57,433
+mee. Daar gingen ze over het
 
 15
-00:02:32,400 --> 00:02:38,400
-Maar Jezus was achter in de boot... in
-slaap op een kussen. De wind waaide. De
+00:01:58,133 --> 00:01:59,500
+water... naar de overkant.
 
 16
-00:02:38,400 --> 00:02:44,533
-boot schommelde. En toch sliep Hij. Zijn
-vrienden keken naar Hem en vroegen zich
+00:02:03,167 --> 00:02:05,800
+De boot beweegt zacht over het water...
 
 17
-00:02:44,533 --> 00:02:47,467
-af... Hoe kan Hij hierdoorheen slapen?
+00:02:06,967 --> 00:02:07,833
+Stil en rustig.
 
 18
-00:02:50,467 --> 00:02:56,700
-Dus wekten ze Hem. Meester, zeiden ze...
-geeft U er niet om dat we ondergaan? Het
+00:02:08,500 --> 00:02:09,333
+Jij bent warm.
 
 19
-00:02:56,700 --> 00:02:59,933
-water komt naar binnen. We hebben U nodig.
+00:02:10,133 --> 00:02:11,300
+Jezus is dichtbij.
 
 20
+00:02:15,033 --> 00:02:17,467
+Toen stak er een harde wind
+
+21
+00:02:18,300 --> 00:02:21,200
+op. De golven werden groter en sloegen
+tegen de boot. Water
+
+22
+00:02:22,300 --> 00:02:23,833
+kwam over de zijkanten naar binnen.
+
+23
+00:02:24,567 --> 00:02:25,667
+De boot liep vol... en
+
+24
+00:02:26,333 --> 00:02:28,767
+Zijn vrienden begonnen zich zorgen te
+maken.
+
+25
+00:02:32,400 --> 00:02:34,900
+Maar Jezus was achter in de boot... in
+
+26
+00:02:35,667 --> 00:02:36,700
+slaap op een kussen.
+
+27
+00:02:37,700 --> 00:02:38,433
+De wind waaide.
+
+28
+00:02:39,000 --> 00:02:39,767
+De boot schommelde.
+
+29
+00:02:40,467 --> 00:02:41,433
+En toch sliep Hij.
+
+30
+00:02:42,367 --> 00:02:44,300
+Zijn vrienden keken naar Hem en vroegen
+zich
+
+31
+00:02:45,133 --> 00:02:46,867
+af... Hoe kan Hij hierdoorheen slapen?
+
+32
+00:02:50,467 --> 00:02:51,733
+Dus wekten ze Hem.
+
+33
+00:02:52,733 --> 00:02:53,567
+Meester, zeiden ze... geeft
+
+34
+00:02:54,067 --> 00:02:56,000
+U er niet om dat we ondergaan? Het
+
+35
+00:02:56,633 --> 00:02:59,300
+water komt naar binnen. We hebben U nodig.
+
+36
 00:03:02,933 --> 00:03:10,333
 Hier in deze stille kamer... is de wind
 ver weg. Jij wordt vastgehouden. Jij bent
 
-21
+37
 00:03:10,333 --> 00:03:12,633
 veilig. Jezus is bij jou.
 
-22
-00:03:15,633 --> 00:03:22,900
-Toen stond Jezus op. Hij sprak tot de
-wind. Hij zei tegen de zee... Vrede, wees
+38
+00:03:15,633 --> 00:03:17,433
+Toen stond Jezus op.
 
-23
-00:03:22,900 --> 00:03:29,867
-stil. En de wind ging liggen. Het water
-werd stil. Er kwam een grote stilte.
+39
+00:03:18,167 --> 00:03:19,200
+Hij sprak tot de wind.
 
-24
-00:03:32,867 --> 00:03:39,033
-Stil water nu... Rust overal. Rust hier.
-Jij bent veilig.
+40
+00:03:20,067 --> 00:03:21,033
+Hij zei tegen de zee...
 
-25
-00:03:42,033 --> 00:03:48,400
+41
+00:03:22,233 --> 00:03:24,600
+Vrede, wees stil. En de wind ging liggen.
+
+42
+00:03:25,500 --> 00:03:26,833
+Het water werd stil. Er
+
+43
+00:03:27,500 --> 00:03:29,167
+kwam een grote stilte.
+
+44
+00:03:32,933 --> 00:03:34,367
+Stil water nu...
+
+45
+00:03:35,067 --> 00:03:36,033
+Rust overal. Rust
+
+46
+00:03:36,667 --> 00:03:38,367
+hier. Jij bent veilig.
+
+47
+00:03:42,467 --> 00:03:44,300
 Jezus keerde Zich naar Zijn vrienden.
-Waarom zijn jullie zo bang? vroeg Hij. Hoe
 
-26
-00:03:48,400 --> 00:03:54,667
-komt het dat jullie geen geloof hebben?
-Hij was de hele tijd bij hen in de boot
+48
+00:03:45,300 --> 00:03:46,667
+Waarom zijn jullie zo bang?
 
-27
-00:03:54,667 --> 00:03:55,300
-geweest.
+49
+00:03:47,267 --> 00:03:47,733
+vroeg Hij.
 
-28
-00:03:58,300 --> 00:04:05,567
+50
+00:03:48,700 --> 00:03:50,767
+Hoe komt het dat jullie geen geloof
+
+51
+00:03:51,400 --> 00:03:54,600
+hebben? Hij was de hele tijd bij hen in de
+boot geweest.
+
+52
+00:03:58,300 --> 00:04:00,600
 Zijn vrienden waren vol verwondering. Wie
+
+53
+00:04:01,733 --> 00:04:04,200
 is Deze, zeiden ze tegen elkaar... dat
 
-29
-00:04:05,567 --> 00:04:12,833
-zelfs de wind en de zee Hem gehoorzamen?
-Het meer bleef stil. En diezelfde vrede
+54
+00:04:05,033 --> 00:04:08,067
+zelfs de wind en de zee Hem
 
-30
-00:04:12,833 --> 00:04:18,467
-mag vannacht bij jou blijven. Rust,
-kleintje. Jij bent veilig.
+55
+00:04:08,733 --> 00:04:10,200
+gehoorzamen? Het meer bleef
 
-31
-00:04:18,967 --> 00:04:41,567
+56
+00:04:11,133 --> 00:04:13,767
+stil. En diezelfde vrede mag vannacht bij
+jou
+
+57
+00:04:14,767 --> 00:04:15,967
+blijven. Rust, kleintje.
+
+58
+00:04:16,633 --> 00:04:17,767
+Jij bent veilig.
+
+59
+00:04:18,967 --> 00:04:41,367
 Onze Vader in de hemel,
 Laat Uw naam heilig zijn.
 
-32
-00:04:41,567 --> 00:05:02,767
+60
+00:04:41,367 --> 00:05:02,367
 Laat Uw koninkrijk komen.
 Laat Uw wil gebeuren
 
-33
-00:05:02,767 --> 00:05:32,733
+61
+00:05:02,367 --> 00:05:32,267
 Op aarde zoals in de hemel.
 Geef ons vandaag ons dagelijks brood.
 
-34
-00:05:32,733 --> 00:06:04,533
+62
+00:05:32,267 --> 00:06:04,000
 En vergeef ons wat wij verkeerd doen,
 Zoals wij ook anderen vergeven.
 
-35
-00:06:04,533 --> 00:06:32,200
+63
+00:06:04,000 --> 00:06:31,533
 En breng ons niet in verzoeking,
 Maar red ons van het kwaad.
 
-36
-00:06:32,200 --> 00:07:16,433
-Want van U is het koninkrijk en de kracht en de heerlijkheid voor altijd. Amen.
-(Matteüs 6:9–13)
+64
+00:06:31,533 --> 00:07:08,433
+Want van U is het koninkrijk en de kracht en de heerlijkheid voor altijd. Amen. (Matteüs 6:9–13)
 
-37
+65
 00:07:12,433 --> 00:08:27,433
 Jezus houdt van mij! Dat weet ik,
 
-38
+66
 00:08:27,433 --> 00:09:42,433
 Want de Bijbel zegt het zo;
 
-39
+67
 00:09:42,433 --> 00:10:57,433
 Kleine kinderen horen bij Hem;
 
-40
+68
 00:10:57,433 --> 00:12:12,433
 Zij zijn zwak, maar Hij is sterk.
 
-41
+69
 00:12:12,433 --> 00:13:27,433
 Ja, Jezus houdt van mij!
 
-42
+70
 00:13:27,433 --> 00:14:42,433
 Ja, Jezus houdt van mij!
 
-43
+71
 00:14:42,433 --> 00:15:57,433
 Ja, Jezus houdt van mij!
 
-44
+72
 00:15:57,433 --> 00:17:12,433
 De Bijbel zegt het zo.

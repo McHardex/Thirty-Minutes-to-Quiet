@@ -8,13 +8,10 @@ import {
 } from "remotion";
 import {
   splitStoryHook,
-  THUMBNAIL_CREAM,
   THUMBNAIL_FONT_ITALIC,
   THUMBNAIL_FONT_REGULAR,
-  THUMBNAIL_GOLD,
   THUMBNAIL_HEIGHT,
   THUMBNAIL_KIDS_SUBLINE,
-  THUMBNAIL_NAVY,
   THUMBNAIL_QUIET_MARK_ICON,
   THUMBNAIL_RITUAL_LABEL,
   THUMBNAIL_WIDTH,
@@ -168,7 +165,7 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
       style={{
         width: THUMBNAIL_WIDTH,
         height: THUMBNAIL_HEIGHT,
-        backgroundColor: THUMBNAIL_NAVY,
+        backgroundColor: "#7EC8E3",
         overflow: "hidden",
         opacity: fontsReady ? 1 : 0,
       }}
@@ -186,11 +183,17 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
         }}
       />
 
-      {/* Navy → image wash (left ~38% readable) */}
+      {/* Bright sky-blue field on the left. The night plate stays on the right. */}
       <AbsoluteFill
         style={{
           background:
-            "linear-gradient(90deg, rgba(11,26,43,0.97) 0%, rgba(11,26,43,0.92) 22%, rgba(11,26,43,0.72) 38%, rgba(11,26,43,0.28) 55%, rgba(11,26,43,0) 72%), linear-gradient(0deg, rgba(11,26,43,0.45) 0%, rgba(11,26,43,0.12) 28%, rgba(11,26,43,0) 48%)",
+            "linear-gradient(90deg, #7EC8E3 0%, #7EC8E3 34%, rgba(126,200,227,0.92) 46%, rgba(232,184,92,0.28) 62%, rgba(232,184,92,0) 78%)",
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(255,244,214,0) 62%, rgba(232,184,92,0.72) 100%)",
         }}
       />
 
@@ -210,7 +213,7 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
         <p
           style={{
             margin: 0,
-            color: THUMBNAIL_GOLD,
+            color: "#0B1026",
             fontFamily: FONT_FAMILY,
             fontSize: 22,
             fontWeight: 400,
@@ -222,15 +225,24 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
           {THUMBNAIL_RITUAL_LABEL}
         </p>
 
-        <div style={{ marginTop: 36, display: "flex", flexDirection: "column" }}>
+        <div
+          style={{
+            marginTop: 36,
+            display: "flex",
+            flexDirection: "column",
+            backgroundColor: "#F7F3E8",
+            padding: "18px 28px 22px",
+            borderRadius: 12,
+          }}
+        >
           <p
             style={{
               margin: 0,
-              color: THUMBNAIL_CREAM,
+              color: "#111111",
               fontFamily: FONT_FAMILY,
-              fontSize: 112,
-              fontWeight: 400,
-              lineHeight: 1.05,
+              fontSize: 84,
+              fontWeight: 700,
+              lineHeight: 1.02,
               letterSpacing: "-0.01em",
             }}
           >
@@ -240,12 +252,11 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
             <p
               style={{
                 margin: "4px 0 0",
-                color: THUMBNAIL_GOLD,
+                color: "#111111",
                 fontFamily: FONT_FAMILY,
-                fontStyle: "italic",
-                fontSize: 112,
-                fontWeight: 400,
-                lineHeight: 1.05,
+                fontSize: 84,
+                fontWeight: 700,
+                lineHeight: 1.02,
                 letterSpacing: "-0.01em",
               }}
             >
@@ -257,7 +268,7 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
         <p
           style={{
             margin: "28px 0 0",
-            color: THUMBNAIL_GOLD,
+            color: "#0B1026",
             fontFamily: FONT_FAMILY,
             fontSize: 18,
             fontWeight: 400,
