@@ -464,9 +464,9 @@ export const RemotionRoot: React.FC = () => {
             title: "David and Goliath",
             lullabyVariation: 2,
             atmosphere: {
-              twilight: "episodes/ep02/images/atmosphere-twilight.jpg",
-              candlelight: "episodes/ep02/images/atmosphere-candlelight.jpg",
-              sleep: "episodes/ep02/images/atmosphere-sleep.jpg",
+              twilight: "episodes/ep-02-david-and-goliath/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep-02-david-and-goliath/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep-02-david-and-goliath/images/atmosphere-sleep.jpg",
             },
             verse: {
               reference: "1 Samuel 17:47 (NKJV)",
@@ -478,7 +478,7 @@ export const RemotionRoot: React.FC = () => {
               text: "",
               audioPath:
                 "episodes/ep-02-david-and-goliath/audio/mid-story-cue.wav",
-              imagePath: "episodes/ep02/images/atmosphere-candlelight.jpg",
+              imagePath: "episodes/ep-02-david-and-goliath/images/atmosphere-candlelight.jpg",
               durationSec: 1,
             },
             storyPart2: [],

@@ -120,8 +120,8 @@ const isAtmospherePlate = (imagePath: string): boolean =>
 
 /**
  * Companion 9:16 plate for Shorts, when authored beside the long-form still:
- * `episodes/ep02/images/06-david-speaks.jpg`
- * → `episodes/ep02/images/shorts/06-david-speaks.jpg`
+ * `episodes/ep-02-david-and-goliath/images/06-david-speaks.jpg`
+ * → `episodes/ep-02-david-and-goliath/images/shorts/06-david-speaks.jpg`
  */
 export const shortsVerticalPlatePath = (imagePath: string): string => {
   const trimmed = imagePath.trim();
