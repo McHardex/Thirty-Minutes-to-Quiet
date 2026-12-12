@@ -6,7 +6,7 @@ set -u
 export PATH="$HOME/.local/bin:$PATH"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ACE="${ACESTEP_HOME:-$HOME/Desktop/workstation/ACE-Step-1.5}"
-STAGING="$ROOT/public/assets/master/acestep-staging"
+STAGING="$ROOT/tools/ace-step/staging"
 LIVE="$ROOT/public/assets/master"
 DEMO="$STAGING/demo"
 DEMO_LIVE="$STAGING/demo-live"

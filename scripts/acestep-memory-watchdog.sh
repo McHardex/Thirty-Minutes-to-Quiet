@@ -4,7 +4,7 @@
 set -u
 export PATH="$HOME/.local/bin:$PATH"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-STAGING="$ROOT/public/assets/master/acestep-staging"
+STAGING="$ROOT/tools/ace-step/staging"
 LOG="$STAGING/watchdog.log"
 BG="$ROOT/scripts/generate-master-audio-acestep-chunked.sh"
 # Require roughly this much unused PhysMem (MB) before launching.

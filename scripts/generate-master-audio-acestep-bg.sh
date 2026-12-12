@@ -5,9 +5,9 @@ set -u
 export PATH="$HOME/.local/bin:$PATH"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ACE="${ACESTEP_HOME:-$HOME/Desktop/workstation/ACE-Step-1.5}"
-STAGING="$ROOT/public/assets/master/acestep-staging"
-LOG="$ROOT/public/assets/master/acestep-staging/generation.log"
-STATUS="$ROOT/public/assets/master/acestep-staging/STATUS.txt"
+STAGING="$ROOT/tools/ace-step/staging"
+LOG="$ROOT/tools/ace-step/staging/generation.log"
+STATUS="$ROOT/tools/ace-step/staging/STATUS.txt"
 
 if [[ ! -f "$ACE/generate_track.py" ]]; then
   echo "ACE-Step not found at $ACE (set ACESTEP_HOME). See tools/ace-step/README.md" >&2
