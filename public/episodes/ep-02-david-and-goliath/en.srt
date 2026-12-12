@@ -1,207 +1,312 @@
 1
-00:00:00,000 --> 00:00:25,200
+00:00:00,000 --> 00:00:02,500
 David and Goliath
 
 2
-00:00:25,200 --> 00:00:54,933
-1 Samuel 17:47 (NKJV) Then all this
-assembly shall know that the Lord does not
+00:00:02,500 --> 00:00:04,367
+1 Samuel 17:47
 
 3
-00:00:54,933 --> 00:01:26,200
-save with sword and spear; for the battle
-is the Lord's, and He will give you into
+00:00:06,533 --> 00:00:06,600
+(NKJV).
 
 4
-00:01:26,200 --> 00:01:30,000
-our hands.
+00:00:08,400 --> 00:00:14,067
+Then all this assembly shall know that the
+Lord does not save with sword and spear;
 
 5
-00:01:28,500 --> 00:01:35,667
-Long ago, in the quiet hills... there
-lived a boy named David. He watched over
+00:00:14,867 --> 00:00:19,033
+for the battle is the Lord's, and He will
+give you into our hands.
 
 6
-00:01:35,667 --> 00:01:42,833
-his father's sheep. Soft grass under his
-feet. Warm wind in the grass. And the
+00:01:28,500 --> 00:01:30,733
+Long ago, in the quiet hills...
 
 7
-00:01:42,833 --> 00:01:45,200
-stars came out one by one.
+00:01:31,533 --> 00:01:33,433
+there lived a boy named David.
 
 8
-00:01:48,200 --> 00:01:55,633
-One day David's father sent him to see his
-brothers. They were with the king's army,
+00:01:34,200 --> 00:01:36,167
+He watched over his father's sheep.
 
 9
-00:01:55,633 --> 00:02:02,900
-in a wide valley. Across the valley stood
-a very tall man named Goliath. His voice
+00:01:36,933 --> 00:01:38,867
+Soft grass under his feet.
 
 10
-00:02:02,900 --> 00:02:06,533
-was loud... and many people felt worried.
+00:01:39,433 --> 00:01:41,233
+Warm wind in the grass.
 
 11
-00:02:09,533 --> 00:02:15,600
-Soft grass... Soft sky. You are warm. God
-is near.
+00:01:41,900 --> 00:01:44,533
+And the stars came out one by one.
 
 12
-00:02:18,600 --> 00:02:25,600
-David heard Goliath speaking against the
-Lord. David remembered something gentle
+00:01:48,200 --> 00:01:51,833
+One day David's father sent him to see his
+brothers.
 
 13
-00:02:25,600 --> 00:02:32,600
-and true... When a lion and a bear came
-near the sheep, the Lord helped him. The
+00:01:52,767 --> 00:01:56,000
+They were with the king's army, in a wide
+valley.
 
 14
-00:02:32,600 --> 00:02:35,033
-Lord would help him now too.
+00:01:56,833 --> 00:02:00,900
+Across the valley stood a very tall man
+named Goliath.
 
 15
-00:02:38,033 --> 00:02:45,000
-So David went to King Saul. I will go,
-David said... for the Lord is with me.
+00:02:01,833 --> 00:02:05,833
+His voice was loud... and many people felt
+worried.
 
 16
-00:02:45,000 --> 00:02:52,333
-Saul offered heavy armor. But it was too
-big and too heavy. David took it off. He
+00:02:09,900 --> 00:02:10,667
+Soft grass...
 
 17
-00:02:52,333 --> 00:02:54,800
-would go as a shepherd boy.
+00:02:11,467 --> 00:02:12,267
+Soft sky.
 
 18
-00:02:57,800 --> 00:03:04,933
-David walked to a quiet brook. He chose
-five smooth stones... cool in his hand. He
+00:02:12,767 --> 00:02:13,367
+You are warm.
 
 19
-00:03:04,933 --> 00:03:11,367
-took his shepherd staff and his simple
-sling. Then he stepped out into the
+00:02:14,233 --> 00:02:14,900
+God is near.
 
 20
-00:03:11,367 --> 00:03:15,333
-valley... small, and steady, and trusting
-God.
+00:02:18,800 --> 00:02:22,267
+David heard Goliath speaking against the
+Lord.
 
 21
+00:02:23,433 --> 00:02:26,200
+David remembered something gentle and
+true...
+
+22
+00:02:27,200 --> 00:02:29,767
+When a lion and a bear came near the
+sheep,
+
+23
+00:02:30,333 --> 00:02:31,533
+the Lord helped him.
+
+24
+00:02:32,233 --> 00:02:34,367
+The Lord would help him now too.
+
+25
+00:02:38,167 --> 00:02:40,000
+So David went to King Saul.
+
+26
+00:02:40,800 --> 00:02:42,367
+I will go, David said...
+
+27
+00:02:43,267 --> 00:02:44,567
+for the Lord is with me.
+
+28
+00:02:45,533 --> 00:02:46,867
+Saul offered heavy armor.
+
+29
+00:02:47,467 --> 00:02:49,500
+But it was too big and too heavy.
+
+30
+00:02:50,267 --> 00:02:51,333
+David took it off.
+
+31
+00:02:52,067 --> 00:02:54,133
+He would go as a shepherd boy.
+
+32
+00:02:57,900 --> 00:03:00,400
+David walked to a quiet brook.
+
+33
+00:03:01,033 --> 00:03:02,933
+He chose five smooth stones...
+
+34
+00:03:03,700 --> 00:03:04,833
+cool in his hand.
+
+35
+00:03:05,567 --> 00:03:08,433
+He took his shepherd staff and his simple
+sling.
+
+36
+00:03:09,167 --> 00:03:10,900
+Then he stepped out into the valley...
+
+37
+00:03:11,633 --> 00:03:14,667
+small, and steady, and trusting God.
+
+38
 00:03:18,333 --> 00:03:27,133
 Here in this quiet room... take a slow,
 cozy breath. Snuggle deeper. God is near.
 
-22
+39
 00:03:27,133 --> 00:03:28,533
 You are safe.
 
-23
-00:03:31,533 --> 00:03:39,133
-Goliath looked down at David. But David
-spoke with a calm heart. You come with a
+40
+00:03:31,867 --> 00:03:33,333
+Goliath looked down at David.
 
-24
-00:03:39,133 --> 00:03:46,333
-sword and a spear, he said... but I come
-in the name of the Lord. The battle
+41
+00:03:34,267 --> 00:03:36,867
+But David spoke with a calm heart.
 
-25
-00:03:46,333 --> 00:03:47,767
-belongs to God.
+42
+00:03:37,767 --> 00:03:40,900
+You come with a sword and a spear, he
+said...
 
-26
-00:03:50,767 --> 00:03:57,133
-Still valley now... Quiet all around. Rest
-here. You are held.
+43
+00:03:41,767 --> 00:03:43,933
+but I come in the name of the Lord.
 
-27
-00:04:00,133 --> 00:04:08,133
+44
+00:03:44,767 --> 00:03:47,067
+The battle belongs to God.
+
+45
+00:03:50,767 --> 00:03:52,300
+Still valley now...
+
+46
+00:03:53,100 --> 00:03:54,000
+Quiet all around.
+
+47
+00:03:54,633 --> 00:03:56,433
+Rest here. You are held.
+
+48
+00:04:00,267 --> 00:04:03,567
 David put one smooth stone in his sling.
-He swung it gently... and let it go. With
 
-28
-00:04:08,133 --> 00:04:16,133
-the Lord's help, the tall man fell quiet
-to the ground. The valley grew still. God
+49
+00:04:04,400 --> 00:04:07,233
+He swung it gently... and let it go.
 
-29
-00:04:16,133 --> 00:04:18,200
-had kept His promise.
+50
+00:04:08,333 --> 00:04:09,300
+With the Lord's help,
 
-30
-00:04:21,200 --> 00:04:28,867
-The people were filled with wonder. A
-shepherd boy... and the living God. That
+51
+00:04:09,767 --> 00:04:12,333
+the tall man fell quiet to the ground.
 
-31
-00:04:28,867 --> 00:04:36,533
-same God watches over you tonight. Rest,
-little one. You are safe. The Lord is
+52
+00:04:13,267 --> 00:04:14,567
+The valley grew still.
 
-32
-00:04:36,533 --> 00:04:37,033
-near.
+53
+00:04:15,733 --> 00:04:17,567
+God had kept His promise.
 
-33
-00:04:37,533 --> 00:04:59,600
+54
+00:04:21,200 --> 00:04:23,433
+The people were filled with wonder.
+
+55
+00:04:24,433 --> 00:04:25,267
+A shepherd boy...
+
+56
+00:04:25,867 --> 00:04:27,067
+and the living God.
+
+57
+00:04:28,100 --> 00:04:30,667
+That same God watches over you tonight.
+
+58
+00:04:31,667 --> 00:04:31,833
+Rest,
+
+59
+00:04:32,333 --> 00:04:32,833
+little one.
+
+60
+00:04:33,300 --> 00:04:34,067
+You are safe.
+
+61
+00:04:34,933 --> 00:04:36,300
+The Lord is near.
+
+62
+00:04:37,533 --> 00:04:59,967
 Our Father in heaven,
 Hallowed be Your name.
 
-34
-00:04:59,600 --> 00:05:17,633
+63
+00:04:59,967 --> 00:05:18,200
 Your kingdom come.
 Your will be done
 
-35
-00:05:17,633 --> 00:05:48,700
+64
+00:05:18,200 --> 00:05:50,000
 On earth as it is in heaven.
 Give us this day our daily bread.
 
-36
-00:05:48,700 --> 00:06:14,767
+65
+00:05:50,000 --> 00:06:16,600
 And forgive us our debts,
 As we forgive our debtors.
 
-37
-00:06:14,767 --> 00:06:49,367
+66
+00:06:16,600 --> 00:06:52,067
 And do not lead us into temptation,
 But deliver us from the evil one.
 
-38
-00:06:49,367 --> 00:07:35,000
-For Yours is the kingdom and the power and the glory forever. Amen.
-(Matthew 6:9–13 (NKJV))
+67
+00:06:52,067 --> 00:07:27,000
+For Yours is the kingdom and the power and the glory forever. Amen. (Matthew 6:9–13 (NKJV))
 
-39
+68
 00:07:31,000 --> 00:08:56,700
 This little light of mine,
 
-40
+69
 00:08:56,700 --> 00:10:22,400
 I'm gonna let it shine.
 
-41
+70
 00:10:22,400 --> 00:11:48,100
 This little light of mine,
 
-42
+71
 00:11:48,100 --> 00:13:13,800
 I'm gonna let it shine.
 
-43
+72
 00:13:13,800 --> 00:14:39,500
 This little light of mine,
 
-44
+73
 00:14:39,500 --> 00:16:05,200
 I'm gonna let it shine.
 
-45
+74
 00:16:05,200 --> 00:17:31,000
 Let it shine, let it shine, let it shine.

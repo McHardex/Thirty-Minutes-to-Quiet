@@ -127,7 +127,7 @@ Test render ep-02-david-and-goliath
 | Brand notes / thumb brief template | `docs/brand/` |
 | Finished packs | `out/<slug>/main/` (full episode) and `out/<slug>/shorts/` (story Short) |
 
-**Thumbnails — ask first.** Never invent a thumbnail scene. Always ask for art direction before generating art. Then drop the plate at `public/episodes/<slug>/thumbnail-art.png` and run `episode:thumbnail` (or `episode:render`, which calls it). Layout: Daniel-bold lock (QuietMark icon only; fixed subline `Christian bedtime for kids`).
+**Thumbnails — ask first.** Never invent a thumbnail scene. Always ask for art direction before generating art. Then drop the plate at `public/episodes/<slug>/thumbnail-art.png` and run `episode:thumbnail` (or `episode:render`, which calls it). Layout: slim-panel v2 (navy ~28%, QUIET HALF-HOUR + QuietMark only — no kids subline). Short cover: `shorts-cover.png` 1080×1920 hero face, no text.
 
 ---
 
@@ -178,7 +178,7 @@ out/<slug>/
 
 `youtube-meta.txt` (main + Shorts) uses labeled paste blocks built by `buildYoutubeMeta` / Shorts meta — default for every episode via `captions:build` and `episode:render`:
 
-- **TITLE** → Title (`[Story hook] · Christian bedtime for kids` on the long video and the Short)
+- **TITLE** → Title (search-first live string from `youtubeMeta.ts` — same on the long video and the Short)
 - **DESCRIPTION** → Description (story and “30-minute Christian bedtime routine for kids” in the first line, then chapters and three hashtags)
 - **TAGS** *(optional)* → Studio **Details → Show more → Tags** — never paste into Description. If the video is **Made for kids**, Tags may be hidden; skip that block.
 - **SUBTITLES** / **THUMBNAIL** → paths next to the meta file

@@ -6,9 +6,9 @@
     "introVerse": [
       {
         "text": "1",
-        "startMs": 380,
+        "startMs": 0,
         "endMs": 580,
-        "timestampMs": 480,
+        "timestampMs": 290,
         "confidence": null
       },
       {
@@ -246,9 +246,9 @@
     "storyPart1-01": [
       {
         "text": "Long",
-        "startMs": 380,
+        "startMs": 0,
         "endMs": 640,
-        "timestampMs": 510,
+        "timestampMs": 320,
         "confidence": null
       },
       {
@@ -310,8 +310,8 @@
       {
         "text": " boy",
         "startMs": 3660,
-        "endMs": 3880,
-        "timestampMs": 3770,
+        "endMs": 4100,
+        "timestampMs": 3880,
         "confidence": null
       },
       {
@@ -500,9 +500,9 @@
     "storyPart1-02": [
       {
         "text": "One",
-        "startMs": 380,
+        "startMs": 0,
         "endMs": 580,
-        "timestampMs": 480,
+        "timestampMs": 290,
         "confidence": null
       },
       {
@@ -775,81 +775,81 @@
     "storyPart1-03": [
       {
         "text": "Soft",
-        "startMs": 440,
-        "endMs": 740,
-        "timestampMs": 590,
+        "startMs": 360,
+        "endMs": 685,
+        "timestampMs": 523,
         "confidence": null
       },
       {
         "text": " grass...",
-        "startMs": 740,
-        "endMs": 1140,
-        "timestampMs": 940,
+        "startMs": 685,
+        "endMs": 1118,
+        "timestampMs": 902,
         "confidence": null
       },
       {
         "text": " Soft",
-        "startMs": 1880,
-        "endMs": 2260,
-        "timestampMs": 2070,
+        "startMs": 1918,
+        "endMs": 2330,
+        "timestampMs": 2124,
         "confidence": null
       },
       {
         "text": " sky.",
-        "startMs": 2260,
-        "endMs": 2640,
-        "timestampMs": 2450,
+        "startMs": 2330,
+        "endMs": 2741,
+        "timestampMs": 2536,
         "confidence": null
       },
       {
         "text": " You",
-        "startMs": 3100,
-        "endMs": 3200,
-        "timestampMs": 3150,
+        "startMs": 3239,
+        "endMs": 3347,
+        "timestampMs": 3293,
         "confidence": null
       },
       {
         "text": " are",
-        "startMs": 3200,
-        "endMs": 3320,
-        "timestampMs": 3260,
+        "startMs": 3347,
+        "endMs": 3477,
+        "timestampMs": 3412,
         "confidence": null
       },
       {
         "text": " warm.",
-        "startMs": 3320,
-        "endMs": 3640,
-        "timestampMs": 3480,
+        "startMs": 3477,
+        "endMs": 3823,
+        "timestampMs": 3650,
         "confidence": null
       },
       {
         "text": " God",
-        "startMs": 4460,
-        "endMs": 4550,
-        "timestampMs": 4505,
+        "startMs": 4711,
+        "endMs": 4801,
+        "timestampMs": 4756,
         "confidence": null
       },
       {
         "text": " is",
-        "startMs": 4550,
-        "endMs": 4760,
-        "timestampMs": 4655,
+        "startMs": 4801,
+        "endMs": 5035,
+        "timestampMs": 4918,
         "confidence": null
       },
       {
         "text": " near.",
-        "startMs": 4760,
+        "startMs": 5035,
         "endMs": 5360,
-        "timestampMs": 5060,
+        "timestampMs": 5198,
         "confidence": null
       }
     ],
     "storyPart1-04": [
       {
         "text": "David",
-        "startMs": 360,
+        "startMs": 200,
         "endMs": 760,
-        "timestampMs": 560,
+        "timestampMs": 480,
         "confidence": null
       },
       {
@@ -1072,8 +1072,8 @@
       {
         "text": " now",
         "startMs": 14860,
-        "endMs": 15140,
-        "timestampMs": 15000,
+        "endMs": 15300,
+        "timestampMs": 15080,
         "confidence": null
       },
       {
@@ -1087,9 +1087,9 @@
     "storyPart1-05": [
       {
         "text": "So",
-        "startMs": 360,
+        "startMs": 120,
         "endMs": 520,
-        "timestampMs": 440,
+        "timestampMs": 320,
         "confidence": null
       },
       {
@@ -1144,8 +1144,8 @@
       {
         "text": " go,",
         "startMs": 2960,
-        "endMs": 3260,
-        "timestampMs": 3110,
+        "endMs": 3620,
+        "timestampMs": 3290,
         "confidence": null
       },
       {
@@ -1369,9 +1369,9 @@
     "storyPart1-06": [
       {
         "text": "David",
-        "startMs": 340,
+        "startMs": 100,
         "endMs": 720,
-        "timestampMs": 530,
+        "timestampMs": 410,
         "confidence": null
       },
       {
@@ -1630,9 +1630,9 @@
     "midStoryCue": [
       {
         "text": "Here",
-        "startMs": 360,
+        "startMs": 20,
         "endMs": 640,
-        "timestampMs": 500,
+        "timestampMs": 330,
         "confidence": null
       },
       {
@@ -1758,263 +1758,263 @@
     "storyPart2-01": [
       {
         "text": "Goliath",
-        "startMs": 980,
-        "endMs": 1120,
-        "timestampMs": 1050,
+        "startMs": 320,
+        "endMs": 469,
+        "timestampMs": 395,
         "confidence": null
       },
       {
         "text": " looked",
-        "startMs": 1120,
-        "endMs": 1360,
-        "timestampMs": 1240,
+        "startMs": 469,
+        "endMs": 724,
+        "timestampMs": 597,
         "confidence": null
       },
       {
         "text": " down",
-        "startMs": 1360,
-        "endMs": 1780,
-        "timestampMs": 1570,
+        "startMs": 724,
+        "endMs": 1171,
+        "timestampMs": 948,
         "confidence": null
       },
       {
         "text": " at",
-        "startMs": 1780,
-        "endMs": 2040,
-        "timestampMs": 1910,
+        "startMs": 1171,
+        "endMs": 1448,
+        "timestampMs": 1310,
         "confidence": null
       },
       {
         "text": " David.",
-        "startMs": 2040,
-        "endMs": 2360,
-        "timestampMs": 2200,
+        "startMs": 1448,
+        "endMs": 1789,
+        "timestampMs": 1619,
         "confidence": null
       },
       {
         "text": " But",
-        "startMs": 3240,
-        "endMs": 3480,
-        "timestampMs": 3360,
+        "startMs": 2725,
+        "endMs": 2981,
+        "timestampMs": 2853,
         "confidence": null
       },
       {
         "text": " David",
-        "startMs": 3480,
-        "endMs": 3800,
-        "timestampMs": 3640,
+        "startMs": 2981,
+        "endMs": 3321,
+        "timestampMs": 3151,
         "confidence": null
       },
       {
         "text": " spoke",
-        "startMs": 3800,
-        "endMs": 4380,
-        "timestampMs": 4090,
+        "startMs": 3321,
+        "endMs": 3939,
+        "timestampMs": 3630,
         "confidence": null
       },
       {
         "text": " with",
-        "startMs": 4380,
-        "endMs": 4780,
-        "timestampMs": 4580,
+        "startMs": 3939,
+        "endMs": 4364,
+        "timestampMs": 4152,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 4780,
-        "endMs": 4900,
-        "timestampMs": 4840,
+        "startMs": 4364,
+        "endMs": 4492,
+        "timestampMs": 4428,
         "confidence": null
       },
       {
         "text": " calm",
-        "startMs": 4900,
-        "endMs": 5180,
-        "timestampMs": 5040,
+        "startMs": 4492,
+        "endMs": 4790,
+        "timestampMs": 4641,
         "confidence": null
       },
       {
         "text": " heart.",
-        "startMs": 5180,
-        "endMs": 5680,
-        "timestampMs": 5430,
+        "startMs": 4790,
+        "endMs": 5322,
+        "timestampMs": 5056,
         "confidence": null
       },
       {
         "text": " You",
-        "startMs": 6540,
-        "endMs": 6630,
-        "timestampMs": 6585,
+        "startMs": 6238,
+        "endMs": 6328,
+        "timestampMs": 6283,
         "confidence": null
       },
       {
         "text": " come",
-        "startMs": 6630,
-        "endMs": 6840,
-        "timestampMs": 6735,
+        "startMs": 6328,
+        "endMs": 6557,
+        "timestampMs": 6443,
         "confidence": null
       },
       {
         "text": " with",
-        "startMs": 6840,
-        "endMs": 7080,
-        "timestampMs": 6960,
+        "startMs": 6557,
+        "endMs": 6812,
+        "timestampMs": 6685,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 7080,
-        "endMs": 7220,
-        "timestampMs": 7150,
+        "startMs": 6812,
+        "endMs": 6961,
+        "timestampMs": 6887,
         "confidence": null
       },
       {
         "text": " sword",
-        "startMs": 7220,
-        "endMs": 7680,
-        "timestampMs": 7450,
+        "startMs": 6961,
+        "endMs": 7451,
+        "timestampMs": 7206,
         "confidence": null
       },
       {
         "text": " and",
-        "startMs": 7680,
-        "endMs": 8120,
-        "timestampMs": 7900,
+        "startMs": 7451,
+        "endMs": 7919,
+        "timestampMs": 7685,
         "confidence": null
       },
       {
         "text": " a",
-        "startMs": 8120,
-        "endMs": 8240,
-        "timestampMs": 8180,
+        "startMs": 7919,
+        "endMs": 8047,
+        "timestampMs": 7983,
         "confidence": null
       },
       {
         "text": " spear,",
-        "startMs": 8240,
-        "endMs": 8680,
-        "timestampMs": 8460,
+        "startMs": 8047,
+        "endMs": 8515,
+        "timestampMs": 8281,
         "confidence": null
       },
       {
         "text": " he",
-        "startMs": 8680,
-        "endMs": 9140,
-        "timestampMs": 8910,
+        "startMs": 8515,
+        "endMs": 9005,
+        "timestampMs": 8760,
         "confidence": null
       },
       {
         "text": " said...",
-        "startMs": 9140,
-        "endMs": 9480,
-        "timestampMs": 9310,
+        "startMs": 9005,
+        "endMs": 9367,
+        "timestampMs": 9186,
         "confidence": null
       },
       {
         "text": " but",
-        "startMs": 10280,
-        "endMs": 10420,
-        "timestampMs": 10350,
+        "startMs": 10218,
+        "endMs": 10367,
+        "timestampMs": 10293,
         "confidence": null
       },
       {
         "text": " I",
-        "startMs": 10420,
-        "endMs": 10560,
-        "timestampMs": 10490,
+        "startMs": 10367,
+        "endMs": 10516,
+        "timestampMs": 10442,
         "confidence": null
       },
       {
         "text": " come",
-        "startMs": 10560,
-        "endMs": 10840,
-        "timestampMs": 10700,
+        "startMs": 10516,
+        "endMs": 10814,
+        "timestampMs": 10665,
         "confidence": null
       },
       {
         "text": " in",
-        "startMs": 10840,
-        "endMs": 11100,
-        "timestampMs": 10970,
+        "startMs": 10814,
+        "endMs": 11091,
+        "timestampMs": 10953,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 11100,
-        "endMs": 11260,
-        "timestampMs": 11180,
+        "startMs": 11091,
+        "endMs": 11261,
+        "timestampMs": 11176,
         "confidence": null
       },
       {
         "text": " name",
-        "startMs": 11260,
-        "endMs": 11620,
-        "timestampMs": 11440,
+        "startMs": 11261,
+        "endMs": 11645,
+        "timestampMs": 11453,
         "confidence": null
       },
       {
         "text": " of",
-        "startMs": 11620,
-        "endMs": 11840,
-        "timestampMs": 11730,
+        "startMs": 11645,
+        "endMs": 11879,
+        "timestampMs": 11762,
         "confidence": null
       },
       {
         "text": " the",
-        "startMs": 11840,
-        "endMs": 12000,
-        "timestampMs": 11920,
+        "startMs": 11879,
+        "endMs": 12049,
+        "timestampMs": 11964,
         "confidence": null
       },
       {
         "text": " Lord.",
-        "startMs": 12000,
-        "endMs": 12320,
-        "timestampMs": 12160,
+        "startMs": 12049,
+        "endMs": 12390,
+        "timestampMs": 12220,
         "confidence": null
       },
       {
         "text": " The",
-        "startMs": 13120,
-        "endMs": 13380,
-        "timestampMs": 13250,
+        "startMs": 13241,
+        "endMs": 13518,
+        "timestampMs": 13380,
         "confidence": null
       },
       {
         "text": " battle",
-        "startMs": 13380,
-        "endMs": 13800,
-        "timestampMs": 13590,
+        "startMs": 13518,
+        "endMs": 13965,
+        "timestampMs": 13742,
         "confidence": null
       },
       {
         "text": " belongs",
-        "startMs": 13800,
-        "endMs": 14360,
-        "timestampMs": 14080,
+        "startMs": 13965,
+        "endMs": 14561,
+        "timestampMs": 14263,
         "confidence": null
       },
       {
         "text": " to",
-        "startMs": 14360,
-        "endMs": 14880,
-        "timestampMs": 14620,
+        "startMs": 14561,
+        "endMs": 15114,
+        "timestampMs": 14838,
         "confidence": null
       },
       {
         "text": " God.",
-        "startMs": 14880,
+        "startMs": 15114,
         "endMs": 15540,
-        "timestampMs": 15210,
+        "timestampMs": 15327,
         "confidence": null
       }
     ],
     "storyPart2-02": [
       {
         "text": "Still",
-        "startMs": 320,
+        "startMs": 0,
         "endMs": 700,
-        "timestampMs": 510,
+        "timestampMs": 350,
         "confidence": null
       },
       {
@@ -2091,9 +2091,9 @@
     "storyPart2-03": [
       {
         "text": "David",
-        "startMs": 320,
+        "startMs": 140,
         "endMs": 680,
-        "timestampMs": 500,
+        "timestampMs": 410,
         "confidence": null
       },
       {
@@ -2352,9 +2352,9 @@
     "storyPart2-04": [
       {
         "text": "The",
-        "startMs": 320,
+        "startMs": 0,
         "endMs": 480,
-        "timestampMs": 400,
+        "timestampMs": 240,
         "confidence": null
       },
       {

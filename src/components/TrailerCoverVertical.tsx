@@ -11,7 +11,6 @@ import {
   THUMBNAIL_FONT_ITALIC,
   THUMBNAIL_FONT_REGULAR,
   THUMBNAIL_GOLD,
-  THUMBNAIL_KIDS_SUBLINE,
   THUMBNAIL_NAVY,
   THUMBNAIL_QUIET_MARK_ICON,
   THUMBNAIL_RITUAL_LABEL,
@@ -238,22 +237,6 @@ export const TrailerCoverVertical: React.FC<TrailerCoverVerticalProps> = ({
           }}
         >
           {titleLine2}
-        </p>
-
-        <p
-          style={{
-            margin: "26px 0 0",
-            color: THUMBNAIL_GOLD,
-            fontFamily: FONT_FAMILY,
-            fontSize: 20,
-            fontWeight: 400,
-            letterSpacing: "0.22em",
-            textTransform: "uppercase",
-            lineHeight: 1.3,
-            opacity: 0.94,
-          }}
-        >
-          {THUMBNAIL_KIDS_SUBLINE}
         </p>
 
         <p

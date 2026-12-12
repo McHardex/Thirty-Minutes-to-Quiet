@@ -7,7 +7,7 @@ export default scaffoldEpisode({
   title: "In the Beginning",
   reference: "Genesis 1:1 (NKJV)",
   verse: "In the beginning God created the heavens and the earth.",
-  hook: "God speaks light into a quiet world.",
+  hook: "In the beginning Creation",
   nlTitle: "In het begin",
   youtubeTags: [
     "in the beginning",

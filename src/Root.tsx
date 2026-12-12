@@ -765,8 +765,8 @@ export const RemotionRoot: React.FC = () => {
         width={THUMBNAIL_WIDTH}
         height={THUMBNAIL_HEIGHT}
         defaultProps={{
-          titleLine1: "A Quiet Half-Hour",
-          titleLine2: "Tonight",
+          titleLine1: "Bedtime Prayers for Kids",
+          titleLine2: "Story · Prayer · Lullaby",
         } satisfies TrailerThumbnailProps}
       />
       <Composition
@@ -777,8 +777,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{
-          titleLine1: "A Quiet Half-Hour",
-          titleLine2: "Tonight",
+          titleLine1: "Bedtime Prayers for Kids",
+          titleLine2: "Story · Prayer · Lullaby",
         } satisfies TrailerCoverVerticalProps}
       />
       <Composition

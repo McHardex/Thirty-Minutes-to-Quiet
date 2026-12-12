@@ -5,7 +5,15 @@ alwaysApply: false
 
 # Generate Episode N
 
-Brand: **Thirty Minutes to Quiet** / ritual **the Quiet Half-Hour** — a 30-minute Christian bedtime *routine* (not “Bible bedtime stories”). YouTube title formula (long video and Short): `[Story hook] · Christian bedtime for kids`. Full lock: Project store `docs/youtube-brand-lock.md`.
+Brand: **Thirty Minutes to Quiet** / ritual **the Quiet Half-Hour** — a 30-minute Christian bedtime *routine*.
+
+**YouTube titles (search-first):** live strings in `src/timeline/youtubeMeta.ts` `SEARCH_TITLES` — match word for word. Pattern: story/demand phrase first, routine second. Shorts use the **same** title as the long video. Do not invent search volumes. No chapter-and-verse or “bible verse” in tags.
+
+**One episode = two renders only:** `main/quiet-half-hour.mp4` + `shorts/story-short.mp4`. Do not build story-first or parent-short.
+
+**Future episodes (ep-06+ / Creation onward):** Jonah retention template — no plot-free interludes, no mid-story cue, first story word by ~1:55, post-verse bridge ≤15s, payoff by ~2:45–3:00, story narration ~150–190s, exact 30:00. **Do not change ep-01–05 timelines.**
+
+**Thumbnails:** slim-panel v2 (navy ~28%, ~140px Newsreader, QUIET HALF-HOUR + QuietMark only — no “Christian bedtime for kids” subline). Kid-friendly cute 3D cartoon art only. Short cover: `shorts-cover.png` 1080×1920 hero face, no text.
 
 When the user prompt matches **Generate Episode N: \<Title\>** (any N / title):
 
@@ -34,10 +42,11 @@ Required fields on `episode`:
 
 - `episodeNumber`, `title`
 - `lullabyVariation`: default with `defaultLullabyVariation(episodeNumber)` — rotates `((n - 1) % 3) + 1` across Jesus Loves Me / This Little Light of Mine / Be Still, My Soul. Override only when the story needs a specific hymn. Prayer stays shared/fixed and does **not** rotate.
-- Quiet beats / `midStoryCue.bed`: use `interludeBedsForSleep(lullabyVariation)` so interludes never reuse tonight’s sleep hymn
+- Quiet beats / `midStoryCue.bed`: use `interludeBedsForSleep(lullabyVariation)` so interludes never reuse tonight’s sleep hymn. **For ep-06+ (Jonah template):** set interlude and mid-story cue durations to zero rather than deleting code paths ep-01–05 still use.
 - `verse`: NKJV `reference` + `text`
 - `storyPart1` / `storyPart2`: warm bedtime `StoryBeat[]` (text, `imagePath` under `episodes/ep-XX-<slug>/images/…` i.e. `public/episodes/<slug>/images/…`, `durationSec` placeholder until narrate)
-- `midStoryCue`: gentle interlude (`audioPath`, `imagePath`, `durationSec` placeholder, `bed` from `interludeBedsForSleep`)
+- `midStoryCue`: gentle interlude (`audioPath`, `imagePath`, `durationSec` placeholder, `bed` from `interludeBedsForSleep`) — zero duration on ep-06+
+- `alsoSearchedAs`: short comma-free phrase only (YouTube splits tags on commas; never a full sentence with commas)
 - `nl`: child-friendly Dutch translations of **every line** — `title`, `verse`, each `storyPart1`/`storyPart2` beat text (same array lengths), and `midStoryCue`
 
 Do not call external LLM APIs from scripts; write Dutch yourself in the module.
@@ -92,8 +101,8 @@ Chapter liturgy: Quiet begins → Story — [hook] → Prayer → Night song —
 
 - Brand logo: `public/brand/quiet-mark.png` / `public/brand/quiet-mark.svg` (QuietMark icon only — never caption “QuietMark” under the mark; no circular badge plate on thumbs)
 - Thumb overlay mark: `public/brand/quiet-mark-icon.svg`
-- Liked system reference: `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` (Daniel-bold baseline — icon only, no circle, no word; fixed age subline `Christian bedtime for kids`)
-- Template lock (Project store): `docs/thumbnail-template-lock.md`
+- Slim-panel v2: navy ~28% panel, ~140px title, QUIET HALF-HOUR + QuietMark only — **no** `Christian bedtime for kids` subline
+- Template notes (Project store): `docs/thumbnail-template-lock.md` (subline rule there is superseded by slim-panel v2)
 - `thumbnail-brief.txt` from `captions:build` is a starting note only — it does **not** authorize generating art
 - **Ep-01 known direction** (use only when the user asks to generate): Jesus on the boat with children
 - After user-directed art exists at `public/episodes/<slug>/thumbnail-art.png`, register `<Composition id="Thumbnail-ep-XX-<slug>" …>` in `Root.tsx` (same literal-id / defaultProps rules as QuietHalfHour) and compose:

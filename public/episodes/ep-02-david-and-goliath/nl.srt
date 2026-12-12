@@ -1,206 +1,315 @@
 1
-00:00:00,000 --> 00:00:25,200
+00:00:00,000 --> 00:00:02,500
 David en Goliath
 
 2
-00:00:25,200 --> 00:00:55,100
-1 Samuel 17:47 Dan zal heel deze
-vergadering weten dat de Heer niet redt
+00:00:02,500 --> 00:00:04,367
+1 Samuel 17:47
 
 3
-00:00:55,100 --> 00:01:30,000
-met zwaard en speer; want de strijd is van
-de Heer, en Hij zal u in onze hand geven.
+00:00:06,533 --> 00:00:06,600
+Dan
 
 4
-00:01:28,500 --> 00:01:34,533
-Lang geleden, in de stille heuvels...
-woonde een jongen die David heette. Hij
+00:00:08,400 --> 00:00:14,067
+zal heel deze vergadering weten dat de
+Heer niet redt met zwaard en speer; want de
 
 5
-00:01:34,533 --> 00:01:41,033
-paste op de schapen van zijn vader. Zacht
-gras onder zijn voeten. Warme wind in het
+00:00:14,867 --> 00:00:19,033
+strijd is van de Heer, en Hij zal u in
+onze hand geven.
 
 6
-00:01:41,033 --> 00:01:45,200
-gras. En de sterren kwamen één voor één
-tevoorschijn.
+00:01:28,500 --> 00:01:30,733
+Lang geleden, in de stille heuvels...
+woonde
 
 7
-00:01:48,200 --> 00:01:54,600
-Op een dag stuurde Davids vader hem naar
-zijn broers. Zij waren bij het leger van
+00:01:31,533 --> 00:01:33,433
+een jongen die David heette. Hij
 
 8
-00:01:54,600 --> 00:02:00,600
-de koning, in een wijde vallei. Aan de
-overkant stond een heel lange man die
+00:01:34,200 --> 00:01:36,167
+paste op de schapen van zijn vader.
 
 9
-00:02:00,600 --> 00:02:06,533
-Goliath heette. Zijn stem was hard... en
-veel mensen voelden zich ongerust.
+00:01:36,933 --> 00:01:38,867
+Zacht gras onder zijn voeten. Warme
 
 10
-00:02:09,533 --> 00:02:15,600
-Zacht gras... Zachte hemel. Jij bent warm.
-God is dichtbij.
+00:01:39,433 --> 00:01:41,233
+wind in het gras. En
 
 11
-00:02:18,600 --> 00:02:25,633
-David hoorde Goliath spreken tegen de
-Heer. David herinnerde zich iets zachts en
+00:01:41,900 --> 00:01:44,533
+de sterren kwamen één voor één
+tevoorschijn.
 
 12
-00:02:25,633 --> 00:02:33,100
-waars... Toen een leeuw en een beer bij de
-schapen kwamen, hielp de Heer hem. De Heer
+00:01:48,200 --> 00:01:51,833
+Op een dag stuurde Davids vader hem naar
+zijn broers. Zij
 
 13
-00:02:33,100 --> 00:02:35,033
-zou hem nu ook helpen.
+00:01:52,767 --> 00:01:56,000
+waren bij het leger van de koning, in een
+wijde
 
 14
-00:02:38,033 --> 00:02:44,400
-Dus ging David naar koning Saul. Ik zal
-gaan, zei David... want de Heer is met
+00:01:56,833 --> 00:02:00,900
+vallei. Aan de overkant stond een heel
+lange man die Goliath
 
 15
-00:02:44,400 --> 00:02:50,867
-mij. Saul bood zware wapenrusting aan.
-Maar die was te groot en te zwaar. David
+00:02:01,833 --> 00:02:05,833
+heette. Zijn stem was hard... en veel
+mensen voelden zich ongerust.
 
 16
-00:02:50,867 --> 00:02:54,800
-deed hem af. Hij zou gaan als een
-herdersjongen.
+00:02:09,900 --> 00:02:10,667
+Zacht gras... Zachte
 
 17
-00:02:57,800 --> 00:03:04,333
-David liep naar een stille beek. Hij koos
-vijf gladde steentjes... koel in zijn
+00:02:11,467 --> 00:02:12,267
+hemel. Jij
 
 18
-00:03:04,333 --> 00:03:10,700
-hand. Hij nam zijn herdersstaf en zijn
-eenvoudige slinger. Toen stapte hij de
+00:02:12,767 --> 00:02:13,367
+bent warm. God
 
 19
-00:03:10,700 --> 00:03:15,333
-vallei in... klein, en rustig, en vol
-vertrouwen op God.
+00:02:14,233 --> 00:02:14,900
+is dichtbij.
 
 20
+00:02:18,800 --> 00:02:22,267
+David hoorde Goliath spreken tegen de
+Heer. David herinnerde
+
+21
+00:02:23,433 --> 00:02:26,200
+zich iets zachts en waars... Toen een
+leeuw
+
+22
+00:02:27,200 --> 00:02:29,767
+en een beer bij de schapen kwamen, hielp
+
+23
+00:02:30,333 --> 00:02:31,533
+de Heer hem. De
+
+24
+00:02:32,233 --> 00:02:34,367
+Heer zou hem nu ook helpen.
+
+25
+00:02:38,167 --> 00:02:40,000
+Dus ging David naar koning Saul.
+
+26
+00:02:40,800 --> 00:02:42,367
+Ik zal gaan, zei David...
+
+27
+00:02:43,267 --> 00:02:44,567
+want de Heer is met
+
+28
+00:02:45,533 --> 00:02:46,867
+mij. Saul bood zware wapenrusting aan.
+
+29
+00:02:47,467 --> 00:02:49,500
+Maar die was te groot en te
+
+30
+00:02:50,267 --> 00:02:51,333
+zwaar. David deed hem
+
+31
+00:02:52,067 --> 00:02:54,133
+af. Hij zou gaan als een herdersjongen.
+
+32
+00:02:57,900 --> 00:03:00,400
+David liep naar een stille beek.
+
+33
+00:03:01,033 --> 00:03:02,933
+Hij koos vijf gladde steentjes... koel
+
+34
+00:03:03,700 --> 00:03:04,833
+in zijn hand.
+
+35
+00:03:05,567 --> 00:03:08,433
+Hij nam zijn herdersstaf en zijn
+eenvoudige slinger. Toen
+
+36
+00:03:09,167 --> 00:03:10,900
+stapte hij de vallei in... klein, en
+
+37
+00:03:11,633 --> 00:03:14,667
+rustig, en vol vertrouwen op God.
+
+38
 00:03:18,333 --> 00:03:25,300
 Hier in deze stille kamer... neem een
 langzame, warme ademhaling. Krul je dieper
 
-21
+39
 00:03:25,300 --> 00:03:28,533
 in. God is dichtbij. Jij bent veilig.
 
-22
-00:03:31,533 --> 00:03:39,000
-Goliath keek naar beneden naar David. Maar
-David sprak met een kalm hart. Jij komt
+40
+00:03:31,867 --> 00:03:33,333
+Goliath keek naar beneden naar David.
 
-23
-00:03:39,000 --> 00:03:46,100
-met een zwaard en een speer, zei hij...
-maar ik kom in de naam van de Heer. De
+41
+00:03:34,267 --> 00:03:36,867
+Maar David sprak met een kalm hart.
 
-24
-00:03:46,100 --> 00:03:47,767
-strijd is van God.
+42
+00:03:37,767 --> 00:03:40,900
+Jij komt met een zwaard en een speer, zei
+hij...
 
-25
-00:03:50,767 --> 00:03:57,133
-Stille vallei nu... Rust overal. Rust
+43
+00:03:41,767 --> 00:03:43,933
+maar ik kom in de naam van de
+
+44
+00:03:44,767 --> 00:03:47,067
+Heer. De strijd is van God.
+
+45
+00:03:50,767 --> 00:03:52,300
+Stille vallei nu...
+
+46
+00:03:53,100 --> 00:03:54,000
+Rust overal. Rust
+
+47
+00:03:54,633 --> 00:03:56,433
 hier. Jij wordt vastgehouden.
 
-26
-00:04:00,133 --> 00:04:07,433
+48
+00:04:00,267 --> 00:04:03,567
 David deed één glad steentje in zijn
-slinger. Hij zwaaide hem zacht... en liet
+slinger.
 
-27
-00:04:07,433 --> 00:04:15,400
-los. Met de hulp van de Heer viel de lange
-man stil op de grond. De vallei werd stil.
+49
+00:04:04,400 --> 00:04:07,233
+Hij zwaaide hem zacht... en liet los. Met
 
-28
-00:04:15,400 --> 00:04:18,200
+50
+00:04:08,333 --> 00:04:09,300
+de hulp van de
+
+51
+00:04:09,767 --> 00:04:12,333
+Heer viel de lange man stil op de
+
+52
+00:04:13,267 --> 00:04:14,567
+grond. De vallei werd stil.
+
+53
+00:04:15,733 --> 00:04:17,567
 God had Zijn belofte gehouden.
 
-29
-00:04:21,200 --> 00:04:28,233
+54
+00:04:21,200 --> 00:04:23,433
 De mensen waren vol verwondering. Een
-herdersjongen... en de levende God.
 
-30
-00:04:28,233 --> 00:04:35,867
-Diezelfde God waakt vannacht over jou.
-Rust, kleintje. Jij bent veilig. De Heer
+55
+00:04:24,433 --> 00:04:25,267
+herdersjongen... en de
 
-31
-00:04:35,867 --> 00:04:37,033
+56
+00:04:25,867 --> 00:04:27,067
+levende God. Diezelfde
+
+57
+00:04:28,100 --> 00:04:30,667
+God waakt vannacht over jou. Rust,
+kleintje.
+
+58
+00:04:31,667 --> 00:04:31,833
+Jij
+
+59
+00:04:32,333 --> 00:04:32,833
+bent veilig.
+
+60
+00:04:33,300 --> 00:04:34,067
+De Heer
+
+61
+00:04:34,933 --> 00:04:36,300
 is dichtbij.
 
-32
-00:04:37,533 --> 00:05:00,133
+62
+00:04:37,533 --> 00:04:59,933
 Onze Vader in de hemel,
 Laat Uw naam heilig zijn.
 
-33
-00:05:00,133 --> 00:05:21,333
+63
+00:04:59,933 --> 00:05:20,933
 Laat Uw koninkrijk komen.
 Laat Uw wil gebeuren
 
-34
-00:05:21,333 --> 00:05:51,300
+64
+00:05:20,933 --> 00:05:50,833
 Op aarde zoals in de hemel.
 Geef ons vandaag ons dagelijks brood.
 
-35
-00:05:51,300 --> 00:06:23,100
+65
+00:05:50,833 --> 00:06:22,567
 En vergeef ons wat wij verkeerd doen,
 Zoals wij ook anderen vergeven.
 
-36
-00:06:23,100 --> 00:06:50,767
+66
+00:06:22,567 --> 00:06:50,100
 En breng ons niet in verzoeking,
 Maar red ons van het kwaad.
 
-37
-00:06:50,767 --> 00:07:35,000
-Want van U is het koninkrijk en de kracht en de heerlijkheid voor altijd. Amen.
-(Matteüs 6:9–13)
+67
+00:06:50,100 --> 00:07:27,000
+Want van U is het koninkrijk en de kracht en de heerlijkheid voor altijd. Amen. (Matteüs 6:9–13)
 
-38
+68
 00:07:31,000 --> 00:08:56,700
 Dit kleine lichtje van mij,
 
-39
+69
 00:08:56,700 --> 00:10:22,400
 Dat laat ik stralen.
 
-40
+70
 00:10:22,400 --> 00:11:48,100
 Dit kleine lichtje van mij,
 
-41
+71
 00:11:48,100 --> 00:13:13,800
 Dat laat ik stralen.
 
-42
+72
 00:13:13,800 --> 00:14:39,500
 Dit kleine lichtje van mij,
 
-43
+73
 00:14:39,500 --> 00:16:05,200
 Dat laat ik stralen.
 
-44
+74
 00:16:05,200 --> 00:17:31,000
 Laat het stralen, laat het stralen, laat het stralen.

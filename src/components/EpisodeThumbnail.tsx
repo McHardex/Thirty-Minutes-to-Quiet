@@ -8,12 +8,16 @@ import {
 } from "remotion";
 import {
   splitStoryHook,
+  THUMBNAIL_CREAM,
   THUMBNAIL_FONT_ITALIC,
   THUMBNAIL_FONT_REGULAR,
+  THUMBNAIL_GOLD,
   THUMBNAIL_HEIGHT,
-  THUMBNAIL_KIDS_SUBLINE,
+  THUMBNAIL_NAVY,
+  THUMBNAIL_PANEL_RATIO,
   THUMBNAIL_QUIET_MARK_ICON,
   THUMBNAIL_RITUAL_LABEL,
+  THUMBNAIL_TITLE_FONT_SIZE,
   THUMBNAIL_WIDTH,
 } from "../constants/thumbnail";
 
@@ -27,16 +31,14 @@ export type EpisodeThumbnailProps = {
 };
 
 const FONT_FAMILY = "TMQNewsreader";
+const PANEL_WIDTH = Math.round(THUMBNAIL_WIDTH * THUMBNAIL_PANEL_RATIO);
 
 /**
- * Daniel-bold YouTube thumbnail (1920×1080).
- * Fixed: left navy wash, ritual label, kids age subline, QuietMark icon only.
- * Swap: artPath + storyHook.
+ * Slim-panel v2 YouTube thumbnail (1920×1080).
+ * ~28% navy left panel + QUIET HALF-HOUR + ~140px title + QuietMark.
+ * No “Christian bedtime for kids” subline. Kid-friendly cartoon art on the right.
  */
-const CHRISTMAS_SLUG = "ep-05-baby-jesus-and-the-three-gifts";
-
 export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
-  slug,
   artPath,
   storyHook,
 }) => {
@@ -82,128 +84,66 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
   }, [handle]);
 
   const { line1, line2 } = splitStoryHook(storyHook);
-  if (slug === CHRISTMAS_SLUG) {
-    return (
-      <AbsoluteFill
-        style={{
-          width: THUMBNAIL_WIDTH,
-          height: THUMBNAIL_HEIGHT,
-          backgroundColor: "#7EC8E3",
-          overflow: "hidden",
-          opacity: fontsReady ? 1 : 0,
-        }}
-      >
-        <Img
-          src={staticFile(artPath)}
-          style={{
-            position: "absolute",
-            width: "188%",
-            height: "142%",
-            left: "-78%",
-            top: "-2%",
-            objectFit: "cover",
-            objectPosition: "right center",
-            filter: "brightness(1.32) saturate(1.16)",
-          }}
-        />
-        <AbsoluteFill
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(126,200,227,0.62) 0%, rgba(126,200,227,0.18) 18%, rgba(126,200,227,0) 40%, rgba(232,176,64,0) 62%, rgba(232,176,64,0.38) 100%)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: 44,
-            left: 56,
-            backgroundColor: "#F7F3E8",
-            color: "#111111",
-            fontFamily: FONT_FAMILY,
-            fontWeight: 700,
-            fontSize: 32,
-            letterSpacing: "0.02em",
-            lineHeight: 1,
-            padding: "14px 22px",
-            borderRadius: 999,
-          }}
-        >
-          3 Wise Men • 3 Gifts
-        </div>
-        <div
-          style={{
-            position: "absolute",
-            left: 56,
-            bottom: 72,
-            maxWidth: 1500,
-            backgroundColor: "#F7F3E8",
-            padding: "22px 36px 26px",
-            borderRadius: 12,
-          }}
-        >
-          <p
-            style={{
-              margin: 0,
-              color: "#111111",
-              fontFamily: FONT_FAMILY,
-              fontWeight: 700,
-              fontSize: 92,
-              letterSpacing: "0.01em",
-              lineHeight: 0.95,
-              textTransform: "uppercase",
-            }}
-          >
-            Baby Jesus is born
-          </p>
-        </div>
-      </AbsoluteFill>
-    );
-  }
+  const titleSize =
+    line1.length + (line2?.length ?? 0) > 28
+      ? Math.round(THUMBNAIL_TITLE_FONT_SIZE * 0.82)
+      : THUMBNAIL_TITLE_FONT_SIZE;
 
   return (
     <AbsoluteFill
       style={{
         width: THUMBNAIL_WIDTH,
         height: THUMBNAIL_HEIGHT,
-        backgroundColor: "#7EC8E3",
+        backgroundColor: THUMBNAIL_NAVY,
         overflow: "hidden",
         opacity: fontsReady ? 1 : 0,
       }}
     >
-      {/* Right-weighted story art (~62% focal) */}
+      {/* Story art — right ~72% */}
       <Img
         src={staticFile(artPath)}
         style={{
           position: "absolute",
-          inset: 0,
-          width: "100%",
+          left: PANEL_WIDTH,
+          top: 0,
+          width: THUMBNAIL_WIDTH - PANEL_WIDTH,
           height: "100%",
           objectFit: "cover",
-          objectPosition: "62% center",
+          objectPosition: "center center",
         }}
       />
 
-      {/* Bright sky-blue field on the left. The night plate stays on the right. */}
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(90deg, #7EC8E3 0%, #7EC8E3 34%, rgba(126,200,227,0.92) 46%, rgba(232,184,92,0.28) 62%, rgba(232,184,92,0) 78%)",
-        }}
-      />
-      <AbsoluteFill
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(255,244,214,0) 62%, rgba(232,184,92,0.72) 100%)",
-        }}
-      />
-
-      {/* Type stack — left column */}
+      {/* Slim navy panel */}
       <div
         style={{
           position: "absolute",
-          left: 148,
-          top: 168,
-          right: 720,
+          left: 0,
+          top: 0,
+          width: PANEL_WIDTH,
+          height: "100%",
+          backgroundColor: THUMBNAIL_NAVY,
+        }}
+      />
+
+      {/* Soft edge blend into art */}
+      <div
+        style={{
+          position: "absolute",
+          left: PANEL_WIDTH - 24,
+          top: 0,
+          width: 48,
+          height: "100%",
+          background: `linear-gradient(90deg, ${THUMBNAIL_NAVY} 0%, rgba(11,16,38,0) 100%)`,
+        }}
+      />
+
+      {/* Type stack on panel */}
+      <div
+        style={{
+          position: "absolute",
+          left: 36,
+          top: 56,
+          width: PANEL_WIDTH - 72,
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
@@ -213,11 +153,11 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
         <p
           style={{
             margin: 0,
-            color: "#0B1026",
+            color: THUMBNAIL_GOLD,
             fontFamily: FONT_FAMILY,
-            fontSize: 22,
+            fontSize: 20,
             fontWeight: 400,
-            letterSpacing: "0.28em",
+            letterSpacing: "0.22em",
             textTransform: "uppercase",
             lineHeight: 1.2,
           }}
@@ -227,23 +167,21 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
 
         <div
           style={{
-            marginTop: 36,
+            marginTop: 40,
             display: "flex",
             flexDirection: "column",
-            backgroundColor: "#F7F3E8",
-            padding: "18px 28px 22px",
-            borderRadius: 12,
+            gap: 4,
           }}
         >
           <p
             style={{
               margin: 0,
-              color: "#111111",
+              color: THUMBNAIL_CREAM,
               fontFamily: FONT_FAMILY,
-              fontSize: 84,
+              fontSize: titleSize,
               fontWeight: 700,
               lineHeight: 1.02,
-              letterSpacing: "-0.01em",
+              letterSpacing: "-0.02em",
             }}
           >
             {line1}
@@ -251,46 +189,31 @@ export const EpisodeThumbnail: React.FC<EpisodeThumbnailProps> = ({
           {line2 ? (
             <p
               style={{
-                margin: "4px 0 0",
-                color: "#111111",
+                margin: 0,
+                color: THUMBNAIL_GOLD,
                 fontFamily: FONT_FAMILY,
-                fontSize: 84,
+                fontSize: titleSize,
                 fontWeight: 700,
+                fontStyle: "italic",
                 lineHeight: 1.02,
-                letterSpacing: "-0.01em",
+                letterSpacing: "-0.02em",
               }}
             >
               {line2}
             </p>
           ) : null}
         </div>
-
-        <p
-          style={{
-            margin: "28px 0 0",
-            color: "#0B1026",
-            fontFamily: FONT_FAMILY,
-            fontSize: 18,
-            fontWeight: 400,
-            letterSpacing: "0.22em",
-            textTransform: "uppercase",
-            lineHeight: 1.3,
-            opacity: 0.92,
-          }}
-        >
-          {THUMBNAIL_KIDS_SUBLINE}
-        </p>
       </div>
 
-      {/* QuietMark — icon only, bottom-left, no circle / no word */}
+      {/* QuietMark — icon only, bottom of navy panel */}
       <Img
         src={staticFile(THUMBNAIL_QUIET_MARK_ICON)}
         style={{
           position: "absolute",
-          left: 148,
-          bottom: 72,
-          width: 88,
-          height: 88,
+          left: 36,
+          bottom: 48,
+          width: 72,
+          height: 72,
           objectFit: "contain",
         }}
       />

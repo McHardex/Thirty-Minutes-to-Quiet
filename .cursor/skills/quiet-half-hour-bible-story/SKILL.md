@@ -14,8 +14,9 @@ description: >-
 
 - **Channel:** Thirty Minutes to Quiet
 - **Ritual:** the Quiet Half-Hour
-- **Category:** 30-minute Christian bedtime *routine* (never lead with “Bible bedtime stories”)
-- YouTube title formula (packaging, not spoken copy; long video and Short): `[Story hook] · Christian bedtime for kids`
+- **Category:** 30-minute Christian bedtime *routine* (search-first titles in `youtubeMeta.ts` — match live strings word for word)
+- YouTube packaging (not spoken copy): Shorts title = long-form title; no verse tags; one video = `quiet-half-hour.mp4` + `story-short.mp4` only
+- **Future eps (ep-06+):** Jonah retention — continuous story, no plot-free interludes / mid-story cue, payoff by ~3:00, narration ~150–190s. Do not rewrite ep-01–05 timelines.
 - After story/VO changes, regenerate the upload pack: `npm run captions:build -- <slug>`
 
 ## Scope

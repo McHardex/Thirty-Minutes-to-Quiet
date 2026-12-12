@@ -9,7 +9,7 @@ import {
  * Quiet Half-Hour (Thirty Minutes to Quiet) — 30-minute Christian bedtime routine.
  * Longer, more detailed Genesis retelling (exception to shorter episode stories).
  * Multi-reader: narrator (af_heart) + God lines (am_fenrir, bold masculine).
- * YouTube title: Noah and the Big Boat · Christian bedtime for kids
+ * YouTube title: Noah's Ark | Christian Bedtime Stories for Kids — 30-Minute Bedtime Prayer & Lullaby
  * alsoSearchedAs: Noah's Ark (description only; title stays the child name)
  * Sleep hymn: Jesus Loves Me (lullabyVariation 1).
  * No asides. Silent mid cue. One goodnight at the very end only.

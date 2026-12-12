@@ -8,7 +8,7 @@ export default scaffoldEpisode({
   reference: "Genesis 37 (NKJV)",
   verse:
     "Now Israel loved Joseph more than all his children, because he was the son of his old age. Also he made him a tunic of many colors.",
-  hook: "Joseph's brothers are unkind, and God stays with Joseph.",
+  hook: "Joseph colourful coat",
   nlTitle: "Jozef en de veelkleurige jas",
   part1: [
     "Joseph had a father who loved him. His father gave him a coat of many colours.",

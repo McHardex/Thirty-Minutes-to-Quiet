@@ -8,7 +8,7 @@ export default scaffoldEpisode({
   reference: "Daniel 6 (NKJV)",
   verse:
     "So Daniel was taken up out of the den, and no injury whatever was found on him, because he believed in his God.",
-  hook: "Daniel prays, and God keeps him safe with the lions.",
+  hook: "Daniel and the lions",
   nlTitle: "Daniël en de leeuwenkuil",
   part1: [
     "Daniel loved God. Every day he prayed by his window. He did not hide it.",

@@ -12,7 +12,6 @@ import {
   THUMBNAIL_FONT_REGULAR,
   THUMBNAIL_GOLD,
   THUMBNAIL_HEIGHT,
-  THUMBNAIL_KIDS_SUBLINE,
   THUMBNAIL_NAVY,
   THUMBNAIL_QUIET_MARK_ICON,
   THUMBNAIL_RITUAL_LABEL,
@@ -232,22 +231,6 @@ export const TrailerThumbnail: React.FC<TrailerThumbnailProps> = ({
 
         <p
           style={{
-            margin: "22px 0 0",
-            color: THUMBNAIL_GOLD,
-            fontFamily: FONT_FAMILY,
-            fontSize: 18,
-            fontWeight: 400,
-            letterSpacing: "0.22em",
-            textTransform: "uppercase",
-            lineHeight: 1.3,
-            opacity: 0.92,
-          }}
-        >
-          {THUMBNAIL_KIDS_SUBLINE}
-        </p>
-
-        <p
-          style={{
             margin: "26px 0 0",
             color: THUMBNAIL_CREAM,
             fontFamily: FONT_FAMILY,
@@ -258,9 +241,9 @@ export const TrailerThumbnail: React.FC<TrailerThumbnailProps> = ({
             opacity: 0.9,
           }}
         >
-          Channel trailer
+          30-minute Christian bedtime routine
           <span style={{ color: THUMBNAIL_GOLD }}> · </span>
-          story, prayer, night song
+          story, prayer, lullaby
         </p>
       </div>
 

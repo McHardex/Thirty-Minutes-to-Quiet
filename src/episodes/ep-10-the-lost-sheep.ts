@@ -8,7 +8,7 @@ export default scaffoldEpisode({
   reference: "Luke 15 (NKJV)",
   verse:
     "What man of you, having a hundred sheep, if he loses one of them, does not leave the ninety-nine in the wilderness, and go after the one which is lost until he finds it?",
-  hook: "The shepherd goes out to find the one sheep.",
+  hook: "The lost sheep",
   nlTitle: "Het verloren schaap",
   part1: [
     "A shepherd had one hundred sheep. He knew every one.",

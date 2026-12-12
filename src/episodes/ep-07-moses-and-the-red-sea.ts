@@ -8,7 +8,7 @@ export default scaffoldEpisode({
   reference: "Exodus 14:14 (NKJV)",
   verse:
     "The LORD will fight for you, and you shall hold your peace.",
-  hook: "God opens a path through the sea.",
+  hook: "Moses Red Sea",
   nlTitle: "Mozes en de Rode Zee",
   youtubeTags: [
     "Moses and the Red Sea",
