@@ -110,13 +110,24 @@ npm run episode:render -- ep-XX-<slug> --test
 
 Pack `thumbnail.png` is the Daniel-bold compose, not a QuietHalfHour title-card still.
 
+### Expected outputs (one story = two videos)
+
+Register `QuietHalfHour-ep-XX-<slug>` and `ParentShort-ep-XX-<slug>` in `Root.tsx`. Full `episode:render` (without `--test` / `--skip-shorts`) must produce **only**:
+
+1. `out/<slug>/main/quiet-half-hour.mp4` — full 30:00 Quiet Half-Hour (do not change timeline/music/captions)
+2. `out/<slug>/shorts/parent-short.mp4` — parent Short only
+3. Non-video: `main/thumbnail.png`, `main/youtube-meta.txt`, `main/en.srt`, `main/nl.srt`
+
+Do **not** render, generate, or document `main/story-first.mp4` (Version A) or `shorts/story-short.mp4` (kids Short). Those are dropped.
+
 ## 5. Done checklist
 
 - [ ] Module path + slug match
 - [ ] Story text follows ages 3–8 sensory / lulling rules
 - [ ] Spoken lines use breathing punctuation (`...`, commas)
 - [ ] `nl.storyPart1` / `nl.storyPart2` lengths match English beats
-- [ ] Registry upserted once
+- [ ] Registry upserted once (QuietHalfHour + ParentShort)
 - [ ] Narration + full upload-pack text generated (`youtube-meta`, SRTs, thumbnail brief)
-- [ ] Title matches `[Story hook] · Christian bedtime for kids` on the long video and the Short
+- [ ] Title matches `[Story hook] · Christian bedtime for kids` on the long video
 - [ ] Thumbnail: asked user for art direction before any image gen (or skipped gen)
+- [ ] Outputs are only quiet-half-hour.mp4 + parent-short.mp4 (no story-first / story-short)

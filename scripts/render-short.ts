@@ -1,46 +1,38 @@
 /**
- * Render the native 9:16 story Short for an episode (no long-form re-encode).
+ * Render the parent-facing Short for an episode (9:16).
  *
- * Builds full-bleed vertical plates + VO + QuietMark CTA. Writes:
- *   out/<slug>/shorts/story-short.mp4
- *   out/<slug>/shorts/youtube-meta.txt
+ * Writes:
+ *   out/<slug>/shorts/parent-short.mp4
  *
- * Also regenerates public/episodes/<slug>/shorts-meta.txt + shorts-window.json.
+ * One story = one Short. Do not render story-short.mp4 (kids Short) or
+ * story-first.mp4 (Version A). Those outputs are dropped.
  *
  * Usage (chat: “Render short for episode <slug>”):
  *   npm run shorts:render -- ep-01-peace-be-still
  */
 import { spawnSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  unlinkSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, unlinkSync } from "node:fs";
 import path from "node:path";
-import { EPISODE_MODULES, getEpisodeModuleBySlug } from "../src/episodes";
 import {
-  SHORTS_CTA_SEC_DEFAULT,
-  buildEpisodeShortsPack,
-  listShortsBeats,
-  shortsVerticalPlatePath,
-  storyShortCompositionId,
-  windowFromShortsBeats,
-} from "../src/timeline/shortsMeta";
+  PARENT_SHORT_COMPOSITION_ID_PREFIX,
+  parentShortCompositionId,
+} from "../src/compositions/ParentRoutineShort";
+import { EPISODE_MODULES, getEpisodeModuleBySlug } from "../src/episodes";
+import { buildYoutubeTitle } from "../src/timeline/youtubeMeta";
 import {
   COMPOSITION_ID_PREFIX,
+  type EpisodeConfig,
   type EpisodeModule,
 } from "../src/types/episode";
-import { loadNarrationDurations } from "../src/utils/loadNarrationDurations";
 import { outPackPaths } from "../src/utils/outPackPaths";
 
 const ROOT = process.cwd();
-const PUBLIC_EPISODES = path.join(ROOT, "public", "episodes");
 const OUT_ROOT = path.join(ROOT, "out");
 
 const stripCompositionPrefix = (raw: string): string => {
   for (const prefix of [
     `${COMPOSITION_ID_PREFIX}-`,
+    `${PARENT_SHORT_COMPOSITION_ID_PREFIX}-`,
     "StoryShort-",
     "NightDevotional-",
   ]) {
@@ -58,9 +50,9 @@ const usage = (): never => {
       "",
       "Examples:",
       "  npm run shorts:render -- ep-01-peace-be-still",
-      "  npm run shorts:render -- StoryShort-ep-01-peace-be-still",
+      "  npm run shorts:render -- ParentShort-ep-01-peace-be-still",
       "",
-      "Native 9:16 Short from story plates + VO (no long-form MP4 required).",
+      "Parent-facing 9:16 Short only (not the kids story Short).",
       "",
       "Registered slugs:",
       ...EPISODE_MODULES.map((m) => `  - ${m.slug}`),
@@ -121,45 +113,24 @@ const runRemotion = (args: string[]): void => {
   }
 };
 
-const writeShortsMeta = (
-  mod: EpisodeModule,
-): { window: { startSec: number; endSec: number }; metaText: string } => {
-  const slug = mod.slug;
-  const publicDir = path.join(PUBLIC_EPISODES, slug);
-  mkdirSync(publicDir, { recursive: true });
+/** First segment of the search title (before "|"), else episode.title. */
+const parentStoryTitle = (episode: EpisodeConfig): string => {
+  const beforePipe = buildYoutubeTitle(episode).split("|")[0]?.trim();
+  return beforePipe && beforePipe.length > 0 ? beforePipe : episode.title;
+};
 
-  const narration = loadNarrationDurations(slug);
-  const beats = listShortsBeats(mod.episode, narration).map((beat) => {
-    const vertical = shortsVerticalPlatePath(beat.imagePath);
-    const abs = path.join(ROOT, "public", vertical);
-    return existsSync(abs) ? { ...beat, imagePath: vertical } : beat;
-  });
-  const pack = buildEpisodeShortsPack(
-    mod.episode,
-    narration,
-    SHORTS_CTA_SEC_DEFAULT,
+const parentImagePath = (episode: EpisodeConfig): string => {
+  const twilight = episode.atmosphere.twilight.trim();
+  if (twilight) {
+    return twilight;
+  }
+  const first = episode.storyPart1[0]?.imagePath?.trim();
+  if (first) {
+    return first;
+  }
+  throw new Error(
+    `No atmosphere.twilight or story plate for parent Short (${episode.title})`,
   );
-  const window =
-    windowFromShortsBeats(mod.episode, narration, beats) ?? pack.window;
-
-  writeFileSync(path.join(publicDir, "shorts-meta.txt"), pack.metaText, "utf8");
-  writeFileSync(
-    path.join(publicDir, "shorts-window.json"),
-    JSON.stringify(
-      {
-        startSec: window.startSec,
-        endSec: window.endSec,
-        ctaSec: SHORTS_CTA_SEC_DEFAULT,
-        beats: beats.map((b) => b.id),
-        note: "Native vertical Short — resolve beats (not a long-form crop)",
-      },
-      null,
-      2,
-    ) + "\n",
-    "utf8",
-  );
-
-  return { window, metaText: pack.metaText };
 };
 
 const main = (): void => {
@@ -170,32 +141,18 @@ const main = (): void => {
 
   const mod = resolveModule(args[0]!);
   const slug = mod.slug;
-  const compositionId = storyShortCompositionId(slug);
+  const compositionId = parentShortCompositionId(slug);
   const pack = outPackPaths(OUT_ROOT, slug);
-
-  const { window, metaText } = writeShortsMeta(mod);
   mkdirSync(pack.shortsDir, { recursive: true });
-  writeFileSync(pack.shortsMeta, metaText, "utf8");
-
-  // Drop legacy extract staging if present.
-  const legacySource = path.join(
-    PUBLIC_EPISODES,
-    slug,
-    "_short-source.mp4",
-  );
-  if (existsSync(legacySource)) {
-    unlinkSync(legacySource);
-  }
 
   const props = {
-    slug,
-    hook: mod.episode.title,
-    window,
-    ctaSec: SHORTS_CTA_SEC_DEFAULT,
+    storyTitle: parentStoryTitle(mod.episode),
+    imagePath: parentImagePath(mod.episode),
+    musicAvailable: false,
   };
 
   console.log(
-    `Rendering native vertical Short (${window.startSec.toFixed(1)}s → ${window.endSec.toFixed(1)}s resolve beats)…`,
+    `Rendering parent Short (${props.storyTitle}) → ${pack.shortsVideo}…`,
   );
 
   runRemotion([
@@ -209,25 +166,21 @@ const main = (): void => {
     `--props=${JSON.stringify(props)}`,
   ]);
 
+  // Drop legacy kids Short / Version A filenames if still present.
   for (const legacy of [
+    path.join(pack.shortsDir, "story-short.mp4"),
     path.join(pack.shortsDir, `${slug}-story-short.mp4`),
     path.join(pack.shortsDir, "shorts-meta.txt"),
+    path.join(pack.mainDir, "story-first.mp4"),
   ]) {
-    if (
-      existsSync(legacy) &&
-      legacy !== pack.shortsVideo &&
-      legacy !== pack.shortsMeta
-    ) {
+    if (existsSync(legacy)) {
       unlinkSync(legacy);
+      console.log(`Removed dropped output: ${legacy}`);
     }
   }
 
-  console.log("\nShorts pack ready:");
+  console.log("\nParent Short ready:");
   console.log(`  ${pack.shortsVideo}`);
-  console.log(`  ${pack.shortsMeta}`);
-  console.log(
-    `  window ${window.startSec.toFixed(2)}s → ${window.endSec.toFixed(2)}s + ${SHORTS_CTA_SEC_DEFAULT}s CTA`,
-  );
 };
 
 main();

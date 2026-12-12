@@ -6,6 +6,10 @@ import { MASTER_AUDIO_PATHS } from "../types/episode";
 export const PARENT_SHORT_FPS = 30;
 export const PARENT_SHORT_SEC = 40;
 export const PARENT_SHORT_FRAMES = PARENT_SHORT_SEC * PARENT_SHORT_FPS;
+export const PARENT_SHORT_COMPOSITION_ID_PREFIX = "ParentShort";
+
+export const parentShortCompositionId = (slug: string): string =>
+  `${PARENT_SHORT_COMPOSITION_ID_PREFIX}-${slug}`;
 
 export type ParentRoutineShortProps = {
   storyTitle: string;

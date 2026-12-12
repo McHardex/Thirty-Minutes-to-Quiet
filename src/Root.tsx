@@ -18,22 +18,10 @@ import {
   type ChannelTrailerProps,
 } from "./compositions/ChannelTrailer";
 import {
-  SHORTS_HOOK_SEC,
-  SHORTS_READ_GAP_SEC,
-  StoryShort,
-  emptyShortsBeat,
-  type StoryShortProps,
-} from "./compositions/StoryShort";
-import {
-  StoryFirstCut,
-  type StoryFirstCutProps,
-} from "./compositions/StoryFirstCut";
-import {
   PARENT_SHORT_FRAMES,
   ParentRoutineShort,
   type ParentRoutineShortProps,
 } from "./compositions/ParentRoutineShort";
-import { planStoryFirst } from "./timeline/storyFirstPlan";
 import {
   CHANNEL_TRAILER_FRAMES,
   CHANNEL_TRAILER_HEIGHT,
@@ -51,7 +39,6 @@ import {
   PRAYER_DURATION_SEC,
   PRAYER_TRACK_DURATION_SEC,
   TOTAL_DURATION_SEC,
-  VO_LEAD_IN_SEC,
   WIDTH,
 } from "./constants/timeline";
 import { getEpisodeModuleBySlug } from "./episodes";
@@ -60,18 +47,7 @@ import {
   type AudioAvailability,
   type QuietHalfHourProps,
 } from "./QuietHalfHour";
-import {
-  SHORTS_CTA_SEC_DEFAULT,
-  SHORTS_HEIGHT,
-  SHORTS_WIDTH,
-  listShortsBeats,
-  resolveStoryShortWindow,
-  shortsStoryFramesAfterCrossfades,
-  shortsVerticalPlatePath,
-  storyShortDurationInFrames,
-  windowFromShortsBeats,
-} from "./timeline/shortsMeta";
-import { storyPartCaptionKey } from "./types/wordCaptions";
+import { SHORTS_HEIGHT, SHORTS_WIDTH } from "./timeline/shortsMeta";
 import {
   MASTER_AUDIO_PATHS,
   getQuietHalfHourDurationInFrames,
@@ -284,87 +260,6 @@ const channelTrailerCalculateMetadata: CalculateMetadataFunction<
     prayerAvailable: publicMediaExists(MASTER_AUDIO_PATHS.prayer),
   },
 });
-
-const storyShortCalculateMetadata: CalculateMetadataFunction<
-  StoryShortProps
-> = async ({ props }) => {
-  const episode = resolveEpisodeOrThrow(props.slug);
-  const [narration, wordCaptions] = await Promise.all([
-    fetchNarrationDurations(props.slug),
-    fetchWordCaptions(props.slug),
-  ]);
-  const scenes = wordCaptions?.scenes ?? null;
-  const beats = listShortsBeats(episode, narration).map((beat) => {
-    const vertical = shortsVerticalPlatePath(beat.imagePath);
-    return {
-      ...beat,
-      // Prefer true 9:16 Shorts plates when present — full-bleed like long-form.
-      imagePath: publicMediaExists(vertical) ? vertical : beat.imagePath,
-      captions: scenes?.[storyPartCaptionKey(2, beat.beatIndex)] ?? [],
-    };
-  });
-  const readGapSec = SHORTS_HOOK_SEC + SHORTS_READ_GAP_SEC - VO_LEAD_IN_SEC;
-  if (beats.length > 0 && readGapSec > 0) {
-    beats[0] = {
-      ...beats[0]!,
-      durationSec: beats[0]!.durationSec + readGapSec,
-    };
-  }
-  const fromBeats = windowFromShortsBeats(episode, narration, beats);
-  const window =
-    fromBeats ?? resolveStoryShortWindow(episode, narration);
-  const ctaSec =
-    typeof props.ctaSec === "number" && props.ctaSec > 0
-      ? props.ctaSec
-      : SHORTS_CTA_SEC_DEFAULT;
-  const storyFrames = shortsStoryFramesAfterCrossfades(
-    beats.map((b) => b.durationSec),
-    FPS,
-  );
-  const bedPath =
-    episode.shorts?.bedPath?.trim() || resolveSleepLullabyPath(episode);
-  const bedAvailable = publicMediaExists(bedPath);
-
-  return {
-    durationInFrames: storyShortDurationInFrames(storyFrames, ctaSec, FPS),
-    fps: FPS,
-    width: SHORTS_WIDTH,
-    height: SHORTS_HEIGHT,
-    props: {
-      ...props,
-      hook: props.hook.trim().length > 0 ? props.hook : episode.title,
-      window,
-      ctaSec,
-      beats,
-      bedPath,
-      bedAvailable,
-    },
-  };
-};
-
-const storyFirstCalculateMetadata: CalculateMetadataFunction<
-  StoryFirstCutProps
-> = async ({ props }) => {
-  const mod = getEpisodeModuleBySlug(props.slug);
-  if (!mod) {
-    throw new Error(`Unknown episode slug: ${props.slug}`);
-  }
-  const narration = await fetchNarrationDurations(props.slug);
-  const plan = planStoryFirst(props.slug, mod.episode, narration);
-  return {
-    durationInFrames: plan.totalFrames,
-    fps: FPS,
-    width: WIDTH,
-    height: HEIGHT,
-    props: {
-      ...props,
-      plan,
-      introAvailable: publicMediaExists(MASTER_AUDIO_PATHS.intro),
-      prayerAvailable: publicMediaExists(MASTER_AUDIO_PATHS.prayer),
-      songAvailable: publicMediaExists(plan.songPath),
-    },
-  };
-};
 
 const parentShortCalculateMetadata: CalculateMetadataFunction<
   ParentRoutineShortProps
@@ -791,7 +686,7 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={thumbnailCalculateMetadata}
       />
       {/*
-        Native 9:16 story Short — full-bleed plates + VO (not a long-form crop).
+        Parent Short only (9:16). Kids story-short and Version A story-first are dropped.
         Render: npm run shorts:render -- <slug>
       */}
       <Composition
@@ -829,124 +724,60 @@ export const RemotionRoot: React.FC = () => {
         } satisfies TrailerCoverVerticalProps}
       />
       <Composition
-        id="StoryShort-ep-01-peace-be-still"
-        component={StoryShort}
-        durationInFrames={Math.round(44 * FPS)}
+        id="ParentShort-ep-01-peace-be-still"
+        component={ParentRoutineShort}
+        durationInFrames={PARENT_SHORT_FRAMES}
         fps={FPS}
         width={SHORTS_WIDTH}
         height={SHORTS_HEIGHT}
         defaultProps={{
-          slug: "ep-01-peace-be-still",
-          hook: "Peace, Be Still",
-          window: { startSec: 193, endSec: 224 },
-          ctaSec: 5,
-          beats: [emptyShortsBeat()],
-          bedPath: "assets/master/lullaby-1.mp3",
-          bedAvailable: false,
+          storyTitle: "Jesus Calms the Storm",
+          imagePath: "episodes/ep01/images/atmosphere-twilight.jpg",
+          musicAvailable: false,
         }}
-        calculateMetadata={storyShortCalculateMetadata}
+        calculateMetadata={parentShortCalculateMetadata}
       />
       <Composition
-        id="StoryShort-ep-02-david-and-goliath"
-        component={StoryShort}
-        durationInFrames={Math.round(44 * FPS)}
+        id="ParentShort-ep-02-david-and-goliath"
+        component={ParentRoutineShort}
+        durationInFrames={PARENT_SHORT_FRAMES}
         fps={FPS}
         width={SHORTS_WIDTH}
         height={SHORTS_HEIGHT}
         defaultProps={{
-          slug: "ep-02-david-and-goliath",
-          hook: "David and Goliath",
-          window: { startSec: 0, endSec: 40 },
-          ctaSec: 5,
-          beats: [emptyShortsBeat()],
-          bedPath: "assets/master/lullaby-2.mp3",
-          bedAvailable: false,
+          storyTitle: "David and Goliath",
+          imagePath: "episodes/ep02/images/atmosphere-twilight.jpg",
+          musicAvailable: false,
         }}
-        calculateMetadata={storyShortCalculateMetadata}
+        calculateMetadata={parentShortCalculateMetadata}
       />
       <Composition
-        id="StoryShort-ep-03-jonah-and-the-big-fish"
-        component={StoryShort}
-        durationInFrames={Math.round(44 * FPS)}
+        id="ParentShort-ep-03-jonah-and-the-big-fish"
+        component={ParentRoutineShort}
+        durationInFrames={PARENT_SHORT_FRAMES}
         fps={FPS}
         width={SHORTS_WIDTH}
         height={SHORTS_HEIGHT}
         defaultProps={{
-          slug: "ep-03-jonah-and-the-big-fish",
-          hook: "Jonah and the Big Fish",
-          window: { startSec: 0, endSec: 40 },
-          ctaSec: 5,
-          beats: [emptyShortsBeat()],
-          bedPath: "assets/master/lullaby-3.mp3",
-          bedAvailable: false,
+          storyTitle: "Jonah and the Big Fish",
+          imagePath: "episodes/ep03/images/atmosphere-twilight.jpg",
+          musicAvailable: false,
         }}
-        calculateMetadata={storyShortCalculateMetadata}
+        calculateMetadata={parentShortCalculateMetadata}
       />
       <Composition
-        id="StoryShort-ep-04-noah-and-the-big-boat"
-        component={StoryShort}
-        durationInFrames={Math.round(44 * FPS)}
+        id="ParentShort-ep-04-noah-and-the-big-boat"
+        component={ParentRoutineShort}
+        durationInFrames={PARENT_SHORT_FRAMES}
         fps={FPS}
         width={SHORTS_WIDTH}
         height={SHORTS_HEIGHT}
         defaultProps={{
-          slug: "ep-04-noah-and-the-big-boat",
-          hook: "Noah and the Big Boat",
-          window: { startSec: 0, endSec: 40 },
-          ctaSec: 5,
-          beats: [emptyShortsBeat()],
-          bedPath: "assets/master/lullaby-1.mp3",
-          bedAvailable: false,
+          storyTitle: "Noah's Ark",
+          imagePath: "episodes/ep04/images/atmosphere-twilight.jpg",
+          musicAvailable: false,
         }}
-        calculateMetadata={storyShortCalculateMetadata}
-      />
-      <Composition
-        id="StoryShort-ep-05-baby-jesus-and-the-three-gifts"
-        component={StoryShort}
-        durationInFrames={Math.round(44 * FPS)}
-        fps={FPS}
-        width={SHORTS_WIDTH}
-        height={SHORTS_HEIGHT}
-        defaultProps={{
-          slug: "ep-05-baby-jesus-and-the-three-gifts",
-          hook: "Baby Jesus and the Three Gifts",
-          window: { startSec: 0, endSec: 40 },
-          ctaSec: 5,
-          beats: [emptyShortsBeat()],
-          bedPath:
-            "episodes/ep-05-baby-jesus-and-the-three-gifts/audio/mary-did-you-know-4.mp3",
-          bedAvailable: false,
-        }}
-        calculateMetadata={storyShortCalculateMetadata}
-      />
-      <Composition
-        id="StoryFirst-ep-05-baby-jesus-and-the-three-gifts"
-        component={StoryFirstCut}
-        durationInFrames={Math.round(10 * 60 * FPS)}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-        defaultProps={{
-          slug: "ep-05-baby-jesus-and-the-three-gifts",
-          plan: {
-            quietFrames: 30 * FPS,
-            beats: [],
-            prayerFrames: 60 * FPS,
-            songFrames: 120 * FPS,
-            totalFrames: 10 * 60 * FPS,
-            storyStartFrame: 30 * FPS,
-            watchNextFrame: 9 * 60 * FPS,
-            watchNextTitle:
-              "The Birth of Jesus | Baby Jesus and the Three Wise Men — Christmas Bedtime Story for Kids",
-            songPath:
-              "episodes/ep-05-baby-jesus-and-the-three-gifts/audio/mary-did-you-know-1.mp3",
-            songTitle: "Mary Did You Know",
-          },
-          introAvailable: false,
-          prayerAvailable: false,
-          songAvailable: false,
-        }}
-        calculateMetadata={storyFirstCalculateMetadata}
+        calculateMetadata={parentShortCalculateMetadata}
       />
       <Composition
         id="ParentShort-ep-05-baby-jesus-and-the-three-gifts"

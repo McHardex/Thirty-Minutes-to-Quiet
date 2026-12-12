@@ -83,17 +83,19 @@ or:
 Full render QuietHalfHour-ep-02-david-and-goliath
 ```
 
-Agent runs `npm run episode:render -- <slug>` → `out/<slug>/main/` (30:00 + long-form pack) **and** `out/<slug>/shorts/` (story Short + Shorts meta). Takes a while; leave the chat running.
+Agent runs `npm run episode:render -- <slug>` → `out/<slug>/main/` (30:00 + long-form pack) **and** `out/<slug>/shorts/parent-short.mp4` (parent Short only). Takes a while; leave the chat running.
 
-### Story Short only (existing episodes, no 30:00 re-encode)
+One story = two videos only: `quiet-half-hour.mp4` + `parent-short.mp4`. Do **not** render `story-first.mp4` or `story-short.mp4`.
 
-Needs an existing main video. Just ask in chat — agent runs Shorts render (meta is written with it):
+### Parent Short only (existing episodes, no 30:00 re-encode)
+
+Ask in chat — agent runs the parent Short render:
 
 ```
 Render short for episode ep-01-peace-be-still
 ```
 
-→ `out/<slug>/shorts/story-short.mp4` + `youtube-meta.txt`
+→ `out/<slug>/shorts/parent-short.mp4`
 
 Smoke test only (~30s long-form, still composes brand thumb; skips Short):
 
@@ -107,7 +109,7 @@ Test render ep-02-david-and-goliath
 | --- | --- |
 | Re-narrate ep-02… | `npm run episode:narrate -- <slug>` |
 | Rebuild captions for ep-02… | `npm run captions:build -- <slug>` |
-| Render short for episode ep-01… | `npm run shorts:render -- <slug>` (video + Shorts meta) |
+| Render short for episode ep-01… | `npm run shorts:render -- <slug>` (parent Short only) |
 | Compose thumbnail for ep-02… | `npm run episode:thumbnail -- <slug>` (needs `thumbnail-art.png`) |
 
 ---
@@ -124,7 +126,7 @@ Test render ep-02-david-and-goliath
 | Liked thumb system example | `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` |
 | Episode thumb art plate | `public/episodes/<slug>/thumbnail-art.png` (curated; ask before generating) |
 | Channel About / banner tagline | `docs/channel/` |
-| Finished packs | `out/<slug>/main/` (full episode) and `out/<slug>/shorts/` (story Short) |
+| Finished packs | `out/<slug>/main/` (full episode) and `out/<slug>/shorts/` (parent Short) |
 
 **Thumbnails — ask first.** Never invent a thumbnail scene. Always ask for art direction before generating art. Then drop the plate at `public/episodes/<slug>/thumbnail-art.png` and run `episode:thumbnail` (or `episode:render`, which calls it). Layout: Daniel-bold lock (QuietMark icon only; fixed subline `Christian bedtime for kids`).
 
@@ -142,10 +144,10 @@ npm run captions:build -- ep-02-david-and-goliath
 # Brand YouTube thumb (Daniel-bold) — needs thumbnail-art.png already in place
 npm run episode:thumbnail -- ep-02-david-and-goliath
 
-# Story Short only (9:16) + Shorts meta
+# Parent Short only (9:16)
 npm run shorts:render -- ep-01-peace-be-still
 
-# Full pack: main/ (30:00) + shorts/ (story Short + meta)
+# Full pack: main/ (30:00) + shorts/parent-short.mp4
 npm run episode:render -- ep-02-david-and-goliath
 
 # Emergency: long-form without Short
@@ -171,22 +173,23 @@ out/<slug>/
     nl.srt
     …
   shorts/
-    story-short.mp4
-    youtube-meta.txt
+    parent-short.mp4
 ```
 
-`youtube-meta.txt` (main + Shorts) uses labeled paste blocks built by `buildYoutubeMeta` / Shorts meta — default for every episode via `captions:build` and `episode:render`:
+One story = two videos: `main/quiet-half-hour.mp4` + `shorts/parent-short.mp4`. Never `story-first.mp4` or `story-short.mp4`.
 
-- **TITLE** → Title (`[Story hook] · Christian bedtime for kids` on the long video and the Short)
+`youtube-meta.txt` (main) uses labeled paste blocks built by `buildYoutubeMeta` — default for every episode via `captions:build` and `episode:render`:
+
+- **TITLE** → Title (`[Story hook] · Christian bedtime for kids` on the long video)
 - **DESCRIPTION** → Description (story and “30-minute Christian bedtime routine for kids” in the first line, then chapters and three hashtags)
 - **TAGS** *(optional)* → Studio **Details → Show more → Tags** — never paste into Description. If the video is **Made for kids**, Tags may be hidden; skip that block.
 - **SUBTITLES** / **THUMBNAIL** → paths next to the meta file
 - **STUDIO** → language English, Made for kids, AI disclosure, captions, thumbnail, publish when 1080p is ready. Do not paste this block into the description.
 
-Full `episode:render` builds **both** folders (Shorts meta is written with the Short — no separate meta command).  
-`shorts:render` alone is for existing episodes when you only want the Short again.
+Full `episode:render` builds **both** folders.  
+`shorts:render` alone is for existing episodes when you only want the parent Short again.
 
-V1 Short = story resolve → calm + QuietMark CTA. No new thumb art — story frames + overlay text.
+Parent Short = 9:16, ~40s, three parent-facing cards. Not a kids story clip.
 
 ---
 

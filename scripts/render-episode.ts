@@ -1,12 +1,14 @@
 /**
- * Publish helper: render the Quiet Half-Hour + story Short into out/<slug>/:
+ * Publish helper: render the Quiet Half-Hour + parent Short into out/<slug>/:
  *
  *   main/   — quiet-half-hour.mp4 + long-form YouTube pack
- *   shorts/ — story-short.mp4 + youtube-meta.txt (Shorts paste pack)
+ *   shorts/ — parent-short.mp4 (parent-facing Short only)
+ *
+ * One story = two videos. Do not render story-first.mp4 or story-short.mp4.
  *
  * Brand thumb replaces any Remotion title-card still — pack always ships the
  * template + art + StoryHook compose (see scripts/compose-thumbnail.ts).
- * Story Short + Shorts meta render by default (use --skip-shorts to omit).
+ * Parent Short renders by default (use --skip-shorts to omit).
  *
  * Brand: Thirty Minutes to Quiet / Quiet Half-Hour
  *
@@ -167,8 +169,8 @@ const composeBrandThumbnail = (slug: string): void => {
   }
 };
 
-const renderStoryShort = (slug: string): void => {
-  console.log("\nRendering story Short (9:16) + Shorts meta…");
+const renderParentShort = (slug: string): void => {
+  console.log("\nRendering parent Short (9:16)…");
   const result = spawnSync(
     "npx",
     ["tsx", "scripts/render-short.ts", slug],
@@ -240,13 +242,13 @@ const main = (): void => {
   }
 
   if (skipShorts) {
-    console.log("\nSkipping story Short (--skip-shorts).");
+    console.log("\nSkipping parent Short (--skip-shorts).");
   } else if (testMode) {
     console.log(
-      "\nSkipping story Short in --test mode (long-form clip is incomplete).",
+      "\nSkipping parent Short in --test mode (long-form clip is incomplete).",
     );
   } else {
-    renderStoryShort(slug);
+    renderParentShort(slug);
   }
 
   console.log("\nYouTube upload pack ready:");

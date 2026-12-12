@@ -246,7 +246,7 @@ export const fitYoutubeTitle = (title: string): string => {
   return dropped.length <= 100 ? dropped : dropped;
 };
 
-/** Long-form search title. Version A uses the same line without the routine suffix. */
+/** Long-form search title. */
 export const buildYoutubeTitle = (episode: EpisodeConfig): string => {
   const explicit = SEARCH_TITLES[episode.episodeNumber];
   if (explicit) {
@@ -257,9 +257,6 @@ export const buildYoutubeTitle = (episode: EpisodeConfig): string => {
     `${episode.title} | Christian Bedtime Story for Kids (${ref}) — 30-Minute Routine`,
   );
 };
-
-export const buildVersionATitle = (episode: EpisodeConfig): string =>
-  buildYoutubeTitle(episode).replace(/ — 30-Minute Routine$/, "");
 
 export const buildThumbnailBrief = (episode: EpisodeConfig): string => {
   const lines = [

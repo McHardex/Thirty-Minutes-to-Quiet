@@ -5,13 +5,16 @@ import path from "node:path";
  * Upload-pack layout under out/<slug>/:
  *
  *   main/   — full Quiet Half-Hour (30:00) + long-form YouTube paste pack
- *   shorts/ — story Short (9:16) + Shorts paste pack
+ *   shorts/ — parent Short (9:16) only
+ *
+ * One story = two videos: quiet-half-hour.mp4 + parent-short.mp4.
+ * Do not output story-first.mp4 or story-short.mp4.
  */
 export const OUT_MAIN_DIR = "main";
 export const OUT_SHORTS_DIR = "shorts";
 
 export const OUT_MAIN_VIDEO = "quiet-half-hour.mp4";
-export const OUT_SHORTS_VIDEO = "story-short.mp4";
+export const OUT_SHORTS_VIDEO = "parent-short.mp4";
 export const OUT_SHORTS_META = "youtube-meta.txt";
 
 export type OutPackPaths = {
@@ -38,7 +41,7 @@ export const outPackPaths = (outRoot: string, slug: string): OutPackPaths => {
 };
 
 /**
- * Find the long-form MP4 for Shorts trim: prefer main/, then legacy flat path.
+ * Find the long-form MP4 for tooling: prefer main/, then legacy flat path.
  */
 export const resolveLongFormMp4 = (outRoot: string, slug: string): string | null => {
   const pack = outPackPaths(outRoot, slug);
