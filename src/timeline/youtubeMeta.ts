@@ -246,7 +246,7 @@ export const fitYoutubeTitle = (title: string): string => {
   return dropped.length <= 100 ? dropped : dropped;
 };
 
-/** Long-form search title (one main upload per story; no Version A / story-first cut). */
+/** Long-form search title (one main upload per story). */
 export const buildYoutubeTitle = (episode: EpisodeConfig): string => {
   const explicit = SEARCH_TITLES[episode.episodeNumber];
   if (explicit) {

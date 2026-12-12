@@ -124,6 +124,7 @@ Test render ep-02-david-and-goliath
 | Liked thumb system example | `public/brand/thumbnail-examples/thumb-TEMPLATE-daniel.png` |
 | Episode thumb art plate | `public/episodes/<slug>/thumbnail-art.png` (curated; ask before generating) |
 | Channel About / banner tagline | `docs/channel/` |
+| Brand notes / thumb brief template | `docs/brand/` |
 | Finished packs | `out/<slug>/main/` (full episode) and `out/<slug>/shorts/` (story Short) |
 
 **Thumbnails — ask first.** Never invent a thumbnail scene. Always ask for art direction before generating art. Then drop the plate at `public/episodes/<slug>/thumbnail-art.png` and run `episode:thumbnail` (or `episode:render`, which calls it). Layout: Daniel-bold lock (QuietMark icon only; fixed subline `Christian bedtime for kids`).

@@ -4,8 +4,7 @@ Paste-ready YouTube channel packaging for creating/updating the channel.
 
 | File | Use |
 | --- | --- |
-| `about.txt` | Channel About / Description |
-| `00-channel-about.txt` | Same About text (upload-pack naming) |
+| `00-channel-about.txt` | Channel About / Description |
 | `banner-tagline.txt` | Banner secondary line |
 | `handles.txt` | Handle try order |
 | `brand-snapshot.md` | Quick brand reference |
@@ -13,4 +12,4 @@ Paste-ready YouTube channel packaging for creating/updating the channel.
 | `02-channel-banner-2560x1440.png` | Channel banner |
 | `03-quiet-mark-logo.svg` | QuietMark logo |
 
-Episode thumbnails and Remotion brand notes live under `public/brand/`, not here.
+Runtime brand assets (fonts, QuietMark, thumb examples) stay under `public/brand/`. Brand notes and the thumbnail brief template live in `docs/brand/`.
