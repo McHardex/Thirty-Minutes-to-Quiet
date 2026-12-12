@@ -599,9 +599,9 @@ export const RemotionRoot: React.FC = () => {
             alsoSearchedAs: "Noah's Ark",
             lullabyVariation: 1,
             atmosphere: {
-              twilight: "episodes/ep04/images/atmosphere-twilight.jpg",
-              candlelight: "episodes/ep04/images/atmosphere-candlelight.jpg",
-              sleep: "episodes/ep04/images/atmosphere-sleep.jpg",
+              twilight: "episodes/ep-04-noah-and-the-big-boat/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep-04-noah-and-the-big-boat/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep-04-noah-and-the-big-boat/images/atmosphere-sleep.jpg",
             },
             verse: {
               reference: "Genesis 9:13 (NKJV)",
@@ -613,7 +613,7 @@ export const RemotionRoot: React.FC = () => {
               text: "",
               audioPath:
                 "episodes/ep-04-noah-and-the-big-boat/audio/mid-story-cue.wav",
-              imagePath: "episodes/ep04/images/atmosphere-candlelight.jpg",
+              imagePath: "episodes/ep-04-noah-and-the-big-boat/images/atmosphere-candlelight.jpg",
               durationSec: 1,
             },
             storyPart2: [],
