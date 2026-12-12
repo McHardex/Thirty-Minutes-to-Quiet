@@ -667,9 +667,9 @@ export const RemotionRoot: React.FC = () => {
             alsoSearchedAs: "Christmas, the Nativity",
             lullabyVariation: 2,
             atmosphere: {
-              twilight: "episodes/ep05/images/atmosphere-twilight.jpg",
-              candlelight: "episodes/ep05/images/atmosphere-candlelight.jpg",
-              sleep: "episodes/ep05/images/atmosphere-sleep.jpg",
+              twilight: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-sleep.jpg",
             },
             verse: {
               reference: "Luke 2:7 (NKJV)",
@@ -681,7 +681,7 @@ export const RemotionRoot: React.FC = () => {
               text: "",
               audioPath:
                 "episodes/ep-05-baby-jesus-and-the-three-gifts/audio/mid-story-cue.wav",
-              imagePath: "episodes/ep05/images/atmosphere-candlelight.jpg",
+              imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-candlelight.jpg",
               durationSec: 0,
             },
             storyPart2: [],
@@ -957,7 +957,7 @@ export const RemotionRoot: React.FC = () => {
         height={SHORTS_HEIGHT}
         defaultProps={{
           storyTitle: "The Birth of Jesus",
-          imagePath: "episodes/ep05/images/atmosphere-twilight.jpg",
+          imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-twilight.jpg",
           musicAvailable: false,
         }}
         calculateMetadata={parentShortCalculateMetadata}

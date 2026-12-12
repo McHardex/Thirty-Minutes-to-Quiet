@@ -58,9 +58,9 @@ const episodeModule: EpisodeModule = {
       bedPath: track(4),
     },
     atmosphere: {
-      twilight: "episodes/ep05/images/atmosphere-twilight.jpg",
-      candlelight: "episodes/ep05/images/atmosphere-candlelight.jpg",
-      sleep: "episodes/ep05/images/atmosphere-sleep.jpg",
+      twilight: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-twilight.jpg",
+      candlelight: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-candlelight.jpg",
+      sleep: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-sleep.jpg",
     },
     verse: {
       reference: "Luke 2:7 (NKJV)",
@@ -69,22 +69,22 @@ const episodeModule: EpisodeModule = {
     storyPart1: [
       {
         text: "Long ago, Mary and Joseph traveled to Bethlehem. The town was full. There was no room for them at the inn. So they stayed in a quiet stable.",
-        imagePath: "episodes/ep05/images/01-bethlehem-stable.jpg",
+        imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/01-bethlehem-stable.jpg",
         durationSec: 24,
       },
       {
         text: "That night, Mary's baby was born. She wrapped Him in soft cloths. She laid Him in a manger. His name was Jesus.",
-        imagePath: "episodes/ep05/images/02-baby-in-manger.jpg",
+        imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/02-baby-in-manger.jpg",
         durationSec: 22,
       },
       {
         text: "Out in the fields, shepherds kept watch over their sheep. An angel came near and said, Do not be afraid... I bring you good news. Tonight a Savior is born.",
-        imagePath: "episodes/ep05/images/03-shepherds-angel.jpg",
+        imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/03-shepherds-angel.jpg",
         durationSec: 26,
       },
       {
         text: "The shepherds went to the stable. They found the baby lying in the manger, and Mary beside Him. They looked for a long quiet moment. Then they walked back to their sheep.",
-        imagePath: "episodes/ep05/images/04-shepherds-see-jesus.jpg",
+        imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/04-shepherds-see-jesus.jpg",
         durationSec: 26,
       },
     ],
@@ -92,28 +92,28 @@ const episodeModule: EpisodeModule = {
       bed: midBed,
       text: "",
       audioPath: `${audioDir}/mid-story-cue.wav`,
-      imagePath: "episodes/ep05/images/atmosphere-candlelight.jpg",
+      imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-candlelight.jpg",
       durationSec: 0,
     },
     storyPart2: [
       {
         text: "Far away, wise men saw a bright new star. They followed it, night after night, across the dark land.",
-        imagePath: "episodes/ep05/images/05-wise-men-star.jpg",
+        imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/05-wise-men-star.jpg",
         durationSec: 20,
       },
       {
         text: "The star stopped over the place where the child was. The wise men came in slowly. They knelt before Jesus. Mary stayed beside Him.",
-        imagePath: "episodes/ep05/images/06-wise-men-kneel.jpg",
+        imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/06-wise-men-kneel.jpg",
         durationSec: 22,
       },
       {
         text: "They opened three gifts. Gold... a gift for a king. Frankincense... a sweet smell for prayer. Myrrh... a precious oil. They set them near the manger.",
-        imagePath: "episodes/ep05/images/07-three-gifts.jpg",
+        imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/07-three-gifts.jpg",
         durationSec: 24,
       },
       {
         text: "Then the wise men left by another road. The star kept watch over the stable. Rest well, little one.",
-        imagePath: "episodes/ep05/images/08-quiet-night.jpg",
+        imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/08-quiet-night.jpg",
         durationSec: 18,
       },
     ],
