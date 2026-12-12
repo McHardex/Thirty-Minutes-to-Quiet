@@ -531,9 +531,9 @@ export const RemotionRoot: React.FC = () => {
             title: "Jonah and the Big Fish",
             lullabyVariation: 3,
             atmosphere: {
-              twilight: "episodes/ep03/images/atmosphere-twilight.jpg",
-              candlelight: "episodes/ep03/images/atmosphere-candlelight.jpg",
-              sleep: "episodes/ep03/images/atmosphere-sleep.jpg",
+              twilight: "episodes/ep-03-jonah-and-the-big-fish/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep-03-jonah-and-the-big-fish/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep-03-jonah-and-the-big-fish/images/atmosphere-sleep.jpg",
             },
             verse: {
               reference: "Jonah 2:9 (NKJV)",
@@ -545,7 +545,7 @@ export const RemotionRoot: React.FC = () => {
               text: "",
               audioPath:
                 "episodes/ep-03-jonah-and-the-big-fish/audio/mid-story-cue.wav",
-              imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
+              imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/atmosphere-candlelight.jpg",
               durationSec: 1,
             },
             storyPart2: [],

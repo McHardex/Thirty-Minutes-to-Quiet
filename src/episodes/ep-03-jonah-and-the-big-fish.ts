@@ -48,9 +48,9 @@ const episodeModule: EpisodeModule = {
       tailSilenceSec: 0.4,
     },
     atmosphere: {
-      twilight: "episodes/ep03/images/atmosphere-twilight.jpg",
-      candlelight: "episodes/ep03/images/atmosphere-candlelight.jpg",
-      sleep: "episodes/ep03/images/atmosphere-sleep-window.jpg",
+      twilight: "episodes/ep-03-jonah-and-the-big-fish/images/atmosphere-twilight.jpg",
+      candlelight: "episodes/ep-03-jonah-and-the-big-fish/images/atmosphere-candlelight.jpg",
+      sleep: "episodes/ep-03-jonah-and-the-big-fish/images/atmosphere-sleep-window.jpg",
     },
     verse: {
       reference: "Jonah 2:9 (NKJV)",
@@ -59,27 +59,27 @@ const episodeModule: EpisodeModule = {
     storyPart1: [
       {
         text: "Long ago, God spoke to a man named Jonah. Go to the great city of Nineveh, God said... and tell them I love them, and I want them to turn back to Me.",
-        imagePath: "episodes/ep03/images/01-god-calls-jonah.jpg",
+        imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/01-god-calls-jonah.jpg",
         durationSec: 28,
       },
       {
         text: "But Jonah felt worried. He did not want to go. So he ran the other way. He found a ship by the sea... and sailed toward a far place called Tarshish, trying to hide.",
-        imagePath: "episodes/ep03/images/02-jonah-runs-ship.jpg",
+        imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/02-jonah-runs-ship.jpg",
         durationSec: 28,
       },
       {
         text: "Then the wind grew stronger. The waves rose higher and tapped the ship. The sailors held on... and began to worry. Jonah knew God had sent the wind. He told them the truth... I am running from the Lord.",
-        imagePath: "episodes/ep03/images/03-wind-on-sea.jpg",
+        imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/03-wind-on-sea.jpg",
         durationSec: 28,
       },
       {
         text: "Jonah said, Put me into the sea... and the water will grow calm for you. So they lowered him into the water. The wind grew quiet around the ship.",
-        imagePath: "episodes/ep03/images/04-into-the-water.jpg",
+        imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/04-into-the-water.jpg",
         durationSec: 26,
       },
       {
         text: "Then God prepared a great fish. The fish swallowed Jonah. Three days. Three nights.",
-        imagePath: "episodes/ep03/images/05-inside-the-fish.jpg",
+        imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/05-inside-the-fish.jpg",
         durationSec: 28,
       },
     ],
@@ -87,23 +87,23 @@ const episodeModule: EpisodeModule = {
       bed: "lullaby-2",
       text: "",
       audioPath: "episodes/ep-03-jonah-and-the-big-fish/audio/mid-story-cue.wav",
-      imagePath: "episodes/ep03/images/atmosphere-candlelight.jpg",
+      imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/atmosphere-candlelight.jpg",
       durationSec: 0,
     },
     storyPart2: [
       {
         text: "From inside the fish, Jonah prayed. Lord, he said... You heard me. You are kind. Salvation belongs to You. And God heard Jonah's quiet prayer.",
-        imagePath: "episodes/ep03/images/06-jonah-prays.jpg",
+        imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/06-jonah-prays.jpg",
         durationSec: 26,
       },
       {
         text: "Then God spoke to the fish. The fish brought Jonah to the shore. Jonah stepped onto dry land.",
-        imagePath: "episodes/ep03/images/07-safe-on-shore.jpg",
+        imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/07-safe-on-shore.jpg",
         durationSec: 28,
       },
       {
         text: "God spoke to Jonah again. Go to Nineveh, God said... and Jonah went. The people listened. And God showed mercy. Rest well, little one.",
-        imagePath: "episodes/ep03/images/08-mercy-and-rest.jpg",
+        imagePath: "episodes/ep-03-jonah-and-the-big-fish/images/08-mercy-and-rest.jpg",
         durationSec: 32,
       },
     ],
