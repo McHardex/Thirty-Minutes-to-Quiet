@@ -50,4 +50,4 @@ True vertical stills for `StoryShort` (full-bleed — not a crop of the long-for
 | `shorts/07-safe-on-shore.jpg` | Shore / second chance with matching realistic fish |
 | `shorts/08-mercy-and-rest.jpg` | Mercy / rest landing |
 
-Path pattern the renderer looks for: `episodes/epXX/images/shorts/<same-filename-as-long-form>`.
+Path pattern the renderer looks for: `episodes/<slug>/images/shorts/<same-filename-as-long-form>`.

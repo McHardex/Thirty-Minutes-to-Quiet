@@ -11,7 +11,7 @@ import {
  * YouTube title: Peace, Be Still · Christian bedtime for kids
  * Story stills stay on the photographic 01–09 plates.
  * Quiet beats use a different bed and a slower pace. They do not announce themselves.
- * Asset paths remain under public/episodes/ep01/…
+ * Asset paths remain under public/episodes/ep-01-peace-be-still/…
  */
 const episodeNumber = 1;
 const lullabyVariation = defaultLullabyVariation(episodeNumber);

@@ -47,4 +47,4 @@ True vertical stills for `StoryShort` (full-bleed — not a crop of the long-for
 | `shorts/06-david-speaks.jpg` | Same confrontation beat (maps to storyPart2-01) |
 | `shorts/07-lord-helps.jpg` | David after faith / soft light (payoff beat) |
 
-Path pattern the renderer looks for: `episodes/epXX/images/shorts/<same-filename-as-long-form>`.
+Path pattern the renderer looks for: `episodes/<slug>/images/shorts/<same-filename-as-long-form>`.
