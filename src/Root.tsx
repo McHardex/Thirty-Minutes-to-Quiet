@@ -25,16 +25,6 @@ import {
   type StoryShortProps,
 } from "./compositions/StoryShort";
 import {
-  StoryFirstCut,
-  type StoryFirstCutProps,
-} from "./compositions/StoryFirstCut";
-import {
-  PARENT_SHORT_FRAMES,
-  ParentRoutineShort,
-  type ParentRoutineShortProps,
-} from "./compositions/ParentRoutineShort";
-import { planStoryFirst } from "./timeline/storyFirstPlan";
-import {
   CHANNEL_TRAILER_FRAMES,
   CHANNEL_TRAILER_HEIGHT,
   CHANNEL_TRAILER_WIDTH,
@@ -342,44 +332,7 @@ const storyShortCalculateMetadata: CalculateMetadataFunction<
   };
 };
 
-const storyFirstCalculateMetadata: CalculateMetadataFunction<
-  StoryFirstCutProps
-> = async ({ props }) => {
-  const mod = getEpisodeModuleBySlug(props.slug);
-  if (!mod) {
-    throw new Error(`Unknown episode slug: ${props.slug}`);
-  }
-  const narration = await fetchNarrationDurations(props.slug);
-  const plan = planStoryFirst(props.slug, mod.episode, narration);
-  return {
-    durationInFrames: plan.totalFrames,
-    fps: FPS,
-    width: WIDTH,
-    height: HEIGHT,
-    props: {
-      ...props,
-      plan,
-      introAvailable: publicMediaExists(MASTER_AUDIO_PATHS.intro),
-      prayerAvailable: publicMediaExists(MASTER_AUDIO_PATHS.prayer),
-      songAvailable: publicMediaExists(plan.songPath),
-    },
-  };
-};
 
-const parentShortCalculateMetadata: CalculateMetadataFunction<
-  ParentRoutineShortProps
-> = ({ props }) => {
-  return {
-    durationInFrames: PARENT_SHORT_FRAMES,
-    fps: FPS,
-    width: SHORTS_WIDTH,
-    height: SHORTS_HEIGHT,
-    props: {
-      ...props,
-      musicAvailable: publicMediaExists(MASTER_AUDIO_PATHS.intro),
-    },
-  };
-};
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -918,49 +871,6 @@ export const RemotionRoot: React.FC = () => {
           bedAvailable: false,
         }}
         calculateMetadata={storyShortCalculateMetadata}
-      />
-      <Composition
-        id="StoryFirst-ep-05-baby-jesus-and-the-three-gifts"
-        component={StoryFirstCut}
-        durationInFrames={Math.round(10 * 60 * FPS)}
-        fps={FPS}
-        width={WIDTH}
-        height={HEIGHT}
-        defaultProps={{
-          slug: "ep-05-baby-jesus-and-the-three-gifts",
-          plan: {
-            quietFrames: 30 * FPS,
-            beats: [],
-            prayerFrames: 60 * FPS,
-            songFrames: 120 * FPS,
-            totalFrames: 10 * 60 * FPS,
-            storyStartFrame: 30 * FPS,
-            watchNextFrame: 9 * 60 * FPS,
-            watchNextTitle:
-              "The Birth of Jesus | Baby Jesus and the Three Wise Men — Christmas Bedtime Story for Kids",
-            songPath:
-              "episodes/ep-05-baby-jesus-and-the-three-gifts/audio/mary-did-you-know-1.mp3",
-            songTitle: "Mary Did You Know",
-          },
-          introAvailable: false,
-          prayerAvailable: false,
-          songAvailable: false,
-        }}
-        calculateMetadata={storyFirstCalculateMetadata}
-      />
-      <Composition
-        id="ParentShort-ep-05-baby-jesus-and-the-three-gifts"
-        component={ParentRoutineShort}
-        durationInFrames={PARENT_SHORT_FRAMES}
-        fps={FPS}
-        width={SHORTS_WIDTH}
-        height={SHORTS_HEIGHT}
-        defaultProps={{
-          storyTitle: "The Birth of Jesus",
-          imagePath: "episodes/ep-05-baby-jesus-and-the-three-gifts/images/atmosphere-twilight.jpg",
-          musicAvailable: false,
-        }}
-        calculateMetadata={parentShortCalculateMetadata}
       />
     </>
   );

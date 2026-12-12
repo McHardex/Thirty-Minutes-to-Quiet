@@ -43,7 +43,6 @@
     "youtube:meta": "tsx scripts/build-youtube-meta.ts",
     "thumb:ep01": "tsx scripts/compose-thumbnail.ts ep-01-peace-be-still",
     "render:ep01": "tsx scripts/render-episode.ts ep-01-peace-be-still",
-    "render:short": "remotion render ParentShort-ep-05-baby-jesus-and-the-three-gifts out/ep-05-baby-jesus-and-the-three-gifts/shorts/parent-short.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=192k --concurrency=2",
     "shorts:meta": "tsx scripts/build-captions.ts",
     "shorts:render": "tsx scripts/render-short.ts"
   },
