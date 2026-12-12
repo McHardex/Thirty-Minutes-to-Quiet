@@ -24,7 +24,7 @@ type ScaffoldInput = {
 export const scaffoldEpisode = (input: ScaffoldInput): EpisodeModule => {
   const lullabyVariation = defaultLullabyVariation(input.episodeNumber);
   const [bedA] = interludeBedsForSleep(lullabyVariation);
-  const folder = `episodes/ep${String(input.episodeNumber).padStart(2, "0")}/images`;
+  const folder = `episodes/${input.slug}/images`;
   const beat = (text: string, image: string, durationSec: number) => ({
     text,
     imagePath: `${folder}/${image}.jpg`,

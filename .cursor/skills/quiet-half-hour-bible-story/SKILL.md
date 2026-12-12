@@ -60,7 +60,7 @@ nl: { title, verse, storyPart1[], midStoryCue, storyPart2[] } // 1:1 with EN bea
 
 `MidStoryCue`: `{ bed, text, audioPath, imagePath, durationSec, trimBeforeSec? }`
 
-**Image paths:** keep episode photographic story plates (`episodes/epNN/images/01–….jpg`) for plot beats; interludes may use `atmosphere-*.jpg`. Do not invent new filenames unless assets already exist.
+**Image paths:** keep episode photographic story plates (`episodes/ep-XX-<slug>/images/01–….jpg` under `public/`) for plot beats; interludes may use `atmosphere-*.jpg`. Do not invent new filenames unless assets already exist.
 
 **Beds:** interludes and mid-story use `interludeBedsForSleep(lullabyVariation)` so quiet beats never steal tonight’s sleep hymn (`defaultLullabyVariation(episodeNumber)` unless overridden). Prayer (`prayer.mp3`) and the ending lullaby stay outside this skill.
 
