@@ -398,11 +398,15 @@ const buildLanguageCues = (
         break;
       }
       case "lullaby": {
+        // Empty `sleepLullaby.lines` means no on-screen lyrics (e.g. Mary Did You Know).
+        // Do not fall NL through to the rotation hymn when EN intentionally has none.
+        const enLines = episode.sleepLullaby?.lines;
         const lyrics = isNl
           ? (episode.sleepLullaby?.linesNl ??
-            getLullabyLyricsNl(episode.lullabyVariation))
-          : (episode.sleepLullaby?.lines ??
-            getLullabyLyrics(episode.lullabyVariation));
+            (enLines && enLines.length === 0
+              ? []
+              : getLullabyLyricsNl(episode.lullabyVariation)))
+          : (enLines ?? getLullabyLyrics(episode.lullabyVariation));
         const lyricsEnd = section.startFrame + LULLABY_LYRICS_VISIBLE_SEC * FPS;
         // One lyric line at a time across the 10-minute sing-along window.
         const span = Math.max(1, lyricsEnd - section.startFrame);

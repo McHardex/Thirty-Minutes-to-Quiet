@@ -166,11 +166,13 @@ const main = (): void => {
     `--props=${JSON.stringify(props)}`,
   ]);
 
-  // Drop legacy kids Short / Version A filenames if still present.
+  // Drop legacy kids Short / Version A filenames + old Shorts paste pack.
   for (const legacy of [
     path.join(pack.shortsDir, "story-short.mp4"),
     path.join(pack.shortsDir, `${slug}-story-short.mp4`),
     path.join(pack.shortsDir, "shorts-meta.txt"),
+    // Previous StoryShort renderer wrote the kids paste pack here.
+    pack.shortsMeta,
     path.join(pack.mainDir, "story-first.mp4"),
   ]) {
     if (existsSync(legacy)) {

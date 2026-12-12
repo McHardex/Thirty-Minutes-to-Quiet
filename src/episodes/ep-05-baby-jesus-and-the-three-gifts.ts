@@ -47,7 +47,9 @@ const episodeModule: EpisodeModule = {
     sleepLullaby: {
       audioPath: track(1),
       title: "Mary Did You Know",
+      // No on-screen lyrics (instrumental night song). Keep NL empty too.
       lines: [],
+      linesNl: [],
       trackDurationSec: measured[1].trackDurationSec,
       leadSilenceSec: measured[1].leadSilenceSec,
       tailSilenceSec: measured[1].tailSilenceSec,

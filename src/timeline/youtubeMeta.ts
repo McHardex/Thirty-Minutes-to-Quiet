@@ -155,22 +155,11 @@ export const buildYoutubeChapters = (
 export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
   const lullabyName = resolveSleepLullabyTitle(episode);
   const bookChapter = scriptureBookChapter(episode.verse.reference);
+  // Episode-specific / search tags first so the 500-char cap does not drop them.
   const episodeTags = [
     lullabyName,
     episode.title.replace(/,/g, ""),
     bookChapter,
-    "Christian bedtime story for kids",
-    "Bible bedtime stories for kids",
-    "Christian bedtime routine for kids",
-    "bedtime prayer for kids",
-    "Christian bedtime songs for kids",
-    "Bible stories for kids ages 3-8",
-    `${episode.title.replace(/,/g, "")} Bible story for kids`,
-    ...(episode.youtubeTags ?? []),
-    ...(episode.title.toLowerCase().includes("colour") ? ["Colorful"] : []),
-    ...(episode.alsoSearchedAs?.trim()
-      ? [episode.alsoSearchedAs.trim()]
-      : []),
     ...(episode.episodeNumber === 5
       ? [
           "The Birth of Jesus",
@@ -178,6 +167,18 @@ export const buildYoutubeTags = (episode: EpisodeConfig): string[] => {
           "Christmas bedtime story",
         ]
       : []),
+    ...(episode.youtubeTags ?? []),
+    ...(episode.title.toLowerCase().includes("colour") ? ["Colorful"] : []),
+    ...(episode.alsoSearchedAs?.trim()
+      ? [episode.alsoSearchedAs.trim()]
+      : []),
+    "Christian bedtime story for kids",
+    "Bible bedtime stories for kids",
+    "Christian bedtime routine for kids",
+    "bedtime prayer for kids",
+    "Christian bedtime songs for kids",
+    "Bible stories for kids ages 3-8",
+    `${episode.title.replace(/,/g, "")} Bible story for kids`,
   ];
   const seen = new Set<string>();
   const tags: string[] = [];

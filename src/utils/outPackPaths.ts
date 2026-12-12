@@ -15,6 +15,7 @@ export const OUT_SHORTS_DIR = "shorts";
 
 export const OUT_MAIN_VIDEO = "quiet-half-hour.mp4";
 export const OUT_SHORTS_VIDEO = "parent-short.mp4";
+/** Legacy kids-Short paste pack path — deleted on parent Short render, never rewritten. */
 export const OUT_SHORTS_META = "youtube-meta.txt";
 
 export type OutPackPaths = {
@@ -23,6 +24,7 @@ export type OutPackPaths = {
   shortsDir: string;
   mainVideo: string;
   shortsVideo: string;
+  /** Path of the dropped kids-Short paste pack (cleanup only). */
   shortsMeta: string;
 };
 
