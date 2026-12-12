@@ -25,9 +25,9 @@ const episodeModule: EpisodeModule = {
     title: "Peace, Be Still",
     lullabyVariation,
     atmosphere: {
-      twilight: "episodes/ep01/images/atmosphere-twilight.jpg",
-      candlelight: "episodes/ep01/images/atmosphere-candlelight.jpg",
-      sleep: "episodes/ep01/images/atmosphere-sleep.jpg",
+      twilight: "episodes/ep-01-peace-be-still/images/atmosphere-twilight.jpg",
+      candlelight: "episodes/ep-01-peace-be-still/images/atmosphere-candlelight.jpg",
+      sleep: "episodes/ep-01-peace-be-still/images/atmosphere-sleep.jpg",
     },
     verse: {
       reference: "Mark 4:39 (NKJV)",
@@ -36,34 +36,34 @@ const episodeModule: EpisodeModule = {
     storyPart1: [
       {
         text: "It was evening by the water. Jesus had been with the people all day. Now He said to His friends... Let us go over to the other side. So they got ready to cross the lake in a boat.",
-        imagePath: "episodes/ep01/images/01-evening-departure.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/01-evening-departure.jpg",
         durationSec: 28,
       },
       {
         text: "They left the crowd behind and took Jesus into the boat, just as He was. Other little boats came along with them. Off they went across the water... toward the other side.",
-        imagePath: "episodes/ep01/images/02-boats-on-water.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/02-boats-on-water.jpg",
         durationSec: 26,
       },
       {
         kind: "interlude",
         bed: interludeSoul,
         text: "The boat moves gently on the water... Soft and steady. You are warm. Jesus is near.",
-        imagePath: "episodes/ep01/images/atmosphere-twilight.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/atmosphere-twilight.jpg",
         durationSec: 18,
       },
       {
         text: "Then a strong wind rose up. The waves grew bigger and beat against the boat. Water came in over the sides. The boat was filling... and His friends began to worry.",
-        imagePath: "episodes/ep01/images/03-storm-rising.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/03-storm-rising.jpg",
         durationSec: 28,
       },
       {
         text: "But Jesus was in the back of the boat... asleep on a pillow. The wind blew. The boat rocked. And still He slept. His friends looked at Him and wondered... How can He sleep through this?",
-        imagePath: "episodes/ep01/images/04-jesus-asleep.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/04-jesus-asleep.jpg",
         durationSec: 28,
       },
       {
         text: "So they woke Him. Teacher, they said... do You not care that we are going under? The water is coming in. We need You.",
-        imagePath: "episodes/ep01/images/06-disciples-wake-jesus.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/06-disciples-wake-jesus.jpg",
         durationSec: 22,
       },
     ],
@@ -71,13 +71,13 @@ const episodeModule: EpisodeModule = {
       bed: interludeLight,
       text: "Here in this quiet room... the wind is far away. You are held. You are safe. Jesus is with you.",
       audioPath: "episodes/ep-01-peace-be-still/audio/mid-story-cue.wav",
-      imagePath: "episodes/ep01/images/05-disciples-afraid.jpg",
+      imagePath: "episodes/ep-01-peace-be-still/images/05-disciples-afraid.jpg",
       durationSec: 18,
     },
     storyPart2: [
       {
         text: "Then Jesus stood up. He spoke to the wind. He said to the sea... Peace, be still. And the wind stopped. The water grew quiet. There was a great calm.",
-        imagePath: "episodes/ep01/images/07-peace-be-still.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/07-peace-be-still.jpg",
         durationSec: 28,
       },
       {
@@ -85,17 +85,17 @@ const episodeModule: EpisodeModule = {
         bed: interludeSoul,
         trimBeforeSec: 80,
         text: "Still water now... Quiet all around. Rest here. You are safe.",
-        imagePath: "episodes/ep01/images/atmosphere-sleep.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/atmosphere-sleep.jpg",
         durationSec: 16,
       },
       {
         text: "Jesus turned to His friends. Why are you so fearful? He asked. How is it that you have no faith? He had been with them in the boat the whole time.",
-        imagePath: "episodes/ep01/images/08-why-fearful.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/08-why-fearful.jpg",
         durationSec: 26,
       },
       {
         text: "His friends were filled with wonder. Who is this, they said to one another... that even the wind and the sea obey Him? The lake stayed calm. And that same peace can stay with you tonight. Rest, little one. You are safe.",
-        imagePath: "episodes/ep01/images/09-awe-and-wonder.jpg",
+        imagePath: "episodes/ep-01-peace-be-still/images/09-awe-and-wonder.jpg",
         durationSec: 32,
       },
     ],

@@ -398,9 +398,9 @@ export const RemotionRoot: React.FC = () => {
             title: "Peace, Be Still",
             lullabyVariation: 1,
             atmosphere: {
-              twilight: "episodes/ep01/images/atmosphere-twilight.jpg",
-              candlelight: "episodes/ep01/images/atmosphere-candlelight.jpg",
-              sleep: "episodes/ep01/images/atmosphere-sleep.jpg",
+              twilight: "episodes/ep-01-peace-be-still/images/atmosphere-twilight.jpg",
+              candlelight: "episodes/ep-01-peace-be-still/images/atmosphere-candlelight.jpg",
+              sleep: "episodes/ep-01-peace-be-still/images/atmosphere-sleep.jpg",
             },
             verse: {
               reference: "Mark 4:39 (NKJV)",
@@ -411,7 +411,7 @@ export const RemotionRoot: React.FC = () => {
               bed: "lullaby-2",
               text: "",
               audioPath: "episodes/ep-01-peace-be-still/audio/mid-story-cue.wav",
-              imagePath: "episodes/ep01/images/05-disciples-afraid.jpg",
+              imagePath: "episodes/ep-01-peace-be-still/images/05-disciples-afraid.jpg",
               durationSec: 1,
             },
             storyPart2: [],

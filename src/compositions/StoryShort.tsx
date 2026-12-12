@@ -442,7 +442,7 @@ export const StoryShort: React.FC<StoryShortProps> = ({
 export const emptyShortsBeat = (): ShortsBeat => ({
   id: "stub",
   beatIndex: 0,
-  imagePath: "episodes/ep01/images/07-peace-be-still.jpg",
+  imagePath: "episodes/ep-01-peace-be-still/images/07-peace-be-still.jpg",
   text: "",
   durationSec: 1,
   narrationFile: null,
