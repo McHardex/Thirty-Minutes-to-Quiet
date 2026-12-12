@@ -2,11 +2,12 @@ import { scaffoldEpisode } from "./scaffoldEpisode";
 
 /** Scaffold only. Plates and narration come later. */
 export default scaffoldEpisode({
-  episodeNumber: 9,
-  slug: "ep-09-the-lost-sheep",
+  episodeNumber: 10,
+  slug: "ep-10-the-lost-sheep",
   title: "The Lost Sheep",
   reference: "Luke 15 (NKJV)",
-  verse: "What man of you, having a hundred sheep, if he loses one of them, does not leave the ninety-nine in the wilderness, and go after the one which is lost until he finds it?",
+  verse:
+    "What man of you, having a hundred sheep, if he loses one of them, does not leave the ninety-nine in the wilderness, and go after the one which is lost until he finds it?",
   hook: "The shepherd goes out to find the one sheep.",
   nlTitle: "Het verloren schaap",
   part1: [

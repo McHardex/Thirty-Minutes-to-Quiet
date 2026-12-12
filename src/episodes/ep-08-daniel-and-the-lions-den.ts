@@ -2,11 +2,12 @@ import { scaffoldEpisode } from "./scaffoldEpisode";
 
 /** Scaffold only. Plates and narration come later. Not episode 1. */
 export default scaffoldEpisode({
-  episodeNumber: 6,
-  slug: "ep-06-daniel-and-the-lions-den",
+  episodeNumber: 8,
+  slug: "ep-08-daniel-and-the-lions-den",
   title: "Daniel and the Lions' Den",
   reference: "Daniel 6 (NKJV)",
-  verse: "So Daniel was taken up out of the den, and no injury whatever was found on him, because he believed in his God.",
+  verse:
+    "So Daniel was taken up out of the den, and no injury whatever was found on him, because he believed in his God.",
   hook: "Daniel prays, and God keeps him safe with the lions.",
   nlTitle: "Daniël en de leeuwenkuil",
   part1: [

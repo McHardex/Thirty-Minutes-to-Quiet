@@ -220,10 +220,12 @@ const SEARCH_TITLES: Record<number, string> = {
   3: "Jonah and the Big Fish | Christian Bedtime Story for Kids (Jonah 1–2) — 30-Minute Routine",
   4: "Noah's Ark | Noah and the Big Boat — Christian Bedtime Story for Kids (Genesis 6–9)",
   5: CHRISTMAS_YOUTUBE_TITLE,
-  6: "Daniel and the Lions' Den | Christian Bedtime Story for Kids (Daniel 6) — 30-Minute Routine",
-  7: "Joseph and the Colourful Coat | Christian Bedtime Story for Kids (Genesis 37) — 30-Minute Routine",
-  8: "Moses and the Red Sea | Christian Bedtime Story for Kids (Exodus 14) — 30-Minute Routine",
-  9: "The Lost Sheep | Christian Bedtime Story for Kids (Luke 15) — 30-Minute Routine",
+  // Pack titles for ep-06/07 (Task 3 will align ep-01–05 to live search-first strings).
+  6: "In the Beginning — Creation | Christian Bedtime Stories for Kids",
+  7: "Moses and the Red Sea — Bedtime Prayer for Kids",
+  8: "Daniel and the Lions' Den | Christian Bedtime Story for Kids (Daniel 6) — 30-Minute Routine",
+  9: "Joseph and the Colourful Coat | Christian Bedtime Story for Kids (Genesis 37) — 30-Minute Routine",
+  10: "The Lost Sheep | Christian Bedtime Story for Kids (Luke 15) — 30-Minute Routine",
 };
 
 const STORY_OPENING: Record<number, string> = {
@@ -231,10 +233,11 @@ const STORY_OPENING: Record<number, string> = {
   2: "David and Goliath — a gentle Christian bedtime story for kids (1 Samuel 17). A shepherd boy trusts God, and the giant falls. Ages 3–8.",
   3: "Jonah and the big fish — a calm Christian bedtime story for kids (Jonah 1–2). Jonah runs, a great fish carries him, and God hears his prayer. Ages 3–8.",
   4: "Noah's ark — a gentle Christian bedtime story for kids (Genesis 6–9). Noah builds a big boat, the animals come in, and a rainbow follows the rain. Ages 3–8.",
-  6: "Daniel and the lions' den — a gentle Christian bedtime story for kids (Daniel 6). Daniel prays, and God keeps him safe with the lions. Ages 3–8.",
-  7: "Joseph and the colourful coat — a gentle Christian bedtime story for kids (Genesis 37). Joseph's brothers are unkind, and God stays with Joseph. Ages 3–8.",
-  8: "Moses and the Red Sea — a peaceful Christian bedtime story for kids (Exodus 14). God opens a path through the sea so the people can walk across. Ages 3–8.",
-  9: "The lost sheep — a gentle Christian bedtime story for kids (Luke 15). A shepherd leaves the flock to find the one sheep that wandered off. Ages 3–8.",
+  6: "In the beginning, God created the heavens and the earth — a gentle Creation Bible story for kids, followed by a bedtime prayer and lullaby in a 30-minute Christian bedtime routine.",
+  7: "Moses and the Red Sea is a gentle Bible bedtime story for kids — story, bedtime prayer and lullaby in a 30-minute Christian bedtime routine, so your child can rest knowing God makes a way.",
+  8: "Daniel and the lions' den — a gentle Christian bedtime story for kids (Daniel 6). Daniel prays, and God keeps him safe with the lions. Ages 3–8.",
+  9: "Joseph and the colourful coat — a gentle Christian bedtime story for kids (Genesis 37). Joseph's brothers are unkind, and God stays with Joseph. Ages 3–8.",
+  10: "The lost sheep — a gentle Christian bedtime story for kids (Luke 15). A shepherd leaves the flock to find the one sheep that wandered off. Ages 3–8.",
 };
 
 /** Drop the routine suffix first. Never cut the story name or the Bible ref. */
