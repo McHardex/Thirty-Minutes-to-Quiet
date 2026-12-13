@@ -2,7 +2,8 @@
  * Render Instagram carousel source stills (1080×1350) for an episode.
  *
  * Writes:
- *   out/<slug>/instagram/carousel-01.jpg … carousel-04.jpg
+ *   out/<slug>/instagram/carousel/carousel-01.jpg … carousel-04.jpg
+ *   (separate from verse-short stills in out/<slug>/instagram/*.jpg)
  *
  * Usage:
  *   npx tsx scripts/render-instagram-carousel.ts ep-05-baby-jesus-and-the-three-gifts
@@ -156,7 +157,7 @@ const renderCarousel = (slugInput: string): void => {
   }
 
   const baseProps = carouselPropsForSlug(mod);
-  const outDir = path.join(OUT_ROOT, slug, "instagram");
+  const outDir = path.join(OUT_ROOT, slug, "instagram", "carousel");
   mkdirSync(outDir, { recursive: true });
 
   for (let slide = 1; slide <= INSTAGRAM_CAROUSEL_SLIDE_COUNT; slide++) {

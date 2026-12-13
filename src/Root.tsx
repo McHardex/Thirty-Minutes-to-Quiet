@@ -883,6 +883,7 @@ export const RemotionRoot: React.FC = () => {
       {/*
         Instagram feed carousel stills (1080×1350). One composition; slide prop 1–4.
         Render: npx tsx scripts/render-instagram-carousel.ts ep-05-baby-jesus-and-the-three-gifts
+        → out/<slug>/instagram/carousel/carousel-01.jpg … 04
       */}
       <Composition
         id="InstagramCarousel-ep-05-baby-jesus-and-the-three-gifts"
