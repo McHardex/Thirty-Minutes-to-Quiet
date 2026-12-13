@@ -18,12 +18,20 @@ import {
   type ChannelTrailerProps,
 } from "./compositions/ChannelTrailer";
 import {
+  InstagramCarousel,
+  type InstagramCarouselProps,
+} from "./compositions/InstagramCarousel";
+import {
   SHORTS_HOOK_SEC,
   SHORTS_READ_GAP_SEC,
   StoryShort,
   emptyShortsBeat,
   type StoryShortProps,
 } from "./compositions/StoryShort";
+import {
+  INSTAGRAM_CAROUSEL_HEIGHT,
+  INSTAGRAM_CAROUSEL_WIDTH,
+} from "./constants/instagramCarousel";
 import {
   CHANNEL_TRAILER_FRAMES,
   CHANNEL_TRAILER_HEIGHT,
@@ -871,6 +879,33 @@ export const RemotionRoot: React.FC = () => {
           bedAvailable: false,
         }}
         calculateMetadata={storyShortCalculateMetadata}
+      />
+      {/*
+        Instagram feed carousel stills (1080×1350). One composition; slide prop 1–4.
+        Render: npx tsx scripts/render-instagram-carousel.ts ep-05-baby-jesus-and-the-three-gifts
+      */}
+      <Composition
+        id="InstagramCarousel-ep-05-baby-jesus-and-the-three-gifts"
+        component={InstagramCarousel}
+        durationInFrames={1}
+        fps={FPS}
+        width={INSTAGRAM_CAROUSEL_WIDTH}
+        height={INSTAGRAM_CAROUSEL_HEIGHT}
+        defaultProps={{
+          slug: "ep-05-baby-jesus-and-the-three-gifts",
+          slide: 1,
+          coverArtPath:
+            "episodes/ep-05-baby-jesus-and-the-three-gifts/thumbnail-art.png",
+          storyImagePath:
+            "episodes/ep-05-baby-jesus-and-the-three-gifts/images/07-three-gifts.jpg",
+          storyCaption:
+            "Gold, frankincense, and myrrh — three gifts for the child in the manger.",
+          episodeTitle: "Baby Jesus and the Three Gifts",
+          parentHook: "A gentle Christmas bedtime story for little ones.",
+          verseReference: "Luke 2:7 (NKJV)",
+          verseText:
+            "And she brought forth her firstborn Son, and wrapped Him in swaddling cloths, and laid Him in a manger, because there was no room for them in the inn.",
+        } satisfies InstagramCarouselProps}
       />
     </>
   );
